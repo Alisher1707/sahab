@@ -276,5 +276,25 @@
     "choose": "Filialni tanlash",
     "switching": "Filial almashtirilmoqda",
     "total": "Umumiy"
+  },
+  "search": {
+    "title": "Qidirish",
+    "subtitle": "Tezkor qidiruv va navigatsiya",
+    "placeholder": "Qidirish",
+    "emptyState": "Talabaning ismi, familiyasi yoki telefon raqamini kiriting",
+    "noResults": "Hech narsa topilmadi",
+    "noResultsDescription": "\"{{query}}\" so'rovi bo'yicha hech narsa topilmadi. Boshqa so'zlar bilan urinib ko'ring",
+    "seeMore": "Yana {{count}} ta ko'rish"
+  },
+  "raw": {
+    "searchCategories": {
+      "students": "O'quvchilar",
+      "groups": "Guruhlar",
+      "teachers": "Ustozlar",
+      "staff": "Xodimlar",
+      "courses": "Kurslar",
+      "rooms": "Xonalar",
+      "leads": "Lidlar"
+    }
   }
 }

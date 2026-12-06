@@ -276,5 +276,25 @@
     "choose": "Choose a branch",
     "switching": "Switching branch",
     "total": "Total"
+  },
+  "search": {
+    "title": "Search",
+    "subtitle": "Quick search and navigation",
+    "placeholder": "Search",
+    "emptyState": "Enter a student's first name, last name or phone number",
+    "noResults": "Nothing found",
+    "noResultsDescription": "Nothing found for \"{{query}}\". Try different words",
+    "seeMore": "See all {{count}}"
+  },
+  "raw": {
+    "searchCategories": {
+      "students": "Students",
+      "groups": "Groups",
+      "teachers": "Teachers",
+      "staff": "Staff",
+      "courses": "Courses",
+      "rooms": "Rooms",
+      "leads": "Leads"
+    }
   }
 }

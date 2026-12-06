@@ -7,6 +7,7 @@ import { env } from '@/config/env';
 import { storage } from '@/utils/storage';
 
 import { ALL_BRANCHES, BRANCH_DATA, branchDataFor, MOCK_BRANCHES } from './mockData';
+import { searchDirectory } from './mockDirectory';
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -133,6 +134,11 @@ export const mocks = {
       range: months,
       months: [{ year: today.getFullYear(), month: today.getMonth(), ...finance }],
     };
+  },
+
+  async globalSearch(query, branchId) {
+    await delay(250);
+    return { data: searchDirectory(query, branchId) };
   },
 
   async getDashboardCardPrefs() {

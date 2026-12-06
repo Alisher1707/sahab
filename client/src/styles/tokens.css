@@ -41,6 +41,7 @@
   --sh-warning: rgb(255, 190, 92);
   --sh-modal: rgb(19, 25, 41);
 
+  --sh-panel-bg: rgba(14, 19, 33, 0.9);
   --sh-seg-track: rgba(255, 255, 255, 0.06);
   --sh-seg-on: rgba(255, 255, 255, 0.14);
   --sh-glass-hover: rgba(255, 255, 255, 0.085);
@@ -99,6 +100,7 @@
   --sh-warning: rgb(209, 132, 0);
   --sh-modal: rgb(255, 255, 255);
 
+  --sh-panel-bg: rgba(255, 255, 255, 0.92);
   --sh-seg-track: rgba(30, 41, 99, 0.06);
   --sh-seg-on: rgb(255, 255, 255);
   --sh-glass-hover: rgba(255, 255, 255, 0.88);

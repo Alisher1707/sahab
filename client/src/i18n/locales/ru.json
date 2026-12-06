@@ -276,5 +276,25 @@
     "choose": "Выбор филиала",
     "switching": "Смена филиала",
     "total": "Итого"
+  },
+  "search": {
+    "title": "Поиск",
+    "subtitle": "Быстрый поиск и навигация",
+    "placeholder": "Поиск",
+    "emptyState": "Введите имя, фамилию или номер телефона ученика",
+    "noResults": "Ничего не найдено",
+    "noResultsDescription": "По запросу «{{query}}» ничего не найдено. Попробуйте другие слова",
+    "seeMore": "Показать ещё ({{count}})"
+  },
+  "raw": {
+    "searchCategories": {
+      "students": "Ученики",
+      "groups": "Группы",
+      "teachers": "Учителя",
+      "staff": "Сотрудники",
+      "courses": "Курсы",
+      "rooms": "Кабинеты",
+      "leads": "Лиды"
+    }
   }
 }

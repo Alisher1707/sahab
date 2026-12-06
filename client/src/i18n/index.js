@@ -13,7 +13,8 @@ import { transformResources } from './uzAlphabet';
 
 /*
  * Namespace'lar:
- *  - translation — interfeys matnlari (uz uchun yangi alifboga o'giriladi)
+ *  - translation — interfeys matnlari (uz uchun yangi alifboga o'giriladi,
+ *                  faqat `raw.*` kalitlari prod'dagi kabi o'girilmaydi)
  *  - help        — yordam hujjatlari (prod'dagi kabi o'girilmaydi)
  */
 i18n
@@ -21,7 +22,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      uz: { translation: transformResources(uz), help: helpUz },
+      uz: { translation: { ...transformResources(uz), raw: uz.raw }, help: helpUz },
       ru: { translation: ru, help: helpRu },
       en: { translation: en, help: helpEn },
     },

@@ -1,0 +1,158 @@
+/* Login sahifasidagi harakatlanuvchi bulutlar sahnasi (prod bilan bir xil) */
+
+.cloud-scene-area {
+  width: calc(160px + max(600px, 56px + 50vw));
+}
+
+.cloud-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud-scene--desktop {
+  --cs-front-h: clamp(190px, 30vh, 300px);
+  --cs-back-h: clamp(150px, 24vh, 240px);
+  --cs-fade: radial-gradient(
+    ellipse 100% 135% at 0% 100%,
+    #000 44%,
+    rgb(0 0 0 / 0.94) 52%,
+    rgb(0 0 0 / 0.82) 60%,
+    rgb(0 0 0 / 0.64) 68%,
+    rgb(0 0 0 / 0.44) 76%,
+    rgb(0 0 0 / 0.26) 83%,
+    rgb(0 0 0 / 0.12) 89%,
+    rgb(0 0 0 / 0.04) 95%,
+    transparent 100%
+  );
+  mask-image: var(--cs-fade);
+}
+
+.cloud-scene__row {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.cloud-scene__row > span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -8%;
+  width: 116%;
+  background-repeat: repeat-x;
+}
+
+.cloud-scene__row--back {
+  height: var(--cs-back-h);
+  bottom: calc(var(--cs-front-h) * 0.15);
+  opacity: 0.8;
+  mask-image: linear-gradient(#000 70%, transparent 100%);
+}
+
+.cloud-scene__row--back > span {
+  background-image: var(--cs-back);
+  background-size: auto 100%;
+  background-position: 64% bottom;
+}
+
+.cloud-scene__row--front {
+  height: var(--cs-front-h);
+  bottom: calc(var(--cs-front-h) * -0.16);
+}
+
+.cloud-scene__row--front > span {
+  background-image: var(--cs-front);
+  background-size: auto 100%;
+  background-position: 27% top;
+}
+
+.cloud-scene__puff {
+  position: absolute;
+  aspect-ratio: 957 / 520;
+  background-image: var(--cs-puff);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.cloud-scene__puff--flip {
+  scale: -1 1;
+}
+
+.cloud-scene--desktop .cloud-scene__puff--a {
+  width: 240px;
+  inset-inline-end: 220px;
+  bottom: calc(var(--cs-front-h) * 0.15 + var(--cs-back-h) * 0.95);
+  opacity: 0.5;
+}
+
+.cloud-scene--desktop .cloud-scene__puff--b {
+  width: 180px;
+  inset-inline-start: -64px;
+  bottom: calc(var(--cs-front-h) * 0.15 + var(--cs-back-h) * 0.8);
+  opacity: 0.4;
+}
+
+.cloud-scene--mobile .cloud-scene__puff--a {
+  width: 150px;
+  inset-inline-end: -56px;
+  bottom: -2px;
+  opacity: 0.92;
+}
+
+.cloud-scene--mobile .cloud-scene__puff--b {
+  width: 84px;
+  inset-inline-end: 66px;
+  bottom: 14px;
+  opacity: 0.5;
+}
+
+@keyframes cloud-scene-left {
+  from {
+    translate: 3%;
+  }
+  to {
+    translate: -3%;
+  }
+}
+
+@keyframes cloud-scene-right {
+  from {
+    translate: -3%;
+  }
+  to {
+    translate: 3%;
+  }
+}
+
+@keyframes cloud-scene-far {
+  from {
+    translate: -14px;
+  }
+  to {
+    translate: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-scene__row > span,
+  .cloud-scene__puff {
+    will-change: translate;
+  }
+
+  .cloud-scene__row--back > span {
+    animation: cloud-scene-left 46s ease-in-out infinite alternate;
+  }
+
+  .cloud-scene__row--front > span {
+    animation: cloud-scene-right 32s ease-in-out infinite alternate;
+  }
+
+  .cloud-scene__puff--a {
+    animation: cloud-scene-far 60s ease-in-out infinite alternate;
+  }
+
+  .cloud-scene__puff--b {
+    animation: cloud-scene-far 80s ease-in-out -30s infinite alternate-reverse;
+  }
+}

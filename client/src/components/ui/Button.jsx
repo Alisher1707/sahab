@@ -1,0 +1,67 @@
+import { cn } from '@/utils/cn';
+
+import { Spinner } from './Spinner';
+
+const VARIANTS = {
+  action: cn(
+    'bg-brand text-white shadow-[0_8px_20px_-10px_rgb(0_104_255/0.8)] hover:bg-brand-hover',
+    'disabled:bg-disabled disabled:text-hint disabled:shadow-none',
+  ),
+  outlined: cn(
+    'border border-ctl-line bg-ctl text-primary shadow-[var(--sh-btn-shadow)] hover:bg-ctl-hover',
+    'disabled:text-hint',
+  ),
+  flat: 'bg-transparent text-secondary hover:bg-hover hover:text-primary disabled:text-hint',
+};
+
+const SIZES = {
+  l: 'h-8 gap-2 rounded-xl px-4 text-[13px]',
+  xl: 'h-11 gap-2.5 rounded-2xl px-6 text-[15px]',
+};
+
+const ICON_SIZES = {
+  l: 'w-8 px-0',
+  xl: 'w-11 px-0',
+};
+
+/**
+ * Asosiy tugma. Variantlar prod'dagi Gravity UI tugmalariga mos:
+ *  - action   — asosiy harakat (ko'k)
+ *  - outlined — shaffof, chegarali (header tugmalari)
+ *  - flat     — fonsiz (input ichidagi ikonka tugmalari)
+ */
+export function Button({
+  variant = 'outlined',
+  size = 'l',
+  iconOnly = false,
+  fullWidth = false,
+  loading = false,
+  startIcon,
+  disabled,
+  className,
+  children,
+  type = 'button',
+  ...props
+}) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={cn(
+        'relative inline-flex shrink-0 items-center justify-center font-[550] whitespace-nowrap select-none',
+        'transition-[background-color,color,border-color,box-shadow] duration-150',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+        VARIANTS[variant],
+        SIZES[size],
+        iconOnly && ICON_SIZES[size],
+        fullWidth && 'w-full',
+        className,
+      )}
+      {...props}
+    >
+      {loading ? <Spinner /> : startIcon}
+      {children}
+    </button>
+  );
+}

@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './phone-input.css';
+@import './cloud-scene.css';
+
+/* Tema: <html data-theme="dark|light"> */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Dizayn tokenlari Tailwind utility'lariga ulanadi:
+ * bg-canvas, text-primary, text-secondary, text-hint, bg-brand, bg-ctl, border-ctl-line ...
+ */
+@theme inline {
+  --font-sans: 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: Manrope, 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --color-canvas: var(--sh-canvas);
+  --color-primary: var(--sh-text-primary);
+  --color-secondary: var(--sh-text-secondary);
+  --color-hint: var(--sh-text-hint);
+  --color-danger: var(--sh-danger);
+
+  --color-brand: var(--sh-brand);
+  --color-brand-hover: var(--sh-brand-hover);
+  --color-text-brand: var(--sh-text-brand);
+  --color-text-brand-heavy: var(--sh-text-brand-heavy);
+  --color-text-info: var(--sh-text-info);
+
+  --color-glass: var(--sh-glass);
+  --color-glass-line: var(--sh-glass-line);
+  --color-ctl: var(--sh-ctl);
+  --color-ctl-hover: var(--sh-ctl-hover);
+  --color-ctl-line: var(--sh-ctl-line);
+  --color-line: var(--sh-line);
+  --color-line-hover: var(--sh-line-hover);
+  --color-line-active: var(--sh-line-active);
+  --color-float: var(--sh-float);
+  --color-hover: var(--sh-hover);
+  --color-disabled: var(--sh-disabled);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--sh-text-primary);
+    background-color: var(--sh-canvas);
+    background-image: var(--sh-mesh);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+}

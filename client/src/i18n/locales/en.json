@@ -1,0 +1,50 @@
+{
+  "header": {
+    "installApp": "Install app",
+    "installAppHint": "Sahab opens in a separate window on your computer",
+    "language": "Language",
+    "themeToLight": "Light mode",
+    "themeToDark": "Dark mode"
+  },
+  "authLayout": {
+    "heroTitle": "Your whole center's work — in one cloud.",
+    "heroSubtitle": "Students, attendance, cash desk and sales — in one system, in every branch."
+  },
+  "organization": {
+    "defaultType": "Learning center"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Continue with your phone number and password.",
+    "phone": "Phone number",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgotPassword": "Forgot your password?",
+    "submit": "Sign in",
+    "help": "Having trouble signing in? Contact your center's administrator."
+  },
+  "resetOtp": {
+    "back": "Back",
+    "title": "Recover account",
+    "subtitle": "We'll reset your password via Telegram — the bot will confirm your number",
+    "phone": "Your phone number",
+    "otherNumber": "If your Telegram is linked to a different number",
+    "contactSupport": "Contact support",
+    "continueWithTelegram": "Continue with Telegram"
+  },
+  "validation": {
+    "phoneRequired": "Enter your phone number",
+    "phoneInvalid": "Invalid phone number",
+    "passwordRequired": "Enter your password"
+  },
+  "errors": {
+    "network": "Couldn't reach the server. Check your internet connection.",
+    "invalidCredentials": "Incorrect phone number or password",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to home"
+  }
+}

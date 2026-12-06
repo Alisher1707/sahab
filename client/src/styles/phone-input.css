@@ -1,0 +1,116 @@
+/*
+ * react-international-phone uchun Sahab ko'rinishi.
+ * Kutubxonaning bazaviy CSS'i PhoneInput komponentida import qilinadi, bu yerda faqat tema.
+ */
+
+.sh-phone {
+  --react-international-phone-height: 44px;
+  --react-international-phone-font-size: 15px;
+  --react-international-phone-border-radius: 16px;
+  --react-international-phone-text-color: var(--sh-text-primary);
+  --react-international-phone-background-color: var(--sh-ctl);
+  --react-international-phone-border-color: var(--sh-ctl-line);
+  --react-international-phone-disabled-background-color: var(--sh-disabled);
+  --react-international-phone-disabled-text-color: var(--sh-text-hint);
+
+  --react-international-phone-country-selector-background-color: var(--sh-ctl);
+  --react-international-phone-country-selector-background-color-hover: var(--sh-ctl-hover);
+  --react-international-phone-country-selector-border-color: var(--sh-ctl-line);
+  --react-international-phone-country-selector-arrow-color: rgb(119, 119, 119);
+  --react-international-phone-flag-width: 24px;
+  --react-international-phone-flag-height: 24px;
+
+  --react-international-phone-dropdown-item-height: 28px;
+  --react-international-phone-dropdown-item-font-size: 14px;
+  --react-international-phone-dropdown-item-text-color: var(--sh-text-primary);
+  --react-international-phone-dropdown-item-dial-code-color: rgb(128, 128, 128);
+  --react-international-phone-dropdown-item-background-color: transparent;
+  --react-international-phone-dropdown-top: 44px;
+  --react-international-phone-dropdown-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.sh-phone .react-international-phone-country-selector-button {
+  min-width: 74px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--sh-ctl-line);
+  border-radius: 16px;
+  background-color: var(--sh-ctl);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sh-phone .react-international-phone-country-selector-button:hover {
+  border-color: var(--sh-line-hover);
+}
+
+.sh-phone .react-international-phone-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--sh-ctl-line);
+  border-radius: 16px;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.sh-phone .react-international-phone-input::placeholder {
+  color: var(--sh-text-hint);
+}
+
+.sh-phone .react-international-phone-input:hover {
+  border-color: var(--sh-line-hover);
+}
+
+.sh-phone .react-international-phone-input:focus {
+  border-color: var(--sh-line-active);
+  outline: none;
+}
+
+.sh-phone--invalid .react-international-phone-input,
+.sh-phone--invalid .react-international-phone-country-selector-button {
+  border-color: var(--sh-danger);
+}
+
+/* Davlatlar ro'yxati */
+.sh-phone .react-international-phone-country-selector-dropdown {
+  width: 300px;
+  max-height: 200px;
+  padding: 4px 0;
+  border: 1px solid var(--sh-line);
+  border-radius: 0;
+  background-color: var(--sh-float);
+  color: var(--sh-text-primary);
+  font-family: inherit;
+  z-index: 20;
+}
+
+.sh-phone .react-international-phone-country-selector-dropdown__list-item {
+  padding: 2px 8px;
+  transition: background-color 0.15s ease;
+}
+
+.sh-phone .react-international-phone-country-selector-dropdown__list-item:hover {
+  background-color: var(--sh-ctl-hover);
+}
+
+/*
+ * Tanlangan/klaviatura fokusidagi qator: kutubxona standarti (whitesmoke) — prod bilan bir xil.
+ * O'qilishi qiyin bo'lsa, shu yerda --react-international-phone-selected-dropdown-item-* ni o'zgartiring.
+ */
+
+.sh-phone .react-international-phone-country-selector-dropdown__list-item-flag-emoji {
+  margin-right: 8px;
+}
+
+.sh-phone .react-international-phone-country-selector-dropdown__list-item-country-name {
+  margin-right: 8px;
+}

@@ -1,0 +1,50 @@
+{
+  "header": {
+    "installApp": "Ilovani o'rnatish",
+    "installAppHint": "Sahab kompyuterda alohida oyna bo'lib ochiladi",
+    "language": "Til",
+    "themeToLight": "Kunduzgi rejim",
+    "themeToDark": "Tungi rejim"
+  },
+  "authLayout": {
+    "heroTitle": "Markazingizning butun ishi — bitta bulutda.",
+    "heroSubtitle": "O'quvchilar, davomat, kassa va sotuv — bir tizimda, har filialda."
+  },
+  "organization": {
+    "defaultType": "O'quv markazi"
+  },
+  "login": {
+    "title": "Kirish",
+    "subtitle": "Telefon raqamingiz va parolingiz bilan davom eting.",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish",
+    "forgotPassword": "Parolni unutdingizmi?",
+    "submit": "Kirish",
+    "help": "Kirishda muammo bo'lsa, markaz ma'muriga murojaat qiling."
+  },
+  "resetOtp": {
+    "back": "Orqaga",
+    "title": "Hisobni tiklash",
+    "subtitle": "Parolni Telegram orqali tiklaymiz — raqamingizni bot tasdiqlaydi",
+    "phone": "Telefon raqamingiz",
+    "otherNumber": "Telegramingiz boshqa raqamga ulangan bo'lsa",
+    "contactSupport": "Qo'llab-quvvatlash bilan bog'lanish",
+    "continueWithTelegram": "Telegram orqali davom etish"
+  },
+  "validation": {
+    "phoneRequired": "Telefon raqamini kiriting",
+    "phoneInvalid": "Telefon raqami noto'g'ri",
+    "passwordRequired": "Parolni kiriting"
+  },
+  "errors": {
+    "network": "Server bilan bog'lanib bo'lmadi. Internetni tekshiring.",
+    "invalidCredentials": "Telefon raqami yoki parol noto'g'ri",
+    "unknown": "Nimadir xato ketdi. Qaytadan urinib ko'ring."
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "backHome": "Bosh sahifaga qaytish"
+  }
+}

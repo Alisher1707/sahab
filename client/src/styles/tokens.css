@@ -1,0 +1,95 @@
+/*
+ * Sahab dizayn tokenlari.
+ * Qiymatlar production saytdan olingan (dark: g-root_theme_dark, light: g-root_theme_light).
+ */
+
+:root,
+[data-theme='dark'] {
+  --sh-brand: rgb(0, 104, 255);
+  --sh-brand-hover: rgb(0, 92, 224);
+  --sh-text-brand: rgb(0, 104, 255);
+  --sh-text-brand-heavy: rgb(51, 134, 255);
+  --sh-text-info: rgb(54, 151, 241);
+  --sh-danger: rgb(255, 86, 90);
+
+  --sh-canvas: #070b16;
+  --sh-text-primary: rgba(255, 255, 255, 0.85);
+  --sh-text-secondary: rgba(255, 255, 255, 0.5);
+  --sh-text-hint: rgba(255, 255, 255, 0.3);
+
+  --sh-glass: rgba(255, 255, 255, 0.055);
+  --sh-glass-line: rgba(255, 255, 255, 0.1);
+  --sh-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 38px -14px rgba(0, 0, 0, 0.65);
+
+  --sh-ctl: rgba(255, 255, 255, 0.07);
+  --sh-ctl-hover: rgba(255, 255, 255, 0.12);
+  --sh-ctl-line: rgba(255, 255, 255, 0.12);
+  --sh-btn-shadow: none;
+
+  --sh-line: rgba(255, 255, 255, 0.09);
+  --sh-line-hover: rgba(255, 255, 255, 0.24);
+  --sh-line-active: rgba(255, 255, 255, 0.4);
+
+  --sh-float: rgb(22, 28, 44);
+  --sh-float-shadow: 0 0 0 1px rgb(67, 63, 67), 0 8px 20px 1px rgba(0, 0, 0, 0.2);
+  --sh-hover: rgba(255, 255, 255, 0.05);
+  --sh-disabled: rgba(255, 255, 255, 0.07);
+
+  --sh-mesh-1: color-mix(in srgb, var(--sh-brand) 34%, transparent);
+  --sh-mesh-2: rgba(147, 51, 234, 0.3);
+  --sh-mesh-3: rgba(13, 148, 136, 0.28);
+  --sh-mesh-4: rgba(219, 39, 119, 0.18);
+
+  --cs-puff: url('/img/sky/cloud-puff-night.webp');
+  --cs-back: url('/img/sky/cloud-back-night.webp');
+  --cs-front: url('/img/sky/cloud-front-night.webp');
+}
+
+[data-theme='light'] {
+  --sh-text-brand: rgb(0, 104, 255);
+  --sh-text-brand-heavy: rgb(0, 82, 204);
+  --sh-text-info: rgb(2, 125, 233);
+  --sh-danger: rgb(233, 3, 58);
+
+  --sh-canvas: rgb(231, 237, 247);
+  --sh-text-primary: rgba(0, 0, 0, 0.85);
+  --sh-text-secondary: rgba(0, 0, 0, 0.5);
+  --sh-text-hint: rgba(0, 0, 0, 0.3);
+
+  --sh-glass: rgba(255, 255, 255, 0.68);
+  --sh-glass-line: rgba(255, 255, 255, 0.92);
+  --sh-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 32px -14px rgba(30, 41, 99, 0.2);
+
+  --sh-ctl: rgba(255, 255, 255, 0.8);
+  --sh-ctl-hover: rgba(255, 255, 255, 0.95);
+  --sh-ctl-line: rgba(255, 255, 255, 0.85);
+  --sh-btn-shadow: 0 1px 2px rgba(30, 41, 99, 0.06);
+
+  --sh-line: rgba(0, 0, 0, 0.1);
+  --sh-line-hover: rgba(0, 0, 0, 0.2);
+  --sh-line-active: rgba(0, 0, 0, 0.3);
+
+  --sh-float: rgb(255, 255, 255);
+  --sh-float-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 20px 1px rgba(30, 41, 99, 0.12);
+  --sh-hover: rgba(0, 0, 0, 0.05);
+  --sh-disabled: rgba(0, 0, 0, 0.07);
+
+  --sh-mesh-1: color-mix(in srgb, var(--sh-brand) 26%, transparent);
+  --sh-mesh-2: rgba(168, 85, 247, 0.22);
+  --sh-mesh-3: rgba(20, 184, 166, 0.2);
+  --sh-mesh-4: rgba(244, 114, 182, 0.15);
+
+  --cs-puff: url('/img/sky/cloud-puff-day.webp');
+  --cs-back: url('/img/sky/cloud-back-day.webp');
+  --cs-front: url('/img/sky/cloud-front-day.webp');
+}
+
+:root {
+  --sh-r-card: 24px;
+  --sh-mesh:
+    radial-gradient(900px 640px at 30% -14%, var(--sh-mesh-1), transparent 64%),
+    radial-gradient(820px 680px at 104% 4%, var(--sh-mesh-2), transparent 62%),
+    radial-gradient(1100px 760px at 70% 116%, var(--sh-mesh-3), transparent 62%),
+    radial-gradient(760px 600px at 22% 108%, var(--sh-mesh-4), transparent 60%);
+}

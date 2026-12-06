@@ -1,0 +1,36 @@
+import axios from 'axios';
+
+import { env } from '@/config/env';
+import i18n from '@/i18n';
+import { tokenStorage } from '@/services/tokenStorage';
+
+/** Barcha backend so'rovlari shu instance orqali o'tadi. */
+export const api = axios.create({
+  baseURL: env.apiUrl,
+  timeout: 20_000,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+api.interceptors.request.use((config) => {
+  const access = tokenStorage.getAccess();
+  if (access) {
+    config.headers.Authorization = `Bearer ${access}`;
+  }
+  config.headers['Accept-Language'] = i18n.resolvedLanguage;
+  return config;
+});
+
+/**
+ * Xatoni foydalanuvchiga ko'rsatiladigan i18n kalitiga aylantiradi.
+ * Backend `{ code, message }` qaytarsa, `code` ustun turadi.
+ */
+export function getErrorKey(error) {
+  if (!axios.isAxiosError(error)) return 'errors.unknown';
+  if (!error.response) return 'errors.network';
+
+  const code = error.response.data?.code;
+  if (code === 'invalid_credentials' || error.response.status === 401) {
+    return 'errors.invalidCredentials';
+  }
+  return 'errors.unknown';
+}

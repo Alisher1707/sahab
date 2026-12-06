@@ -39,6 +39,7 @@
   --sh-info-light: rgba(54, 151, 241, 0.2);
   --sh-positive: rgb(77, 182, 122);
   --sh-warning: rgb(255, 190, 92);
+  --sh-utility: rgb(173, 145, 255);
   --sh-modal: rgb(19, 25, 41);
 
   --sh-panel-bg: rgba(14, 19, 33, 0.9);
@@ -101,6 +102,7 @@
   --sh-info-light: rgba(54, 151, 241, 0.15);
   --sh-positive: rgb(48, 170, 110);
   --sh-warning: rgb(209, 132, 0);
+  --sh-utility: rgb(130, 71, 239);
   --sh-modal: rgb(255, 255, 255);
 
   --sh-panel-bg: rgba(255, 255, 255, 0.92);

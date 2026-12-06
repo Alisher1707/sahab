@@ -23,6 +23,7 @@ import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useOrganization, useProfile } from '@/hooks/useAccount';
 import { useBranchId } from '@/hooks/useBranchId';
+import { useNotificationSummary } from '@/hooks/useNotifications';
 import { cn } from '@/utils/cn';
 import { storage } from '@/utils/storage';
 
@@ -31,12 +32,14 @@ import { AddStudentModal } from '@/components/students/addStudent/AddStudentModa
 
 import { BranchPicker } from './BranchPicker';
 import { MenuPanel } from './panels/MenuPanel';
+import { NotificationsPanel } from './panels/NotificationsPanel';
 import { SearchPanel } from './SearchPanel';
 import { SidePanel } from './SidePanel';
 import { SidebarItem } from './SidebarItem';
 
 const ICON = { size: 18, 'aria-hidden': true };
 const COMPACT_KEY = 'sidebar-compact';
+const PANEL_WIDTHS = { search: 300, notifications: 360 };
 
 export function Sidebar() {
   const { t } = useTranslation();
@@ -47,11 +50,13 @@ export function Sidebar() {
 
   const { data: organization } = useOrganization();
   const { data: profile } = useProfile();
+  const { data: notificationSummary } = useNotificationSummary();
+  const unreadNotifications = notificationSummary?.unread ?? profile?.unreadNotifications ?? 0;
 
   const [compact, setCompact] = useState(() => storage.get(COMPACT_KEY) === 'true');
   const [openHelpKey, setOpenHelpKey] = useState(null);
   /**
-   * Menyu yonidagi ochiq panel: 'search' | 'marketing' | 'sales' | 'hr' | 'finance' | 'books' | 'settings'.
+   * Menyu yonidagi ochiq panel: 'search' | 'marketing' | 'sales' | 'hr' | 'finance' | 'books' | 'settings' | 'notifications'.
    * Sahifa o'zgarsa panel o'zi yopiladi (holat yo'lga bog'langan).
    */
   const [panelState, setPanelState] = useState({ name: null, path: location.pathname });
@@ -269,15 +274,18 @@ export function Sidebar() {
             icon={
               <span className="relative">
                 <Bell {...ICON} />
-                {profile?.unreadNotifications > 0 && (
+                {unreadNotifications > 0 && (
                   <span className="pointer-events-none absolute -end-3 -top-2.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border border-[var(--sh-badge-ring)] bg-[#e8476d] px-[5px] text-[10px] leading-none font-bold text-white">
-                    {profile.unreadNotifications > 99 ? '99+' : profile.unreadNotifications}
+                    {unreadNotifications > 99 ? '99+' : unreadNotifications}
                   </span>
                 )}
               </span>
             }
             title={t('nav.notifications')}
-            to={link(BRANCH_PAGES.notifications)}
+            active={
+              panel === 'notifications' || (!panel && location.pathname.includes('/notifications'))
+            }
+            onClick={() => togglePanel('notifications')}
           />
           <SidebarItem
             {...helpProps}
@@ -325,11 +333,13 @@ export function Sidebar() {
         open={panel !== null}
         onClose={closePanel}
         offset={compact ? 56 : 236}
-        width={panel === 'search' ? 300 : 236}
+        width={PANEL_WIDTHS[panel] ?? 236}
         label={panel === 'search' ? t('search.title') : panel && t(`nav.${panel}`)}
       >
         {panel === 'search' ? (
           <SearchPanel onClose={closePanel} />
+        ) : panel === 'notifications' ? (
+          <NotificationsPanel onNavigate={openPage} />
         ) : (
           <MenuPanel key={panel} name={panel} onNavigate={openPage} />
         )}

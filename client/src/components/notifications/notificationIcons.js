@@ -1,0 +1,100 @@
+import {
+  ArrowLeftRight,
+  Ban,
+  Bell,
+  CalendarX,
+  ChartColumn,
+  CircleCheck,
+  CircleDollarSign,
+  CircleUserRound,
+  Clock,
+  FileSpreadsheet,
+  Folder,
+  GitMerge,
+  GraduationCap,
+  Info,
+  Megaphone,
+  MessageCircle,
+  MessageSquareText,
+  OctagonAlert,
+  Pencil,
+  Phone,
+  Play,
+  Receipt,
+  ShieldAlert,
+  Snowflake,
+  SquareCheck,
+  UserPlus,
+  UserRoundCog,
+  Wallet,
+} from 'lucide-react';
+
+/** Hodisa turi bo'yicha ikonka (prod xaritasi, gravity → lucide) */
+const EVENT_ICONS = {
+  payment_received: CircleDollarSign,
+  payment_refunded: Receipt,
+  student_debt_created: OctagonAlert,
+  expense_created: Receipt,
+  salary_paid: Wallet,
+  salary_receipt_reminder: Clock,
+  salary_receipt_disputed: OctagonAlert,
+  fund_transfer_received: ArrowLeftRight,
+  fund_transfer_approved: CircleCheck,
+  fund_transfer_rejected: Ban,
+  fund_transfer_edited: Pencil,
+  fund_transfer_change_requested: Clock,
+  fund_transfer_change_rejected: Ban,
+  fund_collected: Wallet,
+  student_created: UserPlus,
+  student_enrolled: GraduationCap,
+  student_withdrawn: Ban,
+  student_frozen: Snowflake,
+  lead_created: CircleUserRound,
+  lead_assigned: UserPlus,
+  lead_task_assigned: SquareCheck,
+  lead_task_due: Bell,
+  lead_chat_message: MessageCircle,
+  lead_chat_linked: MessageCircle,
+  group_created: Folder,
+  group_module_started: Play,
+  attendance_missing: CalendarX,
+  substitution_assigned: UserRoundCog,
+  import_finished: FileSpreadsheet,
+  sms_balance_low: MessageSquareText,
+  sms_failed: Ban,
+  announcement: Megaphone,
+  suggestion_replied: MessageSquareText,
+  quality_finding_important: ShieldAlert,
+  quality_warning: ShieldAlert,
+  quality_monthly_summary: ChartColumn,
+  call_quality_weekly: Phone,
+  call_quality_limit: OctagonAlert,
+  call_quality_dispute: Clock,
+  call_quality_dispute_resolved: CircleCheck,
+  call_quality_request: Pencil,
+  call_quality_request_resolved: CircleCheck,
+  merge_claim_decided: GitMerge,
+  merge_claim_review: Clock,
+};
+
+const CATEGORY_ICONS = {
+  finance: CircleDollarSign,
+  students: GraduationCap,
+  staff: Wallet,
+  education: Folder,
+  system: Info,
+};
+
+export const notificationIcon = (event, category) =>
+  EVENT_ICONS[event] ?? CATEGORY_ICONS[category] ?? Info;
+
+/** Daraja → rang (CSS o'zgaruvchisi); prod: quality_monthly_summary — utility */
+const TONES = {
+  info: 'var(--sh-text-info)',
+  success: 'var(--sh-positive)',
+  warning: 'var(--sh-warning)',
+  danger: 'var(--sh-danger)',
+};
+
+export const notificationTone = (event, level) =>
+  event === 'quality_monthly_summary' ? 'var(--sh-utility)' : (TONES[level] ?? TONES.info);

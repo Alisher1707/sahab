@@ -15,6 +15,28 @@ export default defineConfig(({ mode }) => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          // Kutubxonalar alohida bo'laklarda: brauzer keshida uzoq saqlanadi, ilova kodi yengil qoladi
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+              },
+              { name: 'query', test: /node_modules[\\/](@tanstack|axios)[\\/]/ },
+              {
+                name: 'i18n',
+                test: /node_modules[\\/](i18next|react-i18next|i18next-browser-languagedetector)[\\/]/,
+              },
+              { name: 'forms', test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/ },
+              { name: 'phone-input', test: /node_modules[\\/]react-international-phone[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {

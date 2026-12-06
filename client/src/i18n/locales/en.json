@@ -46,5 +46,10 @@
   "notFound": {
     "title": "Page not found",
     "backHome": "Back to home"
+  },
+  "home": {
+    "title": "You are signed in",
+    "subtitle": "The home page will be built in the next step.",
+    "logout": "Sign out"
   }
 }

@@ -6,9 +6,10 @@ import { tokenStorage } from '@/services/tokenStorage';
 export const authService = {
   /** Telefon + parol bilan kirish. Muvaffaqiyatli bo'lsa tokenlar saqlanadi. */
   async login({ phone, password }) {
-    if (env.useMocks) return mocks.login({ phone, password });
+    const data = env.useMocks
+      ? await mocks.login({ phone, password })
+      : (await api.post('/auth/login/', { phone, password })).data;
 
-    const { data } = await api.post('/auth/login/', { phone, password });
     tokenStorage.set({ access: data.access, refresh: data.refresh });
     return data;
   },
@@ -19,6 +20,10 @@ export const authService = {
 
     const { data } = await api.post('/auth/password-reset/telegram/', { phone });
     return data;
+  },
+
+  isAuthenticated() {
+    return Boolean(tokenStorage.getAccess());
   },
 
   logout() {

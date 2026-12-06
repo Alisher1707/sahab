@@ -3,17 +3,21 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { ROUTES } from '@/config/routes';
 
+import { requireAuth, requireGuest } from './guards';
+
 /** Sahifalar alohida bo'laklarga bo'linib, kerak bo'lganda yuklanadi (lazy). */
 const lazyPage = (importer) => async () => ({ Component: (await importer()).default });
 
 export const router = createBrowserRouter([
   {
     path: ROUTES.home,
-    // Hozircha bosh sahifa yo'q — kirish sahifasiga yo'naltiramiz. Dashboard qo'shilganda almashtiriladi.
-    element: <Navigate to={ROUTES.auth.login} replace />,
+    loader: requireAuth,
+    // Vaqtinchalik bosh sahifa — dashboard qurilganda almashtiriladi
+    lazy: lazyPage(() => import('@/pages/HomePage')),
   },
   {
     path: ROUTES.auth.root,
+    loader: requireGuest,
     element: <AuthLayout />,
     children: [
       { index: true, element: <Navigate to={ROUTES.auth.login} replace /> },

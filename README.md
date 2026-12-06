@@ -37,3 +37,4 @@ npm run dev            # http://localhost:5173
 | `VITE_PROXY_TARGET` | Dev'da `/api` yo'naltiriladigan backend manzili |
 | `VITE_API_MOCK` | `true` — backend tayyor bo'lguncha vaqtinchalik javoblar |
 | `VITE_SUPPORT_TELEGRAM_URL` | Qo'llab-quvvatlash Telegram havolasi |
+| `VITE_MOCK_PHONE`, `VITE_MOCK_PASSWORD` | Mock rejimdagi test akkaunt (backend ulanguncha) |

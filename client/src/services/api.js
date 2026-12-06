@@ -25,6 +25,7 @@ api.interceptors.request.use((config) => {
  * Backend `{ code, message }` qaytarsa, `code` ustun turadi.
  */
 export function getErrorKey(error) {
+  if (error?.code === 'invalid_credentials') return 'errors.invalidCredentials';
   if (!axios.isAxiosError(error)) return 'errors.unknown';
   if (!error.response) return 'errors.network';
 

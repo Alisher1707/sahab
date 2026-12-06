@@ -46,5 +46,10 @@
   "notFound": {
     "title": "Sahifa topilmadi",
     "backHome": "Bosh sahifaga qaytish"
+  },
+  "home": {
+    "title": "Tizimga kirdingiz",
+    "subtitle": "Bosh sahifa keyingi bosqichda quriladi.",
+    "logout": "Chiqish"
   }
 }

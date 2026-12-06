@@ -1,33 +1,29 @@
 import { CheckCheck, ExternalLink, Settings } from 'lucide-react';
-import { Suspense, useState } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { NotificationList } from '@/components/notifications/NotificationList';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
+import { Tabs } from '@/components/ui/Tabs';
+import { BRANCH_PAGES } from '@/config/routes';
 import {
-  useDeleteNotification,
-  useMarkNotificationsRead,
-  useNotifications,
+  useNotificationActions,
+  useNotificationFeed,
   useNotificationSummary,
 } from '@/hooks/useNotifications';
-import { cn } from '@/utils/cn';
 
-const TABS = ['all', 'unread', 'activity'];
+const UNREAD = { is_read: false };
+const ALL = {};
 
 function NotificationsPanelContent({ onNavigate }) {
   const { t } = useTranslation('notification');
   const [tab, setTab] = useState('all');
+  const scrollRef = useRef(null);
   const { data: summary } = useNotificationSummary();
-  const { data, isLoading } = useNotifications(tab === 'unread', tab !== 'activity');
-  const markRead = useMarkNotificationsRead();
-  const remove = useDeleteNotification();
+  const feed = useNotificationFeed(tab === 'unread' ? UNREAD : ALL, tab !== 'activity');
+  const actions = useNotificationActions(onNavigate);
   const unread = summary?.unread ?? 0;
-
-  const open = (notification) => {
-    if (!notification.is_read) markRead.mutate([notification.id]);
-    if (notification.link) onNavigate(notification.link);
-  };
 
   return (
     <div className="flex h-full w-[360px] flex-col">
@@ -39,10 +35,10 @@ function NotificationsPanelContent({ onNavigate }) {
             size="s"
             iconOnly
             disabled={unread === 0}
-            loading={markRead.isPending}
+            loading={actions.isMarkingAll}
             title={t('actions.markAllRead')}
             aria-label={t('actions.markAllRead')}
-            onClick={() => markRead.mutate('all')}
+            onClick={actions.markAllRead}
           >
             <CheckCheck size={16} />
           </Button>
@@ -52,36 +48,25 @@ function NotificationsPanelContent({ onNavigate }) {
             iconOnly
             title={t('actions.settings')}
             aria-label={t('actions.settings')}
-            onClick={() => onNavigate('notifications/settings')}
+            onClick={() => onNavigate(BRANCH_PAGES.notificationSettings)}
           >
             <Settings size={16} />
           </Button>
         </div>
-        <div role="tablist" className="mt-1 flex gap-1">
-          {TABS.map((key) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              onClick={() => setTab(key)}
-              className={cn(
-                'flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-[550] transition-colors',
-                tab === key
-                  ? 'bg-[var(--sh-seg-on)] text-primary'
-                  : 'text-secondary hover:text-primary',
-              )}
-            >
-              {t(`tabs.${key}`)}
-              {key === 'unread' && unread > 0 && (
-                <span className="text-[11px] text-secondary">{unread}</span>
-              )}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          size="s"
+          className="mt-1"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { value: 'all', label: t('tabs.all') },
+            { value: 'unread', label: t('tabs.unread'), counter: unread || undefined },
+            { value: 'activity', label: t('tabs.activity') },
+          ]}
+        />
       </header>
 
-      <div className="min-h-0 flex-1 thin-scrollbar overflow-y-auto">
+      <div ref={scrollRef} className="min-h-0 flex-1 thin-scrollbar overflow-y-auto">
         {tab === 'activity' ? (
           <div className="px-6 py-12 text-center">
             <span className="block text-[13px] font-semibold">{t('import.emptyTitle')}</span>
@@ -89,10 +74,15 @@ function NotificationsPanelContent({ onNavigate }) {
           </div>
         ) : (
           <NotificationList
-            items={data?.results ?? []}
-            isLoading={isLoading}
-            onOpen={open}
-            onDelete={(id) => remove.mutate(id)}
+            compact
+            scrollRoot={scrollRef}
+            items={feed.items}
+            isLoading={feed.isLoading}
+            hasNextPage={feed.hasNextPage}
+            isFetchingNextPage={feed.isFetchingNextPage}
+            onLoadMore={feed.fetchNextPage}
+            onOpen={actions.open}
+            onDelete={actions.remove}
             emptyTitle={t(tab === 'unread' ? 'empty.unreadTitle' : 'empty.title')}
             emptyHint={t(tab === 'unread' ? 'empty.unreadHint' : 'empty.hint')}
           />
@@ -106,7 +96,7 @@ function NotificationsPanelContent({ onNavigate }) {
             size="m"
             fullWidth
             className="text-primary"
-            onClick={() => onNavigate('notifications')}
+            onClick={() => onNavigate(BRANCH_PAGES.notifications)}
           >
             {t('actions.viewAll')}
             <ExternalLink size={14} aria-hidden="true" />

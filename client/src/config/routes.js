@@ -29,6 +29,7 @@ export const BRANCH_PAGES = {
   books: 'books',
   settings: 'settings/general',
   notifications: 'notifications',
+  notificationSettings: 'notifications/settings',
   tariffs: 'settings/organization',
   qualityReport: 'reports/quality',
   attendanceReport: 'reports/attendance',

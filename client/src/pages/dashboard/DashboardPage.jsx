@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { useHelpMode } from '@/components/layout/helpMode';
 import { Button } from '@/components/ui/Button';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
-import { useOrganization } from '@/hooks/useAccount';
 import { useBranchId } from '@/hooks/useBranchId';
 import {
   useActiveStudentsGrowth,
@@ -25,7 +24,6 @@ import { MonthSwitcher } from './components/MonthSwitcher';
 import { QualityChip } from './components/QualityChip';
 import { ScheduleToggle } from './components/ScheduleToggle';
 import { StatCardGrid } from './components/StatCardGrid';
-import { TrialBanner } from './components/TrialBanner';
 import { useDashboardCards } from './useDashboardCards';
 
 export default function DashboardPage() {
@@ -41,7 +39,6 @@ export default function DashboardPage() {
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [helpCard, setHelpCard] = useState(null);
 
-  const { data: organization } = useOrganization();
   const { data: summary } = useDashboardSummary(branchId, month);
   const { data: growth } = useActiveStudentsGrowth(branchId, growthRange);
   const { data: income } = useIncomeDebt(branchId, incomeRange);
@@ -55,11 +52,6 @@ export default function DashboardPage() {
 
   return (
     <>
-      <TrialBanner
-        daysLeft={organization?.trialDaysLeft}
-        tariffsPath={link(BRANCH_PAGES.tariffs)}
-      />
-
       <div className="space-y-4">
         <div className="space-y-6">
           {/* Yuqori panel */}

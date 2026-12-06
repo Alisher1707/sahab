@@ -282,9 +282,7 @@ export function Sidebar() {
               </span>
             }
             title={t('nav.notifications')}
-            active={
-              panel === 'notifications' || (!panel && location.pathname.includes('/notifications'))
-            }
+            active={panel === 'notifications'}
             onClick={() => togglePanel('notifications')}
           />
           <SidebarItem

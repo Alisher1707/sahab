@@ -43,6 +43,9 @@
   --sh-modal: rgb(19, 25, 41);
 
   --sh-panel-bg: rgba(14, 19, 33, 0.9);
+  /* Gravity base-background (switch tugmachasi, sticky sarlavhalar) */
+  --sh-base-bg: rgb(17, 23, 39);
+  --sh-switch-off: rgba(255, 255, 255, 0.2);
   --sh-modal-body: rgb(14, 19, 33);
   --sh-card-bg: rgb(17, 23, 38);
   --sh-modal-line: rgba(255, 255, 255, 0.15);
@@ -106,6 +109,8 @@
   --sh-modal: rgb(255, 255, 255);
 
   --sh-panel-bg: rgba(255, 255, 255, 0.92);
+  --sh-base-bg: rgb(255, 255, 255);
+  --sh-switch-off: rgba(30, 41, 99, 0.2);
   --sh-modal-body: rgb(255, 255, 255);
   --sh-card-bg: rgb(244, 246, 251);
   --sh-modal-line: rgba(0, 0, 0, 0.1);

@@ -1,6 +1,8 @@
 import { cn } from '@/utils/cn';
 
 const SIZES = {
+  /** Gravity size=m: 28px, filtrlar */
+  m: { box: 'h-7 rounded-[10px]', input: 'py-[5px] text-[13px] leading-4' },
   /** Gravity size=l: 32px, formalar ichida */
   l: { box: 'h-8 rounded-xl', input: 'py-[7px] text-[13px] leading-4' },
   /** Gravity size=xl: 44px, auth sahifalarida */

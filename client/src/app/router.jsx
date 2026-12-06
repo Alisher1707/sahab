@@ -31,6 +31,14 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { index: true, lazy: lazyPage(() => import('@/pages/dashboard/DashboardPage')) },
+      {
+        path: 'notifications',
+        lazy: lazyPage(() => import('@/pages/notifications/NotificationsPage')),
+      },
+      {
+        path: 'notifications/settings',
+        lazy: lazyPage(() => import('@/pages/notifications/NotificationSettingsPage')),
+      },
       // Hali qurilmagan bo'limlar — menyu ishlashda davom etadi
       { path: '*', lazy: lazyPage(() => import('@/pages/ComingSoonPage')) },
     ],

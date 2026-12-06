@@ -1,14 +1,22 @@
 import { Sparkles } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { Suspense, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
 
+import { Spinner } from '@/components/ui/Spinner';
+import { BRANCH_PAGES, branchPath } from '@/config/routes';
+import { useOrganization } from '@/hooks/useAccount';
+import { useBranchId } from '@/hooks/useBranchId';
+
 import { HelpModeContext } from './helpMode';
 import { Sidebar } from './sidebar/Sidebar';
+import { TrialBanner } from './TrialBanner';
 
 /** Tizim ichidagi asosiy karkas: chapda menyu, o'ngda sahifa kontenti. */
 export function AppLayout() {
   const { t } = useTranslation();
+  const branchId = useBranchId();
+  const { data: organization } = useOrganization();
   const [helpMode, setHelpMode] = useState(false);
 
   const toggle = useCallback(() => setHelpMode((value) => !value), []);
@@ -19,7 +27,20 @@ export function AppLayout() {
       <div className="flex min-h-screen">
         <Sidebar />
         <main className="relative isolate h-screen min-w-0 flex-1 overflow-auto p-2 md:px-[26px] md:py-[22px]">
-          <Outlet />
+          <TrialBanner
+            daysLeft={organization?.trialDaysLeft}
+            tariffsPath={branchPath(branchId, BRANCH_PAGES.tariffs)}
+          />
+          {/* Sahifalar prod namespace'larini dangasa yuklaydi — shu yerda kutiladi */}
+          <Suspense
+            fallback={
+              <div className="flex justify-center py-16 text-secondary">
+                <Spinner />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </main>
 
         <button

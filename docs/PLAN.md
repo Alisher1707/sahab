@@ -15,8 +15,9 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ✅ Sidebar, yig'ish, yordam rejimi, filial tanlash (+ `/all`), qidiruv paneli
 - ✅ Talaba qo'shish oynasi
 - ✅ Menyu yon panellari: Marketing, Sotuv, HR, Moliya, Kitoblar, Sozlamalar
-- 🔄 Bildirishnomalar paneli, `/notifications`, `/notifications/settings`
-- ⬜ Profil menyusi (rol, tema, til, chiqish), Yordam hujjatlari, AI yordamchi
+- ✅ Bildirishnomalar paneli, `/notifications`, `/notifications/settings`
+  (Import natijalari oynasi va jonli WebSocket yangilanishlari — backend bosqichida)
+- 🔄 Profil menyusi (rol, tema, til, chiqish), Yordam hujjatlari, AI yordamchi
 - ⬜ Dars jadvali paneli (dashboard, Ctrl + D)
 
 ## 2. Bosh sahifa

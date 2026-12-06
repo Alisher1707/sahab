@@ -67,7 +67,13 @@
     "help": "Yordam",
     "notifications": "Bildirishnomalar",
     "collapse": "Menyuni yig'ish",
-    "expand": "Menyuni yoyish"
+    "expand": "Menyuni yoyish",
+    "offers": "Shartnomalar",
+    "jadvalEmpty": "Hali daftar yo'q. Namunadan boshlang — oxirgi 6 oy tushum va xarajati o'zi tortiladi.",
+    "jadvalSample": "Namuna: oylik moliya",
+    "jadvalAdd": "Daftar qo'shish",
+    "jadvalNew": "Yangi daftar",
+    "jadvalSampleName": "Oylik moliya"
   },
   "roles": {
     "founder": "Asoschi",

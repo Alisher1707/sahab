@@ -14,8 +14,8 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 ## 1. Karkas (sidebar va umumiy oynalar)
 - ✅ Sidebar, yig'ish, yordam rejimi, filial tanlash (+ `/all`), qidiruv paneli
 - ✅ Talaba qo'shish oynasi
-- 🔄 Menyu yon ro'yxatlari: Marketing, Sotuv, O'quv, HR, Moliya, More
-- ⬜ Bildirishnomalar paneli, `/notifications`, `/notifications/settings`
+- ✅ Menyu yon panellari: Marketing, Sotuv, HR, Moliya, Kitoblar, Sozlamalar
+- 🔄 Bildirishnomalar paneli, `/notifications`, `/notifications/settings`
 - ⬜ Profil menyusi (rol, tema, til, chiqish), Yordam hujjatlari, AI yordamchi
 - ⬜ Dars jadvali paneli (dashboard, Ctrl + D)
 

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
@@ -30,6 +30,7 @@ import { useHelpMode } from '../helpMode';
 import { AddStudentModal } from '@/components/students/addStudent/AddStudentModal';
 
 import { BranchPicker } from './BranchPicker';
+import { MenuPanel } from './panels/MenuPanel';
 import { SearchPanel } from './SearchPanel';
 import { SidePanel } from './SidePanel';
 import { SidebarItem } from './SidebarItem';
@@ -40,6 +41,7 @@ const COMPACT_KEY = 'sidebar-compact';
 export function Sidebar() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const branchId = useBranchId();
   const { enabled: helpMode, toggle: toggleHelpMode } = useHelpMode();
 
@@ -48,15 +50,45 @@ export function Sidebar() {
 
   const [compact, setCompact] = useState(() => storage.get(COMPACT_KEY) === 'true');
   const [openHelpKey, setOpenHelpKey] = useState(null);
-  /** Menyu yonidagi ochiq panel: 'search' | null */
-  const [panel, setPanel] = useState(null);
-  const closePanel = useCallback(() => setPanel(null), []);
+  /**
+   * Menyu yonidagi ochiq panel: 'search' | 'marketing' | 'sales' | 'hr' | 'finance' | 'books' | 'settings'.
+   * Sahifa o'zgarsa panel o'zi yopiladi (holat yo'lga bog'langan).
+   */
+  const [panelState, setPanelState] = useState({ name: null, path: location.pathname });
+  const panel = panelState.path === location.pathname ? panelState.name : null;
+  const setPanel = useCallback(
+    (update) =>
+      setPanelState((current) => {
+        const currentName = current.path === location.pathname ? current.name : null;
+        const name = typeof update === 'function' ? update(currentName) : update;
+        return { name, path: location.pathname };
+      }),
+    [location.pathname],
+  );
+  const closePanel = useCallback(() => setPanel(null), [setPanel]);
   const [addStudentOpen, setAddStudentOpen] = useState(false);
   const closeAddStudent = useCallback(() => setAddStudentOpen(false), []);
   const togglePanel = (name) => setPanel((current) => (current === name ? null : name));
 
   const link = (page, search) => branchPath(branchId, page, search);
   const helpProps = { compact, openHelpKey, onHelpOpen: setOpenHelpKey };
+
+  /** Joriy sahifa qaysi bo'limga tegishli (prod qoidalari bilan bir xil) */
+  const inSection = (name) => {
+    const path = location.pathname;
+    if (/\/reports\/finance(\/|$)/.test(path)) return name === 'finance';
+    if (/\/reports\/(sales|calls|call-quality)(\/|$)/.test(path)) return name === 'sales';
+    const map = {
+      books: path.includes('/books'),
+      marketing: path.includes('/marketing'),
+      sales: path.includes('/sales'),
+      settings: path.includes('/settings'),
+      finance: path.includes('/finance/'),
+      hr: /\/(hr|teachers|staff)(\/|$)/.test(path),
+    };
+    return Boolean(map[name]);
+  };
+  const openPage = (page) => navigate(branchPath(branchId, page));
 
   const toggleCompact = () => {
     setCompact((value) => {
@@ -125,20 +157,22 @@ export function Sidebar() {
         </div>
 
         {/* Asosiy menyu (band bosilsa ochiq panel yopiladi) */}
-        <nav className="min-h-0 flex-1" aria-label={t('nav.main')} onClickCapture={closePanel}>
+        <nav className="min-h-0 flex-1" aria-label={t('nav.main')}>
           <SidebarItem
             {...helpProps}
             helpKey="marketing"
             icon={<Megaphone {...ICON} />}
             title={t('nav.marketing')}
-            to={link(BRANCH_PAGES.marketing)}
+            active={panel === 'marketing' || (!panel && inSection('marketing'))}
+            onClick={() => togglePanel('marketing')}
           />
           <SidebarItem
             {...helpProps}
             helpKey="sales"
             icon={<Filter {...ICON} />}
             title={t('nav.sales')}
-            to={link(BRANCH_PAGES.sales)}
+            active={panel === 'sales' || (!panel && inSection('sales'))}
+            onClick={() => togglePanel('sales')}
           />
           <SidebarItem
             {...helpProps}
@@ -165,14 +199,16 @@ export function Sidebar() {
             helpKey="hr"
             icon={<Users {...ICON} />}
             title={t('nav.hr')}
-            to={link(BRANCH_PAGES.hr)}
+            active={panel === 'hr' || (!panel && inSection('hr'))}
+            onClick={() => togglePanel('hr')}
           />
           <SidebarItem
             {...helpProps}
             helpKey="finance"
             icon={<CircleDollarSign {...ICON} />}
             title={t('nav.finance')}
-            to={link(BRANCH_PAGES.finance)}
+            active={panel === 'finance' || (!panel && inSection('finance'))}
+            onClick={() => togglePanel('finance')}
           />
           <DropdownMenu
             align="start"
@@ -182,13 +218,13 @@ export function Sidebar() {
                 key: 'books',
                 label: t('nav.books'),
                 icon: <BookOpen size={16} aria-hidden="true" />,
-                onSelect: () => navigate(link(BRANCH_PAGES.books)),
+                onSelect: () => setPanel('books'),
               },
               {
                 key: 'settings',
                 label: t('nav.settings'),
                 icon: <Settings size={16} aria-hidden="true" />,
-                onSelect: () => navigate(link(BRANCH_PAGES.settings)),
+                onSelect: () => setPanel('settings'),
               },
             ]}
             renderTrigger={({ toggle, triggerProps }) => (
@@ -286,12 +322,17 @@ export function Sidebar() {
       </aside>
 
       <SidePanel
-        open={panel === 'search'}
+        open={panel !== null}
         onClose={closePanel}
         offset={compact ? 56 : 236}
-        label={t('search.title')}
+        width={panel === 'search' ? 300 : 236}
+        label={panel === 'search' ? t('search.title') : panel && t(`nav.${panel}`)}
       >
-        <SearchPanel onClose={closePanel} />
+        {panel === 'search' ? (
+          <SearchPanel onClose={closePanel} />
+        ) : (
+          <MenuPanel key={panel} name={panel} onNavigate={openPage} />
+        )}
       </SidePanel>
 
       <AddStudentModal open={addStudentOpen} onClose={closeAddStudent} />

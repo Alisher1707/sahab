@@ -67,7 +67,13 @@
     "help": "Help",
     "notifications": "Notifications",
     "collapse": "Collapse menu",
-    "expand": "Expand menu"
+    "expand": "Expand menu",
+    "offers": "Contracts",
+    "jadvalEmpty": "No sheets yet. Start from the sample — income and expenses for the last 6 months are pulled in automatically.",
+    "jadvalSample": "Sample: monthly finance",
+    "jadvalAdd": "Add sheet",
+    "jadvalNew": "New sheet",
+    "jadvalSampleName": "Monthly finance"
   },
   "roles": {
     "founder": "Founder",

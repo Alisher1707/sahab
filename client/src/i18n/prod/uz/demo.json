@@ -1,0 +1,94 @@
+{
+  "banner": {
+    "trialLeft_one": "Sinov muddati: {{count}} kun qoldi. Ma'lumotlaringiz saqlanadi — tarif tanlasangiz iş şu joydan davom etadi.",
+    "trialLeft_other": "Sinov muddati: {{count}} kun qoldi. Ma'lumotlaringiz saqlanadi — tarif tanlasangiz iş şu joydan davom etadi.",
+    "trialToday": "Sinov muddati bugun tugaydi. Tarif tanlasangiz iş şu joydan davom etadi.",
+    "readonly": "Sinov tugadi — markaz faqat köriş rejimida: yangi yozuv, tölov va SMS yopiq. Tarif tanlanmasa {{date}} da öçiriladi.",
+    "pickTariff": "Tarif tanlaş",
+    "visitor": "Bu — namuna markaz. Öz öquvçi va guruhlaringiz bilan işlaş uçun öz markazingizni oçing (14 kun bepul).",
+    "openOwn": "Öz markazimni oçiş",
+    "failed": "Sahifa oçilmadi — birozdan keyin qayta urinib köring."
+  },
+  "readOnly": {
+    "title": "Faqat köriş rejimi",
+    "text": "Sinov muddati tugagan — davom etiş uçun tarif tanlang."
+  },
+  "tariff": {
+    "title": "Tarif tanlaş",
+    "intro": "Narx faol öquvçilar soniga qarab. Tölov hozirça Sahab jamoasi orqali: tanlovingizni yuboring — jamoa boğlanib, tölovni rasmiylaştiradi.",
+    "period": "Muddat",
+    "months_one": "{{count}} oy",
+    "months_other": "{{count}} oy",
+    "monthsBonus_one": "{{count}} oy +{{bonus}}",
+    "monthsBonus_other": "{{count}} oy +{{bonus}}",
+    "students": "Faol öquvçilar soni",
+    "range": "{{min}} – {{max}} öquvçi",
+    "sum": "söm",
+    "withSales": "«Sotuv bölimi» ham (lidlar, varonkalar, telefoniya) — +{{price}} söm",
+    "notePlaceholder": "Izoh (ixtiyoriy): masalan, qaçon qönğiroq qiliş qulay",
+    "total": "Jami",
+    "bonus_one": "+{{count}} oy bepul",
+    "bonus_other": "+{{count}} oy bepul",
+    "compare": "Saytda soliştiriş",
+    "submit": "Sörov yuboriş",
+    "sent": "Sörov yuborildi",
+    "failed": "Sörov yuborilmadi — qayta urinib köring.",
+    "doneTitle": "Sörovingiz yuborildi",
+    "doneText": "Sahab jamoasi tez orada boğlanib, tölovni rasmiylaştiradi. Tölov yozilişi bilan çeklovlar olib taşlanadi.",
+    "close": "Yopiş"
+  },
+  "password": {
+    "title": "Parol qöyiş",
+    "hint": "Keyingi safar telefon raqamingiz va şu parol bilan kirasiz.",
+    "new": "Yangi parol",
+    "repeat": "Parolni takrorlang",
+    "short": "Kamida 8 belgi",
+    "mismatch": "Parollar mos emas",
+    "save": "Saqlaş",
+    "saved": "Parol saqlandi",
+    "failed": "Parol saqlanmadi"
+  },
+  "onboarding": {
+    "title": "Boşlaş röyxati",
+    "subtitle": "{{done}} / {{total}} bajarildi — markazingizni şu qadamlar bilan sozlang.",
+    "hide": "Röyxatni yaşiriş",
+    "toggle": "Bajarildi deb belgilaş",
+    "items": {
+      "branches": {
+        "title": "Filial va xonalar",
+        "hint": "Filial manzili, xonalar va siğimi",
+        "action": "Sozlaş"
+      },
+      "courses": {
+        "title": "Kurslar",
+        "hint": "Kurs nomi, narxi va davomiyligi",
+        "action": "Kurs qöşiş"
+      },
+      "groups": {
+        "title": "Guruh",
+        "hint": "Ustoz, xona va dars vaqti",
+        "action": "Guruh oçiş"
+      },
+      "students": {
+        "title": "Öquvçilar",
+        "hint": "Bittalab yoki Excel fayldan yuklang",
+        "action": "Öquvçi qöşiş"
+      },
+      "payment_methods": {
+        "title": "Tölov turlari",
+        "hint": "Naqd, karta, Click va boşqalar",
+        "action": "Köriş"
+      },
+      "staff": {
+        "title": "Xodimlar",
+        "hint": "Admin, sotuvçi va ustozlarni qöşing",
+        "action": "Xodim qöşiş"
+      },
+      "password": {
+        "title": "Parol qöyiş",
+        "hint": "Keyingi kiriş uçun",
+        "action": "Parol qöyiş"
+      }
+    }
+  }
+}

@@ -11,13 +11,37 @@ import ru from './locales/ru.json';
 import uz from './locales/uz.json';
 import { transformResources } from './uzAlphabet';
 
+/**
+ * Prod tarjima fayllari (prod/<til>/<namespace>.json) — prod saytdan olingan, matnlar
+ * so'zma-so'z bir xil. Kerak bo'lganda alohida bo'lak sifatida yuklanadi:
+ * useTranslation('student'), useTranslation('common') ...
+ * Ularning o'zbekchasi allaqachon yangi alifboda — o'girilmaydi.
+ */
+const prodNamespaces = import.meta.glob('./prod/*/*.json', { import: 'default' });
+
+const prodBackend = {
+  type: 'backend',
+  read(language, namespace, callback) {
+    const load = prodNamespaces[`./prod/${language}/${namespace}.json`];
+    if (!load) {
+      callback(null, {});
+      return;
+    }
+    load()
+      .then((data) => callback(null, data))
+      .catch((error) => callback(error, null));
+  },
+};
+
 /*
  * Namespace'lar:
- *  - translation — interfeys matnlari (uz uchun yangi alifboga o'giriladi,
+ *  - translation — bizning interfeys matnlari (uz uchun yangi alifboga o'giriladi,
  *                  faqat `raw.*` kalitlari prod'dagi kabi o'girilmaydi)
  *  - help        — yordam hujjatlari (prod'dagi kabi o'girilmaydi)
+ *  - common, student, sales, ... — prod tarjimalari (prodBackend orqali)
  */
 i18n
+  .use(prodBackend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
@@ -26,6 +50,8 @@ i18n
       ru: { translation: ru, help: helpRu },
       en: { translation: en, help: helpEn },
     },
+    partialBundledLanguages: true,
+    ns: ['translation', 'help'],
     defaultNS: 'translation',
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,

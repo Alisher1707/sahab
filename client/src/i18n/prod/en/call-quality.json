@@ -1,0 +1,1228 @@
+{
+  "title": "Call quality",
+  "myTitle": "My calls",
+  "settingsLink": "Settings",
+  "callTypes": {
+    "new_lead": "New lead",
+    "followup": "Follow-up",
+    "incoming": "Inbound inquiry",
+    "debtor": "Debtor",
+    "hr": "Candidate interview"
+  },
+  "sources": {
+    "live": "Live",
+    "recording": "Recording",
+    "upload": "File"
+  },
+  "statuses": {
+    "pending": "Queued",
+    "transcribing": "Transcribing",
+    "evaluating": "Evaluating",
+    "done": "Evaluated",
+    "skipped": "Not evaluated",
+    "failed": "Error"
+  },
+  "results": {
+    "pass": "Passed",
+    "fail": "Failed",
+    "na": "Not applicable",
+    "unknown": "Undetermined",
+    "pending": "Checking"
+  },
+  "severity": {
+    "critical": "Critical",
+    "normal": "Normal"
+  },
+  "speakers": {
+    "seller": "Seller",
+    "client": "Client"
+  },
+  "days": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "errors": {
+    "generic": "The action failed. Please try again."
+  },
+  "filters": {
+    "allSellers": "All sellers",
+    "allTypes": "All types",
+    "search": "Name, number or summary",
+    "quick": {
+      "critical": "Critical error",
+      "low": "Low score",
+      "success": "Successful",
+      "sample": "Samples",
+      "skipped": "Not evaluated"
+    }
+  },
+  "notStarted": {
+    "title": "Evaluation has not started yet",
+    "text": "Fill in «AI knowledge», choose the sellers and press «Start evaluation» — calls are evaluated after that.",
+    "open": "Go to settings"
+  },
+  "kpi": {
+    "sellers": "Sellers",
+    "calls": "Calls",
+    "prevPeriod": "previous period: {{value}}",
+    "success": "Successful",
+    "successHint": "{{count}}: score ≥ {{high}} with no critical error",
+    "score": "Average score",
+    "critical": "Critical errors",
+    "criticalHint": "calls where a critical criterion failed",
+    "criticalQueued": "{{count}} awaiting approval",
+    "match": "AI accuracy",
+    "matchBasis": "{{count}} marks",
+    "matchEmpty": "No manager marks yet"
+  },
+  "tabs": {
+    "calls": "Calls",
+    "sellers": "Sellers",
+    "criteria": "Criteria",
+    "disputes": "Disputes",
+    "requests": "Script requests",
+    "unscripted": "Not in script",
+    "leads": "Leads"
+  },
+  "list": {
+    "empty": "No evaluated calls in this period.",
+    "total": "Total: {{count}}",
+    "more": "Show more",
+    "unknownContact": "Unknown number"
+  },
+  "sellers": {
+    "empty": "No evaluated sellers in this period.",
+    "columns": {
+      "seller": "Seller",
+      "calls": "Calls",
+      "score": "Score",
+      "success": "Successful",
+      "critical": "Critical",
+      "live": "Live",
+      "weakest": "Weakest criterion"
+    }
+  },
+  "criteria": {
+    "title": "By criteria",
+    "hint": "Share of calls that passed — weakest on top.",
+    "empty": "No data yet.",
+    "failedOf": "{{failed}} of {{total}} failed",
+    "trial": "Trial",
+    "trialUntil": "In trial until {{date}} — not counted in the score",
+    "custom": "Center's own",
+    "allTypes": "All sales types",
+    "version": "version {{version}}",
+    "accuracy": "AI accuracy {{rate}}% ({{total}} marks)",
+    "notesLabel": "Clarifications",
+    "methods": {
+      "llm": "From conversation",
+      "crm": "From Sahab data",
+      "facts": "System check"
+    },
+    "add": "Add criterion",
+    "addTitle": "New criterion",
+    "editTitle": "Edit criterion",
+    "deleteTitle": "Delete criterion",
+    "deleteMessage": "The «{{title}}» criterion will be deleted. Existing evaluations are not affected.",
+    "trialHint": "A new criterion runs in a 14-day «silent trial»: it is evaluated but not counted in the score or errors — use this time to check the AI.",
+    "fields": {
+      "title": "Name (short)",
+      "description": "What is checked — in plain words",
+      "callTypes": "Which calls",
+      "callTypesHint": "If none is selected — all sales types. «Candidate interview» only when ticked.",
+      "severity": "Severity",
+      "weight": "How many times should this criterion count in the score?",
+      "weightHint": "From 1 to 10: 1 is normal, 2 counts twice as much.",
+      "notes": "Clarifications (from AI training)",
+      "notesHint": "E.g.: «If they greet and introduce themselves, it passes even without asking the client's name»"
+    }
+  },
+  "skipped": {
+    "title": "Not evaluated",
+    "none": "None in this period.",
+    "inProgress": "{{count}} calls are being evaluated",
+    "failed": "{{count}} calls failed (recording unavailable or AI did not respond)"
+  },
+  "drawer": {
+    "title": "Call evaluation",
+    "notFound": "Evaluation not found or you have no access.",
+    "noAudio": "Audio is not stored.",
+    "audioError": "Could not load the audio.",
+    "critical": "Critical error",
+    "success": "Successful",
+    "crmPending": "CRM check pending",
+    "noResults": "No criteria results.",
+    "meta": "Model: {{model}} · AI knowledge version {{version}}",
+    "sampleGood": "Good sample",
+    "sampleBad": "Bad sample",
+    "reevaluate": "Re-evaluate",
+    "reevaluateTitle": "Re-evaluate the call?",
+    "reevaluateMessage": "The transcript stays the same — it is evaluated again with the current criteria, tree and facts. Manager marks are kept.",
+    "tabs": {
+      "result": "Score",
+      "path": "Path",
+      "transcript": "Transcript"
+    },
+    "summaryBeforeCorrection": "This is the AI's original summary — some criteria were corrected later by a manager."
+  },
+  "result": {
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "explainAgain": "Explain to AI",
+    "markedCorrect": "{{name}}: the AI was right",
+    "markedWrong": "{{name}}: the AI was corrected",
+    "systemChecked": "System checked",
+    "corrected": "Corrected"
+  },
+  "claims": {
+    "title": "Stated facts — compared with Sahab",
+    "said": "Said",
+    "inSahab": "In Sahab",
+    "kind": {
+      "price": "Price",
+      "schedule": "Schedule",
+      "address": "Address",
+      "trial_date": "Trial day",
+      "discount": "Discount",
+      "debt": "Debt"
+    },
+    "status": {
+      "ok": "Matches",
+      "mismatch": "Differs",
+      "unknown": "Could not check",
+      "skipped": "Check is off"
+    }
+  },
+  "promises": {
+    "title": "Agreed next step"
+  },
+  "path": {
+    "noTree": "There was no conversation tree for this call type — evaluated with the general criteria.",
+    "empty": "The conversation was not mapped to the tree.",
+    "version": "per version {{version}}",
+    "newerExists": "now version {{version}}",
+    "timeline": "Timeline",
+    "wholeTree": "Whole tree",
+    "legend": {
+      "visited": "Nodes done: {{count}}",
+      "deviation": "Deviations: {{count}}",
+      "unscripted": "Not in script: {{count}}"
+    },
+    "deviation": {
+      "skipped": "Skipped",
+      "wrong_answer": "Different answer",
+      "missing_end_action": "Closing action missing"
+    },
+    "unscripted": "Not in script",
+    "script": "Script",
+    "expected": "Per script"
+  },
+  "transcript": {
+    "empty": "No transcript."
+  },
+  "train": {
+    "title": "Explain to AI",
+    "aiSaid": "AI verdict:",
+    "correctAnswer": "What is the correct answer?",
+    "why": "Why? (the AI learns from this)",
+    "whyPlaceholder": "E.g.: «They did say the center's name, it just wasn't clear on the recording. Greeting and introducing yourself is enough.»",
+    "understand": "Understand",
+    "understandHint": "Nothing is saved — first you see how the AI understood it.",
+    "thinking": "The AI is thinking…",
+    "whereToSave": "Where to save it?",
+    "aiSuggests": "AI suggests",
+    "scopes": {
+      "call": {
+        "title": "This call only",
+        "hint": "A one-off case — only this evaluation is corrected."
+      },
+      "rule": {
+        "title": "Center rule",
+        "hint": "Future calls are evaluated the same way (new criterion version)."
+      },
+      "fact": {
+        "title": "Fact",
+        "hint": "Information missing from Sahab — added to «AI knowledge» (promo, price, group)."
+      }
+    },
+    "ruleNote": "Clarification added to the criterion (editable):",
+    "replayTitle": "What changes in recent calls",
+    "replayChanged": "{{count}} of {{total}} change",
+    "replayEmpty": "No other calls to re-check.",
+    "factText": "Fact text:",
+    "save": "Save",
+    "saved": {
+      "call": "Evaluation corrected",
+      "rule": "Rule saved — future calls use the new rule",
+      "fact": "Fact added to «AI knowledge»"
+    }
+  },
+  "dispute": {
+    "button": "Not an error",
+    "title": "«Not an error» — dispute to the manager",
+    "placeholder": "Explain why it is not an error — e.g. it was the promo price.",
+    "hint": "The manager reviews it; if accepted, the criterion passes and the score is recalculated.",
+    "send": "Send",
+    "sent": "Dispute sent to the manager",
+    "status": {
+      "open": "Dispute under review",
+      "accepted": "Dispute accepted",
+      "rejected": "Dispute rejected"
+    }
+  },
+  "disputes": {
+    "empty": "No open disputes.",
+    "hint": "Evaluations sellers marked «Not an error». If you accept, the criterion passes and it counts as a «wrong» mark for AI accuracy.",
+    "openCall": "Open call",
+    "aiSaid": "AI",
+    "accept": "Accept",
+    "reject": "Reject",
+    "rejectTitle": "Reject the dispute",
+    "rejectPlaceholder": "Let the seller know why — a comment is required."
+  },
+  "request": {
+    "button": "Change my line",
+    "title": "Script change request — {{code}}",
+    "current": "Current line",
+    "proposed": "Your proposal",
+    "reason": "Why? (optional)",
+    "reasonPlaceholder": "E.g.: clients respond better to this",
+    "hint": "The request goes to the sales manager — they add it to your script or to the standard for everyone.",
+    "send": "Send",
+    "sent": "Request sent to the manager"
+  },
+  "requests": {
+    "empty": "No pending requests.",
+    "hint": "Sellers asked to change a line in the script. Add it to their own script, to the standard for everyone, or reject with a comment.",
+    "current": "Current line",
+    "proposed": "Proposal",
+    "reason": "Reason",
+    "personal": "To seller's script",
+    "standard": "To standard script",
+    "reject": "Reject",
+    "rejectTitle": "Reject the request",
+    "rejectPlaceholder": "Let the seller know why — a comment is required.",
+    "done": {
+      "personal": "Added to the seller's script",
+      "standard": "Standard script updated"
+    }
+  },
+  "unscripted": {
+    "empty": "No unscripted client phrases yet.",
+    "hint": "Things clients said that have no branch in the tree — similar ones are grouped. Add the best answer as a branch.",
+    "times": "{{count}} times",
+    "afterNodeShort": "after {{code}}",
+    "noReply": "no reply",
+    "addBranch": "Add branch",
+    "ignore": "Ignore",
+    "addTitle": "New branch in the tree",
+    "afterNode": "After which node",
+    "afterNodePlaceholder": "Choose a node (empty — root)",
+    "trigger": "Client phrase (branch name)",
+    "sellerText": "What the seller should say",
+    "addHint": "A new tree version is saved; future calls are evaluated with this branch.",
+    "add": "Add",
+    "added": "Branch added to the tree"
+  },
+  "my": {
+    "notOpenedTitle": "Your evaluations are not open yet",
+    "notOpened": "The AI is being trained now. Evaluations appear here when the manager opens them.",
+    "notOpenedEnabled": "You are on the list of evaluated sellers — the AI listens when you call from the browser phone. Evaluations open after the AI is trained.",
+    "noPrev": "no score for the previous period",
+    "weakest": "Most failed criteria",
+    "allGood": "All criteria passed in this period 👏",
+    "noRequests": "You have not sent any requests yet.",
+    "tabs": {
+      "calls": "My evaluations",
+      "script": "My script",
+      "requests": "My requests"
+    },
+    "requestStatus": {
+      "pending": "With manager",
+      "personal": "Added to your script",
+      "standard": "Added to standard",
+      "rejected": "Rejected"
+    },
+    "panel": {
+      "title": "My script",
+      "close": "Close",
+      "shortcutHint": "Opens and closes with these keys on any page"
+    }
+  },
+  "script": {
+    "client": "Client",
+    "standard": "Standard line",
+    "yours": "What you said",
+    "personal": "Your script (approved)",
+    "noYours": "No line from you at this node yet",
+    "yourRate": "You",
+    "centerRate": "Center",
+    "fewCalls": "{{count}} calls — the rate appears after {{min}}",
+    "best": "Best in center — {{name}}, {{rate}}%",
+    "requestSent": "Request with manager",
+    "summaryMine": "Your result",
+    "summaryCenter": "Center average",
+    "growth": "Growth point — {{code}}: you {{mine}}%, center {{center}}%",
+    "minCallsHint": "Rate — share of clients who booked a trial or paid after the line; shown after at least {{min}} calls.",
+    "noTree": "No conversation tree yet.",
+    "status": {
+      "sent": "Request sent",
+      "few": "Not enough data",
+      "down": "Below center",
+      "up": "Good"
+    }
+  },
+  "live": {
+    "listening": "AI is listening",
+    "finishing": "Sending for evaluation…",
+    "chunksFailed": "{{count}} parts not sent",
+    "help": "Help",
+    "helpTitle": "In-call help",
+    "nextSay": "You can say now",
+    "hintWaiting": "The AI starts suggesting once the conversation begins.",
+    "script": "Script",
+    "prices": "Prices",
+    "groups": "Groups",
+    "freeSeats": "{{count}} seats",
+    "facts": "Promos and rules"
+  },
+  "settingsPage": {
+    "title": "Call quality",
+    "subtitle": "The AI listens to sales and debtor calls and evaluates them by the center's criteria and conversation tree. First give the AI knowledge, choose sellers, then start the evaluation.",
+    "openReport": "View evaluations",
+    "tabs": {
+      "knowledge": "AI knowledge",
+      "evaluation": "Evaluation settings",
+      "leads": "Lead scoring"
+    }
+  },
+  "knowledge": {
+    "missingTitle": "What is missing",
+    "allSet": "AI knowledge is complete — you can start the evaluation.",
+    "sahab": {
+      "title": "From Sahab",
+      "hint": "Courses, prices, group schedules, branches — the AI takes them from here. Fix mistakes in Sahab itself.",
+      "courses": "Courses",
+      "groups": "Active groups",
+      "branches": "Branches",
+      "facts": "Facts",
+      "incomplete": "{{count}} incomplete",
+      "noPrice": "no price",
+      "fixCourses": "Fix courses",
+      "fixAddresses": "Fix addresses",
+      "noteHint": "If a course name is abbreviated, fill in its «Note» in the course settings — the AI reads the name from it."
+    },
+    "trees": {
+      "title": "Conversation tree",
+      "hint": "A script per call type: seller lines and branches by client answers. Can be imported from a spreadsheet with AI."
+    },
+    "criteria": {
+      "title": "Criteria",
+      "hint": "What is checked in every call. If a «critical» criterion fails, the call is not successful and an error goes to the Quality controller."
+    },
+    "checks": {
+      "title": "System checks",
+      "hint": "What the seller says is compared with Sahab and facts automatically — not with AI guesses."
+    },
+    "center": {
+      "title": "Center information",
+      "hint": "Everything that is not in Sahab: a promo, a special price, a group not opened yet, a center rule and general information. Just write to the AI, or attach a file."
+    },
+    "claims": {
+      "title": "What the operator said",
+      "hint": "Phrases said on calls that are neither in Sahab nor in the facts. Confirm or reject each one separately."
+    }
+  },
+  "checks": {
+    "price": {
+      "title": "Price",
+      "hint": "Does the stated price match the course price (or lesson price, a fact)?"
+    },
+    "schedule": {
+      "title": "Schedule",
+      "hint": "Do the stated days and time match an existing group?"
+    },
+    "address": {
+      "title": "Address",
+      "hint": "Is the stated branch or address correct?"
+    },
+    "trial_date": {
+      "title": "Trial day",
+      "hint": "Does the offered trial day fall on the group's lesson day?"
+    },
+    "discount": {
+      "title": "Discount",
+      "hint": "Is there a confirmed promo for the promised discount?"
+    },
+    "debt": {
+      "title": "Debt amount",
+      "hint": "Does the amount told to the debtor equal the debt in Sahab?"
+    }
+  },
+  "facts": {
+    "validUntil": "Valid until",
+    "empty": "No facts yet.",
+    "draft": "Not confirmed",
+    "confirm": "Confirm",
+    "until": "until:",
+    "expired": "Expired:",
+    "lessons": "{{count}} lessons a month",
+    "deleteTitle": "Delete fact",
+    "deleteMessage": "The fact is removed from «AI knowledge».",
+    "kinds": {
+      "promo": "Promo",
+      "price": "Price",
+      "group": "Group",
+      "rule": "Rule",
+      "other": "Other",
+      "info": "General information"
+    },
+    "savedTitle": "Saved information",
+    "sources": {
+      "correction": "From evaluation",
+      "chat": "From the chat",
+      "file": "From a file",
+      "call": "From a call"
+    }
+  },
+  "tree": {
+    "none": "No tree — calls of this type are evaluated with the general criteria only.",
+    "meta": "{{count}} nodes · version {{version}}",
+    "edit": "Edit",
+    "create": "Create",
+    "import": "Import from spreadsheet",
+    "editTitle": "Edit conversation tree",
+    "createTitle": "New conversation tree",
+    "title": "Tree name",
+    "hint": "Each node: code, the client's answer (the phrase leading to this branch), what the seller should say, and the closing action. Every save is a new version — old evaluations remember theirs.",
+    "trigger": "Client answer (branch)",
+    "triggerRoot": "Start (optional)",
+    "text": "Seller line",
+    "endNote": "Closing action note (e.g. closed with reason «region»)",
+    "addChild": "Add child node",
+    "deleteNode": "Delete node",
+    "addRoot": "Add node",
+    "deleteTitle": "Delete node",
+    "deleteWithChildren": "The node and {{count}} nodes under it will be deleted.",
+    "nodesCount": "{{count}} nodes",
+    "save": "Save",
+    "saved": "Tree saved",
+    "endActions": {
+      "none": "No closing action",
+      "reminder": "Reminder is set",
+      "close": "Lead is closed",
+      "trial": "Booked for a trial",
+      "transfer": "Transferred"
+    },
+    "importTitle": "Import from spreadsheet",
+    "importHint": "Upload the Google Sheets table as CSV (File → Download → CSV) or paste its text. The AI splits it into nodes, then you fix and save it in the editor.",
+    "importFile": "Choose CSV file",
+    "importPlaceholder": "Or paste the spreadsheet text here…",
+    "importing": "The AI is reading the spreadsheet (10–30 seconds)…",
+    "importRun": "Split with AI",
+    "importEmpty": "No nodes were found in the spreadsheet.",
+    "modeText": "Text",
+    "modeTree": "Diagram",
+    "useSample": "Insert sample",
+    "useSampleTitle": "Insert sample",
+    "useSampleConfirm": "The current nodes will be replaced with the sample for this type. Nothing changes until you save.",
+    "sampleBadge": "Sample",
+    "sampleHint": "A sample from the system — adapt it to your center, then switch it on.",
+    "textHelpTitle": "How to write",
+    "textHelp": [
+      "«1.», «2.» — the seller's main steps; «2.1», «2.2» — branches after step 2 (other client answers).",
+      "«(after 1)» — which node this one follows; omitted when the number makes it clear.",
+      "«Client:» — the client's answer that leads to this branch; «Seller:» — what the seller should say.",
+      "«Outcome:» — Reminder, Lead closed, Trial booked or Handed over; a note after «—».",
+      "Blanks in brackets — (course name), (price), (lesson days) — are filled with data from Sahab."
+    ],
+    "textPlaceholder": "1. Seller: Hello, (client name)! …\n\n1.1 Client: I'm busy right now\n    Seller: When would be a good time to call?\n    Outcome: Reminder — at the time the client named",
+    "textErrorsTitle": "{{count}} errors in the text — fix them to save:",
+    "textErrors": {
+      "orphanLine": "Line {{line}}: a node must start with a number — e.g. «1.» or «2.1».",
+      "duplicate": "Line {{line}}: number «{{code}}» is repeated.",
+      "missingParent": "Line {{line}}: parent «{{parent}}» of «{{code}}» not found.",
+      "cycle": "Line {{line}}: node «{{code}}» loops back to itself — check «after …»."
+    }
+  },
+  "flow": {
+    "start": "Call start",
+    "noText": "Seller line is empty",
+    "empty": "No steps yet — start with the first line.",
+    "emptyText": "Write on the left — the diagram is drawn here right away.",
+    "emptyView": "The script has no steps yet.",
+    "legend": {
+      "seller": "Seller line",
+      "client": "Client answer",
+      "end": "Closing action",
+      "code": "Step number",
+      "slot": "filled by Sahab"
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Back to 100%",
+    "fit": "Fit",
+    "addBranch": "Add answer branch",
+    "addBranchHint": "If the client may answer this line in different ways, add a separate branch for each answer.",
+    "addFirst": "Add the first line",
+    "stepTitle": "Step",
+    "after": "after «{{code}}»",
+    "afterStart": "At the start of the call",
+    "parent": "After which line",
+    "parentHint": "Which line this step follows on the diagram. For example, step 2 follows step 1 — then they line up in one row.",
+    "closePanel": "Close panel",
+    "triggerHint": "If the client says this, the seller answers with the line below. Leave empty for the first step.",
+    "textHint": "Blanks in brackets — (client name), (price), (lesson days) — are filled from Sahab data during the call.",
+    "endHint": "What happens in the CRM if the conversation ends here.",
+    "codeHint": "«2.1» is a branch after step 2. If the number changes, the steps under it follow.",
+    "discardTitle": "Changes are not saved",
+    "discardMessage": "If you close the window, your changes will be lost.",
+    "discardConfirm": "Close without saving",
+    "endsCount": "closing actions: {{count}}",
+    "expand": "Open in a large window",
+    "list": "List",
+    "scheme": "Diagram",
+    "selectHint": "Click a block to see the details.",
+    "minimap": "Minimap",
+    "focusPath": "Show the path"
+  },
+  "units": {
+    "points": "pts",
+    "minutes": "min",
+    "hours": "h",
+    "days": "d",
+    "months": "mo",
+    "calls": "calls",
+    "leads": "leads",
+    "times": "times",
+    "percent": "%"
+  },
+  "evaluation": {
+    "active": "Evaluation is on",
+    "inactive": "Evaluation is off",
+    "activeHint": "Calls of the selected sellers have been evaluated since {{date}}.",
+    "inactiveHint": "No call is evaluated. Fill in AI knowledge and choose sellers.",
+    "start": "Start evaluation",
+    "stop": "Stop",
+    "startTitle": "Start the evaluation?",
+    "startMessage": "Calls of {{count}} sellers will be listened to and evaluated. At first evaluations are visible only to you — open them to sellers after training the AI.",
+    "openToSellers": "Open evaluations to sellers",
+    "readiness": "AI accuracy {{rate}}% (last {{total}} marks) · at least {{min}}% to open",
+    "open": "Open to sellers",
+    "close": "Close to sellers",
+    "openTitle": "Open evaluations to sellers?",
+    "openMessage": "Each seller sees their own evaluations and «My script» and can dispute with «Not an error».",
+    "openEarly": "The AI is not trained enough yet (at least 50 marks and 80% accuracy are recommended). Open anyway?",
+    "sellers": "Evaluated sellers",
+    "sellersIntro": "Each seller is enabled separately — start with one or two. Calls of staff without an extension stay «Unassigned».",
+    "sellersSearch": "Search staff",
+    "sellersHint": "Selected: {{count}}",
+    "extension": "extension {{ext}}",
+    "noExtension": "no extension",
+    "howTitle": "How to evaluate",
+    "live": "Live listening on the browser phone",
+    "liveHint": "When a seller talks via the Sahab phone the AI listens right away — the score appears as soon as the call ends. If off, only recordings are evaluated.",
+    "coverage": "Which calls should be evaluated?",
+    "coverageAll": "All",
+    "coverageSample": "Sample",
+    "samplePerDay": "How many calls per seller should be evaluated each day?",
+    "samplePerDayHint": "The day's first calls are taken; the rest are not evaluated.",
+    "successThreshold": "From what score is a call counted as successful?",
+    "successThresholdHint": "A call that fails a critical criterion is unsuccessful whatever the score.",
+    "reviewThreshold": "Below what score is an evaluation shown red and listed under «Low score»?",
+    "reviewThresholdHint": "Lead scores are coloured and listed under «Low score» by the same threshold.",
+    "crmWindow": "Within how many minutes after a call must the seller update the lead?",
+    "crmWindowHint": "A note, reminder or stage change passes the «CRM yangilandi» criterion.",
+    "limitTitle": "Limit and retention",
+    "usage": "This month: {{minutes}} minutes, {{evaluations}} evaluations",
+    "limitOf": "limit {{limit}} minutes",
+    "platformLimit": "Plan limit: {{limit}} minutes",
+    "monthlyLimit": "At most how many minutes of calls should be evaluated per month?",
+    "monthlyLimitHint": "empty — plan limit only",
+    "monthlyLimitHintOwnKey": "empty — no limit",
+    "limitBehavior": "What should happen when the monthly limit is reached?",
+    "limitSample": "Switch to sample",
+    "limitStop": "Stop",
+    "retention": "How many months should call audio be kept?",
+    "retentionHint": "Then the audio is deleted; the transcript and score stay. Empty — never deleted.",
+    "testTitle": "Try it",
+    "testHint": "Upload a call recording (mp3/wav) — the whole chain (transcription → score) is checked even without telephony. Usage is counted as usual.",
+    "testFile": "Audio file",
+    "chooseFile": "Choose file",
+    "testSeller": "Seller",
+    "testType": "Call type",
+    "testPhone": "Client number (optional)",
+    "testRun": "Evaluate",
+    "testQueued": "Queued — ready in a few seconds",
+    "testOpen": "Open the evaluation →",
+    "ownKeyNoPlatformLimit": "Your own AI key — the plan limit does not apply"
+  },
+  "aiKey": {
+    "button": "Gemini key",
+    "title": "AI key (Gemini)",
+    "statusTitle": "Now:",
+    "statusOwn": "Your own key",
+    "statusPlatform": "Platform key",
+    "statusNone": "Not connected",
+    "subtitle": "Call transcription and scoring run through Google Gemini. By default the platform's key is used and the plan limit applies. With your own key usage is billed to your Google project and the plan limit no longer applies.",
+    "shared": "There is one key per center: the AI cashier, Quality control and Firdavs (the AI assistant) use it too.",
+    "noneHint": "The platform has no key either — calls won't be evaluated until you connect a key.",
+    "steps": [
+      "Open aistudio.google.com/apikey and sign in with your Google account.",
+      "Click “Create API key” and pick a project — usage is billed to that project.",
+      "Copy the key you get and paste it into the field below."
+    ],
+    "placeholder": "AQ.…",
+    "connect": "Connect key",
+    "connected": "Gemini key connected — AI calls are billed to the center",
+    "failed": "Could not connect the key",
+    "keyLabel": "Key",
+    "connectedAt": "Connected: {{date}}",
+    "ownHint": "Calls are billed to this key. The plan limit does not apply; the center's own monthly limit (Evaluation settings) still does.",
+    "platformHint": "Without your own key the platform's key is used and the plan limit applies.",
+    "disconnect": "Disconnect key",
+    "disconnectTitle": "Disconnect Gemini key",
+    "disconnectConfirm": "The center key will be disconnected and AI will fall back to the platform key — the plan limit applies again. Continue?",
+    "disconnectNoPlatform": "The center key will be disconnected and the platform key is not configured — call scoring, the AI cashier and Firdavs (the AI assistant) will stop working. Continue?",
+    "disconnected": "Gemini key disconnected",
+    "healthTitle": "Key status",
+    "health": {
+      "ok": "Working",
+      "balance": "Balance exhausted",
+      "billing": "Billing not set up",
+      "key": "Key rejected",
+      "limit": "Limit reached",
+      "unavailable": "Google didn't respond",
+      "error": "Error",
+      "unknown": "Not checked"
+    },
+    "healthHint": {
+      "ok": "The last request succeeded.",
+      "balance": "The prepaid (Prepay) balance in Google has run out — Google rejects every AI request made with this key. Buy credits via «Top up balance».",
+      "billing": "Billing is not enabled for the Google project, or there is no free tier in this region. Set up billing in AI Studio via «Top up balance».",
+      "key": "Google rejected the key — it was deleted, has expired or lacks permission. Create a new key in AI Studio and connect it here.",
+      "limit": "Google's per-minute or daily request limit was reached — it usually recovers on its own. If it keeps happening, check your tier's limits on the «Usage» page.",
+      "unavailable": "Google's servers didn't respond for a moment — it usually recovers on its own.",
+      "error": "Google couldn't complete the request — the reason is below.",
+      "unknown": "No requests have been made with this key yet — try «Check»."
+    },
+    "check": "Check",
+    "checkFailed": "Couldn't check the key",
+    "lastRequest": "Last request: {{date}}",
+    "lastOk": "last successful: {{date}}",
+    "googleSays": "Google said: «{{message}}»",
+    "billing": {
+      "title": "Balance and payment",
+      "note": "Google shows the key's balance only in AI Studio — Sahab can't read it, and payment is taken by Google itself. The buttons open the Google page in a new window: sign in with the Google account that created the key.",
+      "topUp": "Top up balance",
+      "spend": "Spend",
+      "usage": "Usage",
+      "steps": [
+        "«Top up balance» → on the Billing page buy credits («Buy credits», $5 minimum) and pay by card.",
+        "So that AI doesn't stop, turn on «Auto-reload» on the same page — Google tops the balance up itself when it runs low."
+      ]
+    },
+    "usage": {
+      "title": "Usage via Sahab",
+      "tokens": "tokens",
+      "requests": "Requests: {{n}}",
+      "requestsShort": "{{n}} req.",
+      "input": "Input: {{n}}",
+      "output": "Output: {{n}}",
+      "audio": "incl. audio {{n}}",
+      "thinking": "incl. thinking {{n}}",
+      "features": {
+        "kassir": "AI cashier",
+        "chat": "Telegram chat (voice messages)",
+        "call_quality": "Call quality",
+        "quality": "Quality control",
+        "assistant": "Firdavs — AI assistant",
+        "check": "Key check",
+        "filter": "AI filter",
+        "spelling": "Spelling check"
+      },
+      "empty": "No requests have been made with this key through Sahab this month yet.",
+      "previous": "Last month ({{month}}): {{tokens}} tokens, {{requests}} requests.",
+      "since": "Sahab has been counting this key's usage since {{date}}.",
+      "note": "This is a token count; the amount in money is on Google's «Spend» page (price depends on the model and tier; audio input costs more than text)."
+    }
+  },
+  "analysis": {
+    "title": "Lead analysis",
+    "openCall": "open the evaluation",
+    "notFound": "The lead was not found or is not visible to you.",
+    "empty": "The conversations with this client have not been evaluated yet. Use «Evaluate with AI» on a call row in the lead feed.",
+    "direction": {
+      "outbound": "Outgoing",
+      "inbound": "Incoming",
+      "internal": "Internal",
+      "unknown": "Call"
+    },
+    "mistakes": {
+      "title": "Mistakes by criterion",
+      "hint": "Which criterion failed and how many times — most frequent first; coaching starts here.",
+      "critical": "Critical",
+      "count": "{{count}} times"
+    },
+    "map": {
+      "title": "Script map",
+      "hint": "The conversation tree itself: green — step taken, yellow — deviation, pale — step never reached; a purple badge — the client asked something the script has no answer for. Marks are collected across ALL calls with this client.",
+      "visited": "Taken: {{count}}",
+      "deviated": "Deviations: {{count}}",
+      "muted": "Untouched: {{count}}",
+      "calls": "{{count}} calls",
+      "selectHint": "Click a step on the map — what the script says and what happened in the call appear side by side.",
+      "visitedTimes": "Said in {{count}} calls",
+      "deviatedTimes": "{{count}} deviations",
+      "noIssue": "No mistake at this step.",
+      "orphan": "These mistakes were made at steps the tree no longer has — the step was changed or deleted later.",
+      "summary": "Steps with a deviation: {{count}}",
+      "unscripted": "Not in script: {{count}}",
+      "jumpDeviated": "Steps with mistakes:",
+      "jumpUnscripted": "Off-script questions:",
+      "inScript": "In the script",
+      "inCall": "In the call",
+      "unscriptedTimes": "Off-script questions: {{count}}",
+      "unscriptedHere": "After this step the client asked — the script has no answer",
+      "notReached": "The conversation didn't reach this step.",
+      "badgeUnscripted": "questions: {{count}}",
+      "summaryNoScript": "Evaluated without a script"
+    },
+    "setup": {
+      "title": "Script mistakes have not been checked yet",
+      "lead": "This lead's calls ({{count}}) were scored by criteria only, because no script is turned on. Two steps left to see the sequence of mistakes:",
+      "leadDone": "Done: the calls were checked against the script.",
+      "leadRecheck": "The script is on. Now just re-evaluate {{count}} calls — one button.",
+      "leadWaiting": "The AI is checking the calls against the script — usually a minute or two. The result will appear here by itself.",
+      "enabledList": "On: {{types}}",
+      "askManager": "Someone with settings access (a manager) needs to turn the script on: the «Call quality» report → «Settings» → «AI knowledge» → «Conversation tree».",
+      "printNote": "{{count}} calls evaluated without a script — script steps were not checked.",
+      "step1": "Turn on the script",
+      "step1Hint": "The sample is a generic script. If your sellers talk differently, press «Edit and turn on» first.",
+      "step2": "Re-evaluate the calls",
+      "step2Hint": "The AI checks them step by step against the script.",
+      "step2Wait": "Do step 1 first.",
+      "step3": "The result appears on this page",
+      "step3Hint": "Script map: which step was skipped, where the answer went differently.",
+      "sample": "Sample",
+      "steps": "{{count}} steps",
+      "noTree": "No script for this type",
+      "on": "On",
+      "enable": "Turn on",
+      "editEnable": "Edit and turn on",
+      "create": "Write a script",
+      "recheck": "Re-evaluate {{count}} calls",
+      "rechecking": "Evaluating… the page updates by itself",
+      "recheckError": "Could not re-evaluate {{count}} calls",
+      "openMap": "Open the map",
+      "enabled": "«{{type}}» script turned on"
+    },
+    "script": {
+      "expected": "In the script"
+    },
+    "actions": {
+      "title": "What had to be done after the call",
+      "hint": "Promises to the client and the CRM update — completion is checked against Sahab.",
+      "summaryMissing": "Not done: {{count}}",
+      "summaryDone": "All done or not checkable"
+    },
+    "claims": {
+      "title": "Facts the seller stated",
+      "hint": "Whether the price, schedule and address said on the call match Sahab.",
+      "expected": "In Sahab",
+      "summaryMismatch": "Doesn't match Sahab: {{count}}",
+      "summaryOk": "All match Sahab"
+    },
+    "unscripted": {
+      "title": "Questions outside the script",
+      "hint": "The client asked something the tree has no answer for — a candidate for a new branch.",
+      "answer": "Seller's answer",
+      "closed": "Branch already added or the record is closed"
+    },
+    "emptyTitle": "No conversations to analyse yet",
+    "print": "Print",
+    "printedAt": "Printed: {{at}}",
+    "kpi": {
+      "calls": "Calls",
+      "callsHint": "Evaluated: {{count}}",
+      "score": "Average score",
+      "success": "Successful",
+      "successHint": "80+ and no critical mistake",
+      "critical": "Critical mistakes",
+      "criticalHint": "Which criterion — see the block below",
+      "criticalNone": "No critical mistakes",
+      "talk": "Talk time",
+      "callsGo": "Show calls on the timeline",
+      "mistakesGo": "Show mistakes"
+    },
+    "compare": {
+      "title": "Comparison",
+      "days": "Average score · last {{count}} days",
+      "lead": "This client",
+      "seller": "Seller",
+      "center": "Center average",
+      "calls": "calls: {{count}}"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "hint": "What happened with the client and in what order: calls, stages, reminders and agreements.",
+      "filters": {
+        "all": "All",
+        "call": "Calls",
+        "stage": "Stages",
+        "task": "Reminders",
+        "promise": "Agreements"
+      },
+      "earlier": "Show earlier ({{count}})",
+      "next": "Next steps",
+      "notEvaluated": "Not evaluated",
+      "evaluatedHidden": "Evaluated",
+      "evaluatedHiddenHint": "This call is evaluated, but the evaluation isn't open to you",
+      "listen": "Listen",
+      "details": "Details",
+      "stage": "Stage:",
+      "task": {
+        "done": "Done",
+        "open": "Planned",
+        "overdue": "Overdue"
+      },
+      "promise": "Agreed",
+      "empty": "No events for this client yet.",
+      "emptyFilter": "No events of this type.",
+      "created": "Lead created:",
+      "reviewTitle": "Lead analysis",
+      "reviewHint": "Each stage (column) row shows the conclusion, errors and stated facts; next steps are at the bottom."
+    },
+    "next": {
+      "title": "Next step",
+      "none": "No planned step — the client may be forgotten.",
+      "overdue": "Overdue reminders: {{count}}",
+      "missing": "Unfulfilled agreements: {{count}}",
+      "crm": "Calls without a CRM update: {{count}}"
+    },
+    "player": {
+      "title": "Listen to the call",
+      "close": "Close",
+      "noAudio": "This call has no recording.",
+      "error": "Could not open the recording."
+    },
+    "act": {
+      "train": "Train AI",
+      "addBranch": "Add a branch to the script",
+      "task": "Set a reminder"
+    },
+    "back": "Back to the lead",
+    "openLead": "Open the lead",
+    "since": "since {{date}} · days: {{count}}",
+    "sinceToday": "Opened today"
+  },
+  "leadReview": {
+    "title": "Overall lead score",
+    "emptyTitle": "Score the whole lead in one click",
+    "emptyText": "One button: unrated conversations are sent to AI, then the whole process is checked — first call speed, callbacks on missed calls, the next step after a conversation, reminders, stages and chats. Conclusions and errors appear in each stage (column) row.",
+    "running": "Checking calls, stages, reminders and messages…",
+    "run": "Analyse the whole lead",
+    "rerun": "Analyse again",
+    "autoOn": "Automatic scoring is on — the lead is scored by itself when it closes or changes.",
+    "checks": {
+      "calls": "Call scores",
+      "first_call": "First call",
+      "callback": "Call back",
+      "tasks": "Reminders",
+      "stages": "Stages",
+      "chat": "Messages"
+    },
+    "calls": "Calls",
+    "callsHint": "Average of evaluated calls: {{count}}",
+    "callsNone": "No evaluated calls — the score is from the process only",
+    "process": "Process",
+    "processRules": "Process criteria",
+    "processHint": "How the lead was handled — by criteria",
+    "stale": "New data",
+    "staleHint": "New calls, reminders, stages or messages appeared after scoring — analyse again.",
+    "atStage": "at stage «{{stage}}»",
+    "trigger": {
+      "manual": "manual",
+      "closed": "automatic: on close",
+      "daily": "automatic: nightly check"
+    },
+    "summary": "Summary",
+    "problems": "Shortcomings",
+    "strengths": "Done well",
+    "steps": "Next 3 steps",
+    "lessons": "Next time",
+    "ai": {
+      "off": "The AI summary is turned off in settings — the score is from the criteria.",
+      "no_key": "AI key is not connected — the score is from the criteria. For a summary: Settings → Artificial intelligence.",
+      "error": "AI did not respond — the score is from the criteria. Try analysing again.",
+      "empty": "AI did not write a summary — try analysing again."
+    },
+    "noProblems": "No problems found — every criterion is fine.",
+    "showRest": "Fine ({{ok}}) and not applicable ({{na}})",
+    "hideRest": "Show problems only",
+    "counts": {
+      "fail_one": "{{count}} problem",
+      "fail_other": "{{count}} problems",
+      "fail": "{{count}} problems",
+      "warn_one": "{{count}} warning",
+      "warn_other": "{{count}} warnings",
+      "warn": "{{count}} warnings",
+      "ok_one": "{{count}} fine",
+      "ok_other": "{{count}} fine",
+      "ok": "{{count}} fine"
+    },
+    "time": {
+      "d": "{{d}} d",
+      "dh": "{{d}} d {{h}} h",
+      "h": "{{h}} h",
+      "hm": "{{h}} h {{m}} min",
+      "m": "{{m}} min"
+    },
+    "na": {
+      "default": "Not applicable to this lead.",
+      "no_sales": "Not a sales pipeline.",
+      "waiting": "Still within the norm.",
+      "inbound": "The client called first.",
+      "talked": "The lead was created after the conversation.",
+      "copy": "A lead copy — the conversation is on another card.",
+      "closed": "The lead is closed.",
+      "not_lost": "The lead is not lost.",
+      "no_calls": "No calls yet.",
+      "won": "The lead is won."
+    },
+    "rules": {
+      "first_call": {
+        "title": "Speed of the first call",
+        "desc": "How soon (in working hours) after the lead arrived the seller called for the first time. The norm comes from the «Speed» setting of the sales report.",
+        "ok": "Called {{time}} after the lead arrived ({{work}} of working time, norm {{norm}} min).",
+        "warn": "Called {{time}} after the lead arrived ({{work}} of working time, norm {{norm}} min).",
+        "fail": "Called {{time}} after the lead arrived ({{work}} of working time, norm {{norm}} min).",
+        "waiting": "The lead arrived {{time}} ago ({{work}} of working time) — no call yet, norm {{norm}} min."
+      },
+      "callback": {
+        "title": "Calling back missed calls",
+        "desc": "Whether the client was called back within the norm after a missed incoming call.",
+        "ok": "{{missed}} missed calls were called back in time.",
+        "warn": "{{late}} missed calls were called back late (longest {{delay}}, norm {{limit}} min).",
+        "fail": "{{not_called}} missed calls were never called back.",
+        "na": "No missed calls from the client."
+      },
+      "attempts": {
+        "title": "Attempts to reach the client",
+        "desc": "If the client never answered — how many times they were called.",
+        "ok": "Called {{attempts}} times (over {{days}} days).",
+        "warn": "{{attempts}} attempts so far — at least {{min}} are needed.",
+        "fail": "Lost after {{attempts}} attempts — at least {{min}} were needed.",
+        "na_talked": "The client was reached."
+      },
+      "follow_up": {
+        "title": "Step after a conversation",
+        "desc": "Whether a reminder, note or stage change was recorded within the norm after each conversation.",
+        "ok": "A next step was recorded after every conversation ({{talks}} conversations).",
+        "warn": "Nothing was recorded within {{hours}} h after {{missing}} of {{talks}} conversations.",
+        "fail": "Nothing was recorded within {{hours}} h after {{missing}} of {{talks}} conversations.",
+        "na": "No conversations yet."
+      },
+      "plan": {
+        "title": "Next step planned",
+        "desc": "Whether an open lead has a future reminder — without one the lead gets forgotten.",
+        "ok": "Next reminder: {{date}}.",
+        "warn": "Only overdue reminders ({{overdue}}).",
+        "fail": "The open lead has no reminder — it may be forgotten."
+      },
+      "tasks_on_time": {
+        "title": "Reminders on time",
+        "desc": "Whether reminders were done on time (with a grace period).",
+        "ok": "{{on_time}} reminders done on time.",
+        "warn": "{{late}} reminders done late.",
+        "fail": "{{overdue}} reminders are overdue and not done.",
+        "na": "No reminders have come due."
+      },
+      "activity": {
+        "title": "The lead is worked on regularly",
+        "desc": "How many days have passed since the last action on an open lead (call, note, reminder, stage, message).",
+        "ok": "Last action {{days}} days ago.",
+        "planned": "Waiting with a reminder (last action {{days}} days ago).",
+        "warn": "Nothing was done with the lead for {{days}} days (norm {{limit}} days).",
+        "fail": "Nothing was done with the lead for {{days}} days (norm {{limit}} days)."
+      },
+      "stage_time": {
+        "title": "Not stuck in a stage",
+        "desc": "Whether an open lead has stayed in one stage longer than the norm.",
+        "ok": "{{days}} days in «{{stage}}».",
+        "warn": "In «{{stage}}» for {{days}} days (norm {{limit}} days).",
+        "fail": "In «{{stage}}» for {{days}} days (norm {{limit}} days)."
+      },
+      "chat_reply": {
+        "title": "Reply speed in messages",
+        "desc": "Whether the client got a reply or a call within the norm after writing (Telegram, Instagram). The bot questionnaire is not counted.",
+        "ok": "{{turns}} client messages were answered in time.",
+        "warn": "{{late}} messages were answered late (longest {{delay}}, norm {{limit}} min).",
+        "fail": "{{unanswered}} messages are left unanswered.",
+        "na": "The client did not write."
+      },
+      "promises": {
+        "title": "Promises to the client",
+        "desc": "Whether a reminder was set for dated steps agreed in the conversation (e.g. «I will call tomorrow»).",
+        "ok": "{{done}} promises have a reminder.",
+        "fail": "{{missing}} promises have no reminder for that day.",
+        "na": "No dated promises in the conversations."
+      },
+      "closing": {
+        "title": "Loss reason recorded",
+        "desc": "Whether a reason or note was left when the lead was lost.",
+        "ok": "A loss reason or note exists.",
+        "warn": "The lead was lost without a reason — no note left."
+      }
+    },
+    "card": {
+      "title": "Lead score",
+      "details": "Details",
+      "empty": "This lead has not been scored yet. Calls, reminders, stages and chats will be checked.",
+      "run": "Score",
+      "rerun": "Score again",
+      "more_one": "+{{count}} issue",
+      "more": "+{{count}} issues",
+      "badge": "Lead score: {{score}} / 100",
+      "parts": "Calls {{calls}} · Process {{process}}",
+      "problems_one": "{{count}} issue",
+      "problems": "{{count}} issues",
+      "noProblems": "No issues found",
+      "open": "Click — «Lead analysis»",
+      "task": "Set a reminder",
+      "taskTitle": "Reminder",
+      "errors_one": "{{count}} mistake",
+      "errors_other": "{{count}} mistakes"
+    },
+    "evaluating": "Rating conversations: {{done}} / {{total}} — then the whole lead will be analyzed.",
+    "generalProblems": "General shortcomings",
+    "showRules": "All criteria",
+    "hideRules": "Hide criteria",
+    "stepsAi": "Recommended steps",
+    "stage": {
+      "problems": "Errors",
+      "strengths": "Done well",
+      "facts": "Stated facts"
+    },
+    "feed": {
+      "aiNotes": "AI notes",
+      "aiNotesHint": "Stage summaries and mistakes in the history. Turn off to see the plain history.",
+      "reviewedAt": "Analysis: {{date}}",
+      "fresh_one": "{{count}} new event since the analysis — it is not in the summary.",
+      "fresh_other": "{{count}} new events since the analysis — they are not in the summary.",
+      "refresh": "Refresh",
+      "errors_one": "{{count}} mistake",
+      "errors_other": "{{count}} mistakes",
+      "noErrors": "No mistakes",
+      "open": "Open stage analysis",
+      "close": "Close stage analysis",
+      "rowErrors": "The analysis found a mistake here",
+      "span": {
+        "d": "{{count}} d",
+        "h": "{{count}} h",
+        "m": "{{count}} min"
+      }
+    }
+  },
+  "leadReviews": {
+    "search": "Lead name or phone",
+    "quick": {
+      "low": "Low score",
+      "open": "Open",
+      "won": "Won",
+      "lost": "Lost",
+      "auto": "Automatic"
+    },
+    "stats": "{{count}} leads · average {{avg}} · low score {{low}}",
+    "parts": "calls {{calls}} · process {{process}}",
+    "empty": "No scored leads in this period. Press «Analyse the whole lead» on the «Lead analysis» page or turn on automatic scoring.",
+    "emptyAuto": "No scored leads in this period. Automatic scoring is on — leads will appear here when they close.",
+    "setup": "Set up automatic scoring"
+  },
+  "leadReviewSettings": {
+    "autoTitle": "Automatic lead scoring",
+    "autoText": "When on, leads are scored by themselves without opening the «Lead analysis» page: call scores and the whole process. Results are in the «Leads» tab of the report.",
+    "on": "On",
+    "off": "Off",
+    "when": "When to score",
+    "onClose": "When the lead closes",
+    "onCloseHint": "15 minutes after the lead moves to a «Won» or «Lost» type stage.",
+    "daily": "Every night — changed open leads",
+    "dailyHint": "Open leads with new calls, reminders, stages or messages during the day are re-scored at night.",
+    "pipelines": "Which pipelines",
+    "allPipelines": "All sales pipelines",
+    "dailyLimit": "At most how many leads per day should be scored automatically?",
+    "dailyLimitHint": "Manual analysis is not counted. The limit applies even with the AI summary off.",
+    "useAi": "Also write the AI summary",
+    "useAiHint": "If off, only the criteria and the score are calculated (free). Manual analysis always uses AI.",
+    "scoreTitle": "How the overall score is calculated",
+    "scoreText": "Overall score = call score × {{calls}}% + process × {{process}}%. Without evaluated calls — the process only.",
+    "callWeight": "What share of the lead's overall score comes from call scores?",
+    "callWeightHint": "The rest — process criteria",
+    "rulesTitle": "Process criteria",
+    "rulesText": "Each criterion is checked from the lead's data (no AI): «fine» — full points, «warning» — half, «problem» — zero. A larger weight affects the score more; a criterion not applicable to the lead is not counted.",
+    "weight": "Weight",
+    "weightValue": "{{count}}×",
+    "params": {
+      "callback_minutes": "Within how many minutes must a missed incoming call be returned?",
+      "min_attempts": "At least how many times must an unreachable client be called?",
+      "follow_up_hours": "Within how many hours after a conversation must a note, reminder or stage change follow?",
+      "grace_hours": "How many hours late can a reminder be done and still count as on time?",
+      "idle_days": "Up to how many days without activity is an open lead still «fine»?",
+      "stuck_days": "Up to how many days in one stage is an open lead still «fine»?",
+      "chat_minutes": "Within how many minutes must a client who wrote get a reply or a call?"
+    }
+  },
+  "chat": {
+    "welcome": "What should I know about the center? Write it in plain words — e.g. «Until the end of October, 10% off for enrolling in two courses at once». You can attach a file too: PDF, image, Word, Excel or text. If something is unclear, I will ask.",
+    "placeholder": "Write…",
+    "attach": "File",
+    "send": "Send",
+    "sendHint": "Ctrl+Enter to send",
+    "clear": "Clear",
+    "clearTitle": "Clear the chat",
+    "clearMessage": "The chat will be deleted. Saved information stays where it is.",
+    "save": "Save",
+    "saved": "Saved",
+    "factsHint": "Here is what I understood — check it, then save or delete.",
+    "removeDraft": "Delete",
+    "removeDraftTitle": "Delete this suggestion",
+    "removeDraftMessage": "It will be removed from the chat and will not be saved."
+  },
+  "sellerClaims": {
+    "times": "{{count}} times",
+    "expected": "In Sahab: {{value}}",
+    "showExamples": "Show examples ({{count}})",
+    "hideExamples": "Hide examples",
+    "confirm": "Confirm",
+    "reject": "Wrong",
+    "ignore": "Skip",
+    "done": {
+      "confirm": "Confirmed — saved as center information",
+      "reject": "Marked as wrong",
+      "ignore": "Skipped"
+    },
+    "empty": "Nothing is waiting for confirmation.",
+    "emptyOther": "This list is empty.",
+    "kinds": {
+      "price": "Price",
+      "schedule": "Schedule",
+      "address": "Address",
+      "trial_date": "Trial day",
+      "discount": "Discount",
+      "debt": "Debt",
+      "other": "Other"
+    },
+    "statuses": {
+      "open": "Open",
+      "confirmed": "Confirmed",
+      "rejected": "Wrong",
+      "ignored": "Skipped"
+    }
+  }
+}

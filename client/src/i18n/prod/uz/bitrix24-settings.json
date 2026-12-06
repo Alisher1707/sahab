@@ -1,0 +1,87 @@
+{
+  "title": "Bitrix24 integratsiyasi",
+  "subtitle": "Sdelka kerakli bosqiçga ötganda öquvçini Sahabda sinov darsiga avtomatik qöşing.",
+  "connected": "Ulangan",
+  "notConnected": "Ulanmagan",
+  "connectTitle": "1. Kiruvçi webhook (Sahab → Bitrix24)",
+  "step1": "Bitrix24'da: Приложения → Разработчикам → Другое → «Входящий вебхук».",
+  "step2": "Ruxsat (scope) — «CRM». Saqlab, «Вебхук для вызова rest api» manzilini nusxalang.",
+  "step3": "Portal manzili va webhook manzilini kiriting, «Ulaş»ni bosing.",
+  "portal": "Portal manzili",
+  "webhook": "Kiruvçi webhook manzili",
+  "webhookSaved": "Saqlangan — özgartiriş uçun yangisini kiriting",
+  "webhookPlaceholder": "https://portal.bitrix24.ru/rest/1/kod/",
+  "webhookCurrent": "Hozirgi: {{value}}",
+  "connect": "Ulaş",
+  "reconnect": "Yangilaş",
+  "sync": "Bitrix24 ma'lumotlarini yangilaş",
+  "eventsTitle": "2. Çiquvçi webhook (Bitrix24 → Sahab)",
+  "eventsHint": "Bitrix24'da «Исходящий вебхук» yasab, quyidagi hodisalarni belgilang va manzil sifatida şu yerdagi «Hodisalar manzili»ni qöying. Söng Bitrix körsatgan tokenni şu yerga kiriting.",
+  "eventsMoveNote": "voronka almaşuvi uçun ŞART",
+  "outboundToken": "Çiquvçi webhook tokeni",
+  "tokenSaved": "Token saqlangan — özgartiriş uçun yangisini kiriting",
+  "tokenPlaceholder": "Bitrix körsatgan tokenni kiriting",
+  "saveToken": "Tokenni saqlaş",
+  "rulesTitle": "4. Avtomatlaştiriş qoidalari",
+  "rulesHint": "Sinov darsiga ötkazadigan bosqiçni yoqing va talaba maydonlarini sozlang. Filial va guruh har bir sdelka uçun kartadagi «Sahab» tabida tanlanadi.",
+  "rulesHintShort": "Sinov darsiga ötkazadigan bosqiç va talaba maydonlari",
+  "stageCount_one": "{{count}} ta bosqiç",
+  "stageCount_other": "{{count}} ta bosqiç",
+  "expandAll": "Hammasini oçiş",
+  "collapseAll": "Hammasini yopiş",
+  "trialEnabled": "Sinov darsi",
+  "trialDisabled": "Öçirilgan",
+  "fieldMapping": {
+    "title": "Talaba yaratiş şabloni",
+    "hint": "Talaba yaratiş uçun majburiy maydonlarni Bitrix24'dagi sdelka va kontakt maydonlari bilan boğlang. Bir neçta manbani tanlasangiz, ular böş joy bilan birlaştiriladi.",
+    "full_name": "Talabaning töliq ismi",
+    "phone_number": "Talabaning telefon raqami",
+    "selectSource": "Bitrix24 maydonini tanlang",
+    "cancel": "Bekor qiliş",
+    "save": "Saqlaş",
+    "edit": "Tahrirlaş"
+  },
+  "handlers": {
+    "title": "3. Lokal ilova (sdelka kartasidagi «Sahab» tabi)",
+    "hint": "Bitrix24'da «Локальное приложение» yasab, quyidagi ikki manzilni uning sozlamalariga qöying. Hodisalarga obuna bölmaydi — ularni 2-bosqiçdagi çiquvçi webhook yetkazadi.",
+    "installUrl": "Путь для первоначальной установки",
+    "widgetUrl": "Путь вашего обработчика",
+    "eventUrl": "Hodisalar manzili (URL обработчика)",
+    "scopes": "Ruxsatlar (scope): CRM va «Встраивание приложений» (crm, placement).",
+    "copy": "Nusxalaş",
+    "copied": "Nusxalandi"
+  },
+  "events": {
+    "title": "5. Hodisalar jurnali",
+    "hint": "Bitrix24 hodisani qayta yubormaydi, şuning uçun Sahab uni avval bazaga yozadi. Xato qator şu yerdan qayta işlanadi.",
+    "empty": "Hali hodisa kelmagan.",
+    "retry": "Qayta işlaş",
+    "retryAll": "Xatolarni qayta işlaş",
+    "retried": "Hodisa qayta işlandi.",
+    "status": {
+      "pending": "Navbatda",
+      "done": "Işlandi",
+      "skipped": "Ötkazildi",
+      "failed": "Xato"
+    },
+    "reason": {
+      "done": "Öquvçi oçildi",
+      "pending": "Işlov kutilmoqda",
+      "failed": "Bitrix24 javob bermadi",
+      "event": "Bu hodisa qiziqtirmaydi",
+      "no_deal": "Sdelka ID kelmagan",
+      "no_rule": "Bu bosqiç uçun qoida yöq",
+      "no_destination": "Filial yoki faol guruh tanlanmagan",
+      "disabled": "Integratsiya öçirilgan"
+    }
+  },
+  "empty": {
+    "connectTitle": "Bitrix24 portalini ulang",
+    "connectText": "Voronka va bosqiçlarni oliş uçun yuqorida portal manzili va kiruvçi webhook manzilini kiriting.",
+    "categoriesTitle": "Voronkalar topilmadi",
+    "categoriesText": "Bitrix24'dagi voronka va bosqiçlarni qayta yangilang."
+  },
+  "errors": {
+    "generic": "Amalni bajarib bölmadi."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "title": "История посещаемости",
+  "empty": "Пока нет изменений",
+  "loadMore": "Показать ещё",
+  "count_one": "{{count}} запись",
+  "count_few": "{{count}} записи",
+  "count_many": "{{count}} записей",
+  "count_other": "{{count}} записей",
+  "unknownAuthor": "автор неизвестен",
+  "wholeGroup": "Вся группа",
+  "lateHint": "Выполнено после дня урока",
+  "segment": {
+    "activity": "Активность",
+    "group": "Группа",
+    "attendance": "Посещаемость"
+  },
+  "filters": {
+    "author": "Кто",
+    "action": "Действие",
+    "editedOnly": "Только изменённые",
+    "all": "Все"
+  },
+  "actions": {
+    "created": "отметил",
+    "changed": "изменил отметку",
+    "removed": "удалил отметку",
+    "restored": "вернул отметку",
+    "lesson_canceled": "отменил урок",
+    "lesson_uncanceled": "вернул отменённый урок",
+    "lesson_moved": "перенёс урок",
+    "substitute_set": "назначил замену",
+    "substitute_removed": "снял замену"
+  },
+  "marks": {
+    "present": "Пришёл",
+    "late": "Опоздал",
+    "absent": "Не пришёл",
+    "excused": "По уважительной"
+  },
+  "sources": {
+    "journal": "из журнала",
+    "student_card": "из карточки ученика",
+    "import": "из импорта"
+  },
+  "changed": {
+    "note": "комментарий",
+    "note_template": "шаблон комментария",
+    "excuse": "причина",
+    "exam_score": "оценка за экзамен"
+  },
+  "cell": {
+    "title": "История",
+    "marked": "Отметил",
+    "edited": "Изменил",
+    "none": "По этой ячейке истории нет"
+  },
+  "day": {
+    "title": "История дня",
+    "marksPut": "поставил отметок: {{count}}",
+    "marksChanged": "изменил отметок: {{count}}",
+    "marksRemoved": "удалил отметок: {{count}}"
+  },
+  "report": {
+    "title": "Отметки, изменённые позже",
+    "hint": "Отметки, поставленные или изменённые после дня урока",
+    "all": "Показать все",
+    "empty": "За этот период таких отметок нет"
+  },
+  "teacherScope": {
+    "byAuthor": "Его действия",
+    "inGroups": "В его группах"
+  },
+  "countedIn": "учёт: {{groups}}"
+}

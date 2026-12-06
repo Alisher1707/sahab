@@ -1,0 +1,166 @@
+{
+  "title": "Telegram bots",
+  "subtitle": "All of the center's Telegram bots in one place. Each bot does its own job: create it once in @BotFather and connect it here.",
+  "catalog": "Bots",
+  "myAccount": "My account",
+  "bots": {
+    "firdavs": {
+      "name": "Firdavs AI assistant",
+      "desc": "Staff and teachers ask Firdavs in Telegram, and it sends reminders on its own"
+    },
+    "kassir": {
+      "name": "AI cashier",
+      "desc": "Staff record payments, expenses and cash handovers from Telegram"
+    },
+    "davomat": {
+      "name": "Attendance bot",
+      "desc": "Staff mark arrival and leaving: location, live selfie, branch QR"
+    },
+    "leads": {
+      "name": "Client bot",
+      "desc": "Applications (questionnaire), chatting with clients, the seller's personal Telegram"
+    }
+  },
+  "status": {
+    "off": "Off",
+    "notConfigured": "Not set up",
+    "notConnected": "Not connected",
+    "staff": "{{count}} staff",
+    "bots": "{{count}} bots",
+    "telegramOff": "Telegram off",
+    "linked": "{{count}} connected"
+  },
+  "tabs": {
+    "bot": "Bot",
+    "auto": "Auto messages",
+    "media": "Media",
+    "log": "Log"
+  },
+  "firdavs": {
+    "moduleOff": {
+      "title": "Firdavs is not enabled for this center — contact the Sahab team",
+      "text": "Questions and answers are turned on by the Sahab team. After that, Telegram, actions and messages are set up here."
+    },
+    "header": {
+      "subtitle": "Firdavs is Sahab's AI assistant. Staff and teachers ask it in the ERP (Ctrl+J) and in Telegram, and every answer stays within that person's permissions. It never touches money: payments, expenses and salaries live in the AI cashier bot.",
+      "state": {
+        "on": "Working in Telegram",
+        "telegramOff": "Telegram off",
+        "noBot": "No bot"
+      },
+      "openBot": "Open the bot"
+    },
+    "limit": {
+      "title": "AI spend this month:",
+      "value": "{{spent}} $ / {{limit}} $",
+      "ownKey": "Firdavs runs on the center's separate key — no limit applies.",
+      "blockedTitle": "Firdavs has used up its monthly AI spend limit",
+      "blockedText": "Firdavs isn't answering right now. Contact the Sahab team or connect a separate key in the Firdavs row on the Artificial intelligence page."
+    },
+    "setup": {
+      "title": "Connect Firdavs to Telegram",
+      "leadBoth": "For Firdavs to work in Telegram, a bot has to be connected and Telegram turned on.",
+      "leadBot": "Telegram is on, but no bot serves the center — connect your own bot.",
+      "leadTelegram": "The bot is ready — turn on Telegram so staff and teachers can connect.",
+      "botStep": "Connect a bot",
+      "botHint": "No Firdavs bot serves the center. Create the center's own bot in BotFather and paste its token here.",
+      "botDone": "Bot connected: {{name}}",
+      "telegramStep": "Turn on Telegram",
+      "telegramHint": "After that, staff and teachers connect from Profile → “Firdavs — Telegram”.",
+      "telegramButton": "Turn on Telegram",
+      "telegramDone": "Telegram is on"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "switch": "Firdavs in Telegram",
+      "switchHint": "Staff and teachers connect to the Firdavs bot and ask it in Telegram. Turning it off disconnects everyone.",
+      "offTitle": "Turn off Telegram?",
+      "offText": "Everyone connected ({{count}}) will be disconnected from the bot. After it is turned back on, they will need to connect again.",
+      "offConfirm": "Turn off",
+      "platformBot": "Sahab bot: {{name}}",
+      "platformHint": "The shared Sahab bot serves your center. You can connect the center's own bot instead.",
+      "ownBot": "Center bot: {{name}}",
+      "ownBotHint": "Token: {{token}} · connected: {{date}}",
+      "noBot": "No bot connected",
+      "noBotHint": "Connect the center's own bot in the step above.",
+      "connectOwn": "Connect own bot",
+      "cancel": "Cancel"
+    },
+    "ownBot": {
+      "steps": [
+        "Open @BotFather in Telegram and send the /newbot command.",
+        "Give the bot a name and a username (it must end with “bot”).",
+        "Copy the token BotFather gives you and paste it into the field below."
+      ],
+      "placeholder": "123456789:AAE…",
+      "connect": "Connect bot",
+      "connected": "Bot connected: {{name}}",
+      "revokedHint": "Previous links were revoked ({{count}}) — people reconnect in the new bot.",
+      "failed": "Could not connect the bot",
+      "warning": "Note: when the bot changes, everyone connected reconnects in the new bot.",
+      "disconnect": "Disconnect bot",
+      "disconnectTitle": "Disconnect bot",
+      "disconnectConfirm": "The center's own bot will be disconnected, together with everyone connected to it. If the Sahab bot is set up, the center switches back to it. Continue?",
+      "disconnected": "Bot disconnected"
+    },
+    "actions": {
+      "title": "Actions",
+      "hint": "Firdavs proposes changes as a card in the ERP chat and in Telegram; they run only after a person approves. Money actions are never available — they live in the AI cashier bot."
+    },
+    "hidden": {
+      "title": "Hidden in Telegram",
+      "hint": "Firdavs does not answer about the ticked sections in Telegram. In the ERP chat they stay available according to permissions."
+    },
+    "notify": {
+      "title": "Firdavs writes on its own",
+      "hint": "Messages sent to connected people — the center's default. Everyone can change them for themselves with /sozlamalar in the bot.",
+      "platformDefault": "Sahab default"
+    },
+    "links": {
+      "title": "Connected",
+      "hint": "A link is re-checked on every message: it is removed automatically if the person is archived, their phone number changes or Telegram is turned off.",
+      "empty": "Nobody has connected yet — staff and teachers connect from Profile → “Firdavs — Telegram”.",
+      "columns": {
+        "name": "Who",
+        "phone": "Phone",
+        "profile": "Profile",
+        "linkedAt": "Connected",
+        "lastSeen": "Last activity"
+      },
+      "profile": {
+        "staff": "Staff",
+        "teacher": "Teacher"
+      },
+      "never": "no messages yet",
+      "unlink": "Disconnect",
+      "unlinkTitle": "Disconnect {{name}}?",
+      "unlinkText": "They will be disconnected from the Firdavs bot. To reconnect, they get a new link from Profile → “Firdavs — Telegram”.",
+      "unlinked": "Connection removed"
+    },
+    "card": {
+      "title": "Firdavs — Telegram",
+      "intro": "Ask Firdavs in Telegram: groups, the schedule, students — answers stay within your permissions. The connect link is valid for 10 minutes; in the bot you share your own number.",
+      "link": "Connect Telegram",
+      "relink": "Get a new link",
+      "openBot": "Open the bot",
+      "waiting": "Tap “Share my number” in the bot — this card updates itself once connected.",
+      "linked": "Connected",
+      "linkedAt": "since {{date}}",
+      "unlink": "Disconnect",
+      "unlinkTitle": "Disconnect Firdavs?",
+      "unlinkText": "Firdavs will stop answering you and sending messages in Telegram. To reconnect, get a link here again.",
+      "linkFailed": "Could not get the link"
+    },
+    "errors": {
+      "generic": "Something went wrong"
+    },
+    "key": {
+      "title": "AI key:",
+      "platform": "Sahab key",
+      "feature": "Center's separate key",
+      "none": "None",
+      "noneTitle": "Firdavs has no AI key",
+      "noneText": "The Sahab key is not set up, and Firdavs doesn't use the center's shared key. Connect a separate key in the Firdavs row on the Artificial intelligence page, or contact the Sahab team."
+    }
+  }
+}

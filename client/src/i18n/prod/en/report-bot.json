@@ -1,0 +1,265 @@
+{
+  "tabs": {
+    "bot": "Bot",
+    "dispatches": "Dispatches",
+    "alerts": "Alerts",
+    "groups": "Groups",
+    "log": "Log"
+  },
+  "unavailable": {
+    "title": "The report bot is not working",
+    "text": "Scheduled reports and alerts are turned off in this center."
+  },
+  "button": {
+    "label": "Send to bot regularly",
+    "hint": "Get this report in Telegram on a schedule (Firdavs bot)"
+  },
+  "common": {
+    "loadError": "Could not load the data. Try again later.",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleted": "Deleted",
+    "active": "Active",
+    "fixErrors": "Fill in the required fields",
+    "lastSent": "Last sent: {{at}}",
+    "neverSent": "Not sent yet"
+  },
+  "recipients": {
+    "title": "Recipients",
+    "users": "Staff",
+    "usersPh": "Pick staff",
+    "notLinked": "not linked to the bot",
+    "notAllowed": "no permission",
+    "notLinkedCount": "Not linked to the bot: {{count}} — they will not receive it until they link their Telegram.",
+    "notAllowedCount": "No permission for this report: {{count}} — they will not receive it.",
+    "roles": "Roles",
+    "rolesPh": "Pick roles",
+    "rolesHint": "Everyone in the role receives it, including staff added later.",
+    "groups": "Telegram groups",
+    "groupsPh": "Pick groups",
+    "groupsHint": "For groups the numbers are counted within your access scope.",
+    "noGroups": "No groups linked yet — link one in the «Groups» tab.",
+    "allowUnpermitted": "Also send to staff without permission for this report",
+    "allowUnpermittedHint": "For them the numbers are counted within your access scope.",
+    "personal": "Only you will receive it — in your own chat with the Firdavs bot.",
+    "required": "Pick at least one recipient",
+    "summary": {
+      "personal": "Only me",
+      "groups": "Groups: {{count}}",
+      "none": "No recipients"
+    }
+  },
+  "dispatch": {
+    "title": "Dispatches",
+    "subtitle": "The bot sends the chosen report to the chosen staff, roles and Telegram groups on a schedule. Each person gets the numbers within their own access.",
+    "subtitleOwn": "The bot sends the chosen report to your Telegram on a schedule.",
+    "add": "New dispatch",
+    "empty": "No dispatches yet",
+    "emptyHint": "For example: yesterday's sales summary every day at 09:00 to the sales managers.",
+    "createTitle": "New dispatch",
+    "editTitle": "Edit dispatch",
+    "name": "Name",
+    "namePh": "e.g. Daily sales summary",
+    "what": "Which report",
+    "report": "Report",
+    "period": "Period",
+    "branch": "Branch",
+    "branchMode": {
+      "own": "Recipient's own branch",
+      "one": "One branch",
+      "all": "All branches"
+    },
+    "pickBranch": "Pick a branch",
+    "withExcel": "Attach an Excel file",
+    "compare": "Compare with the previous period",
+    "when": "When",
+    "scheduleMode": {
+      "daily": "Every day",
+      "weekdays": "Selected days",
+      "monthly": "Once a month"
+    },
+    "weekdays": "Days",
+    "pickWeekday": "Pick at least one day",
+    "monthDay": "Day of month",
+    "monthEndHint": "In shorter months it is sent on the last day of the month.",
+    "time": "Time",
+    "test": "Send to me now",
+    "testHint": "Sends this report (even unsaved) only to your own chat with the bot",
+    "testSent": "Sent — open Telegram",
+    "deleteTitle": "Delete the dispatch?",
+    "deleteMessage": "The report will no longer be sent.",
+    "scheduleText": {
+      "daily": "Every day at {{time}}",
+      "weekdays": "{{days}} at {{time}}",
+      "monthly": "Day {{day}} of each month at {{time}}"
+    }
+  },
+  "rule": {
+    "title": "Alerts",
+    "subtitle": "The bot writes when a condition is broken. Checked every 15 minutes or at set times; once a day per operator, source or branch.",
+    "subtitleOwn": "The bot writes to you when your condition is broken.",
+    "add": "New alert",
+    "empty": "No alerts yet",
+    "emptyHint": "For example: «If an operator closes more than 10 leads as Region today — let me know».",
+    "createTitle": "New alert",
+    "editTitle": "Edit alert",
+    "deleteTitle": "Delete the alert?",
+    "deleteMessage": "The condition will no longer be checked.",
+    "firedToday": "fired today",
+    "lastFired": "last: {{at}}",
+    "ai": {
+      "title": "Describe the rule in a sentence",
+      "placeholder": "e.g. «If an operator closes more than 10 leads as Region today, let me know»",
+      "send": "Fill in",
+      "running": "Firdavs is reading the sentence…",
+      "filled": "The form is filled in — check it and save.",
+      "failed": "Could not turn the sentence into a rule. Try again."
+    },
+    "template": "Template",
+    "templateHint": {
+      "reason_share": "The share of closed leads with the chosen objection reason is above the threshold %.",
+      "quality_share": "The share of closed leads with a quality value (e.g. «Low quality») is above the threshold %.",
+      "conversion_drop": "The trial or payment share of new leads fell the threshold % below the 4-week average.",
+      "unanswered": "More new leads than the threshold waited longer than the set minutes without a first call.",
+      "flow_drop": "New leads fell the threshold % compared with the same period last week.",
+      "no_call_close": "More leads than the threshold were closed without any call.",
+      "custom": "Your own combination: event, count or share, breakdown and threshold."
+    },
+    "name": "Name",
+    "namePh": "e.g. Too many «Region» objections",
+    "leads": "Which leads",
+    "pipeline": "Pipeline",
+    "allPipelines": "All pipelines",
+    "conditionsHint": "Optional: count only the leads that match this filter.",
+    "regions": "Regions",
+    "allRegions": "All regions",
+    "regionsHint": "Where the lead lives (from the «Where are you from?» answer).",
+    "measure": "What is measured",
+    "event": "Event",
+    "events": {
+      "created": "New lead",
+      "lost": "Lost",
+      "won": "Paid",
+      "closed": "Closed (lost or paid)"
+    },
+    "metric": "Measure",
+    "metrics": {
+      "count": "Count",
+      "share": "Share, %"
+    },
+    "match": {
+      "label": "Which value",
+      "labelOptional": "Which value (optional)",
+      "hintShare": "The share of leads with this value among all leads of the event.",
+      "hintCount": "Only leads with this value are counted.",
+      "field": "Lead field",
+      "exitReason": "Exit reason",
+      "values": "Values",
+      "noFields": "There are no choice-type lead fields — add one in the pipeline settings.",
+      "complex": "A complex condition is set — it is kept as is.",
+      "clear": "Clear"
+    },
+    "dimension": "Breakdown",
+    "dimensionHint": "The threshold is checked separately for each value.",
+    "dimensions": {
+      "all": "Overall",
+      "operator": "By operator",
+      "source": "By source",
+      "branch": "By branch",
+      "region": "By region"
+    },
+    "period": "Period",
+    "periods": {
+      "today": "Today",
+      "last_hours": "Last hours",
+      "yesterday": "Yesterday",
+      "this_week": "This week"
+    },
+    "hours": "h",
+    "notifySubject": "Also notify the operator (only their own numbers)",
+    "threshold": "Threshold",
+    "comparator": "Condition",
+    "comparators": {
+      "gt": "More than",
+      "lt": "Less than",
+      "drop": "Fell by at least"
+    },
+    "thresholdValue": "Threshold",
+    "pieces": "pcs",
+    "minCount": "Minimum leads",
+    "waitMinutes": "Waited longer than",
+    "minutes": "min",
+    "thresholdHint": {
+      "share": "«Minimum leads» — the share is counted only when there are at least this many leads, so 1 out of 2 does not fire.",
+      "drop": "Compared with the previous period; «Minimum leads» — the previous period must have at least this many.",
+      "count": "Fires when the number goes above the threshold.",
+      "lt": "«Minimum leads» — fires only when the number is at least this (e.g. 1, so empty days do not fire)."
+    },
+    "check": "When to check",
+    "checkModes": {
+      "interval": "Every 15 minutes",
+      "times": "At set times"
+    },
+    "addTime": "Add",
+    "removeTime": "Remove",
+    "checkHint": "You are notified once a day per value; if it recovers and breaks again — once more.",
+    "preview": {
+      "title": "Last 14 days",
+      "fired": "This rule would have fired on {{count}} of the last {{days}} days.",
+      "never": "This rule would not have fired in the last {{days}} days.",
+      "hint": "Red — days when the rule would have fired. Hover a day to see the numbers.",
+      "notReady": "Fill in the conditions to see how often the rule would fire.",
+      "failed": "Could not calculate the past days."
+    }
+  },
+  "groups": {
+    "title": "Telegram groups",
+    "subtitle": "Groups linked to the center receive dispatches and alerts. The numbers are counted within the access scope of whoever created the dispatch.",
+    "add": "Link a group",
+    "refresh": "Refresh",
+    "expires": "valid for {{time}}",
+    "step1": "Add {{bot}} to the group",
+    "step2": "Write {{command}} in the group",
+    "waiting": "The list refreshes by itself as soon as the group is linked.",
+    "expired": "The code has expired.",
+    "newCode": "New code",
+    "linked": "Group linked: {{title}}",
+    "linkedBy": "Linked by {{name}} · {{at}}",
+    "empty": "No groups linked",
+    "emptyHint": "Press «Link a group», add the bot to the group and write the code there.",
+    "emptyNoRight": "Groups are linked by a manager with the permission to send to groups.",
+    "delete": "Unlink",
+    "deleteTitle": "Unlink the group?",
+    "deleteMessage": "Dispatches and alerts will no longer be sent to this group.",
+    "deleted": "Group unlinked"
+  },
+  "log": {
+    "title": "Log",
+    "subtitle": "Every send over the last 30 days: what, to whom and the result.",
+    "subtitleOwn": "What the bot sent you over the last 30 days.",
+    "allKinds": "All types",
+    "allStatuses": "All statuses",
+    "kinds": {
+      "dispatch": "Dispatch",
+      "alert": "Alert",
+      "test": "Test",
+      "menu": "Requested report"
+    },
+    "statuses": {
+      "sent": "Sent",
+      "not_linked": "Not linked to the bot",
+      "no_permission": "No permission",
+      "error": "Error"
+    },
+    "columns": {
+      "at": "Time",
+      "kind": "Type",
+      "title": "What",
+      "to": "To",
+      "status": "Status"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "menu": "Sörovnomalar",
+  "menuHint": "Javob beriş va natijalar",
+  "title": "Sörovnomalar",
+  "subtitle": "Firdavs bilan tuziladi, Firdavs botidan Telegram sörovnomasi bölib boradi",
+  "new": "Yangi sörovnoma",
+  "newPrompt": "Ustozlarga sörovnoma tuz. Savollar:\n1. \nVariantlar: Ha, işlataman / Yöq, bilmayman",
+  "howTo": "Firdavsga oddiy gap bilan yozing: «şu 8 savol bilan ustozlarga sörovnoma tuz». U karta körsatadi — kimga (neça kişi, neçtasi botda), ismli yoki anonim, natijani kim köradi, muddat. «Tasdiqlaş» dan keyin Firdavs boti har odamga Telegram sörovnomasini yuboradi, botga ulanmaganlarga Sahab'da boradi.",
+  "tabs": {
+    "all": "Hammasi",
+    "mine": "Men yaratgan",
+    "inbox": "Menga kelgan"
+  },
+  "empty": {
+    "title": "Hali sörovnoma yöq",
+    "inbox": "Sizga sörovnoma kelmagan",
+    "manager": "«Yangi sörovnoma» ni bosing yoki Firdavsga yozing.",
+    "member": "Rahbariyat sörovnoma yuborsa, şu yerda va Firdavs botida körinadi."
+  },
+  "status": {
+    "scheduled": "Kutilmoqda",
+    "sending": "Yuborilmoqda",
+    "active": "Faol",
+    "closed": "Yopilgan"
+  },
+  "anonymous": "Anonim",
+  "named": "Ismli",
+  "questionsCount": "{{count}} ta savol",
+  "answeredOf": "{{count}} / {{total}} javob berdi",
+  "deadlineAt": "Muddat: {{when}}",
+  "youAnswered": "Javob berdingiz",
+  "youShouldAnswer": "Javob kutilmoqda ({{count}}/{{total}})",
+  "multiple": "Bir neçta variant tanlaş mumkin",
+  "back": "Sörovnomalar",
+  "notFound": "Sörovnoma topilmadi",
+  "notFoundHint": "U öçirilgan yoki sizga körinmaydi.",
+  "by": "{{name}}",
+  "remind": "Eslatiş",
+  "close": {
+    "button": "Yopiş",
+    "title": "Sörovnomani yopasizmi?",
+    "message": "{{done}} / {{total}} kişi javob bergan. Yopilgaç Telegramdagi sörovnomalar ham yopiladi va yangi javob qabul qilinmaydi.",
+    "confirm": "Ha, yopiş"
+  },
+  "stats": {
+    "answered": "Hamma savolga javob berdi",
+    "channels": "Firdavs botida",
+    "inBot": "kişi",
+    "inApp": "Sahab'da: {{count}} kişi",
+    "deadline": "Muddat",
+    "noDeadline": "Yöq"
+  },
+  "closedAt": "Yopildi: {{when}}",
+  "sendAt": "Yuboriladi: {{when}}",
+  "visibility": {
+    "leaders": "Natijani faqat rahbarlar köradi",
+    "teachers": "Natijani ustozlar ham köradi",
+    "staff": "Natijani xodimlar ham köradi",
+    "all": "Natijani hamma qatnaşçilar köradi"
+  },
+  "answer": {
+    "title": "Javobingiz",
+    "telegramHint": "Firdavs botida ham javob bera olasiz — ikkalasi bitta javob.",
+    "appHint": "Firdavs botiga ulanmagansiz — javobni şu yerda bering.",
+    "missing": "Yana {{count}} ta savolga javob bering",
+    "ready": "Hamma savol belgilandi",
+    "send": "Javobni yuboriş",
+    "doneTitle": "Javobingiz saqlandi",
+    "doneHint": "Rahmat! Fikringiz özgarsa, sörovnoma yopilguniça özgartira olasiz.",
+    "change": "Özgartiriş",
+    "notYet": "Sörovnoma hali yuborilmagan",
+    "closed": "Sörovnoma yopilgan",
+    "closedDone": "Siz hamma savolga javob bergansiz.",
+    "closedMissed": "Siz {{count}} / {{total}} savolga javob bergansiz."
+  },
+  "results": "Natija",
+  "live": "Jonli — har bir neça soniyada yangilanadi",
+  "final": "Yakuniy natija",
+  "resultsHidden": "Bu sörovnoma natijasini yaratuvçi faqat rahbarlarga oçgan.",
+  "noResults": "Natija sizga oçiq emas",
+  "people": {
+    "title": "Kim nima dedi",
+    "hint": "Ism kesimida — faqat ismli sörovnomada",
+    "search": "Ism böyiça qidiriş",
+    "done": "Hammasiga",
+    "partial": "Qisman",
+    "none": "Javob bermagan",
+    "name": "Ism",
+    "progress": "Javob",
+    "viaBot": "Firdavs boti orqali",
+    "viaApp": "Sahab orqali (botga ulanmagan)",
+    "empty": "Heç kim topilmadi"
+  },
+  "pendingTitle": "Javob bermaganlar: {{count}}",
+  "remindedAt": "Oxirgi eslatma: {{when}} ({{count}} marta)",
+  "anonymousNote": "Anonim sörovnoma: kim nima degani va kim javob bermagani heç kimga körsatilmaydi — eslatmani tizim özi javob bermaganlarga yuboradi.",
+  "screen": {
+    "open": "Katta ekran",
+    "answered": "javob berdi ({{percent}}%)",
+    "one": "Bittalab",
+    "all": "Hammasi bitta ekranda",
+    "fullscreen": "Töliq ekran (F)",
+    "exit": "Çiqiş (Esc)"
+  },
+  "toast": {
+    "answered": "Javobingiz saqlandi",
+    "closed": "Sörovnoma yopildi",
+    "reminded": "Eslatma yuborildi: {{count}} kişi"
+  }
+}

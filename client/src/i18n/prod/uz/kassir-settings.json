@@ -1,0 +1,134 @@
+{
+  "title": "AI kassir (Telegram)",
+  "subtitle": "Xodim tölovni Telegram botida yozadi — matn, ovoz yoki çek rasmi bilan. Bot öquvçini topib karta körsatadi, xodim tasdiqlagaç tölov Sahab'ga öşa xodim nomidan yoziladi.",
+  "status": {
+    "enabled": "Yoqilgan",
+    "moduleOff": "Markazda yoqilmagan",
+    "botOff": "Bot sozlanmagan"
+  },
+  "moduleOffHint": "AI kassir bölimini markaz uçun Sahab jamoasi yoqadi. Yoqiş uçun Sahab'ga murojaat qiling — yoqilgaç xodimlar şu sahifadagi yöl bilan ulanadi.",
+  "botOffHint": "Platforma boti hali sozlanmagan — Sahab jamoasi sozlagaç işlaydi.",
+  "openBot": "Botni oçiş",
+  "copyLink": "Bot havolasi",
+  "copied": "Bot havolasi nusxalandi",
+  "aiKey": {
+    "title": "AI kaliti (Gemini)",
+    "subtitle": "Ovozni taniş, çek tekşiruvi va matndan ajratiş AI orqali işlaydi. Standartda platformaning kaliti işlatiladi va markazga oylik çaqiruv limiti beriladi. Öz kalitingizni qöysangiz — markazdagi barça AI öşa kalit bilan işlaydi, hisob sizga yoziladi va platforma limiti qöllanmaydi.",
+    "statusOwn": "Markaz kaliti",
+    "statusPlatform": "Platforma kaliti",
+    "statusNone": "Kalit yöq",
+    "steps": [
+      "aistudio.google.com/apikey ni oçing va Google hisobingiz bilan kiring.",
+      "«Create API key» bosib loyiha tanlang — kalit öşa loyihaning hisobiga yoziladi.",
+      "Berilgan kalitni nusxalab, quyidagi maydonga joylang."
+    ],
+    "placeholder": "AQ.…",
+    "connect": "Kalitni ulaş",
+    "connected": "AI kaliti ulandi — çaqiruvlar markaz hisobidan ketadi",
+    "failed": "Kalit ulanmadi",
+    "keyLabel": "Kalit",
+    "connectedAt": "Ulangan: {{date}}",
+    "ownHint": "Çaqiruvlar şu kalit hisobidan ketadi, platformaning oylik limiti qöllanmaydi.",
+    "platformHint": "Kalit qöyilmasa platformaning kaliti işlatiladi va oylik limit amal qiladi.",
+    "disconnect": "Kalitni uziş",
+    "disconnectTitle": "AI kalitini uziş",
+    "disconnectConfirm": "Markaz kaliti uziladi va AI platformaning kaliti bilan işlaydi — oylik limit qaytadan amal qiladi. Davom etasizmi?",
+    "disconnectNoPlatform": "Markaz kaliti uziladi, platformaning kaliti esa sozlanmagan — ovoz, çek tekşiruvi va Firdavs (AI yordamçi) işlamay qoladi. Davom etasizmi?",
+    "disconnected": "AI kaliti uzildi"
+  },
+  "ownBot": {
+    "title": "Öz botingiz",
+    "subtitle": "Markaz öz Telegram botini ulaşi mumkin — şunda bot platforma botiga boğliq bölmaydi. Tokenni kiritasiz, qolganini (webhook, buyruqlar, «Menu» tugmasi) Sahab özi sozlaydi.",
+    "statusOn": "Ulangan: @{{name}}",
+    "statusOff": "Ulanmagan",
+    "steps": [
+      "Telegramda @BotFather ni oçing va /newbot buyruğini yuboring.",
+      "Botga nom va nik bering (nik «bot» bilan tugaşi şart).",
+      "BotFather bergan tokenni nusxalab, quyidagi maydonga joylang."
+    ],
+    "placeholder": "123456789:AAE…",
+    "connect": "Botni ulaş",
+    "connected": "Bot ulandi: @{{name}}",
+    "revokedHint": "Eski boğlanişlar uzildi ({{count}} ta) — xodimlar yangi botda qaytadan ulanadi.",
+    "failed": "Bot ulanmadi",
+    "tokenLabel": "Token",
+    "webhookAt": "Sozlangan: {{date}}",
+    "disconnect": "Botni uziş",
+    "disconnectTitle": "Botni uziş",
+    "disconnectConfirm": "Bot uziladi va unga ulangan xodimlarning boğlanişi bekor böladi. Davom etasizmi?",
+    "disconnected": "Bot uzildi",
+    "warning": "Diqqat: öz botingiz ulangaç, xodimlar yangi botda qaytadan ulanadi — eski boğlanişlar uziladi."
+  },
+  "month": {
+    "title": "Şu oy bot orqali:",
+    "count": "{{count}} ta tölov",
+    "total": "{{amount}} söm"
+  },
+  "ai": {
+    "title": "Şu oy AI:",
+    "voice": "{{count}} ovoz",
+    "receipt": "{{count}} çek",
+    "remaining": "limitdan {{count}} ta qoldi",
+    "limitReached": "oylik limit tugadi"
+  },
+  "howTo": {
+    "title": "Qanday ulanadi",
+    "viaProfile": {
+      "title": "1-yöl — Sahab içidan",
+      "steps": [
+        "Sozlamalar → Profil → «AI kassir (Telegram)» → «Telegramni ulaş».",
+        "Oçilgan havola botni oçadi (havola 10 daqiqa amal qiladi).",
+        "Botda «Öz raqamimni ulaşiş» tugmasini bosing — Telegram raqamni özi tasdiqlaydi.",
+        "Raqam Sahab loginingizga mos kelsa bot «Ulandi» deydi."
+      ]
+    },
+    "viaBot": {
+      "title": "2-yöl — botning özidan",
+      "steps": [
+        "Telegramda botni oçing (yuqoridagi «Botni oçiş» yoki nik orqali).",
+        "«Start» ni bosing — bot «Öz raqamimni ulaşiş» tugmasini beradi.",
+        "Tugmani bosing — bot raqamingizni Sahab'dan qidiradi.",
+        "Şu raqamli xodim hisobi topilsa darhol ulanadi; bir neçta markazda bölsa qaysi markaz ekanini söraydi."
+      ]
+    }
+  },
+  "requirements": {
+    "title": "Kim ulana oladi",
+    "items": [
+      "Telegram hisobi Sahab'dagi telefon raqamiga oçilgan bölişi kerak — bot raqamni Telegram orqali tasdiqlaydi.",
+      "Xodimda botning işlaridan kamida bittasiga ruxsat bölişi kerak: tölov, xarajat, iş haqqi yoki pul topşiriş (rol yoki şaxsiy ruxsat).",
+      "Faol xodim yoki ustoz profili — arxivlangan yoki yopilgan hisob ulanmaydi.",
+      "Ruxsat olib qöyilsa, xodim arxivlansa yoki raqami özgarsa boğlaniş öz-özidan uziladi."
+    ]
+  },
+  "capabilities": {
+    "title": "Bot nima qiladi",
+    "items": [
+      "Istalgan formatda tuşunadi: «Aziza 300 ming naqd», «Karimova 300k payme», ovozli xabar.",
+      "Öquvçini topib karta körsatadi; ikkilansa nomzodlarni söraydi — tölov faqat xodim tasdiqlagaç yoziladi.",
+      "Naqddan boşqa usulda çek rasmi majburiy; çek öqilib, summa aytilganiga mos kelmasa qabul qilinmaydi.",
+      "Bir çek ikki marta hisobga olinmaydi; tölovdan keyin ota-onaga yuboriş uçun kvitansiya çiqaradi."
+    ]
+  },
+  "links": {
+    "title": "Ulangan xodimlar",
+    "hint": "Boğlaniş xodimning Sahab hisobi bilan bir xil huquqda işlaydi va har xabarda qayta tekşiriladi. «Filial» — xodim botda /filial bilan tanlagan filial; tanlanmagan bölsa bot uning barça filiallarida qidiradi.",
+    "allBranches": "Barça filiallari",
+    "empty": "Hali heç kim ulanmagan — xodimlar yuqoridagi ikki yöldan biri bilan ulanadi.",
+    "columns": {
+      "staff": "Xodim",
+      "branch": "Filial",
+      "phone": "Telefon",
+      "linkedAt": "Ulangan",
+      "lastSeen": "Oxirgi faollik"
+    },
+    "never": "hali yozmagan",
+    "unlink": "Uziş",
+    "unlinkTitle": "{{name}} boğlanişini uzasizmi?",
+    "unlinkText": "Xodim botda tölov yoza olmaydi. Qayta ulaş uçun u öz profilidan havola oladi yoki botda raqamini qaytadan ulaşadi.",
+    "unlinked": "Boğlaniş uzildi"
+  },
+  "errors": {
+    "generic": "Xatolik yuz berdi"
+  }
+}

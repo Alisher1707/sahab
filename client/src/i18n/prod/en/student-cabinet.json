@@ -1,0 +1,159 @@
+{
+  "contract": {
+    "title": "Contract",
+    "acceptedAt": "Accepted on {{date}}",
+    "smsVerified": "Verified via SMS",
+    "notAccepted": "Not accepted yet"
+  },
+  "studentPick": {
+    "title": "Select Profile",
+    "subtitle": "Which profile would you like to open?"
+  },
+  "nav": {
+    "home": "Home",
+    "attendance": "Attendance",
+    "materials": "Materials",
+    "payments": "Payments",
+    "profile": "Profile"
+  },
+  "common": {
+    "sum": "UZS",
+    "lessons": "lessons"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "subtitle": "Failed to load data. Please try again.",
+    "retry": "Retry"
+  },
+  "home": {
+    "greeting": "Hi, {{name}} 👋",
+    "balance": "Current balance",
+    "paymentHistory": "Payment history",
+    "debtTitle": "Debt: {{amount}} UZS",
+    "debtHint": "Please make your payment on time",
+    "myGroups": "My groups",
+    "noGroups": "No groups yet",
+    "noGroupsHint": "You are not enrolled in any group yet",
+    "attendanceShortcut": "My attendance",
+    "attendanceShortcutHint": "See how you attend your lessons"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "stats": {
+    "attendanceRate": "Attendance",
+    "activeGroups": "Active groups",
+    "completedGroups": "Completed"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "contact": {
+    "phone": "Phone",
+    "gender": "Gender",
+    "branch": "Branch",
+    "dateOfBirth": "Date of birth",
+    "parentPhone": "Parent's phone",
+    "telegram": "Telegram",
+    "address": "Address",
+    "education": "Education",
+    "passport": "Passport"
+  },
+  "groupStatus": {
+    "studying": "Active",
+    "frozen": "Frozen",
+    "trial": "Trial",
+    "transferred": "Transferred",
+    "left": "Left",
+    "completed": "Completed",
+    "no_group": "No group"
+  },
+  "groupCard": {
+    "enrolled": "Enrolled",
+    "activated": "Activated",
+    "left": "Left",
+    "transferred": "Transferred",
+    "frozen": "Frozen",
+    "progress": "Lesson progress",
+    "perMonth": "per month",
+    "perModule": "per module",
+    "attendanceCount": "{{total}} lessons total"
+  },
+  "discount": {
+    "title": "Discount",
+    "discountedPrice": "Discounted price",
+    "period": "Period",
+    "notStarted": "Not started yet"
+  },
+  "paymentKind": {
+    "payment": "Payment",
+    "refund": "Refund",
+    "charge": "Charge",
+    "debt": "Debt",
+    "transfer": "Transfer",
+    "deduction": "Deduction"
+  },
+  "payments": {
+    "title": "Payments",
+    "oldDebt": "Old debt",
+    "allKinds": "All",
+    "empty": "No payments yet",
+    "emptyHint": "Your payment history will appear here"
+  },
+  "profilePage": {
+    "title": "Profile",
+    "edit": "Edit",
+    "info": "My information",
+    "settings": "Settings",
+    "dataHint": "Your data is visible only to your learning center"
+  },
+  "password": {
+    "title": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "save": "Save",
+    "tooShort": "Password must be at least 4 characters",
+    "mismatch": "Passwords do not match"
+  },
+  "edit": {
+    "title": "Edit information",
+    "photo": "Profile photo",
+    "upload": "Upload",
+    "deletePhoto": "Delete",
+    "mainInfo": "Main information",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "additionalInfo": "Additional information",
+    "addField": "Add field",
+    "save": "Save",
+    "dateOfBirth": "Date of birth",
+    "parentPhone": "Parent's phone",
+    "telegram": "Telegram",
+    "address": "Address",
+    "education": "Educational institution",
+    "passport": "Passport series"
+  },
+  "attendance": {
+    "title": "Attendance",
+    "exam": "Exam",
+    "noTopic": "No topic set",
+    "excuseReason": "Reason",
+    "upcoming": "Upcoming lesson",
+    "notMarked": "Not marked",
+    "noDates": "No lessons found for this month",
+    "statusPresent": "Present",
+    "statusAbsent": "Absent",
+    "statusLate": "Late",
+    "statusExcused": "Excused",
+    "rate": "Attendance rate",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "goToDashboard": "Go to home"
+  }
+}

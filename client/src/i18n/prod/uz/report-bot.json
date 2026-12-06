@@ -1,0 +1,265 @@
+{
+  "tabs": {
+    "bot": "Bot",
+    "dispatches": "Jönatmalar",
+    "alerts": "Ogohlantirişlar",
+    "groups": "Guruhlar",
+    "log": "Jurnal"
+  },
+  "unavailable": {
+    "title": "Hisobot boti işlamayapti",
+    "text": "Bu markazda jadval böyiça hisobotlar va ogohlantirişlar yopiq."
+  },
+  "button": {
+    "label": "Botga yuborib turiş",
+    "hint": "Şu hisobot Telegramga jadval böyiça kelib tursin (Firdavs boti)"
+  },
+  "common": {
+    "loadError": "Ma'lumotni yuklab bölmadi. Keyinroq qayta urinib köring.",
+    "save": "Saqlaş",
+    "saved": "Saqlandi",
+    "cancel": "Bekor qiliş",
+    "edit": "Tahrirlaş",
+    "delete": "Öçiriş",
+    "deleted": "Öçirildi",
+    "active": "Faol",
+    "fixErrors": "Kerakli maydonlarni töldiring",
+    "lastSent": "Oxirgi marta: {{at}}",
+    "neverSent": "Hali yuborilmagan"
+  },
+  "recipients": {
+    "title": "Kimga",
+    "users": "Xodimlar",
+    "usersPh": "Xodimlarni tanlang",
+    "notLinked": "botga ulanmagan",
+    "notAllowed": "ruxsati yöq",
+    "notLinkedCount": "Botga ulanmagan: {{count}} — Telegramini ulamagunça ularga bormaydi.",
+    "notAllowedCount": "Bu hisobotga ruxsati yöq: {{count}} — ularga bormaydi.",
+    "roles": "Rollar",
+    "rolesPh": "Rollarni tanlang",
+    "rolesHint": "Roldagi hamma xodimga boradi — keyin qöşilganlarga ham.",
+    "groups": "Telegram guruhlari",
+    "groupsPh": "Guruhlarni tanlang",
+    "groupsHint": "Guruhga raqamlar sizning ruxsatingiz doirasida hisoblanadi.",
+    "noGroups": "Hali guruh ulanmagan — «Guruhlar» bölimida ulang.",
+    "allowUnpermitted": "Bu hisobotga ruxsati yöq xodimga ham yuboriş",
+    "allowUnpermittedHint": "Ularga raqamlar sizning ruxsatingiz doirasida hisoblanadi.",
+    "personal": "Faqat sizga boradi — Firdavs botidagi öz çatingizga.",
+    "required": "Kamida bitta oluvçini tanlang",
+    "summary": {
+      "personal": "Faqat özim",
+      "groups": "Guruhlar: {{count}}",
+      "none": "Oluvçi yöq"
+    }
+  },
+  "dispatch": {
+    "title": "Jönatmalar",
+    "subtitle": "Bot tanlangan hisobotni tanlangan xodim, rol va Telegram guruhlariga jadval böyiça yuboradi. Har kim raqamlarni öz ruxsati doirasida oladi.",
+    "subtitleOwn": "Bot tanlangan hisobotni Telegramingizga jadval böyiça yuboradi.",
+    "add": "Yangi jönatma",
+    "empty": "Hali jönatma yöq",
+    "emptyHint": "Masalan: keçagi sotuv xulosasi har kuni 09:00 da sotuv rahbarlariga.",
+    "createTitle": "Yangi jönatma",
+    "editTitle": "Jönatmani tahrirlaş",
+    "name": "Nomi",
+    "namePh": "Masalan: Kunlik sotuv xulosasi",
+    "what": "Qaysi hisobot",
+    "report": "Hisobot",
+    "period": "Davr",
+    "branch": "Filial",
+    "branchMode": {
+      "own": "Oluvçining öz filiali",
+      "one": "Bitta filial",
+      "all": "Barça filiallar"
+    },
+    "pickBranch": "Filialni tanlang",
+    "withExcel": "Excel fayl ham",
+    "compare": "Oldingi davr bilan soliştiriş",
+    "when": "Qaçon",
+    "scheduleMode": {
+      "daily": "Har kuni",
+      "weekdays": "Tanlangan kunlar",
+      "monthly": "Oyda bir"
+    },
+    "weekdays": "Kunlar",
+    "pickWeekday": "Kamida bitta kunni tanlang",
+    "monthDay": "Oyning kuni",
+    "monthEndHint": "Qisqa oylarda oyning oxirgi kuni yuboriladi.",
+    "time": "Vaqt",
+    "test": "Hozir menga yuborib köriş",
+    "testHint": "Şu hisobotni (saqlanmagan bölsa ham) faqat botdagi öz çatingizga yuboradi",
+    "testSent": "Yuborildi — Telegramni oçib köring",
+    "deleteTitle": "Jönatmani öçirasizmi?",
+    "deleteMessage": "Hisobot boşqa yuborilmaydi.",
+    "scheduleText": {
+      "daily": "Har kuni {{time}} da",
+      "weekdays": "{{days}} · {{time}} da",
+      "monthly": "Har oyning {{day}}-kuni {{time}} da"
+    }
+  },
+  "rule": {
+    "title": "Ogohlantirişlar",
+    "subtitle": "Şart buzilsa bot yozadi. Har 15 daqiqada yoki belgilangan soatlarda tekşiriladi; bir kunda har operator, manba yoki filial böyiça bir marta.",
+    "subtitleOwn": "Şartingiz buzilsa bot sizga yozadi.",
+    "add": "Yangi ogohlantiriş",
+    "empty": "Hali ogohlantiriş yöq",
+    "emptyHint": "Masalan: «Bugun bitta operator 10 tadan köp lidni Viloyat deb yopsa menga xabar ber».",
+    "createTitle": "Yangi ogohlantiriş",
+    "editTitle": "Ogohlantirişni tahrirlaş",
+    "deleteTitle": "Ogohlantirişni öçirasizmi?",
+    "deleteMessage": "Şart boşqa tekşirilmaydi.",
+    "firedToday": "bugun işladi",
+    "lastFired": "oxirgisi: {{at}}",
+    "ai": {
+      "title": "Qoidani gap bilan yozing",
+      "placeholder": "Masalan: «Bugun bitta operator 10 tadan köp lidni Viloyat deb yopsa menga xabar ber»",
+      "send": "Töldiriş",
+      "running": "Firdavs gapni öqiyapti…",
+      "filled": "Forma töldirildi — tekşirib saqlang.",
+      "failed": "Gapni qoidaga aylantirib bölmadi. Qayta urinib köring."
+    },
+    "template": "Şablon",
+    "templateHint": {
+      "reason_share": "Tanlangan e'tiroz sababi bilan yopilgan lidlar uluşi çegaradan (%) oşdi.",
+      "quality_share": "Sifat maydoni qiymati (masalan, «Sifatsiz») bilan yopilgan lidlar uluşi çegaradan (%) oşdi.",
+      "conversion_drop": "Yangi lidlardan sinov yoki tölovga ötganlar uluşi 4 haftalik örtaçadan çegara (%) qadar pasaydi.",
+      "unanswered": "Birinçi qönğiroqsiz belgilangan daqiqadan köp kutgan yangi lidlar çegaradan köpaydi.",
+      "flow_drop": "Yangi lidlar ötgan haftaning şu davriga nisbatan çegara (%) qadar kamaydi.",
+      "no_call_close": "Birorta ham qönğiroqsiz yopilgan lidlar çegaradan köpaydi.",
+      "custom": "Öz şartingiz: hodisa, soni yoki uluşi, kesim va çegara."
+    },
+    "name": "Nomi",
+    "namePh": "Masalan: «Viloyat» e'tirozi köpaydi",
+    "leads": "Qaysi lidlar",
+    "pipeline": "Varonka",
+    "allPipelines": "Barça varonkalar",
+    "conditionsHint": "Ixtiyoriy: faqat şu filtrga mos lidlar hisoblanadi.",
+    "regions": "Viloyatlar",
+    "allRegions": "Barça viloyatlar",
+    "regionsHint": "Lid qayerda yaşaydi («Qayerdansiz?» javobidan).",
+    "measure": "Nima ölçanadi",
+    "event": "Hodisa",
+    "events": {
+      "created": "Yangi lid",
+      "lost": "Yöqotildi",
+      "won": "Tölov qildi",
+      "closed": "Yopildi (yöqotildi yoki tölov)"
+    },
+    "metric": "Ölçov",
+    "metrics": {
+      "count": "Soni",
+      "share": "Uluşi, %"
+    },
+    "match": {
+      "label": "Qaysi qiymat",
+      "labelOptional": "Qaysi qiymat (ixtiyoriy)",
+      "hintShare": "Hodisadagi barça lidlar içida şu qiymatli lidlar uluşi.",
+      "hintCount": "Faqat şu qiymatli lidlar sanaladi.",
+      "field": "Lid maydoni",
+      "exitReason": "Chiqarish sababi",
+      "values": "Qiymatlar",
+      "noFields": "Tanlov turidagi lid maydoni yöq — varonka sozlamalarida qöşing.",
+      "complex": "Murakkab şart qöyilgan — u özgarmay saqlanadi.",
+      "clear": "Tozalaş"
+    },
+    "dimension": "Kesim",
+    "dimensionHint": "Çegara har qiymat uçun alohida tekşiriladi.",
+    "dimensions": {
+      "all": "Umumiy",
+      "operator": "Operatorlar böyiça",
+      "source": "Manbalar böyiça",
+      "branch": "Filiallar böyiça",
+      "region": "Viloyatlar böyiça"
+    },
+    "period": "Davr",
+    "periods": {
+      "today": "Bugun",
+      "last_hours": "Oxirgi soatlar",
+      "yesterday": "Keça",
+      "this_week": "Şu hafta"
+    },
+    "hours": "soat",
+    "notifySubject": "Operatorning öziga ham (faqat öz raqamlari)",
+    "threshold": "Çegara",
+    "comparator": "Şart",
+    "comparators": {
+      "gt": "Köp bölsa",
+      "lt": "Kam bölsa",
+      "drop": "Kamida şunça kamaysa"
+    },
+    "thresholdValue": "Çegara",
+    "pieces": "ta",
+    "minCount": "Eng kam lid",
+    "waitMinutes": "Kutgan vaqti",
+    "minutes": "daq",
+    "thresholdHint": {
+      "share": "«Eng kam lid» — lidlar kamida şunça bölgandagina uluş hisoblanadi: 2 tadan 1 tasi işlatib yubormaydi.",
+      "drop": "Oldingi davr bilan soliştiriladi; «Eng kam lid» — oldingi davrda kamida şunça lid bölişi kerak.",
+      "count": "Son çegaradan oşganda işlaydi.",
+      "lt": "«Eng kam lid» — son kamida şunça bölgandagina işlaydi (masalan, 1: lidsiz kunlar işlatib yubormaydi)."
+    },
+    "check": "Qaçon tekşirilsin",
+    "checkModes": {
+      "interval": "Har 15 daqiqada",
+      "times": "Belgilangan soatlarda"
+    },
+    "addTime": "Qöşiş",
+    "removeTime": "Olib taşlaş",
+    "checkHint": "Har qiymat böyiça kuniga bir marta yoziladi; holat tiklanib yana buzilsa — yana bir marta.",
+    "preview": {
+      "title": "Sönggi 14 kun",
+      "fired": "Sönggi {{days}} kunda bu qoida {{count}} kun işlagan bölardi.",
+      "never": "Sönggi {{days}} kunda bu qoida bir marta ham işlamagan bölardi.",
+      "hint": "Qizil — qoida işlagan bölardi. Raqamlarni köriş uçun kun ustiga olib boring.",
+      "notReady": "Qoida qançalik tez-tez işlaşini köriş uçun şartlarni töldiring.",
+      "failed": "Ötgan kunlarni hisoblab bölmadi."
+    }
+  },
+  "groups": {
+    "title": "Telegram guruhlari",
+    "subtitle": "Markazga ulangan guruhlarga jönatma va ogohlantirişlar boradi. Raqamlar jönatmani tuzgan rahbarning ruxsati doirasida hisoblanadi.",
+    "add": "Guruh ulaş",
+    "refresh": "Yangilaş",
+    "expires": "{{time}} amal qiladi",
+    "step1": "{{bot}} ni guruhga qöşing",
+    "step2": "Guruhga {{command}} deb yozing",
+    "waiting": "Guruh ulanişi bilan röyxat özi yangilanadi.",
+    "expired": "Kod eskirdi.",
+    "newCode": "Yangi kod",
+    "linked": "Guruh ulandi: {{title}}",
+    "linkedBy": "Ulagan: {{name}} · {{at}}",
+    "empty": "Guruh ulanmagan",
+    "emptyHint": "«Guruh ulaş» ni bosing, botni guruhga qöşing va kodni guruhga yozing.",
+    "emptyNoRight": "Guruhni guruhga yuboriş ruxsati bor rahbar ulaydi.",
+    "delete": "Uziş",
+    "deleteTitle": "Guruhni uzasizmi?",
+    "deleteMessage": "Bu guruhga jönatma va ogohlantirişlar boşqa bormaydi.",
+    "deleted": "Guruh uzildi"
+  },
+  "log": {
+    "title": "Jurnal",
+    "subtitle": "Oxirgi 30 kundagi har yuboriş: nima, kimga va natijasi.",
+    "subtitleOwn": "Oxirgi 30 kunda bot sizga nima yuborgani.",
+    "allKinds": "Barça turlar",
+    "allStatuses": "Barça holatlar",
+    "kinds": {
+      "dispatch": "Jönatma",
+      "alert": "Ogohlantiriş",
+      "test": "Sinov",
+      "menu": "Söralgan hisobot"
+    },
+    "statuses": {
+      "sent": "Yuborildi",
+      "not_linked": "Botga ulanmagan",
+      "no_permission": "Ruxsati yöq",
+      "error": "Xato"
+    },
+    "columns": {
+      "at": "Vaqt",
+      "kind": "Turi",
+      "title": "Nima",
+      "to": "Kimga",
+      "status": "Holati"
+    }
+  }
+}

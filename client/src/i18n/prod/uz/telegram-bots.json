@@ -1,0 +1,166 @@
+{
+  "title": "Telegram botlar",
+  "subtitle": "Markazning Telegram botlari bir joyda. Har bot öz işini bajaradi: bot @BotFather'da bir marta yaratiladi va şu yerda ulanadi.",
+  "catalog": "Botlar",
+  "myAccount": "Mening hisobim",
+  "bots": {
+    "firdavs": {
+      "name": "Firdavs AI yordamçi",
+      "desc": "Xodim va ustozlar Firdavsdan Telegramda söraydi, u özi ham eslatma yozadi"
+    },
+    "kassir": {
+      "name": "AI kassir",
+      "desc": "Xodimlar tölov, xarajat va pul topşirişni Telegram'dan yozadi"
+    },
+    "davomat": {
+      "name": "Davomat boti",
+      "desc": "Xodimlar keliş va ketişni belgilaydi: joylaşuv, jonli selfi, filial QR kodi"
+    },
+    "leads": {
+      "name": "Mijozlar boti",
+      "desc": "Ariza (anketa), mijoz bilan yozişma, sotuvçining şaxsiy Telegrami"
+    }
+  },
+  "status": {
+    "off": "Öçiq",
+    "notConfigured": "Sozlanmagan",
+    "notConnected": "Ulanmagan",
+    "staff": "{{count}} xodim",
+    "bots": "{{count}} ta bot",
+    "telegramOff": "Telegram öçiq",
+    "linked": "{{count}} ulangan"
+  },
+  "tabs": {
+    "bot": "Bot",
+    "auto": "Avtomatik xabarlar",
+    "media": "Media",
+    "log": "Jurnal"
+  },
+  "firdavs": {
+    "moduleOff": {
+      "title": "Firdavs bu markazda yoqilmagan — Sahab jamoasiga murojaat qiling",
+      "text": "Savol-javobni Sahab jamoasi yoqadi. Yoqilgaç şu yerda Telegram, amal bajariş va xabarlar sozlanadi."
+    },
+    "header": {
+      "subtitle": "Firdavs — Sahabning AI yordamçisi. Xodim va ustozlar undan ERPda (Ctrl+J) va Telegramda söraydi, javob har kimning öz ruxsati doirasida. Pulga tegmaydi: tölov, xarajat va iş haqqi — AI kassir botida.",
+      "state": {
+        "on": "Telegramda işlayapti",
+        "telegramOff": "Telegram öçiq",
+        "noBot": "Bot yöq"
+      },
+      "openBot": "Botni oçiş"
+    },
+    "limit": {
+      "title": "Şu oy AI sarfi:",
+      "value": "{{spent}} $ / {{limit}} $",
+      "ownKey": "Firdavs markazning alohida kalitida — çegara qöllanmaydi.",
+      "blockedTitle": "Firdavsning oylik AI sarfi çegarasi tugadi",
+      "blockedText": "Firdavs hozir javob bermayapti. Sahab jamoasiga murojaat qiling yoki Sun'iy intellekt sahifasida Firdavs qatoriga alohida kalit ulang."
+    },
+    "setup": {
+      "title": "Firdavsni Telegramga ulaş",
+      "leadBoth": "Firdavs Telegramda işlaşi uçun bot ulanişi va Telegram yoqilişi kerak.",
+      "leadBot": "Telegram yoqilgan, lekin markazga xizmat qiladigan bot yöq — öz botingizni ulang.",
+      "leadTelegram": "Bot tayyor — Telegramni yoqing, şunda xodim va ustozlar ulana oladi.",
+      "botStep": "Botni ulang",
+      "botHint": "Markazga xizmat qiladigan Firdavs boti yöq. BotFather'da markazning öz botini oçib, tokenini şu yerga joylang.",
+      "botDone": "Bot ulangan: {{name}}",
+      "telegramStep": "Telegramni yoqing",
+      "telegramHint": "Yoqilgaç xodim va ustozlar Profil → «Firdavs — Telegram» dan ulanadi.",
+      "telegramButton": "Telegramni yoqiş",
+      "telegramDone": "Telegram yoqilgan"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "switch": "Firdavs Telegramda",
+      "switchHint": "Xodim va ustozlar Firdavs botiga ulanib, undan Telegramda söraydi. Öçirilsa barça ulanganlar uziladi.",
+      "offTitle": "Telegramni öçirasizmi?",
+      "offText": "Barça ulanganlar ({{count}} ta) botdan uziladi. Qayta yoqilgaç ular yana ulanişi kerak böladi.",
+      "offConfirm": "Öçiriş",
+      "platformBot": "Sahab boti: {{name}}",
+      "platformHint": "Markazga Sahab'ning umumiy boti xizmat qiladi. Xohlasangiz markazning öz botini ulang.",
+      "ownBot": "Markaz boti: {{name}}",
+      "ownBotHint": "Token: {{token}} · ulangan: {{date}}",
+      "noBot": "Bot ulanmagan",
+      "noBotHint": "Yuqoridagi qadamda markazning öz botini ulang.",
+      "connectOwn": "Öz botini ulaş",
+      "cancel": "Bekor qiliş"
+    },
+    "ownBot": {
+      "steps": [
+        "Telegramda @BotFather ni oçing va /newbot buyruğini yuboring.",
+        "Botga nom va nik bering (nik «bot» bilan tugaşi şart).",
+        "BotFather bergan tokenni nusxalab, quyidagi maydonga joylang."
+      ],
+      "placeholder": "123456789:AAE…",
+      "connect": "Botni ulaş",
+      "connected": "Bot ulandi: {{name}}",
+      "revokedHint": "Eski boğlanişlar uzildi ({{count}} ta) — ular yangi botda qaytadan ulanadi.",
+      "failed": "Bot ulanmadi",
+      "warning": "Diqqat: bot almaşsa, ulanganlar yangi botda qaytadan ulanadi.",
+      "disconnect": "Botni uziş",
+      "disconnectTitle": "Botni uziş",
+      "disconnectConfirm": "Markazning öz boti uziladi va unga ulanganlar ham uziladi. Sahab boti sozlangan bölsa markaz unga qaytadi. Davom etasizmi?",
+      "disconnected": "Bot uzildi"
+    },
+    "actions": {
+      "title": "Amal bajariş",
+      "hint": "Firdavs ERP çatida va Telegramda özgariş taklif qiladi (karta), xodim tasdiqlagaç bajariladi. Pul amallari heç qaçon yöq — ular AI kassir botida."
+    },
+    "hidden": {
+      "title": "Telegramda körinmasin",
+      "hint": "Belgilangan bölimlar haqida Firdavs Telegramda javob bermaydi. ERP çatida ruxsat böyiça körinaveradi."
+    },
+    "notify": {
+      "title": "Firdavs özi yozadi",
+      "hint": "Ulanganlarga boradigan xabarlar — markaz standarti. Har kim botda /sozlamalar bilan özi uçun özgartira oladi.",
+      "platformDefault": "Sahab standarti"
+    },
+    "links": {
+      "title": "Ulanganlar",
+      "hint": "Boğlaniş har xabarda qayta tekşiriladi: xodim arxivlansa, raqami özgarsa yoki Telegram öçirilsa özi uziladi.",
+      "empty": "Hali heç kim ulanmagan — xodim va ustozlar Profil → «Firdavs — Telegram» dan ulanadi.",
+      "columns": {
+        "name": "Kim",
+        "phone": "Telefon",
+        "profile": "Profil",
+        "linkedAt": "Ulangan",
+        "lastSeen": "Oxirgi faollik"
+      },
+      "profile": {
+        "staff": "Xodim",
+        "teacher": "Ustoz"
+      },
+      "never": "hali yozmagan",
+      "unlink": "Uziş",
+      "unlinkTitle": "{{name}} boğlanişini uzasizmi?",
+      "unlinkText": "U Firdavs botidan uziladi. Qayta ulaş uçun Profil → «Firdavs — Telegram» dan yangi havola oladi.",
+      "unlinked": "Boğlaniş uzildi"
+    },
+    "card": {
+      "title": "Firdavs — Telegram",
+      "intro": "Firdavsdan Telegramda söraş mumkin: guruhlar, jadval, öquvçilar — javob sizning ruxsatlaringiz doirasida. Ulaş uçun havola 10 daqiqa amal qiladi, botda öz raqamingizni ulaşasiz.",
+      "link": "Telegramni ulaş",
+      "relink": "Yangi havola oliş",
+      "openBot": "Botni oçiş",
+      "waiting": "Botda «Öz raqamimni ulaşiş» tugmasini bosing — ulangaç bu yer özi yangilanadi.",
+      "linked": "Ulangan",
+      "linkedAt": "{{date}} dan",
+      "unlink": "Uziş",
+      "unlinkTitle": "Firdavs boğlanişini uzasizmi?",
+      "unlinkText": "Firdavs Telegramda sizga javob bermaydi va xabar yozmaydi. Qayta ulaş uçun yana şu yerdan havola olasiz.",
+      "linkFailed": "Havola olinmadi"
+    },
+    "errors": {
+      "generic": "Xatolik yuz berdi"
+    },
+    "key": {
+      "title": "AI kaliti:",
+      "platform": "Sahab kaliti",
+      "feature": "Markazning alohida kaliti",
+      "none": "Yöq",
+      "noneTitle": "Firdavs uçun AI kaliti yöq",
+      "noneText": "Sahab kaliti sozlanmagan, markazning umumiy kaliti esa Firdavsga işlatilmaydi. Sun'iy intellekt sahifasida Firdavs qatoriga alohida kalit ulang yoki Sahab jamoasiga murojaat qiling."
+    }
+  }
+}

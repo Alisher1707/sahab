@@ -1,0 +1,219 @@
+{
+  "button": {
+    "apply": "Birlaştirişga ariza",
+    "manual": "Birlaştiriş",
+    "loading": "Birlaştirişga ariza — yuklanmoqda…",
+    "blocked": {
+      "open_claim": "Bu lid böyiça birlaştiriş arizasi körib çiqilmoqda — natijasi tasmada çiqadi",
+      "module_off": "Birlaştiriş arizasi öçiq — u Qönğiroqlar sifati moduli bilan işlaydi",
+      "system_board": "Bu doskadagi lidni tizim yuritadi — uni birlaştirib bölmaydi"
+    }
+  },
+  "menu": {
+    "now": "Hozir birlaştiriş",
+    "nowText": "Arizasiz — ikkinçi lidni özingiz tanlab birlaştirasiz",
+    "claim": "AI'ga ariza beriş",
+    "claimText": "AI ikkala lidni tekşiradi: bir mijoz bölsa birlaştiradi, operator yönaltirgan şerik bölsa Call centerga yozadi"
+  },
+  "modal": {
+    "title": "AI'ga ariza",
+    "intro": "«{{name}}» qaysi lid bilan bir mijoz? AI ikkala lidning qönğiroqlari va forma javoblarini tekşiradi, mos bölsa özi birlaştiradi. Izohdagi raqam faqat ikkinçi lidni topiş uçun olinadi — qarorga izoh ta'sir qilmaydi.",
+    "searchPlaceholder": "Ism yoki raqam böyiça qidiriş",
+    "similarTitle": "Öxşaş lidlar · oxirgi 30 kun",
+    "searchTitle": "Qidiruv natijalari",
+    "similarEmpty": "Oxirgi 30 kunda öxşaş lid topilmadi — ism yoki raqam böyiça qidiring",
+    "searchEmpty": "Heç narsa topilmadi",
+    "responsible": "mas'ul: {{name}}",
+    "opened": "{{date}} da oçilgan",
+    "extraPhone": "2-raqam: {{phone}}",
+    "searchOption": "Ikkinçi lidni bilmayman — AI özi qidirsin",
+    "searchOptionText": "AI avval mijoz aytgan raqam böyiça qidiradi — pastda yozilgan, qönğiroqda yoki izohda aytilgan raqam. Bölmasa ism, filial va sana böyiça öxşaş lidlarni körib çiqadi. Topsa — odatdagidek tekşiradi, topmasa tasmada «Öxşaş lid topilmadi» deydi.",
+    "footer": "Qaror şu lid tasmasida çiqadi.",
+    "cancel": "Bekor qiliş",
+    "submit": "Ariza beriş",
+    "sent": "Ariza yuborildi — AI tekşirmoqda",
+    "searchEmptyPhone": "Bu raqamli lid sizga körinmaydi — u boşqa xodimda bölişi mumkin. Pastdagi «AI özi qidirsin» ni tanlang: raqam unga yoziladi.",
+    "hintPhoneLabel": "Mijoz aytgan boşqa raqam (bölsa)",
+    "hintPhoneText": "Bu raqamli lid sizga körinmasa ham AI uni topadi.",
+    "hintPhoneIncomplete": "Raqam töliq emas",
+    "kind": {
+      "same": "Bir xil odam",
+      "companion": "Şerigi",
+      "unknown": "Bilmayman"
+    },
+    "kindIntro": {
+      "same": "«{{name}}» qaysi lid bilan bir mijoz? AI ikkala lidning qönğiroqlari va forma javoblarini tekşiradi, mos bölsa özi birlaştiradi. Izohdagi raqam faqat ikkinçi lidni topiş uçun olinadi — qarorga izoh ta'sir qilmaydi.",
+      "companion": "«{{name}}» aslida Call center mijozining şerigimi — operator uni ham olib kelişni aytganmi? Juft lidni tanlang: Call center mijozining lidi yoki filialdagi şerik lidi. AI faqat şerik lidi oçilişidan OLDINGI izoh va qönğiroqlarni tekşiradi; töğri bölsa şerik operatorga yoziladi, filialdagi lid joyida qoladi.",
+      "unknown": "Bir odammi yoki şerigimi — bilmasangiz: AI avval bir mijozmi tekşiradi; boşqa odam bölib çiqsa va juftlik Call center mijozi bilan filialdagi lid bölsa, operator şerikni yönaltirganmi — şuni tekşiradi."
+    }
+  },
+  "reasons": {
+    "phone_match": "Raqam mos",
+    "name_similar": "Ism öxşaş",
+    "same_branch_course": "Bir filial va kurs",
+    "same_branch": "Bir filial",
+    "close_dates": "{{count}} kun farq",
+    "sameDay": "Bir kunda"
+  },
+  "status": {
+    "pending": "AI tekşirmoqda…",
+    "merged": "Birlaştirildi",
+    "rejected": "Rad etildi",
+    "review": "Rahbarda",
+    "reverted": "Bekor qilindi",
+    "linked": "Uzatiş sifatida boğlandi",
+    "not_found": "Öxşaş lid topilmadi",
+    "failed": "Tekşirib bölmadi"
+  },
+  "decision": {
+    "same": "Bir mijoz",
+    "different": "Boşqa bola",
+    "referral": "Tanişi tavsiyasi",
+    "uncertain": "Noaniq"
+  },
+  "card": {
+    "title": "Birlaştiriş arizasi",
+    "confidence": "{{status}} · işonç {{value}}%",
+    "trial": "Sinov rejimi",
+    "byWith": "Ariza berdi: {{name}} · «{{other}}» lidi bilan",
+    "bySearch": "Ariza berdi: {{name}} · ikkinçi lidni AI özi qidirdi",
+    "bySearchFound": "Ariza berdi: {{name}} · AI özi topdi: «{{other}}»",
+    "pair": "«{{lead}}» ↔ «{{other}}»",
+    "merged": "Lidlar birlaştirildi.",
+    "linked": "Lidlar birlaştirilmadi — «{{copy}}» lidi «{{source}}» lidiga uzatiş sifatida boğlandi.",
+    "linkedOwners": "Ikkala lid ham qoladi va öz mas'ulida turadi; asl lid filialdagi natija böyiça suriladi.",
+    "twinMerged": "Filialdagi uzatilgan nusxa şu lidga qöşildi.",
+    "willLink": "Tasdiqlansa lidlar birlaştirilmaydi — uzatiş sifatida boğlanadi (asl lid qoladi).",
+    "phoneAdded": "Ikkinçi raqam telefon yoniga yozildi: {{phone}}",
+    "studentsMerged": "Bitta guruhdagi ikki öquvçi kartasi ham birlaştirildi.",
+    "responsible": "Mas'ul: {{name}}",
+    "responsibleWhy": "Mas'ul: {{name}} ({{reason}})",
+    "reason": "Sabab: {{text}}",
+    "aiDecision": "AI qarori: {{decision}}",
+    "aiDecisionConfidence": "AI qarori: {{decision}} · {{value}}%",
+    "trialNote": "Sinov rejimi: AI qarori yozildi — birlaştirişni rahbar tasdiqlaydi.",
+    "toLeader": "AI aniq ayta olmadi — rahbar qaror qiladi.",
+    "toLeaderError": "AI tekşira olmadi — rahbar qaror qiladi. Sabab: {{text}}",
+    "notFound": "AI oxirgi 30 kundagi lidlardan şu mijozning boşqa lidini topmadi.",
+    "failed": "AI tekşira olmadi.",
+    "failedError": "AI tekşira olmadi: {{text}}",
+    "reverted": "Birlaştiriş bekor qilindi — lidlar yana alohida.",
+    "leader": "Rahbar qarori: {{name}}",
+    "byLeader": "Qarorni rahbar çiqardi",
+    "evidence": "Dalillar",
+    "form": "Forma javobi",
+    "play": "Yozuvni eşitiş",
+    "playError": "Yozuvni olib bölmadi",
+    "bySearchPhone": "Ariza berdi: {{name}} · ikkinçi lidni AI {{phone}} raqami böyiça qidirdi",
+    "bySearchFoundVia": "Ariza berdi: {{name}} · AI {{via}} topdi: «{{other}}»",
+    "foundBy": {
+      "phone": "mijoz aytgan raqam böyiça",
+      "call": "qönğiroqda aytilgan raqam böyiça",
+      "note": "izohdagi raqam böyiça"
+    },
+    "companionCheck": "Bir odam emas — şerik tekşiruviga ötkazildi: operator yönaltirganmi, AI alohida tekşiradi"
+  },
+  "revert": {
+    "button": "Bekor qiliş",
+    "title": "Birlaştiriş bekor qilinsinmi?",
+    "message": "Ikkinçi lid qayta tiklanadi, uning raqami «2-raqam» dan olib taşlanadi.",
+    "confirm": "Ha, ajratiş",
+    "done": "Birlaştiriş bekor qilindi",
+    "linkTitle": "Boğlaniş bekor qilinsinmi?",
+    "linkMessage": "Lidlar yana alohida böladi; şu lidga qöşilgan nusxa bölsa — u qayta tiklanadi.",
+    "linkDone": "Boğlaniş bekor qilindi",
+    "keep": "Yöq, qolsin"
+  },
+  "dispute": {
+    "button": "E'tiroz bildiriş",
+    "placeholder": "Nimasi notöğri? Masalan: suhbatda bola bitta ekani aytilgan",
+    "send": "Rahbarga yuboriş",
+    "cancel": "Bekor qiliş",
+    "sent": "E'tiroz rahbarga yuborildi",
+    "open": "E'tiroz rahbarda",
+    "resolved": "E'tiroz körib çiqildi"
+  },
+  "leader": {
+    "approve": "Tasdiqlaş",
+    "reject": "Rad etiş",
+    "note": "Izoh (ixtiyoriy)",
+    "done": "Qaror saqlandi",
+    "right": "Töğri",
+    "wrong": "Notöğri qaror",
+    "wrongNote": "Nega notöğri? AI şundan qoidalarni aniqlaştiradi",
+    "wrongSend": "Saqlaş",
+    "cancel": "Bekor qiliş",
+    "markedRight": "Rahbar: töğri",
+    "markedWrong": "Rahbar: notöğri",
+    "markedWrongNote": "Rahbar: notöğri — {{note}}",
+    "remark": "Özgartiriş"
+  },
+  "tab": {
+    "title": "Lidlarni birlaştiriş",
+    "heading": "Lidlarni birlaştiriş arizasi",
+    "subtitle": "Xodim lid sahifasida «Birlaştirişga ariza» ni bosib ikkinçi lidni tanlaydi — AI ikkala lidning qönğiroqlari va forma javoblarini şu qoidalar böyiça tekşiradi va mos bölsa özi birlaştiradi. Izohlar hisobga olinmaydi.",
+    "modeTrial": "Sinov rejimi",
+    "modeAuto": "Avtomatik rejim",
+    "modeTrialText": "AI qarori yoziladi, birlaştirişni rahbar tasdiqlaydi. Qarorlarni «Töğri / Notöğri» deb belgilang.",
+    "modeAutoText": "AI işonçi yetarli bölsa lidlarni özi birlaştiradi, noaniq arizalar rahbarga ketadi.",
+    "turnOn": "Avtomatik rejimni yoqiş",
+    "turnOff": "Sinov rejimiga qaytiş",
+    "accuracy": "AI aniqligi",
+    "accuracyHint": "belgilangan {{marked}} / {{min}} qaror",
+    "total": "Arizalar",
+    "totalHint": "töğri deb belgilangan: {{right}}",
+    "ready": "Aniqlik yetarli ({{accuracy}}% · {{marked}} ta qaror) — avtomatik rejimni yoqiş mumkin.",
+    "recommend": "Tavsiya: kamida {{marked}} ta belgilangan qaror va {{accuracy}}% aniqlik — keyin avtomatik rejimni yoqing.",
+    "thresholds": "Çegaralar",
+    "confidence": "AI işonçi çegarasi",
+    "confidenceHint": "Bundan past işonçli qaror rahbarga ketadi",
+    "minMarked": "Avtomatik rejim uçun belgilangan qaror",
+    "minAccuracy": "Avtomatik rejim uçun aniqlik",
+    "saved": "Saqlandi",
+    "waiting": "Rahbar qarorini kutmoqda: {{count}}",
+    "waitingText": "Sinov rejimidagi va AI aniq ayta olmagan arizalar, xodimlarning e'tirozlari."
+  },
+  "rules": {
+    "standard": "Standart qoidalar",
+    "standardHint": "Sahab qoidalari — hamma markazda bir xil.",
+    "center": "Markaz qoidalari",
+    "centerHint": "Markazingizga xos qoidalar — AI ularni standart qoidalar bilan birga hisobga oladi.",
+    "add": "Qoida qöşiş",
+    "placeholder": "Qoidani öz sözlaringiz bilan yozing. Masalan: buvisi qönğiroq qilsa ham bola bir xil bölsa — birlaştir",
+    "remove": "Öçiriş",
+    "save": "Saqlaş",
+    "reset": "Bekor qiliş",
+    "empty": "Markaz qoidasi yöq — AI faqat standart qoidalar böyiça qaror qiladi."
+  },
+  "claims": {
+    "title": "Oxirgi arizalar",
+    "all": "Hammasi",
+    "review": "Rahbarda",
+    "merged": "Birlaştirilgan",
+    "rejected": "Rad etilgan",
+    "empty": "Ariza yöq",
+    "date": "Vaqt",
+    "applicant": "Ariza berdi",
+    "pair": "Juft",
+    "decision": "AI qarori",
+    "result": "Natija",
+    "searching": "AI qidiradi",
+    "open": "Batafsil",
+    "close": "Yopiş"
+  },
+  "extraPhone": {
+    "label": "2-raqam",
+    "add": "raqam",
+    "addTitle": "Ikkinçi raqam qöşiş",
+    "edit": "Ikkinçi raqamni tahrirlaş",
+    "clear": "Ikkinçi raqamni olib taşlaş",
+    "clearConfirm": "Ikkinçi raqam olib taşlansinmi?"
+  },
+  "errors": {
+    "generic": "Amal bajarilmadi. Qayta urinib köring."
+  },
+  "companion": {
+    "candidatesTitle": "Juft bölişi mumkin lidlar",
+    "candidatesEmpty": "Raqami mos yoki yaqin kunlarda oçilgan lid topilmadi — ism yoki raqam böyiça qidiring"
+  }
+}

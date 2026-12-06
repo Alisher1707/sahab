@@ -1,0 +1,181 @@
+{
+  "title": "Firdavs",
+  "subtitle": "AI yordamçi",
+  "greetingTitle": "Salom, men Firdavs! Nima bilan boşlaymiz?",
+  "greeting": "Öquvçilar, guruhlar, moliya va jadval böyiça savol bering — javoblar faqat sizning ruxsatlaringiz doirasida böladi.",
+  "suggestionsTitle": "Tayyor savollar",
+  "suggestion": {
+    "today": {
+      "label": "Bugungi darslar jadvali",
+      "prompt": "Bugun qaysi guruhlarda dars bor? Vaqti va xonasi bilan körsat."
+    },
+    "debtors": {
+      "label": "Qarzdor öquvçilar",
+      "prompt": "Qarzdor öquvçilar röyxatini qarz miqdori böyiça kamayiş tartibida ber."
+    },
+    "income": {
+      "label": "Şu oygi moliyaviy holat",
+      "prompt": "Şu oydagi tuşum, xarajat va sof foydani körsat."
+    },
+    "newStudents": {
+      "label": "Yangi qöşilgan öquvçilar",
+      "prompt": "Şu oyda qöşilgan yangi öquvçilar neçta va ular qaysi guruhlarda?"
+    }
+  },
+  "placeholder": "Savolingizni yozing...",
+  "inputHint": "Enter — yuboriş, Shift+Enter — yangi qator",
+  "send": "Yuboriş",
+  "attach": "Rasm biriktiriş",
+  "attachHint": "Rasm yoki skrinşot biriktiriş (Ctrl+V yoki sudrab taşlaş ham böladi)",
+  "removeImage": "Rasmni olib taşlaş",
+  "placeholderImage": "Rasm haqida savol (ixtiyoriy)",
+  "dropHere": "Rasmni şu yerga taşlang",
+  "imageTooMany": "Bitta savolga {{max}} tagaça rasm biriktiriladi",
+  "imageTooBig": "Rasm juda katta — 10 MB dan kiçik bölsin",
+  "imageBad": "Bu fayl rasm emas yoki uni öqib bölmadi",
+  "imageCount": "{{count}} ta rasm",
+  "imageNotKept": "Rasmning özi saqlanmaydi — faqat şu suhbat oynasida körinadi",
+  "thinking": "Öylayapman...",
+  "close": "Yopiş",
+  "expand": "Kengaytiriş",
+  "collapse": "Kiçraytiriş",
+  "scrollDown": "Pastga ötiş",
+  "copy": "Nusxalaş",
+  "copied": "Nusxalandi",
+  "rateGood": "Foydali",
+  "rateBad": "Foydasiz",
+  "retry": "Qayta uriniş",
+  "approve": "Tasdiqlaş",
+  "dismiss": "Bekor qiliş",
+  "approved": "Amal bajarildi",
+  "proposalDone": "Bajarildi: {{title}}",
+  "proposalDetails": "Tafsilotlar ({{n}})",
+  "executeError": "Amalni bajarib bölmadi",
+  "chatError": "Keçirasiz, hozir javob bera olmadim. Birozdan söng qayta urinib köring.",
+  "tab": {
+    "chat": "Suhbat",
+    "history": "Tarix",
+    "actions": "Amallar"
+  },
+  "tool": {
+    "students": "Öquvçilar",
+    "groups": "Guruhlar",
+    "finance": "Moliya",
+    "schedule": "Jadval",
+    "people": "Xodimlar",
+    "search": "Qidiruv",
+    "catalog": "Kurs va xonalar",
+    "overview": "Umumiy körsatkiçlar",
+    "write": "Yozuv amali"
+  },
+  "newChat": "Yangi suhbat",
+  "searchConversations": "Suhbatlardan qidiriş",
+  "noConversations": "Hozirça suhbatlar yöq",
+  "noSearchResults": "Mos suhbat topilmadi",
+  "untitled": "Nomsiz suhbat",
+  "group": {
+    "today": "Bugun",
+    "yesterday": "Keça",
+    "week": "Şu hafta",
+    "older": "Oldinroq"
+  },
+  "kind": {
+    "chat": "Suhbat",
+    "execute": "Amal",
+    "generate": "Yaratildi",
+    "delete": "Öçirildi"
+  },
+  "filterAll": "Barçasi",
+  "statusError": "Xato",
+  "actionsEmpty": "Hozirça amallar yöq",
+  "actionsError": "Amallarni yuklab bölmadi",
+  "actionsOwnerHint": "Barça foydalanuvçilar amallari",
+  "hello": "Salom, {{name}}!",
+  "helloAnon": "Salom!",
+  "helloSub": "Bugun nima bilan yordam beray?",
+  "youAreOn": "Siz hozir:",
+  "disclaimer": "Firdavs xato qilişi mumkin — muhim raqamlarni tekşiring",
+  "resize": "Panel enini özgartiriş",
+  "resizeHint": "Sudrab enini özgartiring. Ikki marta bosilsa — standart en",
+  "page": {
+    "dashboard": {
+      "s1": {
+        "label": "Bugungi holat",
+        "prompt": "Bugun markazda umumiy holat qanday: darslar, tölovlar, yangi öquvçilar?"
+      },
+      "s2": {
+        "label": "Şu oy tuşumi",
+        "prompt": "Şu oydagi tuşum, xarajat va sof foydani körsat."
+      },
+      "s3": {
+        "label": "Qarzdorlar soni",
+        "prompt": "Hozir neçta qarzdor öquvçi bor va jami qarz qança?"
+      }
+    },
+    "students": {
+      "s1": {
+        "label": "Qarzdorlarni ajrat",
+        "prompt": "Qarzdor öquvçilarni qarz miqdori böyiça kamayiş tartibida körsat."
+      },
+      "s2": {
+        "label": "Muzlatilganlar kimlar?",
+        "prompt": "Muzlatilgan öquvçilar kimlar va ular qaysi guruhlarda?"
+      },
+      "s3": {
+        "label": "Şu oy qöşilganlar",
+        "prompt": "Şu oyda qöşilgan öquvçilar neçta va ular qaysi guruhlarda?"
+      }
+    },
+    "groups": {
+      "s1": {
+        "label": "Bugungi darslar",
+        "prompt": "Bugun qaysi guruhlarda dars bor? Vaqti va xonasi bilan körsat."
+      },
+      "s2": {
+        "label": "Guruhlar va öquvçilar",
+        "prompt": "Faol guruhlarni öquvçilar soni bilan körsat."
+      },
+      "s3": {
+        "label": "Qarzdorlari köp guruhlar",
+        "prompt": "Qaysi guruhlarda qarzdor öquvçilar eng köp?"
+      }
+    },
+    "teachers": {
+      "s1": {
+        "label": "Ustozlar va guruhlari",
+        "prompt": "Ustozlar röyxatini guruhlari va öquvçilar soni bilan körsat."
+      },
+      "s2": {
+        "label": "Bugun dars beradiganlar",
+        "prompt": "Bugun qaysi ustozlarning darsi bor?"
+      },
+      "s3": {
+        "label": "Eng köp öquvçili ustoz",
+        "prompt": "Qaysi ustozda faol öquvçilar eng köp?"
+      }
+    },
+    "finance": {
+      "s1": {
+        "label": "Şu oy tuşum va xarajat",
+        "prompt": "Şu oydagi tuşum, xarajat va sof foydani körsat."
+      },
+      "s2": {
+        "label": "Bugungi tölovlar",
+        "prompt": "Bugun qabul qilingan tölovlarni tölov turlari böyiça körsat."
+      },
+      "s3": {
+        "label": "Eng katta qarzdorlar",
+        "prompt": "Eng katta qarzi bor 10 ta öquvçini körsat."
+      }
+    }
+  },
+  "callCheck": {
+    "running": "Qönğiroqlar eşitilmoqda…",
+    "queued": "Tekşiruv navbatda…",
+    "progress": "{{done}} / {{total}} ta lid tayyor",
+    "hint": "natija şu çatga keladi",
+    "stop": "Töxtatiş",
+    "stopHint": "Tekşiruvni töxtatadi — tayyor qismining natijasi şu çatga keladi",
+    "stopFailed": "Tekşiruvni töxtatib bölmadi"
+  }
+}

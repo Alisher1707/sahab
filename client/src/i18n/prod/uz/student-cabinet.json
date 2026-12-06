@@ -1,0 +1,159 @@
+{
+  "contract": {
+    "title": "Şartnoma",
+    "acceptedAt": "{{date}} da qabul qilingan",
+    "smsVerified": "SMS bilan tasdiqlangan",
+    "notAccepted": "Hali qabul qilinmagan"
+  },
+  "studentPick": {
+    "title": "Profilni tanlang",
+    "subtitle": "Qaysi profilingizni oçmoqçisiz?"
+  },
+  "nav": {
+    "home": "Asosiy",
+    "attendance": "Davomat",
+    "materials": "Darsliklar",
+    "payments": "Tölovlar",
+    "profile": "Profil"
+  },
+  "common": {
+    "sum": "söm",
+    "lessons": "dars"
+  },
+  "error": {
+    "title": "Xatolik yuz berdi",
+    "subtitle": "Ma'lumotlarni yuklab bölmadi. Qayta urinib köring.",
+    "retry": "Qayta uriniş"
+  },
+  "home": {
+    "greeting": "Salom, {{name}} 👋",
+    "balance": "Joriy balans",
+    "paymentHistory": "Tölovlar tarixi",
+    "debtTitle": "Qarzdorlik: {{amount}} söm",
+    "debtHint": "Iltimos, tölovni öz vaqtida amalga oşiring",
+    "myGroups": "Mening guruhlarim",
+    "noGroups": "Hozirça guruh yöq",
+    "noGroupsHint": "Siz hali birorta guruhga qöşilmagansiz",
+    "attendanceShortcut": "Davomatim",
+    "attendanceShortcutHint": "Darslarga qatnaşuvingizni köring"
+  },
+  "status": {
+    "active": "Faol",
+    "inactive": "Nofaol"
+  },
+  "stats": {
+    "attendanceRate": "Qatnaşiş",
+    "activeGroups": "Faol guruhlar",
+    "completedGroups": "Tugallangan"
+  },
+  "gender": {
+    "male": "Erkak",
+    "female": "Ayol"
+  },
+  "contact": {
+    "phone": "Telefon",
+    "gender": "Jinsi",
+    "branch": "Filial",
+    "dateOfBirth": "Tuğilgan sana",
+    "parentPhone": "Ota-ona telefoni",
+    "telegram": "Telegram",
+    "address": "Manzil",
+    "education": "Ta'lim",
+    "passport": "Pasport"
+  },
+  "groupStatus": {
+    "studying": "Faol",
+    "frozen": "Muzlatilgan",
+    "trial": "Sinov",
+    "transferred": "Köçirilgan",
+    "left": "Ketgan",
+    "completed": "Tugallangan",
+    "no_group": "Guruhsiz"
+  },
+  "groupCard": {
+    "enrolled": "Qöşilgan",
+    "activated": "Faollaşgan",
+    "left": "Ketgan",
+    "transferred": "Köçirilgan",
+    "frozen": "Muzlatilgan",
+    "progress": "Darslar jarayoni",
+    "perMonth": "oyiga",
+    "perModule": "modul uçun",
+    "attendanceCount": "Jami {{total}} dars"
+  },
+  "discount": {
+    "title": "Çegirma",
+    "discountedPrice": "Çegirmali narx",
+    "period": "Muddat",
+    "notStarted": "Hali boşlanmagan"
+  },
+  "paymentKind": {
+    "payment": "Tölov",
+    "refund": "Qaytariş",
+    "charge": "Hisobdan yeçiş",
+    "debt": "Qarz",
+    "transfer": "Ötkazma",
+    "deduction": "Ayirib beriş"
+  },
+  "payments": {
+    "title": "Tölovlar",
+    "oldDebt": "Eski qarz",
+    "allKinds": "Barçasi",
+    "empty": "Hali tölovlar yöq",
+    "emptyHint": "Tölovlaringiz tarixi şu yerda körinadi"
+  },
+  "profilePage": {
+    "title": "Profil",
+    "edit": "Tahrirlaş",
+    "info": "Ma'lumotlarim",
+    "settings": "Sozlamalar",
+    "dataHint": "Ma'lumotlaringiz faqat öquv markazingizga körinadi"
+  },
+  "password": {
+    "title": "Parolni özgartiriş",
+    "current": "Joriy parol",
+    "new": "Yangi parol",
+    "confirm": "Yangi parolni tasdiqlang",
+    "save": "Saqlaş",
+    "tooShort": "Parol kamida 4 ta belgidan iborat bölsin",
+    "mismatch": "Parollar mos kelmadi"
+  },
+  "edit": {
+    "title": "Ma'lumotlarni tahrirlaş",
+    "photo": "Profil rasmi",
+    "upload": "Yuklaş",
+    "deletePhoto": "Öçiriş",
+    "mainInfo": "Asosiy ma'lumotlar",
+    "fullName": "Ism familiya",
+    "phone": "Telefon raqami",
+    "gender": "Jinsi",
+    "male": "Erkak",
+    "female": "Ayol",
+    "additionalInfo": "Qöşimça ma'lumotlar",
+    "addField": "Maydon qöşiş",
+    "save": "Saqlaş",
+    "dateOfBirth": "Tuğilgan sana",
+    "parentPhone": "Ota-ona telefoni",
+    "telegram": "Telegram",
+    "address": "Manzil",
+    "education": "Ta'lim muassasasi",
+    "passport": "Pasport seriyasi"
+  },
+  "attendance": {
+    "title": "Davomat",
+    "exam": "Imtihon",
+    "noTopic": "Mavzu kiritilmagan",
+    "excuseReason": "Sabab",
+    "upcoming": "Bölajak dars",
+    "notMarked": "Belgilanmagan",
+    "noDates": "Bu oy uçun darslar topilmadi",
+    "statusPresent": "Keldi",
+    "statusAbsent": "Kelmadi",
+    "statusLate": "Keçikdi",
+    "statusExcused": "Sababli",
+    "rate": "Davomat foizi",
+    "prevMonth": "Oldingi oy",
+    "nextMonth": "Keyingi oy",
+    "goToDashboard": "Asosiy sahifa"
+  }
+}

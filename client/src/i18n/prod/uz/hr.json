@@ -1,0 +1,86 @@
+{
+  "cancel": "Bekor qiliş",
+  "save": "Saqlaş",
+  "loading": "Yuklanmoqda…",
+  "entry": {
+    "vacancyPlaceholder": "Vakansiyani tanlang"
+  },
+  "vacancies": {
+    "title": "Vakansiyalar",
+    "hint": "Vakansiya nomzod kim bölib işga olinişini aytadi: ustoz — Ustozlar röyxatiga, xodim — tanlangan bölimga va rol bilan.",
+    "manage": "Vakansiyalar",
+    "none": "Vakansiyasiz",
+    "name": "Nomi",
+    "namePlaceholder": "Masalan: Ingliz tili ustozi",
+    "kind": {
+      "teacher": "Ustoz",
+      "staff": "Xodim"
+    },
+    "staffType": "Bölim",
+    "role": "Rol",
+    "rolePlaceholder": "Rolsiz (keyin beriladi)",
+    "roleLocked": "Rolni xodimga rol beriş ruxsati bor odam qöyadi — siz uni almaştira olmaysiz.",
+    "teacherHint": "Işga olinganda Ustozlar röyxatida karta oçiladi.",
+    "staffHint": "Işga olinganda tanlangan bölimda xodim kartasi oçiladi; rol berilsa — şu rol bilan.",
+    "teacherShort": "Ustozlar röyxatiga",
+    "openCount_one": "{{count}} ta nomzod",
+    "openCount_other": "{{count}} ta nomzod",
+    "activeHint": "Yopilgan vakansiya formada va tanlagiçda çiqmaydi",
+    "empty": "Hali vakansiya yöq.",
+    "add": "Vakansiya qöşiş",
+    "deleteTitle": "Vakansiyani öçiriş",
+    "deleteMessage": "«{{name}}» vakansiyasini öçirasizmi? Eski nomzodlarda nomi qoladi.",
+    "delete": "Öçiriş"
+  },
+  "probation": {
+    "title": "Sinov muddati",
+    "hint": "Işga olingan xodimga şu muddat böyiça «Sinov muddati yakuni» eslatmasi qöyiladi. Özgartiriş keyingi işga olişlarga ta'sir qiladi.",
+    "button_one": "Sinov: {{count}} kun",
+    "button_other": "Sinov: {{count}} kun",
+    "days": "Yangi xodimning sinov muddati neça kun davom etsin?",
+    "units": {
+      "days": "kun"
+    },
+    "invalid": "1 dan 365 gaça butun son kiriting",
+    "endingSoon_one": "{{count}} ta xodimning sinov muddati 7 kun içida tugaydi",
+    "endingSoon_other": "{{count}} ta xodimning sinov muddati 7 kun içida tugaydi"
+  },
+  "links": {
+    "button": "Ariza havolalari",
+    "title": "Ariza havolalari",
+    "hint": "Har e'longa öz havolasi: nomzod formani töldiradi va «Yangi nomzod» ustuniga özi tuşadi.",
+    "tabs": {
+      "website": "Havolalar va sayt",
+      "facebook": "Facebook / Instagram"
+    }
+  },
+  "reportButton": "Hisobot",
+  "lead": {
+    "title": "Işga oliş",
+    "vacancy": "Vakansiya",
+    "vacancyPlaceholder": "Tanlanmagan",
+    "hiredAt": "Işga olingan",
+    "openEmployee": {
+      "teacher": "Ustoz kartasi: {{name}}",
+      "staff": "Xodim kartasi: {{name}}"
+    },
+    "archived": "Arxivda",
+    "reused": "Mavjud akkaunt",
+    "reusedHint": "Işga olişda bu telefon raqamidagi mavjud akkauntga ulandi — eski parol bilan kiradi."
+  },
+  "employee": {
+    "title": "Nomzod kartasi",
+    "hint": "HR doskasidagi kartoçkasi — suhbat, izohlar va qönğiroqlar tarixi.",
+    "hiredAt": "Işga olingan: {{date}}",
+    "open": "Kartoçkani oçiş"
+  },
+  "files": {
+    "title": "Fayllar",
+    "add": "Fayl qöşiş",
+    "empty": "Fayl yöq — rezyume ariza formasidan yoki şu yerdan qöşiladi.",
+    "fromForm": "Arizadan",
+    "deleteTitle": "Faylni öçiriş",
+    "deleteMessage": "«{{name}}» faylini öçirasizmi?",
+    "delete": "Öçiriş"
+  }
+}

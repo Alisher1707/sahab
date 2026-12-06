@@ -1,0 +1,187 @@
+{
+  "button": "Mijoz keldi",
+  "buttonHint": "Call centerdagi lidni raqam böyiça topib, filialga oliş",
+  "modal": {
+    "title": "Mijoz keldi",
+    "subtitle": "Call centerdagi lidni topib, filialga oling — operatorga qönğiroqsiz",
+    "hint": "Mijoz, ota-ona yoki 2-raqamni töliq yozing",
+    "found": "Topildi · {{count}}",
+    "notFound": "Bu raqam Call centerda topilmadi",
+    "notFoundHint": "Mijozni pastdagi «Taşqaridan keldi» bilan oçing",
+    "error": "Qidirib bölmadi — qayta urinib köring",
+    "footerQuestion": "Call centerda topilmadimi?",
+    "walkIn": "Taşqaridan keldi deb oçiş →",
+    "close": "Yopiş"
+  },
+  "card": {
+    "meeting": "Uçraşuv:",
+    "operator": "Operator:",
+    "branch": "Filial:",
+    "noOperator": "mas'ulsiz",
+    "noMeeting": "belgilanmagan",
+    "arrive": "Keldi — filialga oliş",
+    "notCounted": "Call centerda yopilgan ({{reason}}) — operatorga hisoblanmaydi",
+    "notCountedNoReason": "Call centerda yopilgan — operatorga hisoblanmaydi",
+    "inBranch": "Filialda allaqaçon: {{reason}}",
+    "inBranchNoReason": "Mijoz filialda allaqaçon sanalgan",
+    "copyIn": "Filialdagi nusxasi: {{stage}}"
+  },
+  "badge": {
+    "none": "uçraşuv belgilanmagan",
+    "onTime": "aynan vaqtida",
+    "early": "{{duration}} erta",
+    "late": "{{duration}} keç"
+  },
+  "arrived": {
+    "none": "Mijoz uçraşuvsiz keldi",
+    "onTime": "Mijoz aynan uçraşuv vaqtida keldi",
+    "early": "Mijoz uçraşuvdan {{duration}} oldin keldi",
+    "late": "Mijoz uçraşuvdan {{duration}} keyin keldi"
+  },
+  "duration": {
+    "days_one": "{{count}} kun",
+    "days_other": "{{count}} kun",
+    "hours_one": "{{count}} soat",
+    "hours_other": "{{count}} soat",
+    "minutes_one": "{{count}} daqiqa",
+    "minutes_other": "{{count}} daqiqa"
+  },
+  "time": {
+    "today": "bugun, {{time}}",
+    "tomorrow": "ertaga, {{time}}",
+    "yesterday": "keça, {{time}}"
+  },
+  "day": {
+    "today": "bugun",
+    "tomorrow": "ertaga",
+    "yesterday": "keça"
+  },
+  "success": {
+    "title": "{{name}} filialga olindi",
+    "toast": "Mijoz filialga olindi",
+    "error": "Mijozni filialga olib bölmadi",
+    "another": "Boşqa mijoz",
+    "companion": "+ Şerigi ham keldi"
+  },
+  "walkIn": {
+    "title": "Taşqaridan keldi — yangi lid",
+    "needPhone": "Avval mijozning raqamini töliq yozing",
+    "noStage": "Bu doskada lid oçsa böladigan ustun topilmadi",
+    "name": "Mijozning ism-familiyasi",
+    "create": "Lid oçiş"
+  },
+  "composer": {
+    "title": "Bu raqam Call centerda bor",
+    "pick": "Qaysi biri? — tanlang",
+    "operator": "Operator: {{name}}",
+    "meeting": "Uçraşuv: {{time}} ({{badge}})",
+    "noMeeting": "Uçraşuv belgilanmagan",
+    "question": "Şu lidni filialga olasizmi?",
+    "yes": "Ha — filialga oliş",
+    "companion": "Boşqa odam — uning şerigi",
+    "no": "Yöq — yangi lid şu ustunda",
+    "yesHint": "«Ha» bosilsa lid şu ustunda emas, markaz sozlamasi böyiça filialga oçiladi"
+  },
+  "companion": {
+    "title": "Şerigi ham keldi",
+    "subtitle": "{{name}} bilan birga kelgan ikkinçi kişi",
+    "fullName": "Ism-familiyasi",
+    "relation": "Mijozga kim böladi",
+    "phone": "Telefon (ixtiyoriy)",
+    "relations": {
+      "farzandi": "Farzandi",
+      "aka-ukasi": "Aka-ukasi yoki opa-singlisi",
+      "sherigi": "Şerigi (dösti, hamkasbi)",
+      "boshqa": "Boşqa"
+    },
+    "candidatesTitle": "Call centerda şu raqamga yana lid oçilgan",
+    "candidatesHint": "Operator ikkinçi kişiga ham lid oçgan bölsa — öşani «Keldi» bilan oling",
+    "orNew": "Yoki ikkinçi kişini quyida yangi şerik sifatida oçing",
+    "create": "Şerikni oçiş",
+    "cancel": "Bekor qiliş",
+    "nameRequired": "Ism-familiyani yozing",
+    "relationRequired": "Mijozga kim bölişini tanlang",
+    "created": "Şerik filialda oçildi",
+    "createdName": "{{name}} filialda oçildi",
+    "aiCheck": "AI operator izohlari va qönğiroqlarini tekşiradi — natija lid tarixida çiqadi",
+    "done": "Tayyor",
+    "error": "Şerikni oçib bölmadi"
+  },
+  "check": {
+    "title": "Şerik tekşiruvi",
+    "status": {
+      "pending": "AI tekşirmoqda",
+      "review": "Rahbar körib çiqadi",
+      "directed": "Operator yönaltirgan",
+      "not_directed": "Özi kelgan",
+      "unclear": "Aniq emas",
+      "failed": "Xato"
+    },
+    "decision": {
+      "directed": "operator yönaltirgan",
+      "not_directed": "mijoz özi olib kelgan",
+      "unclear": "aniq emas"
+    },
+    "aiDecision": "AI qarori: {{decision}} · işonç {{value}}%",
+    "aiDecisionPlain": "AI qarori: {{decision}}",
+    "companionLead": "Şerik: {{name}}",
+    "firstLead": "Birinçi mijoz: {{name}}",
+    "operator": "Operator: {{name}}",
+    "trial": "Sinov rejimi",
+    "trialNote": "Sinov rejimi: AI qarori rahbar tasdiğidan keyin qöllanadi",
+    "toLeader": "AI aniq javob topmadi — qarorni rahbar beradi",
+    "pendingNote": "AI operator izohlari va qönğiroqlarini tekşirmoqda — natija şu yerda çiqadi",
+    "byLeader": "Qarorni rahbar berdi",
+    "evidence": "Dalillar",
+    "source": {
+      "note": "Izoh",
+      "call": "Qönğiroq",
+      "form": "Forma"
+    },
+    "approve": "Tasdiqlaş: operator yönaltirgan",
+    "reject": "Rad etiş: özi kelgan",
+    "resolved": "Qaror saqlandi",
+    "dispute": "E'tiroz bildiriş",
+    "disputePlaceholder": "Nega qarorga qöşilmaysiz? Masalan: qönğiroqda şerigini ham taklif qilganman",
+    "disputeSend": "Yuboriş",
+    "disputeCancel": "Bekor qiliş",
+    "disputeSent": "E'tiroz rahbarga yuborildi",
+    "disputeOpen": "E'tiroz bildirilgan",
+    "error": "Amal bajarilmadi",
+    "claimed": "Keyin berilgan ariza",
+    "claimedNote": "Filial bu lidni oddiy lid qilib oçgan edi — AI faqat u oçilişidan oldingi izoh va qönğiroqlarni körgan"
+  },
+  "settings": {
+    "title": "Mijoz özi kelsa",
+    "badge": "yangi",
+    "intro": "Filial doskasida «Mijoz keldi» tugmasi çiqadi. Mijoz uçraşuvdan oldin, keyin yoki uçraşuvsiz kelsa ham, lid şu qoida böyiça filialga ötadi.",
+    "enabled": "«Mijoz keldi» tugmasi yoqilgan",
+    "searchStages": "Qaysi ustunlardagi lidlar topilsin",
+    "searchStagesPick": "Ustunlarni tanlang",
+    "searchStagesHint": "Tanlanmasa — qoidaning ustuni va undan oldingi oçiq ustunlar. Sinov va tölovdagi lidlar topilmaydi — u mijoz allaqaçon filialda sanalgan.",
+    "closed": "Yopilgan lid — qaysi sabab bilan operatorga hisoblansin",
+    "closedField": "Sabab maydoni",
+    "closedValues": "Sabablar",
+    "closedHint": "Boşqa sabab bilan yopilgan lid operatorga hisoblanmaydi — u «Taşqaridan keldi» bölib oçiladi.",
+    "passStage": "Lid avval qaysi ustundan ötsin",
+    "passStageHint": "Statistikada mijoz uçraşuvga yozilgan, keyin kelgan bölib sanaladi. Lid şu ustunda yoki undan narida bölsa ötkazilmaydi; yopilgan lid esa baribir ötkaziladi.",
+    "ruleDefault": "Qoidadagi: {{name}}",
+    "dateField": "Uçraşuv sanasi maydoni",
+    "dateFieldHint": "Uçraşuv belgilanmagan bölsa, maydonga mijoz kelgan vaqt yoziladi.",
+    "dateFieldPick": "Sana maydonini tanlang",
+    "needTarget": "Filialdagi ustunlarni tanlaş uçun avval nusxa varonkasini tanlang",
+    "stage": "Filialda qaysi ustunda oçilsin",
+    "walkinStage": "Call centerda topilmasa — qaysi ustunda yaratilsin",
+    "walkinStageHint": "«Mijoz keldi» oynasidagi «Taşqaridan keldi» lidni şu ustunda oçadi.",
+    "walkinDefault": "Lid oçsa böladigan birinçi ustun",
+    "companionTitle": "Şerigi bilan kelsa",
+    "companionAi": "AI tekşirsin: şerikni operator yönaltirganmi",
+    "directed": "Operator yönaltirgan şerik — manba va teg",
+    "directedHint": "Operator yönaltirgan şeriklar hisobotda şu manba va teg bilan körinadi. Tanlanmasa, birinçi liddagi manba-teg qoladi.",
+    "self": "Mijoz özi olib kelgan şerik — ustun, manba va teg",
+    "selfHint": "Manba-teg yuqoridagi bilan bir xil bölişi mumkin: operatorniki yoki yöqligi ustundan bilinadi. AI «operator yönaltirgan» desa, lid nusxa ustuniga ötadi.",
+    "sourcePick": "Manba",
+    "tagsPick": "Teglar",
+    "selfStagePick": "«Taşqaridan keldi» ustuni"
+  }
+}

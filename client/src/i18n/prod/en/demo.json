@@ -1,0 +1,94 @@
+{
+  "banner": {
+    "trialLeft_one": "Trial: {{count}} day left. Your data is kept — pick a plan and you continue right where you are.",
+    "trialLeft_other": "Trial: {{count}} days left. Your data is kept — pick a plan and you continue right where you are.",
+    "trialToday": "The trial ends today. Pick a plan and you continue right where you are.",
+    "readonly": "The trial has ended — the center is read-only: new records, payments and SMS are closed. Without a plan it will be deleted on {{date}}.",
+    "pickTariff": "Choose a plan",
+    "visitor": "This is a sample center. To work with your own students and groups, open your own center (14 days free).",
+    "openOwn": "Open my own center",
+    "failed": "Couldn't open — please try again shortly."
+  },
+  "readOnly": {
+    "title": "Read-only mode",
+    "text": "The trial has ended — choose a plan to continue."
+  },
+  "tariff": {
+    "title": "Choose a plan",
+    "intro": "The price depends on the number of active students. Payment is through the Sahab team for now: send your choice and the team will contact you.",
+    "period": "Period",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "monthsBonus_one": "{{count}} mo +{{bonus}}",
+    "monthsBonus_other": "{{count}} mo +{{bonus}}",
+    "students": "Active students",
+    "range": "{{min}} – {{max}} students",
+    "sum": "UZS",
+    "withSales": "Add «Sales» (leads, pipelines, telephony) — +{{price}} UZS",
+    "notePlaceholder": "Note (optional): e.g. when it's convenient to call",
+    "total": "Total",
+    "bonus_one": "+{{count}} month free",
+    "bonus_other": "+{{count}} months free",
+    "compare": "Compare on the site",
+    "submit": "Send request",
+    "sent": "Request sent",
+    "failed": "The request wasn't sent — please try again.",
+    "doneTitle": "Request sent",
+    "doneText": "The Sahab team will contact you shortly to arrange payment. Limits are lifted as soon as the payment is recorded.",
+    "close": "Close"
+  },
+  "password": {
+    "title": "Set a password",
+    "hint": "Next time you'll sign in with your phone number and this password.",
+    "new": "New password",
+    "repeat": "Repeat password",
+    "short": "At least 8 characters",
+    "mismatch": "Passwords don't match",
+    "save": "Save",
+    "saved": "Password saved",
+    "failed": "Password wasn't saved"
+  },
+  "onboarding": {
+    "title": "Getting started",
+    "subtitle": "{{done}} of {{total}} done — set up your center with these steps.",
+    "hide": "Hide the list",
+    "toggle": "Mark as done",
+    "items": {
+      "branches": {
+        "title": "Branch and rooms",
+        "hint": "Branch address, rooms and capacity",
+        "action": "Set up"
+      },
+      "courses": {
+        "title": "Courses",
+        "hint": "Name, price and duration",
+        "action": "Add a course"
+      },
+      "groups": {
+        "title": "Group",
+        "hint": "Teacher, room and lesson time",
+        "action": "Open a group"
+      },
+      "students": {
+        "title": "Students",
+        "hint": "One by one or from Excel",
+        "action": "Add a student"
+      },
+      "payment_methods": {
+        "title": "Payment methods",
+        "hint": "Cash, card, Click and more",
+        "action": "View"
+      },
+      "staff": {
+        "title": "Staff",
+        "hint": "Add admins, sales and teachers",
+        "action": "Add staff"
+      },
+      "password": {
+        "title": "Set a password",
+        "hint": "For your next sign-in",
+        "action": "Set password"
+      }
+    }
+  }
+}

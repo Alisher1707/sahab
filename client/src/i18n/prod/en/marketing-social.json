@@ -1,0 +1,443 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again."
+  },
+  "channels": {
+    "instagram": "Instagram",
+    "messenger": "Messenger",
+    "telegram_bot": "Client bot"
+  },
+  "mode": {
+    "confirm": "With approval",
+    "auto": "Sends on its own"
+  },
+  "tone": {
+    "friendly": "Friendly",
+    "formal": "Formal"
+  },
+  "offHours": {
+    "reply": "Replies as usual",
+    "note": "Replies and mentions working hours",
+    "silent": "Working hours only",
+    "replyHint": "Outside working hours the AI replies as usual.",
+    "noteHint": "The AI replies and says an operator will get in touch during working hours.",
+    "silentHint": "Outside working hours the AI stays silent — the message is handled in the morning."
+  },
+  "units": {
+    "minutes": "min",
+    "hours": "h",
+    "days": "days"
+  },
+  "sources": {
+    "course": "Course",
+    "group": "Group",
+    "branch": "Branch",
+    "fact": "Center fact",
+    "hours": "Working hours"
+  },
+  "replyStatus": {
+    "proposed": "Awaiting approval",
+    "sending": "Sending",
+    "sent": "Sent",
+    "edited": "Sent with edits",
+    "rejected": "Rejected"
+  },
+  "action": {
+    "reply": "Reply",
+    "handoff": "Handed to an operator",
+    "clarify": "Clarifying question",
+    "phone": "Asked for a phone"
+  },
+  "status": {
+    "connected": "Connected",
+    "connect": "Connect",
+    "off": "AI is off",
+    "offHint": "The AI assistant is off — conversations still land on the board, but the AI doesn't reply. Turn it on in settings.",
+    "openSettings": "Settings",
+    "noChannel": "No channel is connected yet — connect Instagram, Messenger or the client bot.",
+    "accuracy": "Accuracy {{value}}",
+    "accuracyHint": "Share of correct replies in the last 50 ratings. “Sends on its own” mode needs at least {{min_total}} ratings and {{min_rate}}% accuracy.",
+    "verdicts": "{{total}}/{{min}} ratings",
+    "ready": "Ready to send on its own",
+    "remaining": "{{n}} more ratings until it can send on its own",
+    "needRate": "Needs {{rate}}% accuracy to send on its own",
+    "unread": "Unread messages",
+    "unreadHint": "The client wrote and no one has read it yet — click to show only these leads on the board. Open the lead and read the message to clear it",
+    "unreadClear": "Show all leads",
+    "pending": "Replies awaiting approval",
+    "noMessaging": "Connected, but Meta hasn't granted message access — messages don't arrive",
+    "openAccount": "Open the page",
+    "notRouted": "The bot is connected, but its chats don't come to this board — only the ones that came via a YouTube link. Turn on «Telegram lead bot goes to this board too» in the settings.",
+    "turnOn": "Turn on"
+  },
+  "ai": {
+    "state": {
+      "working": "AI is working",
+      "stopped": "AI is stopped",
+      "no_channel": "AI isn't replying",
+      "no_permission": "Messages aren't arriving",
+      "channels_off": "AI isn't replying",
+      "no_key": "AI isn't replying",
+      "off_hours": "AI is waiting for work hours"
+    },
+    "hint": {
+      "working_confirm": "AI drafts replies to new messages — they reach the customer after you press «Send».",
+      "working_auto": "AI sends confident replies to the customer itself; the rest go to approval.",
+      "stopped": "Conversations still land on the board, but AI doesn't reply or send reminders.",
+      "no_channel": "No channel is connected yet — there's nowhere for AI to reply.",
+      "no_permission": "Instagram and the Facebook Page are connected, but Meta hasn't given the Sahab app access to messages yet — Direct and Messenger messages don't reach Sahab. Once access is granted, old conversations can be brought in too.",
+      "channels_off": "AI is turned off in settings for every connected channel — it doesn't reply.",
+      "no_key": "No AI key is connected — AI can't reply.",
+      "off_hours": "AI will reply to messages that arrived after hours once the work day starts."
+    },
+    "fact": {
+      "lastIncoming": "Customer's last message",
+      "noIncoming": "no messages yet",
+      "lastReply": "AI's last reply",
+      "noReply": "hasn't replied yet",
+      "today": "Today",
+      "todayValue_one": "{{count}} reply · {{sent}} sent",
+      "todayValue_other": "{{count}} replies · {{sent}} sent",
+      "todayNone": "no replies yet",
+      "startedBy": "Turned on by",
+      "stoppedBy": "Stopped by"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{{count}} min ago",
+      "hoursAgo": "{{count}} h ago",
+      "yesterday": "yesterday at {{date}}"
+    },
+    "action": {
+      "key": "Connect an AI key",
+      "connection": "Connection page"
+    },
+    "alert": {
+      "stoppedBy": "Stopped by {{name}}, {{date}}.",
+      "noPermissionTitle": "Instagram and Messenger messages aren't reaching Sahab"
+    },
+    "stop": "Stop AI",
+    "start": "Turn on AI",
+    "stopConfirm": {
+      "title": "Stop AI?",
+      "message": "AI won't reply to new messages or send reminders, and comments will get the rule's text. Conversations still land on the board — an operator replies to them.",
+      "pending_one": "{{count}} reply awaiting approval stays — send or reject it yourself.",
+      "pending_other": "{{count}} replies awaiting approval stay — send or reject them yourself."
+    },
+    "startConfirm": {
+      "title": "Turn on AI?",
+      "autoMessage": "Mode is «Sends on its own»: confident replies go to the customer right away."
+    },
+    "detailsLabel": "AI status details",
+    "noPermission": "Turning it on and off needs the «Marketing: AI assistant settings» permission."
+  },
+  "backfill": {
+    "title": "Bring in old conversations",
+    "button": "Old conversations",
+    "intro": "Instagram and Messenger conversations from the last {{days}} days land on the board as leads. No message is written twice — pressing again adds only new ones.",
+    "ruleOpen": "The customer is waiting and their last message is under 24 hours old — the card goes to «New message» and AI drafts a reply; read and send it in «Replies awaiting approval».",
+    "ruleClosed": "Older than 24 hours — «Operator needed»: Meta doesn't allow replying to such a customer, so call or text them.",
+    "ruleAnswered": "The last message was already answered — «AI in conversation».",
+    "noPermissionTitle": "No Meta access yet",
+    "noPermission": "Until the Sahab app gets access to Instagram and Messenger messages from Meta, old conversations can't be brought in. This button starts working the day access arrives.",
+    "start": "Bring in",
+    "again": "Check again",
+    "close": "Close",
+    "running": "Bringing in… (started at {{time}})",
+    "done": "Done — {{time}}",
+    "channelResult": "{{leads}} new leads, {{messages}} messages · AI drafted {{ai}} replies · {{closed}} to an operator (window closed)",
+    "skippedNoPermission": "Skipped — Meta hasn't granted message access",
+    "channelError": "Meta error: {{error}}",
+    "error": "Bringing in failed. Try again a bit later.",
+    "timeout": "Bringing in was cut off (didn't finish in 30 minutes). Try again."
+  },
+  "empty": {
+    "noAccess": "Couldn't open the board",
+    "noAccessHint": "You don't have access to this board.",
+    "loadError": "The board didn't load",
+    "loadErrorHint": "The server didn't respond or the connection dropped — try again.",
+    "retry": "Try again",
+    "moduleOff": "The Marketing module is off",
+    "moduleOffHint": "The Social media board works with the Marketing module — contact the Sahab team to turn it on."
+  },
+  "pending": {
+    "title": "AI replies",
+    "subtitle": "Review, edit or rate before they reach the customer",
+    "tabProposed": "Awaiting approval",
+    "tabSent": "Sent",
+    "count_one": "{{count}} reply",
+    "count_other": "{{count}} replies",
+    "emptyProposed": "No replies awaiting approval",
+    "emptyProposedHint": "When the AI drafts a reply to a new message, it shows up here.",
+    "emptySent": "No sent replies yet",
+    "more": "Show more"
+  },
+  "reply": {
+    "customer": "Customer",
+    "aiAnswer": "AI reply",
+    "confidence": "Confidence {{value}}%",
+    "confidenceHint": "How confident the AI is in its reply",
+    "phone": "Phone number found: {{phone}}",
+    "send": "Send",
+    "sendEdited": "Send edited",
+    "reject": "Reject",
+    "openLead": "Open lead",
+    "windowClosed": "The 24-hour window is closed — continue via SMS or Telegram.",
+    "continueSms": "Write SMS",
+    "sentBy": "Sent by {{name}} · {{time}}",
+    "sentAuto": "Sent by the AI · {{time}}",
+    "lastError": "Last attempt was not delivered: {{error}}",
+    "noSendPermission": "No permission to send",
+    "noSendPermissionHint": "Approving sends a message to the customer. This needs the “Send in chat” permission."
+  },
+  "verdict": {
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "wrongReason": "Wrong — why",
+    "isCorrect": "Rated correct",
+    "isWrong": "Rated wrong"
+  },
+  "train": {
+    "title": "Explain to the AI",
+    "why": "What was wrong?",
+    "whyPlaceholder": "For example: “The kids' group costs 450,000, not 400,000” or “Don't promise discounts”.",
+    "understand": "Understand",
+    "understandHint": "The rating is saved at this step. The AI restates the reason in its own words and suggests what to remember.",
+    "thinking": "The AI is thinking…",
+    "whereToSave": "What to remember",
+    "aiSuggests": "AI suggests",
+    "noneHint": "The AI considers this reason specific to this conversation only. If you still want to save it, pick a type.",
+    "kinds": {
+      "fact": {
+        "title": "Fact",
+        "hint": "Precise information about the center: price, promo, group, rule."
+      },
+      "instruction": {
+        "title": "Instruction",
+        "hint": "How to reply: tone, what not to say, what to ask."
+      }
+    },
+    "factText": "Fact text (the AI will use it in future replies)",
+    "instructionText": "Instruction text (added to the extra instructions in settings)",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "save": "Save",
+    "onlyMark": "Just mark it",
+    "marked": "Rating saved",
+    "markedCorrect": "Marked as correct",
+    "noPermission": "Saving needs the Social media settings permission — for now only the rating is saved."
+  },
+  "card": {
+    "title": "AI assistant",
+    "state": {
+      "working": "The AI is handling this conversation",
+      "operator": "Waiting for an operator",
+      "silent": "The customer didn't reply",
+      "phone": "Phone received",
+      "off": "The AI assistant is off",
+      "other": "The AI isn't watching"
+    },
+    "stateHint": {
+      "working": "When the customer writes, the AI replies and moves the card itself.",
+      "operator": "The AI is silent — reply to the customer yourself or hand the conversation back to the AI.",
+      "silent": "If the customer writes again, the AI picks the conversation back up.",
+      "phone": "The lead was handed to the branch pipeline — the next steps happen there.",
+      "off": "The AI won't reply until it's turned on in settings.",
+      "other": "The lead is in the center's own column — the AI doesn't reply here."
+    },
+    "returnToAi": "Hand back to AI",
+    "stopAi": "Stop AI in this conversation",
+    "returnNoPermission": "Handing back to AI needs the “Social networks” settings permission or the send-in-chat permission.",
+    "replies_one": "AI replies: {{count}}",
+    "replies_other": "AI replies: {{count}}",
+    "noReplies": "No AI replies yet",
+    "showAll": "{{count}} more replies",
+    "handoff": {
+      "title": "When a phone arrives, the lead goes to",
+      "none": "No handoff rule — the lead stays on this board"
+    },
+    "phoneByAi": "Found by AI",
+    "phoneByAiHint": "The AI assistant took the number from the chat"
+  },
+  "settings": {
+    "title": "AI assistant settings",
+    "enabled": "AI assistant is on",
+    "enabledHint": "When it's off, conversations still land on the board, but the AI doesn't reply.",
+    "channels": "Channels",
+    "channelHint": {
+      "instagram": "The AI replies to Instagram Direct messages.",
+      "messenger": "The AI replies to Facebook Messenger messages.",
+      "telegram_bot": "The AI replies in Telegram lead bot conversations."
+    },
+    "telegramToSocial": "Telegram lead bot goes to this board too",
+    "telegramToSocialHint": "A new bot conversation opens as a lead on this board instead of the sales pipeline.",
+    "mode": "Mode",
+    "modeConfirmHint": "The AI drafts the reply; it reaches the customer after you press “Send”.",
+    "modeAutoHint": "If the AI's confidence is above the threshold, it sends the reply itself; the rest goes to approval.",
+    "notReadyTitle": "The AI isn't ready yet",
+    "notReady": "Accuracy {{accuracy}}%, {{total}} ratings. Recommended: at least {{min_total}} ratings and {{min_rate}}% accuracy. Until the AI is ready, replies still go to approval.",
+    "threshold": "Confidence threshold",
+    "thresholdHint": "A reply below this confidence still goes to approval.",
+    "style": "Reply style",
+    "tellsPrice": "Mentions prices",
+    "tellsPriceHint": "When off, the AI asks for a phone number when someone asks about price.",
+    "discount": "Discusses discounts",
+    "discountHint": "When off, an operator handles discounts.",
+    "tone": "Tone",
+    "customerLanguage": "Replies in the customer's language",
+    "customerLanguageHint": "Russian in, Russian out; Uzbek in, Uzbek out.",
+    "timing": "Timing",
+    "offHours": "What should the AI do outside working hours?",
+    "quiet": "For how many minutes should the AI stay out after an operator writes to the customer?",
+    "quietHint": "Messages from Sahab and from the network's own app (e.g. Instagram) both count. 0 — the AI doesn't wait.",
+    "nudge": "After how many hours of customer silence should the AI send one reminder?",
+    "nudgeHint": "Only for cards in “AI in conversation”, once per chat.",
+    "silent": "After how many days of silence in the chat should the card move to “No answer”?",
+    "silentHint": "Only from “AI in conversation”; a message from the AI or an operator also restarts the count.",
+    "extra": "Extra instructions",
+    "extraPlaceholder": "For example: “End every reply with an invitation to a free trial lesson”.",
+    "extraHint": "Instructions saved from “Wrong” ratings are added here too.",
+    "aiKey": "AI key and model — Settings → Artificial intelligence",
+    "aiKeyOpen": "Open",
+    "followupSms": "Continue by SMS when the window is closed",
+    "followupSmsHint": "If the client hasn't written on Instagram/Messenger for over 24 hours, Meta doesn't allow a reply — the nudge goes to the Telegram chat (if linked) or by SMS. SMS costs money: once per lead.",
+    "followupTemplate": "SMS template",
+    "followupTemplateHint": "An Eskiz-approved manual template. {NAME} is the client's name.",
+    "followupTemplatePlaceholder": "Choose a template",
+    "followupNotApproved": "Not approved by Eskiz"
+  },
+  "comments": {
+    "title": "Comment auto-reply",
+    "button": "Auto-reply",
+    "intro": "When a comment under a post contains a keyword — a short reply to the comment, a Direct message and a lead.",
+    "add": "Rule",
+    "newTitle": "New rule",
+    "editTitle": "Edit rule",
+    "back": "Rules",
+    "empty": "No rules yet",
+    "emptyHint": "For example: send prices in Direct to anyone who comments “price”.",
+    "allPosts": "All posts",
+    "anyComment": "Any comment",
+    "postsGone": "Posts deleted — rule is not working",
+    "postsGoneHint": "This rule's posts were deleted. Pick a post — if left empty, the rule will work for all posts.",
+    "keywords": "Keywords",
+    "keywordsPlaceholder": "Type a word and press Enter",
+    "keywordsHint": "If empty, it fires on every comment.",
+    "removeKeyword": "Remove",
+    "replyText": "Reply to the comment",
+    "replyPlaceholder": "For example: “We've sent the details to your Direct”",
+    "dmText": "Direct message",
+    "replyTextAi": "Fallback reply (optional)",
+    "replyPlaceholderAi": "Sent if the AI can't write a reply",
+    "dmTextOptional": "Direct message (optional)",
+    "aiModeNote": "The AI writes the comment reply — no text needed. The Direct message is sent only if you fill it in.",
+    "aiWrites": "written by AI",
+    "dmPlaceholder": "A private message to the customer — the AI continues the conversation afterwards",
+    "needOne": "Fill in a comment reply or a Direct message — at least one.",
+    "openLead": "Open a lead",
+    "active": "Active",
+    "deleteTitle": "Delete rule",
+    "deleteMessage": "The rule will be deleted; the comment log stays.",
+    "eventsEmpty": "No comments yet.",
+    "noRule": "No rule",
+    "repeat": "Repeat",
+    "repeatHint": "This person was already answered under this post — the automation replies to a person once per post.",
+    "notSent": "Not sent",
+    "notSentHint": "The rule fired, but nothing reached the person. The automation will reply to their next comment again.",
+    "replied": "Replied",
+    "dmSent": "Direct sent",
+    "replyMode": "Who writes the comment reply",
+    "replyModeTemplate": "Template",
+    "replyModeAi": "AI writes",
+    "replyModeHintTemplate": "The comment gets the text below as is; the Direct message also comes from the template.",
+    "aiBlocked": {
+      "stopped": "The AI assistant is stopped right now",
+      "no_key": "The AI key is not connected",
+      "fallback": "— the comment gets the fallback reply.",
+      "noReply": "— there is no fallback reply, so the comment stays unanswered."
+    },
+    "aiRepliesHint": "Rate every reply AI wrote to a comment: if it is wrong, say why — AI remembers it and answers the next comments accordingly.",
+    "aiRepliesEmpty": "AI has not replied to any comment yet.",
+    "aiNotePlaceholder": "What was wrong? For example: “Don't write the price in comments” or “Keep it shorter”.",
+    "aiNoteSave": "Save and teach",
+    "telegramLinkHint": "YouTube has no Direct — a link to the client bot is appended to the public reply (its chat must be enabled). It is the same in every reply under one video. YouTube comments don't open leads: whoever taps the link gets their own lead, showing which video they came from. If the text contains {TELEGRAM}, the link goes there.",
+    "copyTitle": "New rule from copy",
+    "addFirst": "Add the first rule",
+    "tabs": {
+      "rules": "Rules",
+      "ai": "AI replies",
+      "events": "Comment log"
+    },
+    "untitled": {
+      "post": "{{network}} post",
+      "video": "{{network}} video",
+      "short": "{{network}} Shorts"
+    },
+    "ago": {
+      "justNow": "just now",
+      "minutesAgo": "{{count}} min ago",
+      "hoursAgo": "{{count}} h ago",
+      "yesterday": "yesterday {{date}}"
+    },
+    "act": {
+      "aiReply": "AI reply",
+      "fallback": "fallback: {{text}}",
+      "reply": "Comment reply",
+      "dm": "Direct",
+      "lead": "Lead",
+      "telegram": "Telegram link"
+    },
+    "morePostsShort_one": "+{{count}} post",
+    "morePostsShort_other": "+{{count}} posts",
+    "neverFired": "Not fired yet",
+    "firedShort_one": "fired {{count}} time",
+    "firedShort_other": "fired {{count}} times",
+    "lastFired": "last {{when}}",
+    "turnOff": "Turn rule off",
+    "turnOn": "Turn rule on",
+    "menu": {
+      "title": "Actions",
+      "edit": "Edit",
+      "copy": "Duplicate",
+      "delete": "Delete"
+    },
+    "filter": {
+      "all": "All",
+      "any": "All posts",
+      "unrated": "Not rated"
+    },
+    "aiAllRated": "Everything is rated",
+    "openLeadLink": "Open lead",
+    "telegramLinkShort": "Add a Telegram link to the reply",
+    "preview": {
+      "title": "What the client sees",
+      "sampleComment": "How much is it?",
+      "client": "Client",
+      "center": "Center's reply",
+      "aiWrites": "AI writes a short reply to the comment",
+      "telegram": "Telegram link at the end",
+      "dm": "Direct message",
+      "lead": "A lead opens on the «Social» board"
+    },
+    "form": {
+      "whenTitle": "Which comments",
+      "thenTitle": "What happens",
+      "selectedPosts": "Selected posts",
+      "allPostsHint": "All posts on Instagram, Facebook and YouTube — including future ones.",
+      "pickPosts": "Pick a post",
+      "pickPostsHint": "Pick at least one post.",
+      "noDmOnYouTube": "YouTube has no private messages — only the comment reply is written.",
+      "openLeadHint": "The commenter lands on the board as a lead.",
+      "openLeadNotYouTube": "YouTube comments don't open leads — there a lead opens when someone taps the Telegram link.",
+      "youtubeEvery": "YouTube comments are pulled every 10 minutes.",
+      "create": "Create rule",
+      "addMorePosts": "Add another post"
+    }
+  },
+  "postGuess": "Guess",
+  "postGuessHint": "Sahab's guess: from this client's comment or ad, otherwise the newest post"
+}

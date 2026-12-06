@@ -1,0 +1,187 @@
+{
+  "button": "Client arrived",
+  "buttonHint": "Find the call-center lead by phone and take it to the branch",
+  "modal": {
+    "title": "Client arrived",
+    "subtitle": "Find the call-center lead and take it to the branch — no call to the operator needed",
+    "hint": "Type the full number of the client, a parent or a second number",
+    "found": "Found · {{count}}",
+    "notFound": "This number was not found in the call center",
+    "notFoundHint": "Open the client with “Walk-in” below",
+    "error": "Search failed — please try again",
+    "footerQuestion": "Not found in the call center?",
+    "walkIn": "Open as walk-in →",
+    "close": "Close"
+  },
+  "card": {
+    "meeting": "Meeting:",
+    "operator": "Operator:",
+    "branch": "Branch:",
+    "noOperator": "unassigned",
+    "noMeeting": "not scheduled",
+    "arrive": "Arrived — take to branch",
+    "notCounted": "Closed in the call center ({{reason}}) — not credited to the operator",
+    "notCountedNoReason": "Closed in the call center — not credited to the operator",
+    "inBranch": "Already in the branch: {{reason}}",
+    "inBranchNoReason": "The client is already counted in the branch",
+    "copyIn": "Branch copy: {{stage}}"
+  },
+  "badge": {
+    "none": "no meeting scheduled",
+    "onTime": "right on time",
+    "early": "{{duration}} early",
+    "late": "{{duration}} late"
+  },
+  "arrived": {
+    "none": "The client came without a meeting",
+    "onTime": "The client came right on time",
+    "early": "The client came {{duration}} before the meeting",
+    "late": "The client came {{duration}} after the meeting"
+  },
+  "duration": {
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes"
+  },
+  "time": {
+    "today": "today, {{time}}",
+    "tomorrow": "tomorrow, {{time}}",
+    "yesterday": "yesterday, {{time}}"
+  },
+  "day": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday"
+  },
+  "success": {
+    "title": "{{name}} is now in the branch",
+    "toast": "Client taken to the branch",
+    "error": "Could not take the client to the branch",
+    "another": "Another client",
+    "companion": "+ A companion came too"
+  },
+  "walkIn": {
+    "title": "Walk-in — new lead",
+    "needPhone": "Type the client's full number first",
+    "noStage": "This board has no column where a lead can be created",
+    "name": "Client's full name",
+    "create": "Create lead"
+  },
+  "composer": {
+    "title": "This number is in the call center",
+    "pick": "Which one? — pick",
+    "operator": "Operator: {{name}}",
+    "meeting": "Meeting: {{time}} ({{badge}})",
+    "noMeeting": "No meeting scheduled",
+    "question": "Take this lead to the branch?",
+    "yes": "Yes — take to branch",
+    "companion": "Another person — their companion",
+    "no": "No — new lead in this column",
+    "yesHint": "With “Yes” the lead opens not in this column but in the branch, as set up for the center"
+  },
+  "companion": {
+    "title": "A companion came too",
+    "subtitle": "The second person who came with {{name}}",
+    "fullName": "Full name",
+    "relation": "Relation to the client",
+    "phone": "Phone (optional)",
+    "relations": {
+      "farzandi": "Child",
+      "aka-ukasi": "Brother or sister",
+      "sherigi": "Companion (friend, colleague)",
+      "boshqa": "Other"
+    },
+    "candidatesTitle": "Another lead is open in the call center for this number",
+    "candidatesHint": "If the operator also opened a lead for the second person, take it with “Arrived”",
+    "orNew": "Or open the second person below as a new companion",
+    "create": "Open companion",
+    "cancel": "Cancel",
+    "nameRequired": "Enter the full name",
+    "relationRequired": "Choose the relation to the client",
+    "created": "Companion opened in the branch",
+    "createdName": "{{name}} opened in the branch",
+    "aiCheck": "AI will check the operator's notes and calls — the result will appear in the lead history",
+    "done": "Done",
+    "error": "Could not open the companion"
+  },
+  "check": {
+    "title": "Companion check",
+    "status": {
+      "pending": "AI is checking",
+      "review": "Awaiting manager review",
+      "directed": "Referred by operator",
+      "not_directed": "Came on their own",
+      "unclear": "Unclear",
+      "failed": "Error"
+    },
+    "decision": {
+      "directed": "referred by the operator",
+      "not_directed": "brought by the client",
+      "unclear": "unclear"
+    },
+    "aiDecision": "AI decision: {{decision}} · confidence {{value}}%",
+    "aiDecisionPlain": "AI decision: {{decision}}",
+    "companionLead": "Companion: {{name}}",
+    "firstLead": "First client: {{name}}",
+    "operator": "Operator: {{name}}",
+    "trial": "Trial mode",
+    "trialNote": "Trial mode: the AI decision applies after manager approval",
+    "toLeader": "AI found no clear answer — the manager will decide",
+    "pendingNote": "AI is checking the operator's notes and calls — the result will appear here",
+    "byLeader": "Decided by the manager",
+    "evidence": "Evidence",
+    "source": {
+      "note": "Note",
+      "call": "Call",
+      "form": "Form"
+    },
+    "approve": "Approve: referred by operator",
+    "reject": "Reject: came on their own",
+    "resolved": "Decision saved",
+    "dispute": "Dispute",
+    "disputePlaceholder": "Why do you disagree? E.g.: I invited the companion during the call",
+    "disputeSend": "Send",
+    "disputeCancel": "Cancel",
+    "disputeSent": "Dispute sent to the manager",
+    "disputeOpen": "Disputed",
+    "error": "Action failed",
+    "claimed": "Claimed later",
+    "claimedNote": "The branch opened this as a regular lead — AI only looked at notes and calls from before it was opened"
+  },
+  "settings": {
+    "title": "If the client comes on their own",
+    "badge": "new",
+    "intro": "A “Client arrived” button appears on the branch board. Whether the client comes before, after or without a meeting, the lead moves to the branch under this rule.",
+    "enabled": "“Client arrived” button enabled",
+    "searchStages": "Which columns to search for leads",
+    "searchStagesPick": "Choose columns",
+    "searchStagesHint": "If none are chosen — the rule's column and the open columns before it. Leads in trial or payment are not found — such a client is already counted in the branch.",
+    "closed": "Closed lead — which reason still credits the operator",
+    "closedField": "Reason field",
+    "closedValues": "Reasons",
+    "closedHint": "A lead closed for any other reason is not credited to the operator — it opens as a walk-in.",
+    "passStage": "Which column the lead passes through first",
+    "passStageHint": "In statistics the client counts as booked for a meeting and then arrived. If the lead is already in this column or further, it is not moved; a closed lead is moved anyway.",
+    "ruleDefault": "From the rule: {{name}}",
+    "dateField": "Meeting date field",
+    "dateFieldHint": "If no meeting was scheduled, the client's arrival time is written to the field.",
+    "dateFieldPick": "Choose a date field",
+    "needTarget": "Choose the copy pipeline first to pick branch columns",
+    "stage": "Which branch column to open in",
+    "walkinStage": "If not found in the call center — which column to create in",
+    "walkinStageHint": "“Walk-in” in the “Client arrived” window creates the lead in this column.",
+    "walkinDefault": "First column where a lead can be created",
+    "companionTitle": "If they come with a companion",
+    "companionAi": "AI check: did the operator refer the companion",
+    "directed": "Companion referred by the operator — source and tag",
+    "directedHint": "Companions referred by the operator show up in reports with this source and tag. If not chosen, the first lead's source and tags remain.",
+    "self": "Companion brought by the client — column, source and tag",
+    "selfHint": "Source and tag may match the ones above: whose client it is shows by the column. If AI says “referred by the operator”, the lead moves to the copy column.",
+    "sourcePick": "Source",
+    "tagsPick": "Tags",
+    "selfStagePick": "“Walk-in” column"
+  }
+}

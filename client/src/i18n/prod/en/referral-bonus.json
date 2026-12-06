@@ -1,0 +1,48 @@
+{
+  "card": {
+    "label": "Bonus",
+    "pending": "Pending: {{n}} students",
+    "earned": "Added to salary: {{n}} students",
+    "empty": "For bringing students"
+  },
+  "title": "Student referral bonus",
+  "rules": {
+    "title": "When the bonus is paid",
+    "student": "The referred student must be entered in the database and studying in a group.",
+    "payment": "On the day the student makes the first payment — the full monthly course price — the bonus is added to that month's salary as a “Bonus”.",
+    "left": "If the student leaves without paying in full, the bonus is cancelled.",
+    "once": "A bonus is given only once per student."
+  },
+  "summary": {
+    "earned": "Added to salary",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "count": "Students: {{n}}",
+  "status": {
+    "pending": "Pending",
+    "earned": "Added to salary",
+    "cancelled": "Cancelled"
+  },
+  "paidOf": "Paid: {{paid}} / {{target}} UZS",
+  "earnedIn": "Added to the {{period}} salary",
+  "by": "{{name}}, {{date}}",
+  "add": "Add bonus",
+  "save": "Save",
+  "back": "Back",
+  "cancel": "Cancel",
+  "commentLabel": "Comment",
+  "commentPlaceholder": "For example: came through a friend",
+  "hint": "The bonus is not added to the salary right away: it goes into the salary of the month in which the referred student pays the full course price. If the student leaves without paying, the bonus is cancelled.",
+  "totalLabel": "Will be added to salary",
+  "empty": "No bonuses yet",
+  "cancelTitle": "Cancel bonus",
+  "cancelEarned": "{{amount}} UZS will be removed from the salary.",
+  "cancelPending": "The bonus will not be added to the salary.",
+  "cancelConfirm": "Cancel bonus",
+  "validation": {
+    "referrals": "Select at least one referred student",
+    "group": "Select a group for each referred student",
+    "amount": "Enter the bonus amount for each referred student"
+  }
+}

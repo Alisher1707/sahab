@@ -1,0 +1,359 @@
+{
+  "title": "Books",
+  "pages": {
+    "sell": "Sell a book",
+    "sales": "Revenue",
+    "arrivals": "Arrived books",
+    "stock": "Stock",
+    "expenses": "Expenses",
+    "finance": "Finance",
+    "catalog": "Book catalog",
+    "inventory": "Inventory"
+  },
+  "common": {
+    "date": "Date",
+    "month": "Month",
+    "book": "Book",
+    "category": "Category",
+    "quantity": "Qty",
+    "unitPrice": "Unit price",
+    "amount": "Amount",
+    "total": "Total",
+    "paymentMethod": "Payment method",
+    "note": "Note",
+    "actions": "Actions",
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "dateRange": "Date range",
+    "selectPlaceholder": "Select...",
+    "noMethod": "Not specified",
+    "createdBy": "Created by",
+    "all": "All"
+  },
+  "buyerTypes": {
+    "student": "Student",
+    "teacher": "Teacher",
+    "staff": "Staff",
+    "other": "Other"
+  },
+  "sell": {
+    "title": "Sell a book",
+    "pickBook": "Pick a book",
+    "searchBook": "Search by book name",
+    "remaining": "Left",
+    "outOfStock": "Out of stock",
+    "lowStock": "Low stock",
+    "cart": "Sale",
+    "noBookSelected": "Pick a book on the left",
+    "buyer": "Buyer",
+    "buyerSearch": "Search by name or phone",
+    "buyerName": "Buyer name",
+    "buyerRequired": "A buyer must be selected",
+    "buyerNameRequired": "Buyer name is required",
+    "bookRequired": "A book must be selected",
+    "paymentMethodRequired": "A payment method must be selected",
+    "quantityMin": "Quantity must be at least 1",
+    "sellButton": "Sell — {{total}} UZS",
+    "overSell": "Warning: only {{remaining}} pcs left in stock, you are selling {{quantity}} pcs",
+    "notFound": "Nothing found",
+    "startTyping": "Start typing to search...",
+    "seller": "Seller",
+    "priceOverride": "Price changed manually",
+    "branchRequired": "The books section is per-branch — pick a specific branch before selling.",
+    "split": {
+      "title": "Split payment",
+      "hint": "Pick several methods to split the amount between them",
+      "paid": "Allocated",
+      "balanced": "Balanced",
+      "left": "Unallocated: {{amount}}",
+      "over": "Over by {{amount}}",
+      "remove": "Remove",
+      "amountRequired": "Enter an amount for every payment method",
+      "mismatch": "Payments total ({{paid}}) does not equal the sale amount ({{total}})"
+    },
+    "saleDate": "Sale date",
+    "pickBranch": "Pick the sale branch first — books are shown with that branch's stock."
+  },
+  "sales": {
+    "title": "Revenue — sold books",
+    "summary": {
+      "total": "Total revenue",
+      "quantity": "Books sold",
+      "byMethod": "By payment method",
+      "grossProfit": "Gross profit",
+      "costTotal": "Cost of goods"
+    },
+    "table": {
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "allocations": "Batches"
+    },
+    "filters": {
+      "buyerType": "Buyer type"
+    },
+    "sellButton": "Sell a book",
+    "editTitle": "Edit sale",
+    "delete": {
+      "title": "Delete sale",
+      "subtitle": "Deleting the sale returns the quantity to stock. This cannot be undone."
+    }
+  },
+  "arrivals": {
+    "title": "Arrived books",
+    "summary": {
+      "quantity": "Books arrived",
+      "cost": "Purchase total",
+      "saleValue": "Sale value total",
+      "profit": "Expected profit"
+    },
+    "table": {
+      "unitSalePrice": "Sale price",
+      "saleTotal": "Sale total",
+      "unitCostPrice": "Cost price",
+      "costTotal": "Cost total",
+      "profit": "Total profit"
+    },
+    "form": {
+      "title": "Add arrival",
+      "editTitle": "Edit arrival",
+      "bookRequired": "A book must be selected",
+      "dateRequired": "Date is required",
+      "quantityRequired": "Quantity is required",
+      "priceFromBook": "Prices come from the book card — they are not entered here."
+    },
+    "delete": {
+      "title": "Delete arrival",
+      "subtitle": "Stock will be recalculated after deletion."
+    }
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Books, stock and arrived batches on one page",
+    "view": {
+      "books": "Books",
+      "arrivals": "Arrivals journal",
+      "transfers": "Transfers"
+    },
+    "receive": "Receive books",
+    "newBook": "New book",
+    "inactiveBadge": "Inactive",
+    "card": {
+      "title": "Book card",
+      "open": "Open book card",
+      "margin": "Profit / unit",
+      "stats": "Stock status",
+      "level": "{{percent}}% of arrived units in stock",
+      "arrivals": "Batches",
+      "arrivalsEmpty": "This book has not been received yet",
+      "arrivalsEmptyHint": "Add the first batch — stock is calculated from it",
+      "pcs": "pcs",
+      "moreInJournal": "{{count}} more batches — open in journal",
+      "branches": "By branch",
+      "branchLine": "Received {{arrived}} · sold {{sold}}",
+      "branchMoved": "transfers {{value}}"
+    },
+    "bookCount": "{{count}} books",
+    "searchPlaceholder": "Search by book title",
+    "inactiveChip": "Inactive",
+    "state": {
+      "all": "All",
+      "ok": "In stock",
+      "low": "Low",
+      "out": "Out"
+    },
+    "priceHint": "This price applies to every batch — changing it also changes the price of books from older batches.",
+    "subtitleAll": "All branches: total stock, status follows the branch with the least stock"
+  },
+  "stock": {
+    "title": "Book stock",
+    "summary": {
+      "arrived": "Total arrived",
+      "sold": "Total sold",
+      "remaining": "Remaining",
+      "planValue": "Stock value (plan)",
+      "soldAmount": "Sold amount (actual)",
+      "lowStock": "Low stock"
+    },
+    "table": {
+      "arrived": "Arrived",
+      "sold": "Sold",
+      "remaining": "Left",
+      "salePrice": "Sale price",
+      "planValue": "Amount (plan)",
+      "soldAmount": "Amount (actual)"
+    },
+    "lowStockOnly": "Low stock only",
+    "lowBadge": "Low",
+    "outBadge": "Out of stock",
+    "outInBranches": "Out in {{count}} branch(es)",
+    "lowInBranches": "Low in {{count}} branch(es)"
+  },
+  "expenses": {
+    "title": "Book expenses",
+    "summary": {
+      "total": "Total expenses",
+      "byCategory": "By category",
+      "byMethod": "By payment method"
+    },
+    "table": {
+      "name": "Expense name",
+      "recipient": "Recipient"
+    },
+    "form": {
+      "title": "New expense",
+      "editTitle": "Edit expense",
+      "recipientName": "Recipient (name)",
+      "amountRequired": "Amount is required",
+      "amountNotZero": "Amount cannot be zero",
+      "categoryRequired": "Category is required",
+      "dateRequired": "Date is required",
+      "negativeHint": "Negative amount — for corrections / month-to-month transfers"
+    },
+    "delete": {
+      "title": "Delete expense",
+      "subtitle": "Finance will be recalculated after deletion."
+    },
+    "categories": {
+      "title": "Categories",
+      "name": "Category name",
+      "nameRequired": "Category name is required",
+      "hint": "A category is the list of expense names. The monthly report and plan in finance are also tracked per category.",
+      "delete": {
+        "title": "Delete category",
+        "subtitle": "Existing expenses keep the category name in history; the category disappears from new selections."
+      }
+    }
+  },
+  "finance": {
+    "title": "Books finance",
+    "overall": {
+      "title": "Overall finance",
+      "income": "Total income",
+      "expense": "Total expense",
+      "remaining": "Remaining",
+      "soldQuantity": "Books sold",
+      "allTime": "All time",
+      "byMethodTitle": "By payment method",
+      "colIncome": "Income",
+      "colExpense": "Expense",
+      "colRemaining": "Remaining"
+    },
+    "monthly": {
+      "title": "Monthly report",
+      "income": "Total income",
+      "expensesTotal": "Total expenses",
+      "netProfit": "Net profit",
+      "share": "Share"
+    },
+    "plan": {
+      "title": "Monthly plan",
+      "plan": "Plan",
+      "fact": "Actual",
+      "remaining": "Remaining",
+      "saveButton": "Save plan",
+      "total": "Total",
+      "pickBranch": "Total for all branches — pick a branch above to enter the plan."
+    }
+  },
+  "catalog": {
+    "title": "Book catalog",
+    "books": {
+      "table": {
+        "salePrice": "Sale price",
+        "costPrice": "Cost price",
+        "minStock": "Min. stock",
+        "remaining": "Left",
+        "active": "Active"
+      },
+      "form": {
+        "title": "New book",
+        "editTitle": "Edit book",
+        "name": "Book name",
+        "nameRequired": "Book name is required",
+        "minStockHint": "If the remaining stock drops below this number, a warning appears on the stock page",
+        "inactive": "Inactive (hidden from sale)",
+        "imageUpload": "Upload image",
+        "imageChange": "Change image",
+        "imageInvalid": "Please select an image file (JPG, PNG, GIF, WebP)",
+        "imageTooLarge": "Image size must be under 5MB",
+        "imageUploadFailed": "Image upload failed — try again"
+      },
+      "delete": {
+        "title": "Delete book",
+        "subtitle": "The book disappears from lists; history (sales, arrivals) is kept.",
+        "blockedTitle": "This book can't be deleted",
+        "blockedText": "This book is in stock at branches. The catalog is shared by all branches — deleting it would remove its stock from every branch.",
+        "blockedHint": "If the same book was entered under two names, merge it into the other one: branch stock is added together. If it is no longer sold, make it inactive: it disappears from sales, its stock is kept.",
+        "deactivate": "Make inactive",
+        "count": "{{n}} pcs"
+      },
+      "merge": {
+        "action": "Merge into another book",
+        "title": "Merge books",
+        "source": "Book to merge",
+        "target": "Into which book",
+        "targetPlaceholder": "Choose the book that stays",
+        "inactive": "inactive",
+        "explain": "“{{source}}” will be deleted. Its arrivals, sales and transfers move to “{{target}}” — branch stock is added together. Name, price and min. stock stay those of “{{target}}”.",
+        "colSource": "This book",
+        "colTarget": "Selected",
+        "colAfter": "After",
+        "total": "Total",
+        "confirm": "Merge"
+      }
+    }
+  },
+  "paymentTypes": {
+    "title": "Payment types",
+    "name": "Payment type name",
+    "nameRequired": "Payment type name is required",
+    "hint": "The books section's own payment types — selectable on sales and expenses.",
+    "empty": "No payment types yet — add one via the button above.",
+    "legacy": "{{name}} (old type)",
+    "delete": {
+      "title": "Delete payment type",
+      "subtitle": "Old sales/expenses keep the name in history; the type disappears from new selections."
+    }
+  },
+  "branch": {
+    "label": "Branch",
+    "placeholder": "Select a branch",
+    "all": "All branches",
+    "required": "Select a branch",
+    "none": "No branch"
+  },
+  "transfers": {
+    "action": "Transfer",
+    "from": "From branch",
+    "to": "To branch",
+    "form": {
+      "title": "Transfer books to another branch",
+      "editTitle": "Edit transfer",
+      "toRequired": "Select the receiving branch",
+      "available": "In this branch: {{count}}",
+      "overStock": "The branch has {{remaining}}, transferring {{quantity}} — stock will go negative."
+    },
+    "delete": {
+      "title": "Delete transfer",
+      "subtitle": "The books return to the source branch (stock is recalculated)."
+    },
+    "summary": {
+      "count": "Transfers",
+      "in": "Received",
+      "out": "Sent",
+      "quantity": "Total pcs"
+    },
+    "dir": {
+      "in": "Received",
+      "out": "Sent"
+    },
+    "table": {
+      "route": "Route",
+      "createdBy": "Entered by"
+    }
+  }
+}

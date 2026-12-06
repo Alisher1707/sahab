@@ -1,0 +1,113 @@
+{
+  "start": "Qarzdorlar bilan işlaş",
+  "startHint": "Navbatdagi qarzdorlar sizga birin-ketin biriktiriladi va telefon ularni özi teradi",
+  "noPhone": "Telefon tayyor emas: sizga içki raqam biriktirilmagan yoki telefon hali ulanmoqda",
+  "title": "Qarzdorlar bilan işlaş",
+  "queue": "Navbatda: {{count}}",
+  "stats": "Bugun: {{calls}} qönğiroq · {{answered}} gaplaşildi",
+  "pause": "Pauza",
+  "resume": "Davom etiş",
+  "stop": "Tugatiş",
+  "phase": {
+    "loading": "Navbatdagi qarzdor olinmoqda…",
+    "dialing": "Terilmoqda",
+    "talking": "Gaplaşyapti",
+    "wrapup": "Natijani belgilang",
+    "waiting": "Javob bölmadi — keyingisi bir neça soniyadan keyin",
+    "paused": "Pauza. Davom etiş uçun tugmani bosing.",
+    "empty": "Navbatda qarzdor qolmadi",
+    "error": "Xatolik"
+  },
+  "errors": {
+    "phone": "Telefon ulanmagan — qönğiroq qilib bölmadi",
+    "request": "Server bilan boğlanib bölmadi",
+    "attempt": "Uriniş yozilmadi — server javob bermadi. Bu qarzdor navbatga qaytişi mumkin."
+  },
+  "reason": {
+    "reminder": "Eslatma vaqti keldi: {{time}}",
+    "lesson_today": "Bugun {{time}} da darsi bor · {{group}}",
+    "lesson_tomorrow": "Ertaga {{time}} da darsi bor · {{group}}",
+    "lesson_later": "{{date}} da darsi bor · {{group}}",
+    "no_lesson": "Yaqin kunlarda darsi yöq"
+  },
+  "phoneLabel": {
+    "student": "Öquvçi",
+    "lead": "Lid raqami",
+    "extra": "Qöşimça raqam"
+  },
+  "numberOf": "{{index}}/{{total}}-raqam",
+  "siblings": "Şu raqamda yana: {{names}}",
+  "days": "{{count}} kun",
+  "attemptsToday": "Bugungi uriniş: {{count}}",
+  "skip": "Ötkazib yuboriş",
+  "nextNumber": "Keyingi raqam",
+  "hangup": "Qönğiroqni tugatiş",
+  "mute": "Mikrofonni öçiriş",
+  "unmute": "Mikrofonni yoqiş",
+  "now": "Hozir",
+  "retry": "Qayta tekşiriş",
+  "openLead": "Kartani oçiş",
+  "callBlock": {
+    "label": "Qönğiroq",
+    "allowed": "Qilinadi",
+    "do_not_call": "Qilinmasin",
+    "wrong_number": "Notöğri raqam"
+  },
+  "aiSkip": {
+    "badge": "AI: qönğiroq keyinga",
+    "clear": "Bekor qiliş",
+    "until": "{{date}} gaça navbatga çiqmaydi"
+  },
+  "aiDraft": {
+    "loading": "AI suhbatni tinglayapti…",
+    "suggested": "AI taklifi — tekşiring va kerak bölsa tuzating"
+  },
+  "result": {
+    "promised": "Va'da berdi",
+    "callback": "Qayta qönğiroq",
+    "talked": "Gaplaşildi",
+    "problem": "Muammoli",
+    "wrong_number": "Notöğri raqam"
+  },
+  "reminder": {
+    "promised": "Va'da qilingan tölovni tekşiriş",
+    "callback": "Qayta qönğiroq qiliş"
+  },
+  "dueLabel": {
+    "promised": "Tölaş sanasi",
+    "callback": "Qaçon qönğiroq qiliş"
+  },
+  "notePlaceholder": "Izoh (ixtiyoriy)",
+  "notePlaceholderRequired": "Muammoni qisqaça yozing",
+  "save": "Saqlaş va keyingisi",
+  "saveOnly": "Saqlaş",
+  "saveAfterCall": "Qönğiroq tugagaç saqlanadi",
+  "saveError": "Natija saqlanmadi",
+  "settings": {
+    "open": "Iş rejimi sozlamalari",
+    "title": "Qarzdorlar bilan işlaş — sozlamalar",
+    "attempts": "Bitta qarzdorga kuniga köpi bilan neça marta qönğiroq qilinsin?",
+    "attemptsHint": "Oy kunlari oraliqlarga bölinadi. Bitta uriniş — qarzdorning barça raqamlari bir marta terilgani. 0 — öşa kunlari qönğiroq qilinmaydi; jadvalda yöq kunlarda — 2 marta.",
+    "fromDay": "Oyning qaysi kunidan?",
+    "toDay": "Qaysi kunigaça?",
+    "max": "Kuniga köpi bilan neçta?",
+    "addRow": "Oraliq qöşiş",
+    "gap": "Qarzdorga qayta qönğiroq qiliş uçun oldingi urinişdan neça daqiqa ötsin?",
+    "ring": "Raqam neça soniya javob bermasa, keyingi raqam terilsin?",
+    "units": {
+      "times": "marta",
+      "minutes": "daqiqa",
+      "seconds": "soniya"
+    },
+    "excluded": "Navbatga çiqmaydigan ustunlar",
+    "onlyOwn": "Boşqa xodim mas'ul bölgan qarzdor faqat öşa xodimga beriladi",
+    "saveMode": "AI qoralamasini kim tasdiqlaydi",
+    "saveModeStaff": "Xodim tasdiqlaydi",
+    "saveModeAi": "AI tasdiqlaydi",
+    "saveModeHint": "AI yozuvçi keyingi bosqiçda qöşiladi; hozirça natijani xodim belgilaydi.",
+    "save": "Saqlaş",
+    "cancel": "Bekor qiliş",
+    "saved": "Sozlamalar saqlandi",
+    "invalid": "Oraliqlar notöğri: kunlar 1–31, son 0–20"
+  }
+}

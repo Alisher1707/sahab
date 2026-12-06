@@ -1,0 +1,146 @@
+{
+  "callBar": {
+    "calling": "Calling...",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "hangup": "Hang up",
+    "failed": "Couldn't start the call",
+    "cancelled": "Call cancelled",
+    "region": "Active call",
+    "muted": "Muted",
+    "keypad": "Keypad",
+    "collapse": "Minimize",
+    "expand": "Expand",
+    "responsible": "Owner: {{name}}",
+    "noResponsible": "Unassigned lead",
+    "newLead": "New lead",
+    "newLeadHint": "First-time caller — no earlier leads for this number",
+    "existingClientHint": "This number has a lead, but it belongs to another employee",
+    "openLead": "Open lead",
+    "dragHint": "Drag to move · double-click to reset position",
+    "script": "Script"
+  },
+  "callLogList": {
+    "title": "Call history",
+    "loading": "Loading...",
+    "empty": "No calls yet",
+    "unknownCaller": "Unknown operator",
+    "branchPhone": "{{branch}} branch phone",
+    "simPhone": "“{{name}}” phone",
+    "simBadge": "SIM",
+    "simBadgeHint": "Call recorded and uploaded by a Sahab Qo'ng'iroq phone",
+    "listen": "Listen",
+    "recordingError": "Couldn't load the recording",
+    "emptyHint": "Calls with this profile will show up here",
+    "emptyFiltered": "No calls match the selected filter",
+    "stats": "Total: {{total}} · Unanswered: {{unanswered}}",
+    "lastCall": "Last: {{date}}",
+    "recipient": {
+      "student": "Student",
+      "parent": "Additional contact"
+    },
+    "outcome": {
+      "missed": "No answer",
+      "busy": "Busy",
+      "cancelled": "Cancelled",
+      "rejected": "Rejected",
+      "unknown": "Unknown"
+    },
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "unknown": "Date unknown"
+    },
+    "transcript": {
+      "show": "Text",
+      "hide": "Hide text",
+      "loading": "Transcribing…",
+      "empty": "No speech in the recording",
+      "error": "Could not transcribe the recording",
+      "speaker": {
+        "seller": "Staff",
+        "client": "Client",
+        "peer": "Contact"
+      }
+    },
+    "summary": {
+      "show": "AI summary",
+      "hide": "Hide summary",
+      "loading": "AI is writing a summary…",
+      "error": "Could not make a summary",
+      "points": "Key points",
+      "agreements": "Agreed"
+    }
+  },
+  "panel": {
+    "title": "Phone",
+    "ready": "Connected",
+    "connecting": "Connecting...",
+    "disconnected": "Not connected",
+    "close": "Close",
+    "resize": "Resize panel",
+    "resizeHint": "Drag to change the width. Double-click for the default width",
+    "tabs": {
+      "history": "Calls",
+      "dialpad": "Dialpad",
+      "colleagues": "Colleagues"
+    }
+  },
+  "dialpad": {
+    "placeholder": "Enter a number",
+    "backspace": "Delete",
+    "call": "Call"
+  },
+  "callHistory": {
+    "empty": "No calls found",
+    "missed": "Missed",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "callBack": "Call back",
+    "filters": {
+      "all": "All",
+      "inbound": "Incoming",
+      "outbound": "Outgoing",
+      "missed": "Missed",
+      "mine": "My calls"
+    },
+    "scopes": {
+      "mine": "Mine",
+      "all": "All"
+    },
+    "openLead": "Open lead",
+    "noLead": "No lead available to you for this number",
+    "leadError": "Could not open the lead",
+    "unknownDate": "Unknown date",
+    "searchPlaceholder": "Name, number or lead details",
+    "notFound": "Nothing matches your search",
+    "createLeadTitle": "No lead for this number",
+    "createLeadMessage": "{{phone}} — create a new lead with this number?",
+    "createLeadConfirm": "Yes, create",
+    "createLeadDone": "Lead created"
+  },
+  "incoming": {
+    "title": "Incoming call",
+    "answer": "Answer",
+    "reject": "Decline",
+    "connecting": "Connecting...",
+    "unknownNumber": "Hidden number",
+    "microphoneDenied": "Microphone access denied — allow it in browser settings",
+    "answerFailed": "Could not answer the call — it may have already ended",
+    "line": "to {{name}}"
+  },
+  "colleagues": {
+    "title": "Colleagues",
+    "transferHint": "Transfer the client — they wait on the line",
+    "search": "Name or extension",
+    "sellers": "Sales",
+    "busy": "On a call",
+    "free": "Free",
+    "transfer": "Transfer",
+    "inCall": "Call in progress.",
+    "freeCount": "{{free}}/{{total}} free",
+    "none": "Nobody has an extension yet",
+    "notFound": "Nobody found",
+    "noTransferCode": "Transfer code is not set — the client cannot be transferred"
+  }
+}

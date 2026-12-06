@@ -1,0 +1,230 @@
+{
+  "bar": {
+    "add": "Şart",
+    "addHint": "Şart qöşiş — filtr paneli",
+    "clear": "Tozalaş",
+    "saveView": "Körinişga saqlaş",
+    "filter": "Filtr"
+  },
+  "chip": {
+    "remove": "Olib taşlaş",
+    "invalid": "{{field}}: maydon yöq",
+    "invalidHint": "Bu maydon endi yöq (öçirilgan) — şart hisobga olinmaydi. Olib taşlang.",
+    "empty": "töldirilmagan",
+    "filled": "töldirilgan",
+    "yes": "ha",
+    "no": "yöq",
+    "except": "{{value}}dan taşqari",
+    "notContains": "{{value}} yöq",
+    "before": "{{date}} gaça",
+    "after": "{{date}} dan keyin",
+    "never": "heç qaçon",
+    "any": "bölgan",
+    "minSeconds": "{{n}} soniyadan uzun",
+    "countBetween": "{{a}}–{{b}} marta",
+    "count": {
+      "gte": "kamida {{n}}",
+      "lte": "köpi bilan {{n}}",
+      "eq": "aynan {{n}}"
+    },
+    "num": {
+      "gte": "kamida",
+      "lte": "köpi bilan",
+      "gt": "dan katta",
+      "lt": "dan kiçik",
+      "eq": "aynan",
+      "ne": "emas"
+    }
+  },
+  "count": {
+    "leads_one": "{{n}} ta lid",
+    "leads_other": "{{n}} ta lid",
+    "students_one": "{{n}} ta talaba",
+    "students_other": "{{n}} ta talaba",
+    "records_one": "{{n}} ta yozuv",
+    "records_other": "{{n}} ta yozuv",
+    "groups_one": "{{n}} ta guruh",
+    "groups_other": "{{n}} ta guruh",
+    "staff_one": "{{n}} ta xodim",
+    "staff_other": "{{n}} ta xodim",
+    "withdrawn_one": "{{n}} ta öquvçi",
+    "withdrawn_other": "{{n}} ta öquvçi",
+    "expenses_one": "{{n}} ta xarajat",
+    "expenses_other": "{{n}} ta xarajat",
+    "payments_one": "{{n}} ta tölov",
+    "payments_other": "{{n}} ta tölov",
+    "teachers_one": "{{n}} ta ustoz",
+    "teachers_other": "{{n}} ta ustoz",
+    "branches_one": "{{n}} ta filial",
+    "branches_other": "{{n}} ta filial"
+  },
+  "panel": {
+    "clear": "Tozalaş",
+    "done": "Tayyor",
+    "sectionDates": "Sanalar",
+    "changes": "Özgariş tarixi"
+  },
+  "row": {
+    "except": "taşqari",
+    "atLeast": "{{n}}+",
+    "custom": "boşqa qiymat",
+    "other": "Boşqa",
+    "loading": "Yuklanmoqda…",
+    "dateField": "Qaysi sana",
+    "range": "Oraliq…",
+    "empty": "Qiymat yöq"
+  },
+  "editor": {
+    "collapse": "Yiğiş",
+    "search": "Qidiriş…",
+    "noValues": "Qiymatlar yöq",
+    "mode": {
+      "in": "Şulardan biri",
+      "not_in": "…dan taşqari",
+      "empty": "Töldirilmagan",
+      "not_empty": "Töldirilgan"
+    },
+    "modeHint": {
+      "in": "",
+      "not_in": "",
+      "empty": "Qiymati yöqlar",
+      "not_empty": "Qiymati borlar"
+    },
+    "selected_one": "{{count}} ta tanlandi",
+    "selected_other": "{{count}} ta tanlandi",
+    "result": "natija: {{n}}",
+    "range": "Oraliq",
+    "periodHint": "«Şu oy» saqlansa har oy özi yangilanadi — sana qotib qolmaydi.",
+    "num": {
+      "gte": "kamida",
+      "lte": "köpi bilan",
+      "between": "oraliğida",
+      "eq": "aynan"
+    },
+    "from": "dan",
+    "to": "gaça",
+    "text": {
+      "contains": "Içida bor",
+      "not_contains": "Içida yöq",
+      "eq": "Aynan",
+      "starts_with": "Şu bilan boşlanadi"
+    },
+    "textPlaceholder": "Matn…",
+    "selectAll": "Barçasini belgilaş",
+    "selectFound": "Topilganlarni belgilaş",
+    "selectAllTooMany": "Juda köp — qidiruv bilan toraytiring"
+  },
+  "event": {
+    "has": "Bölgan",
+    "notHas": "Bölmagan",
+    "applied": "Şart qöyilgan — özgarişlar darhol hisobga kiradi.",
+    "notApplied": "Hali şart qöyilmagan.",
+    "add": "Şart qöşiş",
+    "notHasHint": "Heç qaçon bölmaganlar tanlanadi.",
+    "any": "istalgan",
+    "anyDuration": "istalgan",
+    "anyTime": "istalgan vaqt",
+    "anyone": "istalgan xodim",
+    "rangeFrom": "dan",
+    "rangeTo": "gaça",
+    "count": {
+      "gte": "kamida",
+      "eq": "aynan",
+      "lte": "köpi bilan"
+    },
+    "times": "marta"
+  },
+  "staffGroups": {
+    "branch": "Filial xodimlari",
+    "sales": "Sotuv bölimi",
+    "leadership": "Rahbariyat",
+    "other": "Boşqalar",
+    "noBranch": "Filial biriktirilmagan"
+  },
+  "views": {
+    "title": "Körinişlar",
+    "all": {
+      "leads": "Barça lidlar",
+      "other": "Hammasi"
+    },
+    "mine": "Mening lidlarim",
+    "changed": "özgardi",
+    "edit": "Tahrirlaş",
+    "delete": "Öçiriş",
+    "saveChanges": "Saqlaş",
+    "revert": "Qaytariş",
+    "saveAs": "Köriniş qilib saqlaş",
+    "saveDisabled": "Avval şart qöying",
+    "saveHint": "Şart qöyilgaç saqlaş mumkin."
+  },
+  "ai": {
+    "running": "AI filtr tuzmoqda…",
+    "failed": "AI javob bermadi. Qayta urinib köring.",
+    "unclear": "Sörovni aniqroq yozing.",
+    "unsupported": "Bunday filtr qiliş imkoni hali mavjud emas.",
+    "pending": "AI quyidagiça özgartirişni taklif qiladi.",
+    "applied": "AI filtrni qöydi.",
+    "same": "Filtr özgarmadi — sörov joriy şartlarning özi.",
+    "apply": "Qöllaş",
+    "cancel": "Bekor",
+    "revert": "Qaytariş",
+    "close": "Yopiş",
+    "followUp": "Notöğri tuşundimi? Davomini yozing…",
+    "followUpSend": "Yuboriş",
+    "hintTitle": "Söz bilan filtr (AI)",
+    "hint": "Kerakli lidlarni oddiy gap bilan yozing — AI filtrni özi tuzadi.\nMasalan: «Instagramdan kelgan, 3 kundan beri tegilmagan lidlar».",
+    "ask": "Filtrni söz bilan yozing…",
+    "askSend": "Tuziş"
+  },
+  "explain": {
+    "button": "Nega şunça?",
+    "title": "Nega {{n}} ta?",
+    "orPrefix": "yoki ",
+    "cut": "Oxirgi şart hammasini kesdi.",
+    "removeCut": "Olib taşlaş",
+    "windowLifted": "Sana şarti ustunlarning «Şu oy» oynasini öçiradi — eski lidlar ham hisobga kirdi.",
+    "samples": "Namuna",
+    "noConditions": "Şart yöq — {{n}}.",
+    "boardBase": "Asos: «{{name}}» doskasi",
+    "listBase": "Asos: butun röyxat"
+  },
+  "group": {
+    "chip": "Yoki guruhi",
+    "or": "yoki",
+    "and": "va",
+    "any": "biri",
+    "all": "hammasi"
+  },
+  "report": {
+    "which": "Qaysi lidlar sanaladi",
+    "aiPlaceholder": "Söz bilan yozing yoki şart qöşing…",
+    "searchPlaceholder": "Şart qöşiş uçun Enter bosing…",
+    "enterAi": "Enter — AI filtr tuzadi",
+    "enterSearch": "Enter — şartlarni oçiş",
+    "summaryEmpty": "Şart yöq — asosdagi hamma lid sanaladi.",
+    "result": "Natija",
+    "base": "Asos",
+    "openBoard": "Hammasini doskada oçiş"
+  },
+  "board": {
+    "searchAi": "Qidiriş yoki söz bilan filtr…",
+    "toFilter": "Filtrga aylantiriş (AI)",
+    "searchHint": "Shift+Enter — şu matn böyiça lid qidiriş"
+  },
+  "changes": {
+    "what": "Nima özgargan",
+    "customField": "Qöşimça maydon",
+    "count": "Neça marta",
+    "hint": "«Nimadan» va «nimaga» birga — aynan öşa özgariş (A→B); «neça marta» — şunday özgarişlar soni («aynan 0» — heç qaçon)",
+    "dims": {
+      "responsible": "Mas'ul",
+      "stage": "Ustun",
+      "pipeline": "Varonka",
+      "course": "Kurs",
+      "branch": "Filial",
+      "group": "Guruh",
+      "source": "Manba",
+      "tags": "Teglar"
+    }
+  }
+}

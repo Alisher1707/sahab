@@ -1,0 +1,87 @@
+{
+  "title": "Bitrix24 integration",
+  "subtitle": "When a deal reaches the chosen stage, the student is enrolled into a trial lesson in Sahab automatically.",
+  "connected": "Connected",
+  "notConnected": "Not connected",
+  "connectTitle": "1. Inbound webhook (Sahab → Bitrix24)",
+  "step1": "In Bitrix24: Applications → For developers → Other → “Inbound webhook”.",
+  "step2": "Scope — “CRM”. Save it and copy the REST API webhook URL.",
+  "step3": "Enter the portal address and the webhook URL, then press “Connect”.",
+  "portal": "Portal address",
+  "webhook": "Inbound webhook URL",
+  "webhookSaved": "Saved — enter a new one to replace it",
+  "webhookPlaceholder": "https://portal.bitrix24.com/rest/1/code/",
+  "webhookCurrent": "Current: {{value}}",
+  "connect": "Connect",
+  "reconnect": "Refresh",
+  "sync": "Refresh Bitrix24 data",
+  "eventsTitle": "2. Outbound webhook (Bitrix24 → Sahab)",
+  "eventsHint": "Create an “Outbound webhook” in Bitrix24, tick the events listed below and use the handler address from this page. Then paste the token Bitrix24 shows you here.",
+  "eventsMoveNote": "required for funnel changes",
+  "outboundToken": "Outbound webhook token",
+  "tokenSaved": "Token saved — enter a new one to replace it",
+  "tokenPlaceholder": "Paste the token from Bitrix24",
+  "saveToken": "Save token",
+  "rulesTitle": "4. Automation rules",
+  "rulesHint": "Enable the stage that enrolls into a trial lesson and map the student fields. Branch and group are picked per deal on the “Sahab” tab of its card.",
+  "rulesHintShort": "Stage that enrolls into a trial lesson, and student fields",
+  "stageCount_one": "{{count}} stage",
+  "stageCount_other": "{{count}} stages",
+  "expandAll": "Expand all",
+  "collapseAll": "Collapse all",
+  "trialEnabled": "Trial lesson",
+  "trialDisabled": "Disabled",
+  "fieldMapping": {
+    "title": "Student creation template",
+    "hint": "Map the required student fields to Bitrix24 deal and contact fields. If you pick several sources they are joined with a space.",
+    "full_name": "Student full name",
+    "phone_number": "Student phone number",
+    "selectSource": "Pick a Bitrix24 field",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit"
+  },
+  "handlers": {
+    "title": "3. Local application (the “Sahab” tab on the deal card)",
+    "hint": "Create a “Local application” in Bitrix24 and put the two addresses below into its settings. It does not subscribe to events — those are delivered by the outbound webhook from step 2.",
+    "installUrl": "Initial installation path",
+    "widgetUrl": "Your handler path",
+    "eventUrl": "Event handler address",
+    "scopes": "Scopes: CRM and application embedding (crm, placement).",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "events": {
+    "title": "5. Event log",
+    "hint": "Bitrix24 never resends an event, so Sahab stores it in the database first. Failed rows can be processed again here.",
+    "empty": "No events yet.",
+    "retry": "Process again",
+    "retryAll": "Process failed",
+    "retried": "Event processed.",
+    "status": {
+      "pending": "Queued",
+      "done": "Processed",
+      "skipped": "Skipped",
+      "failed": "Failed"
+    },
+    "reason": {
+      "done": "Student created",
+      "pending": "Waiting to be processed",
+      "failed": "Bitrix24 did not respond",
+      "event": "This event is not tracked",
+      "no_deal": "No deal ID in the payload",
+      "no_rule": "No rule for this stage",
+      "no_destination": "No branch or active group selected",
+      "disabled": "Integration is turned off"
+    }
+  },
+  "empty": {
+    "connectTitle": "Connect a Bitrix24 portal",
+    "connectText": "Enter the portal address and the inbound webhook URL above to load funnels and stages.",
+    "categoriesTitle": "No funnels found",
+    "categoriesText": "Refresh funnels and stages from Bitrix24."
+  },
+  "errors": {
+    "generic": "The action could not be completed."
+  }
+}

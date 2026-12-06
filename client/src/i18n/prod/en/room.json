@@ -1,0 +1,39 @@
+{
+  "title": "Rooms",
+  "columns": {
+    "branch": "Branch",
+    "rooms": "Rooms",
+    "seats": "Seats"
+  },
+  "create": "Create Room",
+  "edit": "Edit Room",
+  "delete": "Delete Room",
+  "deleteConfirm": "Are you sure you want to delete this room? This action cannot be undone.",
+  "subtitle": "{{rooms}} rooms · {{branches}} branches",
+  "searchPlaceholder": "Room name",
+  "allBranches": "All",
+  "branchSummary": "{{rooms}} rooms · {{seats}} seats",
+  "byBranch": "By branch",
+  "total": "Total",
+  "empty": "No rooms found",
+  "form": {
+    "name": "Name",
+    "capacity": "Capacity",
+    "save": "Save"
+  },
+  "table": {
+    "columns": {
+      "name": "Room Name",
+      "capacity": "Capacity"
+    },
+    "mobile": {
+      "room": "Room",
+      "capacity": "Capacity"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "seats": "seats"
+  }
+}

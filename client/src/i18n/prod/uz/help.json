@@ -1,0 +1,9 @@
+{
+  "title": "Yordam",
+  "sidebarItem": "Yordam",
+  "back": "Orqaga",
+  "close": "Yopiş",
+  "loadError": "Yordam matni yuklanmadi. Sahifani yangilab köring.",
+  "missing": "Bu bölim uçun yordam hali yozilmagan.",
+  "badgeHint": "bu nima?"
+}

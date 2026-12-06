@@ -1,0 +1,230 @@
+{
+  "bar": {
+    "add": "Condition",
+    "addHint": "Add a condition — filter panel",
+    "clear": "Clear",
+    "saveView": "Save view",
+    "filter": "Filter"
+  },
+  "chip": {
+    "remove": "Remove",
+    "invalid": "{{field}}: field is gone",
+    "invalidHint": "This field no longer exists (deleted) — the condition is ignored. Remove it.",
+    "empty": "empty",
+    "filled": "filled",
+    "yes": "yes",
+    "no": "no",
+    "except": "except {{value}}",
+    "notContains": "no {{value}}",
+    "before": "before {{date}}",
+    "after": "after {{date}}",
+    "never": "never",
+    "any": "happened",
+    "minSeconds": "longer than {{n}} s",
+    "countBetween": "{{a}}–{{b}} times",
+    "count": {
+      "gte": "at least {{n}}",
+      "lte": "at most {{n}}",
+      "eq": "exactly {{n}}"
+    },
+    "num": {
+      "gte": "at least",
+      "lte": "at most",
+      "gt": "more than",
+      "lt": "less than",
+      "eq": "exactly",
+      "ne": "not"
+    }
+  },
+  "count": {
+    "leads_one": "{{n}} lead",
+    "leads_other": "{{n}} leads",
+    "students_one": "{{n}} student",
+    "students_other": "{{n}} students",
+    "records_one": "{{n}} record",
+    "records_other": "{{n}} records",
+    "groups_one": "{{n}} group",
+    "groups_other": "{{n}} groups",
+    "staff_one": "{{n}} staff member",
+    "staff_other": "{{n}} staff members",
+    "withdrawn_one": "{{n}} student",
+    "withdrawn_other": "{{n}} students",
+    "expenses_one": "{{n}} expense",
+    "expenses_other": "{{n}} expenses",
+    "payments_one": "{{n}} payment",
+    "payments_other": "{{n}} payments",
+    "teachers_one": "{{n}} teacher",
+    "teachers_other": "{{n}} teachers",
+    "branches_one": "{{n}} branch",
+    "branches_other": "{{n}} branches"
+  },
+  "panel": {
+    "clear": "Clear",
+    "done": "Done",
+    "sectionDates": "Dates",
+    "changes": "Change history"
+  },
+  "row": {
+    "except": "except",
+    "atLeast": "{{n}}+",
+    "custom": "other value",
+    "other": "Other",
+    "loading": "Loading…",
+    "dateField": "Which date",
+    "range": "Range…",
+    "empty": "No values"
+  },
+  "editor": {
+    "collapse": "Collapse",
+    "search": "Search…",
+    "noValues": "No values",
+    "mode": {
+      "in": "Any of",
+      "not_in": "Except…",
+      "empty": "Empty",
+      "not_empty": "Filled"
+    },
+    "modeHint": {
+      "in": "",
+      "not_in": "",
+      "empty": "Without a value",
+      "not_empty": "With a value"
+    },
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "result": "result: {{n}}",
+    "range": "Range",
+    "periodHint": "A saved «This month» updates itself every month — the date does not freeze.",
+    "num": {
+      "gte": "at least",
+      "lte": "at most",
+      "between": "between",
+      "eq": "exactly"
+    },
+    "from": "from",
+    "to": "to",
+    "text": {
+      "contains": "Contains",
+      "not_contains": "Does not contain",
+      "eq": "Equals",
+      "starts_with": "Starts with"
+    },
+    "textPlaceholder": "Text…",
+    "selectAll": "Select all",
+    "selectFound": "Select found",
+    "selectAllTooMany": "Too many — narrow with search"
+  },
+  "event": {
+    "has": "Happened",
+    "notHas": "Never happened",
+    "applied": "Condition set — changes apply immediately.",
+    "notApplied": "No condition set yet.",
+    "add": "Add condition",
+    "notHasHint": "Selects those where this never happened.",
+    "any": "any",
+    "anyDuration": "any",
+    "anyTime": "any time",
+    "anyone": "any staff member",
+    "rangeFrom": "from",
+    "rangeTo": "to",
+    "count": {
+      "gte": "at least",
+      "eq": "exactly",
+      "lte": "at most"
+    },
+    "times": "times"
+  },
+  "staffGroups": {
+    "branch": "Branch staff",
+    "sales": "Sales department",
+    "leadership": "Leadership",
+    "other": "Others",
+    "noBranch": "No branch assigned"
+  },
+  "views": {
+    "title": "Views",
+    "all": {
+      "leads": "All leads",
+      "other": "All"
+    },
+    "mine": "My leads",
+    "changed": "changed",
+    "edit": "Edit",
+    "delete": "Delete",
+    "saveChanges": "Save",
+    "revert": "Revert",
+    "saveAs": "Save as view",
+    "saveDisabled": "Add a condition first",
+    "saveHint": "You can save once a condition is set."
+  },
+  "ai": {
+    "running": "AI is building the filter…",
+    "failed": "AI did not respond. Try again.",
+    "unclear": "Describe the request more precisely.",
+    "unsupported": "Such a filter is not possible yet.",
+    "pending": "AI suggests these changes.",
+    "applied": "AI set the filter.",
+    "same": "The filter did not change — the request matches the current conditions.",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "revert": "Revert",
+    "close": "Close",
+    "followUp": "Got it wrong? Explain further…",
+    "followUpSend": "Send",
+    "hintTitle": "Filter in words (AI)",
+    "hint": "Describe the leads you need in a plain sentence — the AI builds the filter.\nFor example: \"leads from Instagram untouched for 3 days\".",
+    "ask": "Describe the filter in words…",
+    "askSend": "Build"
+  },
+  "explain": {
+    "button": "Why this many?",
+    "title": "Why {{n}}?",
+    "orPrefix": "or ",
+    "cut": "The last condition cut everything.",
+    "removeCut": "Remove",
+    "windowLifted": "A date condition turns off the columns' «This month» window — older leads are counted too.",
+    "samples": "Examples",
+    "noConditions": "No conditions — {{n}}.",
+    "boardBase": "Base: the «{{name}}» board",
+    "listBase": "Base: the whole list"
+  },
+  "group": {
+    "chip": "«Or» group",
+    "or": "or",
+    "and": "and",
+    "any": "any",
+    "all": "all"
+  },
+  "report": {
+    "which": "Which leads are counted",
+    "aiPlaceholder": "Describe in words or add a condition…",
+    "searchPlaceholder": "Press Enter to add a condition…",
+    "enterAi": "Enter — AI builds the filter",
+    "enterSearch": "Enter — open the conditions",
+    "summaryEmpty": "No conditions — every lead of the base is counted.",
+    "result": "Result",
+    "base": "Base",
+    "openBoard": "Open all on the board"
+  },
+  "board": {
+    "searchAi": "Search or filter in words…",
+    "toFilter": "Turn into a filter (AI)",
+    "searchHint": "Shift+Enter — search leads by this text"
+  },
+  "changes": {
+    "what": "What changed",
+    "customField": "Custom field",
+    "count": "How many times",
+    "hint": "“From” and “to” together — exactly that change (A→B); “how many times” — the number of such changes (“exactly 0” — never)",
+    "dims": {
+      "responsible": "Owner",
+      "stage": "Stage",
+      "pipeline": "Pipeline",
+      "course": "Course",
+      "branch": "Branch",
+      "group": "Group",
+      "source": "Source",
+      "tags": "Tags"
+    }
+  }
+}

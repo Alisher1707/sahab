@@ -1,0 +1,382 @@
+{
+  "title": "Connections",
+  "subtitle": "Social networks and website — connect once, the rest is automatic",
+  "loadError": "Could not load connection status",
+  "noManage": "Connecting requires the «Marketing: connections» permission",
+  "status": {
+    "notConnected": "Not connected",
+    "reconnect": "Reconnect needed",
+    "ok": "Connected",
+    "warn": "Warning",
+    "error": "Error"
+  },
+  "health": {
+    "ok": "Working",
+    "warn": "The connection has a warning",
+    "error": "The connection is not working",
+    "lastEvent": "Last event: {{date}}",
+    "noEvents": "No events yet"
+  },
+  "meta": {
+    "title": "Facebook",
+    "subtitle": "Meta — page, ad account, lead forms",
+    "notConfigured": "The Facebook app is not configured on the platform yet. Please contact Sahab support.",
+    "hero": "One button — sign in with Facebook and Sahab finds everything else.",
+    "heroHint": "In the Meta window select all pages and permissions — you will then return to this page.",
+    "connect": "Connect with Facebook",
+    "what": {
+      "page": {
+        "title": "Page",
+        "text": "Messenger messages and posts"
+      },
+      "ads": {
+        "title": "Ad account",
+        "text": "campaigns, spend and cost per lead"
+      },
+      "forms": {
+        "title": "Lead Ads forms",
+        "text": "leads straight to the board"
+      }
+    },
+    "connectedAt": "Connected: {{date}}",
+    "tokenExpires": "token expires: {{date}}",
+    "reconnect": "Reconnect",
+    "scopesMissing": "Reconnect needed: missing permissions {{scopes}}",
+    "needsReconnect": "The Meta connection has expired — reconnect",
+    "scopesUnavailable": "These permissions are not yet granted to the Meta app: {{scopes}}",
+    "scopesUnavailableHint": "The Sahab team has to enable them in the Meta app first, then press “Reconnect”. Until then leads arrive, but Messenger messages don't.",
+    "pages": "Pages",
+    "pagesEmpty": "No pages found — reconnect and select pages in the Meta window.",
+    "subscribed": "Webhook subscribed",
+    "notSubscribed": "Not subscribed",
+    "followers": "{{n}} followers",
+    "igViaPage": "via the “{{page}}” page",
+    "igFeature": {
+      "leads": "Ad leads",
+      "direct": "Direct",
+      "comments": "Comments",
+      "publish": "Post publishing",
+      "insights": "Insights"
+    },
+    "igFeatureOn": "Working",
+    "igFeatureNoScope": "Not working — missing Meta permission: {{scopes}}",
+    "igFeatureNoWebhook": "Not working — the page isn't subscribed to the webhook",
+    "noInstagram": "No Instagram linked. Switch the account to Business and link it to the Facebook page: Instagram → Settings → Account type → Business, then pick this page under “Link to Facebook Page” and reconnect Meta.",
+    "igNoPermission": "The instagram_basic permission is missing — Meta hides the account even when it is linked. Hit “Reconnect” and tick every permission in the dialog.",
+    "igNoPermissionApp": "The Instagram permission (instagram_basic) is not yet granted to Sahab's Meta app — Meta hides the account even when it is linked. The Sahab team has to enable it in the Meta app first, then press “Reconnect”.",
+    "adAccounts": "Ad accounts",
+    "adAccountsEmpty": "No ad accounts found.",
+    "adAccountsMore": "{{n}} more ad accounts",
+    "adAccountsShowAll": "Show ad accounts ({{n}})",
+    "adAccountsLess": "Collapse",
+    "adAccountsHint": "Ad accounts arrive turned off — turn on the ones you need: only enabled accounts have their campaigns and spend shown in Campaigns and reports. An enabled account is pulled in within a few minutes.",
+    "adAccountsOwnerOnly": "Only the person who connected the Meta account can turn ad accounts on or off: {{name}}.",
+    "adAccountsOwnerOnlyNoName": "Only the person who connected the Meta account can turn ad accounts on or off.",
+    "syncedAt": "updated {{date}}",
+    "adActive": "Active — spend is read",
+    "adInactive": "Inactive — excluded from reports",
+    "spendNoAccess": "No permission to read spend — enter it manually",
+    "sync": "Sync",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect the Meta account?",
+    "disconnectConfirm": "Data from pages, Instagram and ad accounts will stop arriving. Leads and reports received so far are kept.",
+    "toastConnected": "Meta connected",
+    "toastPages": "Pages: {{n}}",
+    "toastError": "Meta was not connected"
+  },
+  "instagram": {
+    "title": "Instagram",
+    "subtitle": "The business account linked to the page — Direct, comments and posts",
+    "hero": "Instagram connects through the Facebook page — no separate login needed. Connect Facebook and the linked account is found automatically.",
+    "scopesUnavailableHint": "The Sahab team has to enable them in the Meta app first, then press “Reconnect”. Until then ad leads arrive, but Direct and comments don't."
+  },
+  "telegram": {
+    "title": "Telegram",
+    "subtitle": "Lead bots and the channel for posts",
+    "bots": "Lead bots",
+    "botsEmpty": "No bot yet — add one in Sales → Lead sources → Telegram.",
+    "addBot": "Add bot",
+    "channel": "Channel",
+    "channelNeedsBot": "The channel is connected through a bot — add a bot first.",
+    "channelEmpty": "No channel connected.",
+    "chatLabel": "Channel address or ID",
+    "chatPlaceholder": "@channel or -100…",
+    "botLabel": "Through which bot",
+    "adminHint": "Make the bot a channel administrator with the «Post messages» right — otherwise it will not connect.",
+    "connect": "Connect channel",
+    "viaBot": "via @{{bot}}",
+    "channelBroken": "The bot cannot post to the channel",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect the channel?",
+    "disconnectConfirm": "Posting to the channel from Sahab will stop. The channel and its posts stay unchanged."
+  },
+  "website": {
+    "title": "Website and landing",
+    "subtitle": "Request form and UTM tags",
+    "forms": "{{n}} forms",
+    "empty": "No forms",
+    "hint": "Put the form code on your site; Sahab reads UTM tags automatically.",
+    "open": "Open forms",
+    "add": "Add form"
+  },
+  "youtube": {
+    "title": "YouTube",
+    "subtitle": "Channel, videos and their metrics",
+    "notConfigured": "YouTube is not set up on the platform yet. Contact Sahab support.",
+    "hero": "One button — sign in with Google and Sahab pulls your channel and videos itself.",
+    "heroHint": "In the Google window pick your channel and grant all permissions — Sahab only does what you ask: it publishes videos and replies to comments, and never deletes anything.",
+    "terms": {
+      "text": "By connecting a channel you agree to the YouTube Terms of Service. When you disconnect, the channel's data is deleted from Sahab.",
+      "youtube": "YouTube Terms of Service",
+      "google": "Google Privacy Policy"
+    },
+    "connect": "Connect YouTube",
+    "what": {
+      "channel": {
+        "title": "Channel",
+        "text": "subscribers, views and video count"
+      },
+      "videos": {
+        "title": "Videos",
+        "text": "views, likes and comments of every video — in Reports → Posts"
+      },
+      "comments": {
+        "title": "Comments",
+        "text": "AI or template replies to channel comments; whoever clicks the Telegram link in the reply becomes a lead"
+      },
+      "publish": {
+        "title": "Video publishing",
+        "text": "videos from the Posts section straight to the channel"
+      },
+      "leads": {
+        "title": "Leads",
+        "text": "the Sahab link in a video description shows which video a lead came from"
+      }
+    },
+    "channels": "Channels",
+    "subscribers": "{{n}} subscribers",
+    "subscribersHidden": "subscribers hidden",
+    "views": "{{n}} views",
+    "videos": "{{n}} videos",
+    "synced": "updated: {{date}}",
+    "needsReconnect": "The YouTube connection has expired — reconnect",
+    "missingScopes": "Reconnect — this permission was not granted in Google: {{list}}",
+    "scope": {
+      "read": "view the channel",
+      "comments": "reply to comments",
+      "upload": "publish videos"
+    },
+    "sync": "Refresh",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect the YouTube channel?",
+    "disconnectConfirm": "The “{{name}}” channel will be disconnected, Google access revoked, and the channel's videos, stats and comments deleted from Sahab. Leads that came from these videos stay in the CRM.",
+    "makeLink": "Create link",
+    "addChannel": "Connect another channel",
+    "toastConnected": "YouTube connected",
+    "toastChannels": "Channels connected: {{n}}",
+    "toastError": "YouTube was not connected",
+    "guide": {
+      "title": "When leads come from YouTube",
+      "comesTitle": "A lead comes",
+      "comes": {
+        "descLink": "When someone clicks the Sahab link in the video description. If the link leads to the Telegram bot, the lead lands on the «Social media» board in the «New message» column, source YouTube — same as the comment link; if it leads to a website form or landing page, it goes to that form's board. Videos published through Sahab get the link automatically, and the replies to comments use the very same link; for a video uploaded in YouTube Studio, get the link with the «Bot link» button on the video card (Posts → «Published on networks») — it's tied to the video, and comment replies use the same link.",
+        "replyLink": "When someone clicks the Telegram link in the auto-reply to a comment — the bot asks for their number and the lead lands on the «Social media» board in the «New message» column: source YouTube, with the video it came from."
+      },
+      "notComesTitle": "No lead",
+      "notComes": {
+        "noClick": "From someone who commented but didn't click the link — the comment stays only in the comments log. A YouTube comment doesn't create a lead by itself.",
+        "noStart": "From someone who clicked the link but didn't press «Start» in Telegram.",
+        "shorts": "From Shorts (up to 60 seconds) — YouTube doesn't make links in Shorts descriptions and comments clickable.",
+        "advanced": "From a link in a regular video's description if the channel doesn't have «Advanced features» turned on — the link isn't clickable (see below how to turn it on).",
+        "noBot": "If the center hasn't connected the «Client bot» or its chat is off, or the comment rule has «Add a Telegram link to the reply» switched off — no link is added to the reply.",
+        "noRule": "If there's no active auto-reply rule for comments — no reply is written. One person gets only one reply per video."
+      },
+      "studioTitle": "Making the description link clickable — YouTube Studio",
+      "studioIntro": "YouTube makes links in a regular video's description clickable only after the channel is verified. The channel owner does this once:",
+      "steps": {
+        "open": "Go to studio.youtube.com → «Settings» → «Channel» → «Feature eligibility».",
+        "phone": "«Intermediate features» — verify your phone number.",
+        "advanced": "«Advanced features» — verify with an ID or a video, or wait until the channel has enough history. YouTube may take a few days to check.",
+        "check": "Once it's on, open a video and check that the description link is blue and clickable."
+      },
+      "stepsNote": "This doesn't help with Shorts — links there are never clickable.",
+      "openStudio": "Open YouTube Studio",
+      "help": "YouTube Help",
+      "advancedShort": "The description link is clickable only if the channel has «Advanced features» turned on.",
+      "howTo": "How to turn it on?",
+      "hideSteps": "Hide"
+    }
+  },
+  "sources": {
+    "title": "Lead sources",
+    "subtitle": "The same list as Sales → Lead sources — configure them there"
+  },
+  "leader": {
+    "title": "Owner switches",
+    "subtitle": "Not a setting but a decision: only the owner turns these on and off",
+    "save": "Save",
+    "capValue": "Now: {{amount}} UZS",
+    "noCap": "Now: no limit",
+    "ads": {
+      "title": "Allow running ads from Sahab",
+      "on": "On: the marketer can boost a post right from Sahab — within the limits below.",
+      "off": "When on, the marketer can boost posts right from Sahab (Meta will ask for the ads permission on reconnect).",
+      "daily": "What is the maximum combined daily budget for ads launched from Sahab?",
+      "monthly": "Above what monthly ad spend should Sahab refuse to launch new ads?",
+      "monthlyHint": "Counted: this month's spend in all ad accounts, the remaining plan of ads launched from Sahab, and the new ad. Running ads are not stopped; the “Budget running out” rule watches a percent of this limit.",
+      "capHint": "0 — no limit"
+    },
+    "audience": {
+      "title": "Ad audiences",
+      "on": "On: leads and sales are sent to Meta as audiences and conversions (CAPI).",
+      "off": "When on, leads and sales are sent to Meta — ads will find people similar to your buyers.",
+      "pixel": "Pixel ID",
+      "pixelPlaceholder": "123456789012345",
+      "token": "CAPI token",
+      "tokenPlaceholder": "Token from Events Manager",
+      "tokenSaved": "Saved: {{masked}}",
+      "tokenSet": "Saved token: {{masked}} — enter a new one to replace it",
+      "tokenNotSet": "No token entered yet"
+    }
+  },
+  "settings": {
+    "title": "Marketing settings",
+    "subtitle": "Weekly summary and the “5-minute rule”",
+    "save": "Save",
+    "unsaved": "Unsaved changes",
+    "loadError": "Could not load the settings",
+    "weekly": {
+      "title": "Weekly summary",
+      "on": "Every Monday at 08:30: spend, leads, cost per lead, payments, best ad and post — in the app and on Telegram.",
+      "off": "Off — the weekly summary is not sent.",
+      "recipients": "Send to",
+      "recipientsPlaceholder": "Leadership (default)",
+      "recipientsHint": "If nobody is selected — to leadership (Founder and CEO). Telegram delivery only for staff connected to the AI cashier bot.",
+      "test": "Send a test now",
+      "testHint": "Last week's summary is sent to you only.",
+      "testNoTelegram": "The summary is in the app. To get it on Telegram, connect your profile to the AI cashier bot."
+    },
+    "fiveMinute": {
+      "title": "“5-minute rule”",
+      "on": "As soon as a new ad lead arrives (Lead Ads, Direct, Messenger), the on-duty person's browser phone dials automatically.",
+      "off": "Off — ad leads are not called automatically.",
+      "mode": "Who calls",
+      "modes": {
+        "responsible": "Lead owner",
+        "branch_operators": "Branch operators",
+        "queue": "Shared queue"
+      },
+      "modeHints": {
+        "responsible": "The staff member assigned to the lead; if none — operators of the lead's branch.",
+        "branch_operators": "Staff of the lead's branch with an extension — whoever tried longest ago goes first.",
+        "queue": "The staff selected below, in turn; if the list is empty — branch operators."
+      },
+      "operators": "Queue members",
+      "operatorsPlaceholder": "Select staff",
+      "operatorsEmpty": "The queue is empty — calls go to branch operators.",
+      "attempts": "How many people to try",
+      "attemptsHint": "If not answered, the next one after 90 seconds; 1 to 10."
+    }
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "subtitle": "Pulled from the Meta ad account · leads and sales come from Sahab",
+    "periodLine": "{{from}} — {{to}}",
+    "periodDefault": "Last 30 days",
+    "allAccounts": "All ad accounts",
+    "tableTitle": "Campaigns and ads",
+    "tableHint": "Click a row to show its ads, click an ad to see the creative and leads",
+    "notConnected": "Meta is not connected",
+    "notConnectedHint": "Campaigns are read from the Facebook ad account — connect it first.",
+    "goConnect": "Go to Connections",
+    "noEnabled": "No ad accounts are turned on",
+    "noEnabledHint": "Only data from enabled accounts appears here — turn on the one you need on the Connections page.",
+    "showIdle": "Show paused ({{n}})",
+    "hideIdle": "Hide paused",
+    "allIdle": "No campaigns ran in this period",
+    "allIdleHint": "The {{n}} paused campaigns have no spend or leads in this period.",
+    "empty": "No campaigns in this period",
+    "emptyHint": "Change the period or press «Sync» on the Connections page.",
+    "footnote": "Spend and cost per lead are in the ad account's currency. Cost per lead = spend ÷ leads. Trial — leads at the trial lesson stage or later, sale — those who paid. Leads that arrived in the period are counted.",
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "archived": "Archived",
+      "issues": "Issue",
+      "review": "In review"
+    },
+    "col": {
+      "name": "Campaign / ad",
+      "status": "Status",
+      "spend": "Spend",
+      "impressions": "Impressions",
+      "clicks": "Clicks",
+      "leads": "Leads",
+      "cpl": "Cost per lead",
+      "trial": "Trial",
+      "sales": "Sales"
+    },
+    "manualPart": "of which manual {{amount}}",
+    "manualExtra": "+ {{amount}} {{currency}} manual",
+    "link": "Link",
+    "copyLink": "Copy",
+    "linkCopied": "Link copied",
+    "createLink": "Create link",
+    "adsCount": "{{n}} ads",
+    "linksCount": "{{n}} links",
+    "noCreativeText": "No ad text",
+    "leadsTitle": "Leads received",
+    "leadsPeriod": "{{from}} — {{to}}",
+    "leadsEmpty": "No leads in this period",
+    "loadError": "Could not load campaigns",
+    "retry": "Retry",
+    "objective": {
+      "leads": "Leads",
+      "traffic": "Traffic",
+      "awareness": "Awareness",
+      "engagement": "Engagement",
+      "sales": "Sales",
+      "app_promotion": "App promotion"
+    },
+    "leadsMore": "Show more ({{n}})"
+  },
+  "manual": {
+    "title": "Manually entered spend",
+    "subtitle": "Channels Meta cannot read: Telegram ads, banners, flyers…",
+    "add": "Add",
+    "empty": "No manual spend in this period",
+    "addTitle": "Add spend",
+    "channel": "Channel",
+    "period": "Period",
+    "amount": "Amount",
+    "currency": "UZS",
+    "campaign": "Campaign (optional)",
+    "noCampaign": "No campaign — by channel",
+    "note": "Note",
+    "notePlaceholder": "E.g.: @channel_name, 3-day post",
+    "save": "Save",
+    "cancel": "Cancel",
+    "deleteTitle": "Delete this spend?",
+    "deleteConfirm": "The row will also be removed from reports."
+  },
+  "channels": {
+    "facebook_ads": "Facebook ads",
+    "instagram_ads": "Instagram ads",
+    "messenger_ads": "Messenger ads",
+    "instagram_organic": "Instagram (organic)",
+    "facebook_organic": "Facebook (organic)",
+    "messenger_organic": "Messenger (organic)",
+    "telegram_ads": "Telegram ads",
+    "telegram_channel": "Telegram channel",
+    "telegram_organic": "Telegram (organic)",
+    "youtube_organic": "YouTube (organic)",
+    "youtube_ads": "YouTube ads",
+    "website": "Website",
+    "call": "Call",
+    "walk_in": "Walk-in",
+    "referral": "Referral",
+    "link": "Link / QR",
+    "other": "Other"
+  },
+  "retry": "Retry"
+}

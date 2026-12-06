@@ -1,0 +1,86 @@
+{
+  "cancel": "Cancel",
+  "save": "Save",
+  "loading": "Loading…",
+  "entry": {
+    "vacancyPlaceholder": "Choose a vacancy"
+  },
+  "vacancies": {
+    "title": "Vacancies",
+    "hint": "The vacancy says who the candidate is hired as: a teacher goes to the teachers list, staff — to the chosen department with a role.",
+    "manage": "Vacancies",
+    "none": "No vacancy",
+    "name": "Name",
+    "namePlaceholder": "e.g. English teacher",
+    "kind": {
+      "teacher": "Teacher",
+      "staff": "Staff"
+    },
+    "staffType": "Department",
+    "role": "Role",
+    "rolePlaceholder": "No role (assign later)",
+    "roleLocked": "The role is set by someone allowed to assign roles — you cannot change it.",
+    "teacherHint": "On hiring, a card is opened in the teachers list.",
+    "staffHint": "On hiring, a staff card is opened in the chosen department; with the role if one is set.",
+    "teacherShort": "To the teachers list",
+    "openCount_one": "{{count}} candidate",
+    "openCount_other": "{{count}} candidates",
+    "activeHint": "A closed vacancy is not shown in forms and pickers",
+    "empty": "No vacancies yet.",
+    "add": "Add vacancy",
+    "deleteTitle": "Delete vacancy",
+    "deleteMessage": "Delete the «{{name}}» vacancy? Existing candidates keep its name.",
+    "delete": "Delete"
+  },
+  "probation": {
+    "title": "Probation period",
+    "hint": "A hired employee gets a «Probation review» reminder after this period. Changes apply to future hires.",
+    "button_one": "Probation: {{count}} day",
+    "button_other": "Probation: {{count}} days",
+    "days": "How many days does a new employee's probation last?",
+    "units": {
+      "days": "days"
+    },
+    "invalid": "Enter a whole number from 1 to 365",
+    "endingSoon_one": "{{count}} employee's probation ends within 7 days",
+    "endingSoon_other": "{{count}} employees' probation ends within 7 days"
+  },
+  "links": {
+    "button": "Application links",
+    "title": "Application links",
+    "hint": "A link per ad: the candidate fills in the form and lands in the «New candidate» column automatically.",
+    "tabs": {
+      "website": "Links & website",
+      "facebook": "Facebook / Instagram"
+    }
+  },
+  "reportButton": "Report",
+  "lead": {
+    "title": "Hiring",
+    "vacancy": "Vacancy",
+    "vacancyPlaceholder": "Not chosen",
+    "hiredAt": "Hired",
+    "openEmployee": {
+      "teacher": "Teacher card: {{name}}",
+      "staff": "Staff card: {{name}}"
+    },
+    "archived": "Archived",
+    "reused": "Existing account",
+    "reusedHint": "On hiring, the existing account with this phone was linked — they sign in with the old password."
+  },
+  "employee": {
+    "title": "Candidate card",
+    "hint": "Card on the HR board — interview, notes and call history.",
+    "hiredAt": "Hired: {{date}}",
+    "open": "Open card"
+  },
+  "files": {
+    "title": "Files",
+    "add": "Add file",
+    "empty": "No files — a resume comes from the application form or can be added here.",
+    "fromForm": "From form",
+    "deleteTitle": "Delete file",
+    "deleteMessage": "Delete «{{name}}»?",
+    "delete": "Delete"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "amoCRM integration",
+  "subtitle": "Automatically add a learner to a Sahab trial lesson when a deal reaches the selected status.",
+  "connected": "Connected",
+  "notConnected": "Not connected",
+  "connectTitle": "Connect the account",
+  "step1": "In amoCRM: Settings → Integrations → «Create integration».",
+  "step2": "Copy the long-lived access token.",
+  "step3": "Enter the account address and the token, then press «Connect».",
+  "account": "amoCRM account address",
+  "token": "Long-lived access token",
+  "tokenSaved": "Token saved — enter a new one to replace it",
+  "tokenPlaceholder": "Enter access token",
+  "connect": "Connect",
+  "reconnect": "Update",
+  "sync": "Refresh amoCRM data",
+  "rulesTitle": "Automation rules",
+  "rulesHint": "Turn a status on to configure the learner fields. Branch and group are chosen per lead in the Sahab widget panel on the Main tab.",
+  "rulesHintShort": "Trial-lesson status and student fields",
+  "statusCount_one": "{{count}} status",
+  "statusCount_other": "{{count}} statuses",
+  "expandAll": "Expand all",
+  "collapseAll": "Collapse all",
+  "trialEnabled": "Trial lesson",
+  "trialDisabled": "Disabled",
+  "remove": "Remove rule",
+  "fieldMapping": {
+    "title": "Learner creation template",
+    "hint": "Map the learner's required fields to this deal's amoCRM template fields. Picking more than one source joins their values with a space.",
+    "full_name": "Learner's full name",
+    "phone_number": "Learner's phone number",
+    "selectSource": "Select an amoCRM field",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit"
+  },
+  "widget": {
+    "title": "amoCRM lead card widget",
+    "hint": "Enter these three values in the widget settings after uploading it to amoCRM.",
+    "apiUrl": "Widget API URL",
+    "tenant": "Organization key",
+    "token": "Widget token",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "empty": {
+    "connectTitle": "Connect your amoCRM account",
+    "connectText": "Enter the account address and token above to load pipelines and statuses.",
+    "pipelinesTitle": "No pipelines found",
+    "pipelinesText": "Refresh amoCRM pipelines and statuses."
+  },
+  "errors": {
+    "generic": "The action could not be completed."
+  }
+}

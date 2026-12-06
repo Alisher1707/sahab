@@ -1,0 +1,364 @@
+{
+  "title": "Reports",
+  "subtitle": "Paid and organic channel results — leads, trials, sales",
+  "periodLine": "{{from}} — {{to}} · compared with {{prevFrom}} — {{prevTo}}",
+  "period": {
+    "current": "This month",
+    "lastSix": "Last 6 months"
+  },
+  "excel": "Excel",
+  "currency": "UZS",
+  "total": "Total",
+  "exactShort": "exact {{pct}}",
+  "cancel": "Cancel",
+  "save": "Save",
+  "tabs": {
+    "channels": "Channels",
+    "facebook": "Facebook leads",
+    "instagram": "Posts and videos",
+    "organic": "Organic vs paid",
+    "rules": "Rules & forecast",
+    "map": "Leads map"
+  },
+  "cards": {
+    "spend": "Spend",
+    "leads": "Leads",
+    "cpl": "Cost per lead",
+    "paid": "Paid",
+    "cps": "Cost per student",
+    "revenue": "Revenue",
+    "prev": "before: {{value}}",
+    "vsPrev": "Compared with the previous period",
+    "exact": "Exact attribution: {{pct}}",
+    "cplHint": "All spend ÷ all leads (organic included). «Paid lead cost» in rules counts paid channels only.",
+    "exactHint": "Share of leads whose origin is KNOWN for sure — webhook, start code, UTM, link or operator confirmation. The rest is guessed from the source name or falls into «Other»."
+  },
+  "col": {
+    "channel": "Channel",
+    "campaign": "Campaign",
+    "ad": "Ad",
+    "spend": "Spend",
+    "leads": "Leads",
+    "cpl": "Cost per lead",
+    "contacted": "Contacted",
+    "trials": "Came to trial",
+    "paid": "Paid",
+    "cps": "Cost per student",
+    "revenue": "Revenue",
+    "quality": "Quality",
+    "exact_share": "Exact, %",
+    "link": "Link"
+  },
+  "status": {
+    "active": "Active",
+    "paused": "Paused",
+    "archived": "Archived",
+    "issues": "Has issues",
+    "review": "In review",
+    "other": "Other"
+  },
+  "unconverted": {
+    "note": "Ad spend in a currency without an exchange rate is not included in the so'm totals: {{amounts}}. Enter the dollar rate in Finance to get full spend, cost per lead and cost per student.",
+    "cellHint": "Not converted to so'm (no exchange rate) — not included in spend"
+  },
+  "channels": {
+    "root": "Channels",
+    "hint": "Click a channel name for its campaigns, a number for the leads list",
+    "campaignsHint": "Click a campaign for its ads; a number for the leads",
+    "adsHint": "By ad; click a number for the leads",
+    "paid": "Paid",
+    "organic": "Organic",
+    "noCampaignHint": "Leads not linked to a campaign",
+    "noCampaigns": "No campaigns or spend in this channel",
+    "noAds": "No ads in this campaign",
+    "empty": "No leads in this period",
+    "social": "{{n}} more conversations are on the «Social networks» board — they join this table once handed over to a branch.",
+    "noLinkHint": "Leads not tied to a Sahab link",
+    "noLinks": "No links or spend in this channel",
+    "linksHint": "Each link / QR is its own row with placement and note («Banner · Chilonzor»). Spend is the manual spend tied to the link.",
+    "fromConversation": "{{n}} from conversation",
+    "fromConversationHint": "The client said on the call where they heard about you and an operator confirmed the AI guess — the channel counts as exact. Unconfirmed guesses stay in the “Phone” channel."
+  },
+  "leads": {
+    "empty": "No leads found",
+    "count": "{{n}} leads",
+    "more": "Load more ({{n}})",
+    "approx": "estimated",
+    "approxHint": "Channel guessed from the source name",
+    "selectAll": "Select all",
+    "mixedPipelines": "The selected leads come from different pipelines — «Stage» works only for leads of one pipeline.",
+    "flag": {
+      "paid": "Paid",
+      "trial": "Trial"
+    }
+  },
+  "facebook": {
+    "title": "Facebook Lead Ads",
+    "hint": "Campaign → Ad → Form. Open an ad to see its forms and loss reasons",
+    "tree": "Campaign / ad / form",
+    "adsCount": "{{n}} ads",
+    "form": "Form",
+    "lostTitle": "Lost: {{n}}",
+    "lostEmpty": "No lost leads from this ad",
+    "empty": "No leads from Facebook forms in this period",
+    "emptyHint": "Lead Ads forms are connected on the Connect page; leads are linked to ads here."
+  },
+  "posts": {
+    "title": "Post results",
+    "hint": "Click a column header to sort; click a post to watch the video right here",
+    "empty": "No posts in this period",
+    "emptyHint": "Once an Instagram/Facebook page is connected, post stats refresh hourly.",
+    "emptyHintYoutube": "If a YouTube channel is connected on the Connections page, videos refresh every 6 hours.",
+    "emptyHintTelegram": "Shows posts published to the Telegram channel from Sahab — leads that came through the Sahab link in the post are counted here. Telegram does not provide post views.",
+    "noCaption": "Post without caption",
+    "totals": {
+      "posts": "Posts",
+      "reach": "Reach",
+      "video_views": "Views",
+      "leads": "Leads",
+      "paid": "Sales"
+    },
+    "col": {
+      "post": "Post",
+      "date": "Date",
+      "published_at": "Date",
+      "type": "Type",
+      "impressions": "Impressions",
+      "reach": "Reach",
+      "likes": "Likes",
+      "comments": "Comments",
+      "saves": "Saves",
+      "shares": "Shares",
+      "profile_visits": "Profile visits",
+      "video_views": "Views",
+      "leads": "Leads",
+      "paid": "Sales"
+    },
+    "media": {
+      "image": "Image",
+      "video": "Video",
+      "carousel_album": "Carousel",
+      "reels": "Reels",
+      "story": "Story",
+      "short": "Shorts",
+      "photo": "Photo",
+      "album": "Album",
+      "link": "Link",
+      "share": "Share",
+      "status": "Text",
+      "event": "Event",
+      "other": "Other",
+      "text": "Text"
+    },
+    "preview": {
+      "play": "Watch video",
+      "show": "View post",
+      "player": "Video player",
+      "open": "Open in {{network}}",
+      "unavailable": "This video can't be shown inside Sahab — open it on the network itself."
+    }
+  },
+  "organic": {
+    "title": "Paid vs organic leads",
+    "hint": "Selected period by month",
+    "hintDefault": "Last 6 months — pick a period to see those months",
+    "summary": "Paid {{paid}} · Organic {{organic}} · share {{share}}",
+    "empty": "No leads in this period",
+    "paid": "Paid (ads)",
+    "organic": "Organic",
+    "share": "Organic share",
+    "topTitle": "Top 5 organic posts",
+    "topHint": "Posts that brought the most leads without ads",
+    "topEmpty": "No leads from organic posts",
+    "openPost": "Open post",
+    "unknown": "Not determined",
+    "approxLegend": "Light — approximate",
+    "split": "exact {{exact}} · approximate {{approx}}",
+    "unknownSummary": "not determined: {{n}}"
+  },
+  "map": {
+    "title": "Leads map",
+    "hint": "Leads with a location on the map (channel colour), radius circle around each branch",
+    "km": "{{n}} km",
+    "allChannels": "All channels",
+    "within": "{{n}} leads within {{km}} km",
+    "nearest": "Nearest branch for {{n}} leads",
+    "suggested": "Suggested radius: {{km}} km",
+    "suggestedNone": "No points to suggest a radius",
+    "applyShort": "Apply to ads",
+    "applyTitle": "Apply radius — {{name}}",
+    "applyHint": "The selected campaign's ad sets will target this radius around the branch.",
+    "campaign": "Campaign",
+    "campaignPlaceholder": "Choose a campaign",
+    "radiusKm": "Radius, km",
+    "apply": "Apply",
+    "branches": "Branches",
+    "noBranches": "Branch locations are not set — Settings → Branches",
+    "noPoints": "No leads with a location in this period — see the region breakdown below",
+    "stat": {
+      "total": "Total leads",
+      "points": "On the map",
+      "regions": "With region",
+      "unknown": "Unknown",
+      "online": "Online"
+    },
+    "regionsTitle": "Leads without a point",
+    "regionsHint": "Region and city — from the form or address text",
+    "regionsEmpty": "No leads with a detected region",
+    "col": {
+      "region": "Region / city",
+      "leads": "Leads",
+      "paid": "Paid",
+      "district": "District"
+    },
+    "unknownRow": "Location unknown",
+    "onlineTitle": "{{label}} — virtual branch",
+    "onlineHint": "Leads interested in online courses by region",
+    "onlineEmpty": "No online course leads",
+    "onlineTotal": "{{n}} online leads in total",
+    "districtsTitle": "District",
+    "districtsHint": "Leads with a district in the form",
+    "districtsEmpty": "No district data",
+    "regionsApply": "Set ad geography by region",
+    "regionsApplyTitle": "Apply regions — online course",
+    "regionsApplyHint": "The chosen campaign's ad sets will target the checked regions (instead of a radius — for an online course).",
+    "regionsPick": "Regions",
+    "regionsPickEmpty": "No online leads with a known region"
+  },
+  "rules": {
+    "subtitle": "End-of-month forecast and marketing rules",
+    "newTitle": "New rule",
+    "editTitle": "Edit rule",
+    "field": {
+      "name": "Name",
+      "action": "What to do",
+      "recipients": "Notify",
+      "cooldown": "At most how often should the same situation be reported?",
+      "text": "Note",
+      "active": "Rule enabled",
+      "kind": "Rule type"
+    },
+    "param": {
+      "threshold": "Threshold",
+      "percent": "Percent",
+      "days": "Days",
+      "minutes": "Minutes",
+      "campaign": "Campaign",
+      "cpl_up": {
+        "days": "Over how many recent days is cost per lead compared with the same period before?",
+        "percent": "By what percent must cost per lead rise vs. the previous period to send a message?",
+        "threshold": "At what cost per lead should a message go out regardless of the change?",
+        "thresholdHint": "0 — this condition is off; only the rise is checked.",
+        "campaign": "Which campaign's cost per lead should be watched?"
+      },
+      "budget_out": {
+        "percent": "What percent of a campaign budget or the monthly ad limit must be spent to send a message?"
+      },
+      "viral_post": {
+        "threshold": "At what reach or impressions should a post trigger a message?"
+      },
+      "ad_no_sale": {
+        "days": "Over how many recent days should an ad that spent money without a single payment trigger a message?"
+      },
+      "direct_unanswered": {
+        "minutes": "After how many minutes of waiting for a reply in Direct or Messenger should a message go out?"
+      },
+      "leads_drop": {
+        "percent": "By what percent must yesterday's leads fall below last week's daily average to send a message?"
+      }
+    },
+    "unitName": {
+      "money": "UZS",
+      "percent": "%",
+      "days": "days",
+      "minutes": "minutes",
+      "count": "pcs",
+      "campaign": "campaign"
+    },
+    "unit": {
+      "percent": "{{n}}%",
+      "days": "{{n}} days",
+      "minutes": "{{n}} min",
+      "money": "{{n}} UZS",
+      "count": "{{n}} reach",
+      "campaign": "campaign"
+    },
+    "allCampaigns": "All campaigns",
+    "cooldownValue": "once per {{n}} h",
+    "pauseHint": "Pausing a campaign needs the ads switch and the «Manage ads» permission — otherwise only a message is sent.",
+    "recipientsDefault": "Empty — management",
+    "textPlaceholder": "Why this rule is needed (optional)",
+    "action": {
+      "notify": "Telegram message",
+      "pause_campaign": "Pause campaign",
+      "suggest_post": "Suggest a post"
+    },
+    "forecast": {
+      "plan": "How many leads are planned per month?",
+      "leadsTitle": "Leads by month end",
+      "ofPlan": "/ {{plan}} plan",
+      "editPlan": "Change plan",
+      "soFar": "So far",
+      "daily": "Daily average",
+      "daysLeft": "Days left",
+      "planPct": "Plan completion",
+      "noPlan": "No monthly plan set",
+      "budgetTitle": "When the budget runs out",
+      "daysValue": "{{n}} days",
+      "noBudgets": "No campaigns with a lifetime budget",
+      "noSpend": "no spend",
+      "budgetLine": "left {{left}} / {{budget}} · {{daily}} per day",
+      "cpsTitle": "Cost per student (this month)",
+      "paidCpl": "Paid lead cost",
+      "cpsHint": "Spend / students who paid"
+    },
+    "ai": {
+      "placeholder": "Describe a rule… e.g. «message me on Telegram if the cost per lead rises 30%»",
+      "send": "Build",
+      "hint": "AI drafts the rule — you review it and press «Add». Nothing is saved automatically.",
+      "running": "Building the rule…",
+      "failed": "AI did not respond — try again shortly",
+      "add": "Add",
+      "openForm": "Open in form",
+      "unsupported": "Such a rule is not possible yet.",
+      "sent": "Your request was sent to the Sahab team.",
+      "close": "Close"
+    },
+    "runsTitle": "Run log — {{name}}",
+    "runsEmpty": "The rule has not fired yet",
+    "menu": {
+      "label": "Rule actions",
+      "runs": "Log",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "deleteTitle": "Delete rule",
+    "deleteMessage": "The rule will be deleted and stop firing.",
+    "switchOff": "Disable",
+    "switchOn": "Enable",
+    "recipientsCount": "to {{n}} staff",
+    "recipientsLeaders": "To management",
+    "fired": "Fired {{n}} times",
+    "neverFired": "Never fired",
+    "presetsTitle": "Ready-made rules",
+    "presetsHint": "Pick a template — you set the thresholds",
+    "listTitle": "Rules",
+    "add": "Rule",
+    "kindPlaceholder": "Choose…",
+    "empty": "No rules",
+    "emptyHint": "Pick a ready-made rule or describe one in words.",
+    "emptyReadonly": "Rules are set by the marketing lead.",
+    "preset": "Preset",
+    "presetHint": "Preset rule created by the system",
+    "weeklyHint": "Monday morning for the past week: spend, leads, cost per lead, payments, best ad and post. One per center — cannot be deleted, only switched off."
+  },
+  "attributionMetrics": {
+    "month": "This month",
+    "allTime": "All time",
+    "campaign": "Campaign metrics",
+    "ad": "Ad metrics",
+    "openCampaigns": "Campaigns",
+    "openReport": "Open in report",
+    "unconvertedHint": "Spend in a currency without a rate is not included in UZS: {{amounts}}"
+  }
+}

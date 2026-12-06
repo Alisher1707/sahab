@@ -1,0 +1,124 @@
+{
+  "title": "Artificial intelligence",
+  "subtitle": "Every place AI works in Sahab and its key — on one page. Each section runs on the shared key or on its own separate key.",
+  "shared": {
+    "title": "Shared key",
+    "own": "Your key",
+    "platform": "Platform key",
+    "none": "No key",
+    "ownHint": "Every section without a separate key uses this key; the platform limit does not apply. Firdavs is the exception: it runs on the Sahab key or on its own separate key.",
+    "platformHint": "Sahab's key is in use — Sahab pays for it and the center has a monthly limit.",
+    "noneHint": "Neither a center key nor a platform key — AI sections do not work.",
+    "key": "Key: {{key}}",
+    "connectedAt": "Connected: {{date}}",
+    "connect": "Connect",
+    "replace": "Replace",
+    "cancel": "Cancel",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect the shared key?",
+    "disconnectConfirm": "Sections without a separate key go back to the platform key.",
+    "disconnectNoPlatform": "There is no platform key — sections without a separate key will stop working.",
+    "placeholder": "Paste a Google AI Studio key",
+    "steps": [
+      "On aistudio.google.com/apikey click «Create API key».",
+      "Copy the key, paste it here and click «Connect» — Sahab checks it with Google."
+    ],
+    "billing": "Balance and billing"
+  },
+  "usage": {
+    "title": "This month",
+    "tokens": "{{n}} tokens",
+    "unit": "tokens — the amount of text sent to and returned by AI",
+    "previous": "Last month: {{n}}",
+    "top": "Most used: {{name}}",
+    "none": "No usage on your keys yet.",
+    "platformOnly": "Usage on the platform key is not shown — Sahab pays for it.",
+    "cost": "≈ {{amount}} (estimated cost)"
+  },
+  "separate": {
+    "title": "Separate keys",
+    "count": "In {{n}} sections",
+    "hint": "Choose «Separate» in a section row — that section then runs only on its own key."
+  },
+  "table": {
+    "title": "Where AI works",
+    "where": "Where",
+    "key": "Key",
+    "model": "Provider and model",
+    "usage": "This month, tokens",
+    "advice": "Sahab advice",
+    "planned": "Planned",
+    "moduleOff": "Section is off",
+    "openSection": "Section page",
+    "plannedHint": "This place is not built yet — once it is, it is set up here.",
+    "adviceNote": "Advice is the Sahab team's experience and measurements, not a requirement."
+  },
+  "kinds": {
+    "text": "Text",
+    "audio": "Voice",
+    "vision": "Reads images",
+    "image": "Makes images"
+  },
+  "mode": {
+    "shared": "Shared",
+    "separate": "Separate",
+    "platform": "Sahab key"
+  },
+  "source": {
+    "feature": "Separate key",
+    "center": "Shared key",
+    "platform": "Platform key",
+    "": "No key"
+  },
+  "model": {
+    "defaultShort": "Default",
+    "loading": "Loading models…",
+    "noKey": "Connect a key first",
+    "saved": "Model saved",
+    "failed": "Could not save the model"
+  },
+  "row": {
+    "provider": "Provider",
+    "soon": "soon",
+    "keyPlaceholder": "Separate key for this section",
+    "connect": "Check and connect",
+    "connectHint": "The key is checked with the provider before saving and is never shown in full.",
+    "connected": "Separate key connected",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect the separate key?",
+    "disconnectConfirm": "The section goes back to the shared key.",
+    "disconnected": "Separate key disconnected",
+    "replace": "Replace",
+    "why": "Why: {{reason}}",
+    "failed": "Could not complete",
+    "providerPick": "Key provider",
+    "providerHint": "The image section also works with an OpenAI (GPT Image) or Ideogram key — the key is checked with the chosen provider.",
+    "noCenterKey": "The center's shared key is not used in this section.",
+    "disconnectConfirmPlatform": "The section returns to the Sahab (dashboard) key."
+  },
+  "status": {
+    "title": "AI key",
+    "own": "Shared key · your key",
+    "platform": "Platform key (Sahab)",
+    "none": "No key connected",
+    "separate": "This section · separate key",
+    "manage": "Artificial intelligence page",
+    "hint": "Keys are now managed on «Settings → Artificial intelligence»."
+  },
+  "credit": {
+    "title": "Estimated balance",
+    "prompt": "Google does not share the balance with Sahab. Enter the current balance from AI Studio — Sahab subtracts what goes through it and shows an estimated balance.",
+    "placeholder": "e.g. 10",
+    "save": "Save",
+    "openStudio": "Open AI Studio",
+    "of": "of {{amount}}",
+    "spent": "~{{amount}} spent through Sahab since {{date}}",
+    "low": "Balance is running low — top up in AI Studio.",
+    "empty": "The balance is probably used up — check and top up in AI Studio.",
+    "note": "Estimate: usage outside Sahab and Google price changes are not counted. The exact balance is in AI Studio.",
+    "update": "Update balance",
+    "clear": "Remove",
+    "saved": "Balance saved",
+    "cleared": "Balance removed"
+  }
+}

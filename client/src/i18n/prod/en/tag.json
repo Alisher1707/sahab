@@ -1,0 +1,37 @@
+{
+  "title": "Tags",
+  "subtitle": "{{n}} tags",
+  "emptyTitle": "No tags yet",
+  "emptyHint": "Tags let you mark students and groups however you like — for example «VIP» or «Talk to the parents».",
+  "emptyCta": "Add the first tag",
+  "create": "Create Tag",
+  "edit": "Edit Tag",
+  "delete": "Delete Tag",
+  "deleteConfirm": "Are you sure you want to delete this tag? This action cannot be undone.",
+  "moduleTypes": {
+    "students": "Students",
+    "groups": "Groups",
+    "tasks": "Tasks"
+  },
+  "form": {
+    "name": "Name",
+    "color": "Color",
+    "moduleType": "Module",
+    "moduleTypePlaceholder": "Select module",
+    "save": "Save"
+  },
+  "table": {
+    "searchPlaceholder": "Search by tag name",
+    "openList": "Open the list with this tag",
+    "columns": {
+      "name": "Tag Name",
+      "color": "Color",
+      "moduleType": "Module",
+      "usageCount": "Uses"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    }
+  }
+}

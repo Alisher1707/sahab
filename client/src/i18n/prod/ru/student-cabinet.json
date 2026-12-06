@@ -1,0 +1,159 @@
+{
+  "contract": {
+    "title": "Договор",
+    "acceptedAt": "Принят {{date}}",
+    "smsVerified": "Подтверждён по SMS",
+    "notAccepted": "Ещё не принят"
+  },
+  "studentPick": {
+    "title": "Выберите профиль",
+    "subtitle": "Какой профиль вы хотите открыть?"
+  },
+  "nav": {
+    "home": "Главная",
+    "attendance": "Посещаемость",
+    "materials": "Материалы",
+    "payments": "Платежи",
+    "profile": "Профиль"
+  },
+  "common": {
+    "sum": "сум",
+    "lessons": "уроков"
+  },
+  "error": {
+    "title": "Произошла ошибка",
+    "subtitle": "Не удалось загрузить данные. Попробуйте ещё раз.",
+    "retry": "Повторить"
+  },
+  "home": {
+    "greeting": "Привет, {{name}} 👋",
+    "balance": "Текущий баланс",
+    "paymentHistory": "История платежей",
+    "debtTitle": "Задолженность: {{amount}} сум",
+    "debtHint": "Пожалуйста, внесите оплату вовремя",
+    "myGroups": "Мои группы",
+    "noGroups": "Пока нет групп",
+    "noGroupsHint": "Вы ещё не записаны ни в одну группу",
+    "attendanceShortcut": "Моя посещаемость",
+    "attendanceShortcutHint": "Смотрите, как вы посещаете занятия"
+  },
+  "status": {
+    "active": "Активен",
+    "inactive": "Неактивен"
+  },
+  "stats": {
+    "attendanceRate": "Посещаемость",
+    "activeGroups": "Активные группы",
+    "completedGroups": "Завершённые"
+  },
+  "gender": {
+    "male": "Мужской",
+    "female": "Женский"
+  },
+  "contact": {
+    "phone": "Телефон",
+    "gender": "Пол",
+    "branch": "Филиал",
+    "dateOfBirth": "Дата рождения",
+    "parentPhone": "Телефон родителя",
+    "telegram": "Telegram",
+    "address": "Адрес",
+    "education": "Образование",
+    "passport": "Паспорт"
+  },
+  "groupStatus": {
+    "studying": "Активна",
+    "frozen": "Заморожена",
+    "trial": "Пробный",
+    "transferred": "Переведён",
+    "left": "Покинул",
+    "completed": "Завершена",
+    "no_group": "Без группы"
+  },
+  "groupCard": {
+    "enrolled": "Зачислен",
+    "activated": "Активирован",
+    "left": "Покинул",
+    "transferred": "Переведён",
+    "frozen": "Заморожена",
+    "progress": "Прогресс занятий",
+    "perMonth": "в месяц",
+    "perModule": "за модуль",
+    "attendanceCount": "Всего {{total}} уроков"
+  },
+  "discount": {
+    "title": "Скидка",
+    "discountedPrice": "Цена со скидкой",
+    "period": "Срок",
+    "notStarted": "Ещё не началась"
+  },
+  "paymentKind": {
+    "payment": "Оплата",
+    "refund": "Возврат",
+    "charge": "Списание",
+    "debt": "Долг",
+    "transfer": "Перевод",
+    "deduction": "Вычет"
+  },
+  "payments": {
+    "title": "Платежи",
+    "oldDebt": "Старый долг",
+    "allKinds": "Все",
+    "empty": "Платежей пока нет",
+    "emptyHint": "История ваших платежей появится здесь"
+  },
+  "profilePage": {
+    "title": "Профиль",
+    "edit": "Редактировать",
+    "info": "Мои данные",
+    "settings": "Настройки",
+    "dataHint": "Ваши данные видны только вашему учебному центру"
+  },
+  "password": {
+    "title": "Сменить пароль",
+    "current": "Текущий пароль",
+    "new": "Новый пароль",
+    "confirm": "Подтвердите новый пароль",
+    "save": "Сохранить",
+    "tooShort": "Пароль должен содержать не менее 4 символов",
+    "mismatch": "Пароли не совпадают"
+  },
+  "edit": {
+    "title": "Редактировать данные",
+    "photo": "Фото профиля",
+    "upload": "Загрузить",
+    "deletePhoto": "Удалить",
+    "mainInfo": "Основные данные",
+    "fullName": "Имя и фамилия",
+    "phone": "Номер телефона",
+    "gender": "Пол",
+    "male": "Мужской",
+    "female": "Женский",
+    "additionalInfo": "Дополнительные данные",
+    "addField": "Добавить поле",
+    "save": "Сохранить",
+    "dateOfBirth": "Дата рождения",
+    "parentPhone": "Телефон родителя",
+    "telegram": "Telegram",
+    "address": "Адрес",
+    "education": "Учебное заведение",
+    "passport": "Серия паспорта"
+  },
+  "attendance": {
+    "title": "Посещаемость",
+    "exam": "Экзамен",
+    "noTopic": "Тема не указана",
+    "excuseReason": "Причина",
+    "upcoming": "Предстоящий урок",
+    "notMarked": "Не отмечено",
+    "noDates": "Занятий за этот месяц не найдено",
+    "statusPresent": "Пришёл",
+    "statusAbsent": "Не пришёл",
+    "statusLate": "Опоздал",
+    "statusExcused": "Уважительная",
+    "rate": "Процент посещаемости",
+    "prevMonth": "Предыдущий месяц",
+    "nextMonth": "Следующий месяц",
+    "goToDashboard": "На главную"
+  }
+}

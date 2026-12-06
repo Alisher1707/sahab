@@ -1,0 +1,219 @@
+{
+  "button": {
+    "apply": "Request a merge",
+    "manual": "Merge",
+    "loading": "Request a merge — loading…",
+    "blocked": {
+      "open_claim": "A merge request for this lead is being reviewed — the result will appear in the feed",
+      "module_off": "Merge requests are off — they work together with the Call quality module",
+      "system_board": "Leads on this board are run by the system — they can't be merged"
+    }
+  },
+  "menu": {
+    "now": "Merge now",
+    "nowText": "No request — you pick the second lead yourself",
+    "claim": "Request AI merge",
+    "claimText": "AI checks both leads: merges them if it is one client, or credits the call center if it is a companion the operator directed"
+  },
+  "modal": {
+    "title": "Claim for AI",
+    "intro": "Which lead is the same client as «{{name}}»? AI checks both leads' calls and form answers and merges them itself if they match. A number in a note is only used to find the other lead — notes do not affect the decision.",
+    "searchPlaceholder": "Search by name or number",
+    "similarTitle": "Similar leads · last 30 days",
+    "searchTitle": "Search results",
+    "similarEmpty": "No similar leads in the last 30 days — search by name or number",
+    "searchEmpty": "Nothing found",
+    "responsible": "owner: {{name}}",
+    "opened": "opened {{date}}",
+    "extraPhone": "2nd number: {{phone}}",
+    "searchOption": "I don't know the other lead — let AI find it",
+    "searchOptionText": "AI first searches by a number the client gave — typed below, said in a call or written in a note. Otherwise it reviews similar leads by name, branch and date. If found, it checks as usual; if not, the feed says «No similar lead found».",
+    "footer": "The decision appears in this lead's feed.",
+    "cancel": "Cancel",
+    "submit": "Send request",
+    "sent": "Request sent — AI is checking",
+    "searchEmptyPhone": "A lead with this number is not visible to you — it may belong to another employee. Choose «let AI find it» below: the number will be passed to it.",
+    "hintPhoneLabel": "Other number the client gave (if any)",
+    "hintPhoneText": "AI will find the lead with this number even if you cannot see it.",
+    "hintPhoneIncomplete": "The number is incomplete",
+    "kind": {
+      "same": "Same person",
+      "companion": "Companion",
+      "unknown": "Not sure"
+    },
+    "kindIntro": {
+      "same": "Which lead is the same client as «{{name}}»? AI checks both leads' calls and form answers and merges them itself if they match. A number in a note is only used to find the other lead — notes do not affect the decision.",
+      "companion": "Is «{{name}}» actually the companion of a call-center client — did the operator ask to bring them too? Pick the paired lead: the client's call-center lead or the companion's branch lead. AI checks only notes and calls from BEFORE the companion's lead was opened; if confirmed, the companion is credited to the operator and the branch lead stays where it is.",
+      "unknown": "Not sure whether it is the same person or a companion? AI first checks whether it is one client; if it is a different person and the pair is a call-center client and a branch lead, it checks whether the operator directed them."
+    }
+  },
+  "reasons": {
+    "phone_match": "Number matches",
+    "name_similar": "Similar name",
+    "same_branch_course": "Same branch and course",
+    "same_branch": "Same branch",
+    "close_dates": "{{count}}-day gap",
+    "sameDay": "Same day"
+  },
+  "status": {
+    "pending": "AI is checking…",
+    "merged": "Merged",
+    "rejected": "Rejected",
+    "review": "With the manager",
+    "reverted": "Undone",
+    "linked": "Linked as handoff",
+    "not_found": "No similar lead found",
+    "failed": "Check failed"
+  },
+  "decision": {
+    "same": "Same client",
+    "different": "Different child",
+    "referral": "Friend's referral",
+    "uncertain": "Unclear"
+  },
+  "card": {
+    "title": "Merge request",
+    "confidence": "{{status}} · confidence {{value}}%",
+    "trial": "Trial mode",
+    "byWith": "Requested by {{name}} · with lead «{{other}}»",
+    "bySearch": "Requested by {{name}} · AI searched for the other lead",
+    "bySearchFound": "Requested by {{name}} · AI found: «{{other}}»",
+    "pair": "«{{lead}}» ↔ «{{other}}»",
+    "merged": "The leads were merged.",
+    "linked": "The leads were not merged — «{{copy}}» was linked to «{{source}}» as a handoff.",
+    "linkedOwners": "Both leads stay with their own owners; the original lead moves on with the branch result.",
+    "twinMerged": "The handed-off copy in the branch was merged into this lead.",
+    "willLink": "If approved, the leads won't be merged — they'll be linked as a handoff (the original lead stays).",
+    "phoneAdded": "The second number was added next to the phone: {{phone}}",
+    "studentsMerged": "The two student cards in the same group were merged too.",
+    "responsible": "Owner: {{name}}",
+    "responsibleWhy": "Owner: {{name}} ({{reason}})",
+    "reason": "Reason: {{text}}",
+    "aiDecision": "AI decision: {{decision}}",
+    "aiDecisionConfidence": "AI decision: {{decision}} · {{value}}%",
+    "trialNote": "Trial mode: the AI decision is recorded — a manager confirms the merge.",
+    "toLeader": "AI couldn't decide for sure — a manager will decide.",
+    "toLeaderError": "AI couldn't check — a manager will decide. Reason: {{text}}",
+    "notFound": "AI didn't find another lead of this client among the last 30 days.",
+    "failed": "AI couldn't check.",
+    "failedError": "AI couldn't check: {{text}}",
+    "reverted": "The merge was undone — the leads are separate again.",
+    "leader": "Manager's decision: {{name}}",
+    "byLeader": "Decided by a manager",
+    "evidence": "Evidence",
+    "form": "Form answer",
+    "play": "Play the recording",
+    "playError": "Couldn't get the recording",
+    "bySearchPhone": "Requested by {{name}} · AI searched for the other lead by {{phone}}",
+    "bySearchFoundVia": "Requested by {{name}} · AI found {{via}}: «{{other}}»",
+    "foundBy": {
+      "phone": "by the number the client gave",
+      "call": "by a number said in a call",
+      "note": "by a number in a note"
+    },
+    "companionCheck": "Not the same person — moved to a companion check: AI will check separately whether the operator directed them"
+  },
+  "revert": {
+    "button": "Undo",
+    "title": "Undo the merge?",
+    "message": "The second lead will be restored and its number removed from the «2nd number».",
+    "confirm": "Undo merge",
+    "done": "The merge was undone",
+    "linkTitle": "Undo the link?",
+    "linkMessage": "The leads become separate again; a copy merged into this lead is restored.",
+    "linkDone": "The link was undone",
+    "keep": "No, keep it"
+  },
+  "dispute": {
+    "button": "Dispute",
+    "placeholder": "What's wrong? For example: the call says there is only one child",
+    "send": "Send to the manager",
+    "cancel": "Cancel",
+    "sent": "Dispute sent to the manager",
+    "open": "Dispute is with the manager",
+    "resolved": "Dispute reviewed"
+  },
+  "leader": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "note": "Note (optional)",
+    "done": "Decision saved",
+    "right": "Correct",
+    "wrong": "Wrong decision",
+    "wrongNote": "Why is it wrong? AI uses this to refine the rules",
+    "wrongSend": "Save",
+    "cancel": "Cancel",
+    "markedRight": "Manager: correct",
+    "markedWrong": "Manager: wrong",
+    "markedWrongNote": "Manager: wrong — {{note}}",
+    "remark": "Change"
+  },
+  "tab": {
+    "title": "Lead merging",
+    "heading": "Lead merge requests",
+    "subtitle": "An employee clicks «Request a merge» on the lead page and picks the other lead — AI checks both leads' calls and form answers against these rules and merges them itself if they match. Notes are not used.",
+    "modeTrial": "Trial mode",
+    "modeAuto": "Automatic mode",
+    "modeTrialText": "The AI decision is recorded and a manager confirms the merge. Mark decisions as «Correct / Wrong».",
+    "modeAutoText": "When AI is confident enough it merges the leads itself; unclear requests go to a manager.",
+    "turnOn": "Turn on automatic mode",
+    "turnOff": "Back to trial mode",
+    "accuracy": "AI accuracy",
+    "accuracyHint": "marked {{marked}} / {{min}} decisions",
+    "total": "Requests",
+    "totalHint": "marked correct: {{right}}",
+    "ready": "Accuracy is enough ({{accuracy}}% · {{marked}} decisions) — automatic mode can be turned on.",
+    "recommend": "Recommended: at least {{marked}} marked decisions and {{accuracy}}% accuracy — then turn on automatic mode.",
+    "thresholds": "Thresholds",
+    "confidence": "AI confidence threshold",
+    "confidenceHint": "Decisions below this confidence go to a manager",
+    "minMarked": "Marked decisions for automatic mode",
+    "minAccuracy": "Accuracy for automatic mode",
+    "saved": "Saved",
+    "waiting": "Waiting for a manager: {{count}}",
+    "waitingText": "Trial-mode requests, requests AI couldn't decide and employees' disputes."
+  },
+  "rules": {
+    "standard": "Standard rules",
+    "standardHint": "Sahab's rules — the same for every center.",
+    "center": "Center rules",
+    "centerHint": "Rules specific to your center — AI considers them together with the standard ones.",
+    "add": "Add rule",
+    "placeholder": "Write the rule in your own words. For example: if the grandmother calls but it's the same child — merge",
+    "remove": "Delete",
+    "save": "Save",
+    "reset": "Cancel",
+    "empty": "No center rules — AI decides by the standard rules only."
+  },
+  "claims": {
+    "title": "Recent requests",
+    "all": "All",
+    "review": "With the manager",
+    "merged": "Merged",
+    "rejected": "Rejected",
+    "empty": "No requests",
+    "date": "Time",
+    "applicant": "Requested by",
+    "pair": "Pair",
+    "decision": "AI decision",
+    "result": "Result",
+    "searching": "AI searches",
+    "open": "Details",
+    "close": "Collapse"
+  },
+  "extraPhone": {
+    "label": "2nd number",
+    "add": "number",
+    "addTitle": "Add a second number",
+    "edit": "Edit the second number",
+    "clear": "Remove the second number",
+    "clearConfirm": "Remove the second number?"
+  },
+  "errors": {
+    "generic": "The action failed. Please try again."
+  },
+  "companion": {
+    "candidatesTitle": "Possible paired leads",
+    "candidatesEmpty": "No leads with the same number or opened nearby — search by name or number"
+  }
+}

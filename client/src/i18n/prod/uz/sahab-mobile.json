@@ -1,0 +1,468 @@
+{
+  "title": "Sahab Qo'ng'iroq",
+  "subtitle": "Har markaz o'z operator telefonlarini QR kod yoki ulanish kodi bilan ulaydi. SIM orqali SMS, qo'ng'iroq yozuvlarini yuklash va SIM liniya bitta «Sahab Qo'ng'iroq» xizmati bilan yoqiladi.",
+  "tabs": {
+    "devices": "Telefonlar",
+    "telephony": "Telefoniya",
+    "sms": "SMS yo'li va navbati",
+    "recordings": "Qo'ng'iroq yozuvlari"
+  },
+  "capability": {
+    "sms": "SMS",
+    "calls": "Qo'ng'iroqlar"
+  },
+  "status": {
+    "active": "Faol",
+    "revoked": "Bekor qilingan"
+  },
+  "fields": {
+    "label": "Nomi",
+    "branch": "Filiallar",
+    "branchPlaceholder": "Butun markaz",
+    "branchesHint": "Bo'sh qolsa telefon butun markazniki. Filiallar tanlansa — telefon va uning yozuvlari shu filiallarning istalganida ishlaydigan xodimga ko'rinadi.",
+    "smsPerMinute": "Bu telefon daqiqasiga ko'pi bilan nechta yangi SMS yuborsin?",
+    "deviceId": "Telefon IDsi"
+  },
+  "units": {
+    "sms": "SMS"
+  },
+  "columns": {
+    "device": "Telefon",
+    "noLabel": "Nomsiz",
+    "branch": "Filiallar",
+    "allBranches": "Butun markaz",
+    "operators": "Xodimlar",
+    "sharedPhone": "Umumiy telefon · {{count}} xodim",
+    "lastSeen": "Oxirgi aloqa"
+  },
+  "devices": {
+    "hint": "«Yangi telefon qo'shish» tugmasini bosing va ilovada QR kodni skanerlang; kamera ishlamasa o'sha oynadagi ulanish kodini ko'chiring. Telefon ID, server yoki token kiritish shart emas.",
+    "staffHint": "Xodimlar «Telefoniya» tabida biriktiriladi: kimga qaysi telefon tanlansa, u shu telefonning SIM'i orqali qo'ng'iroq qiladi, qo'ng'iroqlarni qabul qiladi va yozuvlarini eshitadi.",
+    "assignStaff": "Xodimlarni biriktirish"
+  },
+  "edit": {
+    "title": "Telefonni tahrirlash",
+    "branchHint": "Filiallarni telefonning hamma filialida ishlaydigan xodim yoki rahbariyat o'zgartiradi. Ro'yxat o'zgarsa telefonning butun tarixi kimga ko'rinishi ham o'zgaradi, shuning uchun telefonda bo'lgan har bir vazifa uchun ruxsat kerak.",
+    "smsPerMinuteHint": "0 — cheklovsiz. SIM va operator cheklovlarini tekshiring."
+  },
+  "actions": {
+    "cancel": "Bekor qilish",
+    "save": "Saqlash",
+    "edit": "Tahrirlash",
+    "menu": "Amallar",
+    "revoke": "{{capability}} ulanishini uzish",
+    "retry": "Qayta urinish",
+    "reconnect": "Qayta ulash"
+  },
+  "confirm": {
+    "revokeTitle": "{{capability}} ulanishi uzilsinmi?",
+    "revokeText": "Telefon kirish huquqini shu zahoti yo'qotadi. Navbatdagi xabarlar va saqlangan yozuvlar joyida qoladi, xabarlar boshqa telefonga ko'chirilmaydi. Qayta ulash uchun yangi kod — QR yoki ulanish kodi — kerak bo'ladi."
+  },
+  "route": {
+    "title": "SMS qaysi yo'l bilan ketadi",
+    "hint": "Default — Eskiz. Telefon SIM faqat shu yerda tanlansa ishlatiladi, qo'lda va avtomatik SMS uchun alohida. Tasdiqlash kodlari va parollar doim Eskiz orqali ketadi.",
+    "manual": "Qo'lda SMS",
+    "automatic": "Avtomatik SMS",
+    "device": "Telefon",
+    "devicePlaceholder": "SMS tokeni faol telefonni tanlang",
+    "provider": {
+      "eskiz": "Eskiz",
+      "phone": "Telefon SIM"
+    },
+    "phoneWarning": "Telefon o'chiq bo'lsa yoki tokeni bekor qilinsa xabarlar Eskiz'ga o'tkazilmaydi: kutib turadi yoki xato bo'lib ko'rinadi.",
+    "saved": "Saqlandi"
+  },
+  "jobs": {
+    "title": "Telefon SMS navbati",
+    "new": "Yangi SMS",
+    "newTitle": "Telefon orqali yangi SMS",
+    "phone": "Raqam",
+    "text": "Matn",
+    "state": "Holat",
+    "createdAt": "Yaratilgan",
+    "allStates": "Barcha holatlar",
+    "enqueue": "Navbatga qo'yish",
+    "segments": "{{length}} belgi · {{parts}} SMS",
+    "realSmsWarning": "Bu telefon SIM'idan shu raqamga haqiqiy SMS yuboradi.",
+    "noRetryHint": "Xato va natijasi noma'lum xabarlar avtomatik qayta yuborilmaydi: aks holda SMS ikki marta borishi mumkin."
+  },
+  "state": {
+    "queued": "Navbatda",
+    "claimed": "Telefon oldi",
+    "accepted": "Telefon qabul qildi",
+    "sending": "Yuborilmoqda",
+    "sent": "Yuborildi",
+    "delivered": "Yetkazildi",
+    "failed": "Xato",
+    "unknown": "Natija noma'lum",
+    "expired": "Muddati o'tdi"
+  },
+  "recordings": {
+    "title": "Yozuv",
+    "startedAt": "Qo'ng'iroq vaqti",
+    "phone": "Raqam",
+    "direction": "Yo'nalish",
+    "duration": "Davomiyligi",
+    "size": "Hajmi",
+    "phoneFilter": "Raqam bo'yicha qidirish",
+    "allDirections": "Barcha yo'nalishlar",
+    "play": "Eshitish",
+    "download": "Yuklab olish",
+    "sharedOperator": "Kim qilgani noma'lum · {{count}} xodim"
+  },
+  "direction": {
+    "incoming": "Kiruvchi",
+    "outgoing": "Chiquvchi",
+    "unknown": "Noma'lum"
+  },
+  "errors": {
+    "generic": "Xatolik yuz berdi. Qayta urinib ko'ring.",
+    "loadFailed": "Ma'lumotni yuklab bo'lmadi. Qayta urinib ko'ring."
+  },
+  "pairing": {
+    "title": "Yangi telefon qo'shish",
+    "name": "Telefon nomi",
+    "nameRequired": "Telefon nomini kiriting.",
+    "capabilities": "Nima uchun ulanadi",
+    "capabilityRequired": "Kamida bitta imkoniyatni tanlang.",
+    "showQr": "QR kodni ko'rsatish",
+    "qrAlt": "Telefonni ulash uchun QR kod",
+    "instructions": "Telefonda Sahab Qo'ng'iroq ilovasini oching va shu QR kodni skanerlang. Kod bir marta ishlaydi. Kamera ishlamasa — quyidagi «Kamerasiz ulanish».",
+    "expiresIn": "Muddati: {{time}}",
+    "refresh": "Yangilash",
+    "newQr": "Yangi QR",
+    "cancel": "Bekor qilish",
+    "done": "Tayyor",
+    "status": {
+      "pending": "Telefon kutilmoqda",
+      "connected": "Telefon ulandi",
+      "expired": "Muddati tugadi",
+      "revoked": "Bekor qilindi"
+    },
+    "expiredHint": "Bu kod endi ishlamaydi. Yangisini yarating.",
+    "revokedHint": "Bu kod bekor qilindi va endi ishlamaydi.",
+    "connectedDevice": "{{name}} markazga ulandi.",
+    "partial": "Ulanmadi: {{names}}. Bu xizmat rahbar tomonidan o'chirilgan yoki QR yaratgan xodimda ruxsat qolmagan.",
+    "smsRouteHint": "SMS yo'li o'zgarmadi. Bu telefon SMS yuborishi uchun yo'lni o'zingiz tanlang.",
+    "useForSms": "SMS uchun ishlatish",
+    "manualTitle": "Kamerasiz ulanish",
+    "manualCodeLabel": "Ulanish kodi",
+    "manualHint": "Telefonda Sahab Qo'ng'iroq ilovasini oching, «Kod bilan ulanish»ni tanlang va shu kodni joylashtiring. Kod QR bilan bir xil va ayni shu muddatda tugaydi. Bu oynani yopmang: yopilsa kod bekor qilinadi.",
+    "copyCode": "Kodni nusxalash",
+    "codeCopied": "Kod nusxalandi.",
+    "copyFailed": "Nusxalab bo'lmadi. Kodni maydondan belgilab, qo'lda nusxalang."
+  },
+  "telephony": {
+    "notAvailable": "Avtomatik ulash bu serverda hali sozlanmagan. Sahab jamoasiga murojaat qiling.",
+    "otherPbx": "Telefoniya boshqa PBX serveriga qo'lda sozlangan. O'zgartirish uchun Sahab jamoasiga murojaat qiling.",
+    "moduleOff": "«Sahab Qo'ng'iroq» xizmati bu markazda yoqilmagan. Yoqish uchun Sahab jamoasiga murojaat qiling.",
+    "noPermission": "Ulash uchun «Qo'ng'iroq sozlamalarini tahrirlash» ruxsati kerak.",
+    "connect": {
+      "title": "Telefoniyani ulash",
+      "text": "Markazingizning SIM telefoni orqali operatorlar Sahab'dan qo'ng'iroq qiladi va qabul qiladi. Ulash bir bosishda: server sozlamasi va xavfsizlik kaliti avtomatik yaratiladi, keyin SIM telefon va operatorlarni tanlaysiz.",
+      "button": "Ulash",
+      "done": "Telefoniya ulandi. Endi SIM telefonni qo'shing."
+    },
+    "line": "SIM liniya",
+    "enabled": "Yoqilgan",
+    "disabled": "O'chiq",
+    "enabledHint": "Operatorlar Sahab'dan qo'ng'iroq qila oladi.",
+    "readyHint": "Hammasi tayyor — liniyani yoqing.",
+    "notReadyHint": "Yoqishdan oldin kamida bitta SIM telefonni va operatorni tanlang.",
+    "switch": "Liniyani yoqish",
+    "enabledDone": "Liniya yoqildi",
+    "disabledDone": "Liniya o'chirildi",
+    "sync": {
+      "button": "Qayta yuborish",
+      "done": "Sozlama PBX'ga qayta yuborildi"
+    },
+    "disconnect": {
+      "title": "Telefoniyani uzish",
+      "text": "Markaz PBX'dan butunlay olib tashlanadi: SIM telefon va operatorlar liniyadan uziladi, qo'ng'iroqlar to'xtaydi. Keyin qayta ulash mumkin.",
+      "button": "Telefoniyani uzish",
+      "done": "Telefoniya uzildi"
+    },
+    "live": {
+      "online": "Ulangan",
+      "onlineRtt": "Ulangan · {{ms}} ms",
+      "offline": "Ulanmagan"
+    },
+    "gateway": {
+      "title": "SIM telefonlar",
+      "text": "Qaysi telefonlar SIM-kartasi orqali qo'ng'iroq qilinadi. Bir nechta telefon qo'shsangiz hammasi bir vaqtda ishlaydi: har biri bitta suhbatni ko'taradi, har operator esa faqat o'ziga biriktirilgan telefon orqali gaplashadi. Telefonda «Sahab Qo'ng'iroq» ilovasi qo'ng'iroq uchun QR bilan ulangan bo'lishi kerak.",
+      "placeholder": "Telefonni tanlang",
+      "noDevices": "Qo'ng'iroq uchun ulangan telefon yo'q.",
+      "openDevices": "Telefon ulash",
+      "lastSeen": "Oxirgi faollik: {{date}}",
+      "done": "SIM telefon qo'shildi",
+      "remove": "Olib tashlash",
+      "removed": "SIM telefon liniyadan uzildi",
+      "appHint": "Telefonda: «Sahab Qo'ng'iroq» → «SIM gateway» → «Gateway'ni yoqish». Sozlama telefonga o'zi keladi; holat bir necha soniyada «Ulangan» bo'ladi.",
+      "count": "{{count}} / {{max}}",
+      "addMore": "Yana telefon qo'shish",
+      "noMoreDevices": "Yana telefon qo'shish uchun avval uni qo'ng'iroq uchun QR bilan ulang.",
+      "full": "Ko'pi bilan {{max}} ta SIM telefon.",
+      "removeTitle": "SIM telefonni olib tashlash",
+      "removeText": "«{{name}}» orqali qo'ng'iroqlar to'xtaydi. Unga biriktirilgan operatorlar asosiy SIM'ga (ro'yxatdagi birinchi telefon) o'tadi.",
+      "operators": "Operatorlar: {{names}}",
+      "noOperators": "Hech kim biriktirilmagan — bu SIM'ga kelgan qo'ng'iroq hech kimda jiringlamaydi."
+    },
+    "operators": {
+      "title": "Operatorlar",
+      "text": "Sahab'dan qo'ng'iroq qiladigan xodimlar. Har biri faqat o'ziga biriktirilgan SIM telefon orqali qo'ng'iroq qiladi va faqat o'sha SIM'ga kelgan qo'ng'iroqni qabul qiladi.",
+      "count": "{{count}} / {{max}}",
+      "addPlaceholder": "Xodim qo'shish",
+      "added": "Operator qo'shildi",
+      "remove": "Olib tashlash",
+      "removeTitle": "Operatorni olib tashlash",
+      "removeText": "{{name}} bu liniya orqali qo'ng'iroq qila olmaydi.",
+      "removed": "Operator olib tashlandi",
+      "noCallPermission": "Rolida «Qo'ng'iroq qilish» ruxsati yo'q — liniya bor, lekin qo'ng'iroq qila olmaydi.",
+      "full": "Ko'pi bilan {{max}} ta operator.",
+      "simHint": "Har operatorga telefonini tanlang: chiquvchi qo'ng'iroq faqat shu SIM'dan ketadi (u band yoki ulanmagan bo'lsa qo'ng'iroq ketmaydi), kiruvchi esa faqat shu SIM'ga biriktirilganlarda jiringlaydi. Tanlanmagan operator — asosiy SIM'da.",
+      "simLabel": "Operatorning SIM telefoni",
+      "simDone": "Operatorning SIM telefoni saqlandi",
+      "mainSim": "{{name}} (asosiy)"
+    }
+  },
+  "guide": {
+    "tab": "Qo'llanma",
+    "open": "Qo'llanma va ilovalar",
+    "title": "Sahab Qo'ng'iroq — markaz uchun qo'llanma",
+    "intro": "Markazingizning SIM-kartasi orqali operatorlar to'g'ridan-to'g'ri Sahab'dan qo'ng'iroq qiladi va qabul qiladi, har suhbat yozib olinadi. Sozlash to'rt qadam va serverga kirishni talab qilmaydi.",
+    "video": {
+      "title": "Video qo'llanma",
+      "hint": "Besh qadam bitta videoda: ilovalarni o'rnatish, telefonni markazga ulash, telefoniyani yoqish, qo'ng'iroqlardan lid ochish va sinov qo'ng'irog'i.",
+      "lang": "Video o'zbek tilida, izohlar ekranda.",
+      "open": "YouTube'da ochish"
+    },
+    "apps": {
+      "title": "Telefonga o'rnatiladigan ilovalar",
+      "hint": "SIM telefonda QR kodni kamera bilan skanerlang — ilova o'sha telefonga yuklanadi. Kompyuterga yuklab olib telefonga o'tkazsangiz ham bo'ladi.",
+      "size": "{{size}} MB",
+      "sahab": {
+        "name": "Sahab Qo'ng'iroq",
+        "desc": "Markazning SIM telefoniga o'rnatiladi va qo'ng'iroqlarni SIM-karta orqali o'tkazadi.",
+        "version": "Versiya {{version}}",
+        "download": "Yuklab olish",
+        "qr": "Telefonda skanerlang",
+        "qrAlt": "Sahab Qo'ng'iroq ilovasini yuklab olish uchun QR kod",
+        "linkHint": "Havola 7 kun ishlaydi va doim oxirgi versiyani beradi.",
+        "notConfigured": "Ilovani yuklab olish bu serverda hali ulanmagan — Sahab jamoasiga murojaat qiling.",
+        "preparing": "Ilovaning oxirgi versiyasi tayyorlanmoqda. Bir necha daqiqadan keyin shu yerda chiqadi.",
+        "error": "Ilova ma'lumoti olinmadi."
+      },
+      "shizuku": {
+        "name": "Shizuku",
+        "desc": "Sahab Qo'ng'iroq'ga qo'ng'iroq ovozini boshqarishga ruxsat beradi. Bepul.",
+        "version": "Versiya {{version}}",
+        "play": "Google Play'dan o'rnatish",
+        "apk": "APK yuklab olish",
+        "qr": "Skanerlang — Google Play ochiladi",
+        "qrAlt": "Shizuku'ni Google Play'dan o'rnatish uchun QR kod",
+        "apkHint": "Telefonda Google Play bo'lmasa — APK'ni GitHub'dan yuklab oling."
+      }
+    },
+    "flow": {
+      "title": "Qanday ishlaydi",
+      "caption": "Qo'ng'iroq Sahab'dan markaz SIM-kartasi orqali mijozga boradi",
+      "nodes": [
+        {
+          "name": "Operator",
+          "lines": [
+            "Sahab, kompyuter",
+            "quloqchin bilan"
+          ]
+        },
+        {
+          "name": "Sahab PBX",
+          "lines": [
+            "internet orqali",
+            "suhbatni yozadi"
+          ]
+        },
+        {
+          "name": "SIM telefon",
+          "lines": [
+            "markazda turadi",
+            "Sahab Qo'ng'iroq"
+          ],
+          "accent": true
+        },
+        {
+          "name": "Mijoz",
+          "lines": [
+            "oddiy telefon",
+            "SIM raqamini ko'radi"
+          ]
+        }
+      ],
+      "text": "Operator Sahab'dan qo'ng'iroq qiladi, markazdagi SIM telefon uni oddiy qo'ng'iroq qilib mijozga yetkazadi. Mijoz markazning SIM raqamini ko'radi. Kiruvchi qo'ng'iroq teskari yo'ldan kelib, Sahab'da jiringlaydi."
+    },
+    "sections": [
+      {
+        "id": "needs",
+        "title": "Nima kerak",
+        "lead": "Boshlashdan oldin hammasi tayyor bo'lsin — belgilab boring.",
+        "list": "check",
+        "items": [
+          "Markazingizda «Sahab Qo'ng'iroq» xizmati yoqilgan. Buni Sahab jamoasi yoqadi — siz bu sahifani ko'ryapsiz, demak yoqilgan.",
+          "Bitta Android telefon faqat shu ish uchun. U markazda doim turadi va qo'ng'iroqlarni SIM-karta orqali o'tkazadi.",
+          "Telefonda faol SIM-karta (1-slotda) — mijozlar shu raqamga qo'ng'iroq qiladi.",
+          "Telefon uchun doimiy Wi-Fi.",
+          "«Sahab Qo'ng'iroq» ilovasi — yuqoridagi «Telefonga o'rnatiladigan ilovalar» blokidan yuklab oling.",
+          "Telefonda «Shizuku» ilovasi — shu blokdan yoki Google Play'dan (bepul).",
+          "Sahab'da sozlaydigan xodimning rolida «Qo'ng'iroq sozlamalarini tahrirlash» ruxsati.",
+          "Operatorlar rolida «Qo'ng'iroq qilish» ruxsati, kompyuterida mikrofon va quloqchin."
+        ]
+      },
+      {
+        "id": "step1",
+        "title": "1-qadam. Telefonni tayyorlash",
+        "lead": "Telefon bir marta sozlanadi; keyin u markazda zaryadda va Wi-Fi'da turaveradi.",
+        "list": "ordered",
+        "items": [
+          "«Sahab Qo'ng'iroq» ilovasini o'rnating: SIM telefonda yuqoridagi QR kodni skanerlang va faylni oching. Telefon so'rasa, shu fayldan o'rnatishga ruxsat bering.",
+          "Ilovani oching va so'ralgan hamma ruxsatni bering: telefon, mikrofon, SMS, bildirishnomalar, batareya cheklovisiz ishlash.",
+          "«Shizuku» ni o'rnating va ishga tushiring. Uni «Simsiz debugging» (Wireless debugging) orqali yoqish qadamlari Shizuku ilovasining o'zida bor. Holati «ishlayapti» bo'lishi kerak.",
+          "**Xiaomi, Redmi yoki POCO bo'lsa:** Sozlamalar → «Qo'shimcha sozlamalar» → «Dasturchilar uchun» → «USB debugging (Security settings)» ni yoqing. «Dasturchilar uchun» bo'limi ko'rinmasa: Sozlamalar → «Telefon haqida» → tizim versiyasi (MIUI yoki HyperOS) ustiga 7 marta bosing.",
+          "Mobil internetni o'chiring — telefon faqat Wi-Fi'dan foydalansin. Internet Wi-Fi va mobil tarmoq o'rtasida almashib tursa, qo'ng'iroqlar uzilib qoladi."
+        ],
+        "after": [
+          "Telefon qayta yoqilganidan keyin Shizuku'ni qayta ishga tushirish kerak bo'lishi mumkin — ilova buni ekranda aytadi."
+        ]
+      },
+      {
+        "id": "step2",
+        "title": "2-qadam. Telefonni markazga ulash",
+        "lead": "Telefon markazga QR kod bilan ulanadi — hech qanday ID, server yoki parol kiritilmaydi.",
+        "list": "ordered",
+        "items": [
+          "Shu sahifada «Telefonlar» tabi → «Yangi telefon qo'shish».",
+          "Telefonga nom bering (masalan «Qabulxona SIM»).",
+          "«Nima uchun ulanadi» da **«Qo'ng'iroqlar»** ni belgilang. SIM orqali SMS ham yubormoqchi bo'lsangiz — «SMS» ni ham.",
+          "Kerak bo'lsa «Filiallar» ni tanlang: telefon va uning yozuvlari shu filiallar xodimlariga ko'rinadi. Bo'sh qolsa — butun markaz telefoni.",
+          "«QR kodni ko'rsatish» ni bosing.",
+          "Telefonda «Sahab Qo'ng'iroq» ilovasida QR kodni skanerlang. Kamera ishlamasa, Sahab oynasidagi «Ulanish kodi» ni nusxalab, ilovada «Kod bilan ulanish» ga joylashtiring.",
+          "Sahab oynasida «Telefon ulandi» yozuvi chiqadi."
+        ],
+        "after": [
+          "QR kod bir marta ishlaydi va 10 daqiqada eskiradi; ulanish tugaguncha Sahab oynasini yopmang."
+        ]
+      },
+      {
+        "id": "step3",
+        "title": "3-qadam. Sahab'da telefoniyani ulash",
+        "lead": "Shu sahifada «Telefoniya» tabi. Hammasi shu yerda, serverga kirish shart emas.",
+        "list": "ordered",
+        "items": [
+          "**«Ulash»** ni bosing. Server sozlamasi va xavfsizlik kaliti o'zi yaratiladi. Liniya hali o'chiq turadi.",
+          "**SIM telefon** — ro'yxatdan 2-qadamda ulangan telefonni tanlang.",
+          "**Operatorlar** — qo'ng'iroq qiladigan xodimlarni qo'shing (ko'pi bilan 20 ta). Har biriga SIM telefonini tanlang: xodim faqat shu SIM orqali qo'ng'iroq qiladi va faqat shu SIM'ga kelgan qo'ng'iroq unda jiringlaydi. Xodim yonida «Qo'ng'iroq qilish» ruxsati yo'qligi haqida ogohlantirish chiqsa, uning roliga shu ruxsatni bering.",
+          "**«Liniyani yoqish»** ni yoqing. SIM telefon va kamida bitta operator tanlanmaguncha bu tugma ishlamaydi."
+        ],
+        "after": [
+          "Sahifa ochiq turganda har bir telefon va operator yonida holat ko'rinadi: «Ulangan · 180 ms» yoki «Ulanmagan». SIM telefon 4-qadamdan keyin «Ulangan» bo'ladi.",
+          "Menyuda yana ikkita tugma bor: **«Qayta yuborish»** — sozlamani serverga qaytadan yuboradi, biror narsa ishlamay qolsa birinchi qadam shu; **«Telefoniyani uzish»** — markazni liniyadan butunlay uzadi, keyin qayta ulash mumkin."
+        ]
+      },
+      {
+        "id": "step4",
+        "title": "4-qadam. Telefonda gateway'ni yoqish",
+        "lead": "Gateway — telefonning SIM-kartasini Sahab'ga ulaydigan qism. Sozlamasi Sahab'dan o'zi keladi.",
+        "list": "ordered",
+        "items": [
+          "«Sahab Qo'ng'iroq» ilovasida bosh ekranning o'ng yuqorisidagi slayder belgisini bosing → **«SIP gateway (sinov)»**.",
+          "**«Gateway'ni yoqish»** ni bosing. «Sozlama olindi» yozuvi chiqadi, bir necha soniyadan keyin Sahab'dagi «Telefoniya» tabida SIM telefon «Ulangan» bo'ladi.",
+          "**«Gateway boshqaruvi»** ni oching va «Take over incoming calls on SIM 0» ni yoqing. Shundan keyin mijozlarning qo'ng'iroqlari Sahab'da jiringlaydi; o'chiq bo'lsa telefonning o'zida jiringlaydi.",
+          "**Xiaomi, Redmi yoki POCO bo'lsa:** o'sha oynaning pastidagi «Advanced settings» → «Cellular audio» → **«Direct telephony»**. «Mute call audio on this phone» ni o'chiring. Busiz qo'ng'iroq ulanib darhol uziladi yoki mijoz operatorni eshitmaydi.",
+          "«Health» bo'limida to'rtta qator yashil bo'lsin: Shizuku, Call audio access, Doze allowlisted, SIP registration."
+        ],
+        "after": [
+          "**Sinab ko'ring:** Sahab'dan o'zingizning mobil raqamingizga qo'ng'iroq qiling va ikki tomon ham eshitilishini tekshiring. Keyin mobil telefoningizdan markaz raqamiga qo'ng'iroq qiling — u Sahab'da jiringlashi kerak."
+        ]
+      },
+      {
+        "id": "daily",
+        "title": "Kundalik ish (operatorlar uchun)",
+        "lead": "Operator hamma ishni Sahab'ning o'zida qiladi; SIM telefonga tegish shart emas.",
+        "list": "bullet",
+        "items": [
+          "**Qo'ng'iroq qilish.** «Telefon» paneli → «Terish» → raqam → «Qo'ng'iroq qilish». Lid kartasidagi raqamni bosib ham qo'ng'iroq qilish mumkin. Birinchi marta brauzer mikrofonga ruxsat so'raydi — «Ruxsat berish» ni bosing.",
+          "**Qo'ng'iroqni qabul qilish.** «Kiruvchi qo'ng'iroq» oynasida «Qabul qilish» yoki «Rad etish». Qo'ng'iroq shu SIM'ga biriktirilgan operatorlarda va ularning Sahab ochiq turgan hamma oynalarida jiringlaydi; birinchi qabul qilgan oladi, qolganlarida to'xtaydi.",
+          "**Bitta liniya.** SIM-karta bitta, shuning uchun bir vaqtda bitta qo'ng'iroq bo'ladi. Liniya band paytida ikkinchi qo'ng'iroq o'tmaydi: operatorning chiquvchi qo'ng'irog'i ulanmaydi, kiruvchida esa mijoz band signalini eshitadi.",
+          "**Tarix.** «Telefon» paneli → «Qo'ng'iroqlar»: kiruvchi, chiquvchi va javobsiz qo'ng'iroqlar, «Qayta qo'ng'iroq qilish» tugmasi. Qo'ng'iroq mijozning lid va o'quvchi kartasida ham ko'rinadi.",
+          "**Yozuvlar.** Javob berilgan har suhbat yozib olinadi va tugaganidan bir necha soniya o'tib Sahab'da tinglash mumkin bo'ladi (qo'ng'iroqlarni ko'rish ruxsati bilan).",
+          "**Ovoz sifati.** Quloqchin ishlating: kompyuter dinamigidagi ovoz mikrofonga qaytib, mijozga aks-sado bo'lib eshitiladi."
+        ]
+      },
+      {
+        "id": "rules",
+        "title": "SIM telefon uchun qoidalar",
+        "lead": "SIM telefon — markazning telefon liniyasi. U ishlamasa hech bir operator qo'ng'iroq qila olmaydi.",
+        "list": "bullet",
+        "items": [
+          "Telefon doim zaryadda va bitta barqaror Wi-Fi'da tursin; mobil internet o'chiq.",
+          "«Sahab Qo'ng'iroq» va «Shizuku» ilovalarini yopmang, telefondan o'chirmang.",
+          "Shu telefondan qo'lda qo'ng'iroq qilmang — liniya band bo'lib qoladi.",
+          "SIM-kartani almashtirmang; almashtirsangiz, Sahab jamoasiga ayting.",
+          "Ilovani faqat shu sahifadagi «Yuklab olish» dan yangilang — ustidan o'rnating. Ilovani o'chirib qayta o'rnatsangiz, telefonni 2-qadamdan boshlab qayta ulash kerak bo'ladi.",
+          "Telefon qayta yoqilsa: Shizuku ishlayotganini va ilovada «SIP registration» yashil ekanini tekshiring."
+        ]
+      },
+      {
+        "id": "trouble",
+        "title": "Muammo bo'lsa",
+        "lead": "Avval «Telefoniya» tabiga qarang: SIM telefon va operatorlar «Ulangan» mi. Ko'p muammo shu yerdan ko'rinadi.",
+        "table": {
+          "head": [
+            "Nima bo'lyapti",
+            "Nima qilish kerak"
+          ],
+          "rows": [
+            [
+              "Tab «xizmat yoqilmagan» yoki «sozlanmagan» deydi",
+              "Sahab jamoasiga murojaat qiling"
+            ],
+            [
+              "SIM telefonlar ro'yxati bo'sh",
+              "Telefon «Qo'ng'iroqlar» uchun ulanmagan — 2-qadamni qayta bajaring, «Qo'ng'iroqlar» ni belgilang"
+            ],
+            [
+              "SIM telefon «Ulanmagan»",
+              "Telefonda Wi-Fi, Shizuku va «Gateway'ni yoqish» ni tekshiring; ilovada «SIP registration» yashil bo'lsin"
+            ],
+            [
+              "Ilovada «SIP registration: not configured»",
+              "Ilova eski — shu sahifadan yangi versiyani yuklab olib, ustidan o'rnating"
+            ],
+            [
+              "Operator qo'ng'iroq qila olmaydi",
+              "Operator ro'yxatda va rolida «Qo'ng'iroq qilish» ruxsati borligini tekshiring; liniya yoqilgan bo'lsin"
+            ],
+            [
+              "«Mikrofonga ruxsat berilmagan»",
+              "Brauzer manzil qatoridagi qulf belgisi → Mikrofon → Ruxsat berish"
+            ],
+            [
+              "Qo'ng'iroq ulanib 2 soniyada uziladi yoki mijoz operatorni eshitmaydi",
+              "Xiaomi/Redmi/POCO'da «Direct telephony» tanlang va «Mute call audio on this phone» ni o'chiring (4-qadam)"
+            ],
+            [
+              "Qo'ng'iroq yarim daqiqada o'zi uziladi, ovoz yo'q",
+              "Telefonda mobil internetni o'chiring, faqat Wi-Fi qolsin"
+            ],
+            [
+              "Kiruvchi qo'ng'iroq Sahab'da jiringlamaydi, telefonda jiringlaydi",
+              "«Gateway boshqaruvi» da «Take over incoming calls on SIM 0» ni yoqing"
+            ],
+            [
+              "Boshqa narsa ishlamay qoldi",
+              "«Telefoniya» tabidagi «Qayta yuborish» ni bosing; yordam bermasa Sahab jamoasiga yozing"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

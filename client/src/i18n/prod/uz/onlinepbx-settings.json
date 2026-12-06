@@ -1,0 +1,97 @@
+{
+  "title": "OnlinePBX (qönğiroqlar) integratsiyasi",
+  "subtitle": "Har bir akademiya öz OnlinePBX hisobini ulaydi — operatorlar şundan keyin talaba, ustoz va xodim profilidan bevosita brauzerdan qönğiroq qila oladi. Telefoniyaning barça sozlamalari — qönğiroq yöli, içki raqamlar, guruhlar, navbatlar, salomlaşuvlar va qora röyxat — ham şu yerdan boşqariladi.",
+  "connected": "Ulangan",
+  "notConnected": "Ulanmagan",
+  "domain": "OnlinePBX domeni",
+  "domainPlaceholder": "academy.onpbx.ru",
+  "authKey": "API kaliti (auth_key)",
+  "authKeySaved": "Kalit saqlangan — özgartiriş uçun yangisini kiriting",
+  "authKeyPlaceholder": "API kalitini kiriting",
+  "authKeyHint": "Domen va API kaliti OnlinePBX panelida: Integratsiya → API. Domen aynan `academy.onpbx.ru` körinişida böladi (panel manzili emas).",
+  "enabled": "Telefoniya yoqilgan",
+  "connect": "Ulaş",
+  "reconnect": "Saqlaş",
+  "extensionsTitle": "Operator içki raqamlari",
+  "extensionsHint": "Qönğiroq qiliş huquqiga ega har bir operatorga OnlinePBXdagi içki raqamini (extension) boğlang.",
+  "columns": {
+    "staff": "Xodim",
+    "extensionNum": "Içki raqam",
+    "actions": ""
+  },
+  "selectStaffPlaceholder": "Xodimni tanlang",
+  "extensionNumPlaceholder": "Masalan: 101",
+  "add": "Qöşiş",
+  "remove": "Olib taşlaş",
+  "empty": {
+    "connectTitle": "Avval OnlinePBX hisobini ulang",
+    "connectText": "Içki raqamlarni boğlaş uçun yuqorida domen va API kalitini kiriting.",
+    "extensionsTitle": "Hali birorta operatorga içki raqam boğlanmagan",
+    "extensionsText": "Pastdagi qatordan xodim va içki raqamni tanlab qöşing."
+  },
+  "toasts": {
+    "connected": "OnlinePBX sozlamalari saqlandi",
+    "extensionSaved": "Içki raqam saqlandi",
+    "extensionRemoved": "Içki raqam olib taşlandi",
+    "enabled": "Telefoniya yoqildi",
+    "disabled": "Telefoniya öçirildi"
+  },
+  "errors": {
+    "generic": "Amalni bajarib bölmadi.",
+    "selectStaffAndNumber": "Xodim va içki raqamni kiriting."
+  },
+  "lastSynced": "Oxirgi sinxronizatsiya: {{date}}",
+  "neverSynced": "Hali sinxronlanmagan",
+  "enabledHint": "Öçirilsa operatorlar qönğiroq qila olmaydi; tarix saqlanib qoladi.",
+  "table": {
+    "edit": "Tahrirlaş",
+    "remove": "Olib taşlaş"
+  },
+  "modal": {
+    "createTitle": "Içki raqam biriktiriş",
+    "editTitle": "Içki raqamni tahrirlaş",
+    "staffRequired": "Xodimni tanlang",
+    "extensionRequired": "Içki raqamni kiriting",
+    "extensionHint": "OnlinePBX panelidagi operator raqami — odatda uç xonali (101, 102 …).",
+    "save": "Saqlaş",
+    "cancel": "Bekor qiliş"
+  },
+  "deleteTitle": "Içki raqamni olib taşlaş",
+  "deleteConfirm": "Bu xodim brauzerdan qönğiroq qila olmaydi. Qönğiroqlar tarixi saqlanib qoladi.",
+  "webhook": {
+    "title": "Webhook — qönğiroq bölgan zahoti xabar",
+    "hint": "Qönğiroqlar tarixi 5 daqiqada bir sinxronlanadi. Webhook ulansa kiruvçi qönğiroq bölgan ZAHOTI notaniş raqamdan lid oçiladi va javob bergan operatorning brauzerida lid sahifasi özi oçiladi (Sotuv → Lid manbalari → Telefoniya).",
+    "url": "Webhook manzili",
+    "copy": "Nusxalaş",
+    "copied": "Manzil nusxalandi",
+    "steps": "OnlinePBX panelida: Услуги → Интеграция → Вебхуки → «Добавить» — manzilni kiriting va quyidagi hodisalarni belgilang:",
+    "events": {
+      "call_start": "Начало звонка (call_start)",
+      "call_user_start": "Дозвон до пользователя (call_user_start) — qaysi operatorning telefoni jiringlayotgani",
+      "call_answer": "Ответили (call_answer) — lid sahifasi şu hodisada oçiladi",
+      "call_missed": "Пропущенный (call_missed)",
+      "call_end": "Завершили (call_end)"
+    },
+    "recentTitle": "Oxirgi kelgan hodisalar",
+    "recentHint": "OnlinePBX nima yuborayotganini tekşiriş uçun — oxirgi 10 ta xom hodisa.",
+    "recentEmpty": "Hali birorta hodisa kelmagan. Panelda webhook saqlangaç sinov qönğiroği qiling."
+  },
+  "route": {
+    "title": "Taniş mijoz — robotsiz mas'ulga",
+    "hint": "OnlinePBX'ning «HTTP-запрос» moduli qönğiroq salomlaşuvga yetmasdan Sahab'dan söraydi: raqamning oçiq lidi bölsa, qönğiroq darhol lid mas'ulining içki raqamiga ötadi. Öquvçi, ota-ona, xodim va tanilmagan mijoz robotga (salomlaşuvga) tuşadi; mas'ul band bölsa ham. Mas'ul kötarmasa uning «javob bermasa» zanjiri işlaydi.",
+    "url": "HTTP-so'rov manzili",
+    "copied": "Manzil nusxalandi",
+    "steps": "OnlinePBX panelida: Настройка АТС → Входящие → «HTTP-запрос» modulini qöşing. «Адрес» ga şu manzilni oxiriga ?fallback=<salomlaşuv raqami> qöşib yozing (masalan ?fallback=5002), «Перенаправить на» ga ham salomlaşuv raqamini qöying. Söng kiruvçi qönğiroq (vaqt qoidasi) salomlaşuv örniga şu modulga yönaltiriladi.",
+    "recentTitle": "Oxirgi qarorlar",
+    "recentEmpty": "Hali so'rov kelmagan.",
+    "toResponsible": "Mas'ulga ulandi: {{target}}",
+    "reasons": {
+      "busy": "Mas'ul band — robotga",
+      "no_lead": "Oçiq lid yöq — robotga",
+      "no_extension": "Mas'ulda içki raqam yöq — robotga",
+      "known_person": "Öquvçi, ota-ona yoki xodim — robotga",
+      "no_phone": "Raqam aniqlanmadi — robotga",
+      "error": "Xato — robotga"
+    }
+  }
+}

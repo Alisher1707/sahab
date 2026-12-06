@@ -1,0 +1,95 @@
+{
+  "title": "Schedule Settings",
+  "subtitle": "Color marks and layout of group cards",
+  "tabs": {
+    "colors": "Color Settings",
+    "display": "Display Settings"
+  },
+  "colors": {
+    "title": "Color Labels",
+    "description": "Configure custom color labels shown on group cards.",
+    "nearThreshold": "Near-full threshold",
+    "nearThresholdUnit": "%",
+    "nearThresholdHint": "Groups above this fill percentage are shown as 'near full'",
+    "validation": {
+      "min": "Must be at least 1%",
+      "max": "Must be at most 99%",
+      "required": "Required"
+    },
+    "addThreshold": "Add threshold",
+    "overCapacityHint": "Last row: always shown when over capacity (>100%) and cannot be removed",
+    "reset": "Reset to defaults",
+    "save": "Save",
+    "states": {
+      "over": "Over capacity",
+      "overDesc": "More than 100% full",
+      "full": "Full",
+      "fullDesc": "Exactly 100% full",
+      "near": "Near full",
+      "nearDesc": "{{threshold}}% – 99% full",
+      "free": "Has space",
+      "freeDesc": "Less than {{threshold}}% full",
+      "empty": "Empty",
+      "emptyDesc": "0 students"
+    },
+    "colorNames": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "purple": "Purple",
+      "gray": "Gray",
+      "white": "White"
+    },
+    "notePlaceholder": "Note...",
+    "table": {
+      "status": "Status",
+      "name": "Name",
+      "namePlaceholder": "e.g. Yellow",
+      "condition": "Condition",
+      "note": "Note",
+      "color": "Color",
+      "preview": "Preview"
+    },
+    "labels": {
+      "title": "Custom color labels",
+      "description": "Color standards in the lesson schedule",
+      "addLabel": "Add color label",
+      "empty": "No custom labels yet.",
+      "notePlaceholder": "Note...",
+      "table": {
+        "name": "Note",
+        "color": "Color",
+        "preview": "Preview"
+      },
+      "validation": {
+        "nameRequired": "Name is required"
+      }
+    }
+  },
+  "display": {
+    "title": "Group Card Layout",
+    "description": "Choose what to display in each row and column of the group card.",
+    "reset": "Reset to defaults",
+    "save": "Save",
+    "preview": "Card preview",
+    "previewHint": "This is how the group card will look",
+    "row": "Row {{n}}",
+    "left": "Left",
+    "right": "Right",
+    "slotEmpty": "(Empty)",
+    "slots": {
+      "time": "Class time",
+      "lesson_day_time": "Days & time",
+      "group_name": "Group name",
+      "course_name": "Course name",
+      "teacher": "Teacher",
+      "students_count": "Active / capacity (+ trial)",
+      "trial_count": "Trial students",
+      "frozen_count": "Frozen students",
+      "debtor_count": "Debtor count"
+    }
+  }
+}

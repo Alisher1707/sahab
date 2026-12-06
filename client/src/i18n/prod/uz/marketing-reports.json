@@ -1,0 +1,364 @@
+{
+  "title": "Hisobotlar",
+  "subtitle": "Reklama va organik kanallar natijasi — lid, sinov, sotuv",
+  "periodLine": "{{from}} — {{to}} · soliştiruv: {{prevFrom}} — {{prevTo}}",
+  "period": {
+    "current": "Joriy oy",
+    "lastSix": "Oxirgi 6 oy"
+  },
+  "excel": "Excel",
+  "currency": "söm",
+  "total": "Jami",
+  "exactShort": "aniq {{pct}}",
+  "cancel": "Bekor qiliş",
+  "save": "Saqlaş",
+  "tabs": {
+    "channels": "Kanallar",
+    "facebook": "Facebook lidlari",
+    "instagram": "Postlar va videolar",
+    "organic": "Organik va target",
+    "rules": "Qoidalar va prognoz",
+    "map": "Lidlar xaritasi"
+  },
+  "cards": {
+    "spend": "Xarajat",
+    "leads": "Lidlar",
+    "cpl": "Lid narxi",
+    "paid": "Tölov qildi",
+    "cps": "Öquvçi narxi",
+    "revenue": "Tuşum",
+    "prev": "oldin: {{value}}",
+    "vsPrev": "Ötgan davrga nisbatan",
+    "exact": "Aniq atributsiya: {{pct}}",
+    "cplHint": "Barça xarajat ÷ barça lidlar (organik ham). Qoidalardagi «Reklama lidi narxi» faqat pullik kanallarni hisoblaydi.",
+    "exactHint": "Lidning qayerdan kelgani webhook, start-kod, UTM, havola yoki operator tasdiği bilan ANIQ ma'lum bölganlar uluşi. Qolgani — manba nomidan taxmin yoki «Boşqa»."
+  },
+  "col": {
+    "channel": "Kanal",
+    "campaign": "Kampaniya",
+    "ad": "E'lon",
+    "spend": "Xarajat",
+    "leads": "Lidlar",
+    "cpl": "Lid narxi",
+    "contacted": "Aloqa böldi",
+    "trials": "Sinovga keldi",
+    "paid": "Tölov qildi",
+    "cps": "Öquvçi narxi",
+    "revenue": "Tuşum",
+    "quality": "Sifat",
+    "exact_share": "Aniq, %",
+    "link": "Havola"
+  },
+  "status": {
+    "active": "Faol",
+    "paused": "Töxtatilgan",
+    "archived": "Arxivda",
+    "issues": "Muammo bor",
+    "review": "Tekşiruvda",
+    "other": "Boşqa"
+  },
+  "unconverted": {
+    "note": "Kursi kiritilmagan valyutadagi reklama xarajati söm ustunlariga qöşilmadi: {{amounts}}. Moliyada dollar kursini kiriting — xarajat, lid narxi va öquvçi narxi töliq hisoblanadi.",
+    "cellHint": "Sömga ögirilmagan (kurs kiritilmagan) — xarajat ustuniga kirmagan"
+  },
+  "channels": {
+    "root": "Kanallar",
+    "hint": "Kanal nomi bosilsa — kampaniyalari, raqam bosilsa — lidlar röyxati",
+    "campaignsHint": "Kampaniya bosilsa — e'lonlari; raqam bosilsa — lidlar",
+    "adsHint": "E'lonlar kesimida; raqam bosilsa — lidlar",
+    "paid": "Reklama",
+    "organic": "Organik",
+    "noCampaignHint": "Kampaniyaga boğlanmagan lidlar",
+    "noCampaigns": "Bu kanalda kampaniya yoki xarajat yöq",
+    "noAds": "Bu kampaniyada e'lon yöq",
+    "empty": "Bu davrda lid yöq",
+    "social": "«Ijtimoiy tarmoqlar» doskasida yana {{n}} ta suhbat bor — ular filialga uzatilgaç şu jadvalga qöşiladi.",
+    "noLinkHint": "Sahab havolasiga boğlanmagan lidlar",
+    "noLinks": "Bu kanalda havola yoki xarajat yöq",
+    "linksHint": "Har havola / QR alohida qator — joyi va izohi bilan («Banner · Çilonzor»). Xarajat — havolaga boğlangan qölda kiritilgan xarajat.",
+    "fromConversation": "{{n}} suhbatdan",
+    "fromConversationHint": "Mijoz qönğiroqda «qayerdan bilganini» aytgan, operator AI taxminini tasdiqlagan — kanal aniq hisoblanadi. Tasdiqlanmagan taxminlar «Telefon» kanalida qoladi."
+  },
+  "leads": {
+    "empty": "Lid topilmadi",
+    "count": "{{n}} ta lid",
+    "more": "Yana yuklaş ({{n}})",
+    "approx": "taxminiy",
+    "approxHint": "Kanal manba nomidan taxmin qilingan",
+    "selectAll": "Hammasini belgilaş",
+    "mixedPipelines": "Belgilanganlar bir neça varonkadan — «Ustun» amali faqat bitta varonkaning lidlariga işlaydi.",
+    "flag": {
+      "paid": "Tölov",
+      "trial": "Sinov"
+    }
+  },
+  "facebook": {
+    "title": "Facebook Lead Ads",
+    "hint": "Kampaniya → E'lon → Anketa. E'lon oçilsa — anketalar va yöqotiş sabablari",
+    "tree": "Kampaniya / e'lon / anketa",
+    "adsCount": "{{n}} e'lon",
+    "form": "Anketa",
+    "lostTitle": "Yöqotilganlar: {{n}} ta",
+    "lostEmpty": "Bu e'londan yöqotilgan lid yöq",
+    "empty": "Bu davrda Facebook anketasidan lid kelmagan",
+    "emptyHint": "Lead Ads anketalari Ulaş sahifasida ulanadi; lidlar e'lonlarga şu yerda boğlanadi."
+  },
+  "posts": {
+    "title": "Postlar natijasi",
+    "hint": "Ustun nomi bosilsa saralanadi; post bosilsa — video şu yerda öynaydi",
+    "empty": "Bu davrda post yöq",
+    "emptyHint": "Instagram/Facebook sahifasi ulangan bölsa postlar statistikasi soatlik yangilanadi.",
+    "emptyHintYoutube": "YouTube kanali «Ulaş» sahifasida ulangan bölsa, videolar har 6 soatda yangilanadi.",
+    "emptyHintTelegram": "Telegram kanalga Sahab'dan joylangan postlar körinadi — postdagi Sahab havolasini bosib kelgan lidlar şu yerda sanaladi. Telegram post körişlarini bermaydi.",
+    "noCaption": "Matnsiz post",
+    "totals": {
+      "posts": "Postlar",
+      "reach": "Qamrov",
+      "video_views": "Körişlar",
+      "leads": "Lidlar",
+      "paid": "Sotuv"
+    },
+    "col": {
+      "post": "Post",
+      "date": "Sana",
+      "published_at": "Sana",
+      "type": "Tur",
+      "impressions": "Körişlar",
+      "reach": "Qamrov",
+      "likes": "Yoqtiriş",
+      "comments": "Izoh",
+      "saves": "Saqlaş",
+      "shares": "Ulaşiş",
+      "profile_visits": "Profilga ötiş",
+      "video_views": "Körişlar",
+      "leads": "Lidlar",
+      "paid": "Sotuv"
+    },
+    "media": {
+      "image": "Rasm",
+      "video": "Video",
+      "carousel_album": "Karusel",
+      "reels": "Reels",
+      "story": "Story",
+      "short": "Shorts",
+      "photo": "Rasm",
+      "album": "Albom",
+      "link": "Havola",
+      "share": "Ulaşilgan",
+      "status": "Matn",
+      "event": "Tadbir",
+      "other": "Boşqa",
+      "text": "Matn"
+    },
+    "preview": {
+      "play": "Videoni köriş",
+      "show": "Postni köriş",
+      "player": "Video pleyer",
+      "open": "{{network}}'da oçiş",
+      "unavailable": "Bu videoni Sahab içida körsatib bölmadi — tarmoqning özida oçing."
+    }
+  },
+  "organic": {
+    "title": "Target va organik lidlar",
+    "hint": "Tanlangan davr oylar böyiça",
+    "hintDefault": "Oxirgi 6 oy — davr tanlansa öşa oylar",
+    "summary": "Target {{paid}} · Organik {{organic}} · uluşi {{share}}",
+    "empty": "Bu davrda lid yöq",
+    "paid": "Target (reklama)",
+    "organic": "Organik",
+    "share": "Organik uluşi",
+    "topTitle": "Eng kuçli 5 organik post",
+    "topHint": "Reklamasiz eng köp lid bergan postlar",
+    "topEmpty": "Organik postdan lid kelmagan",
+    "openPost": "Postni oçiş",
+    "unknown": "Aniqlanmagan",
+    "approxLegend": "Oç — taxminiy",
+    "split": "aniq {{exact}} · taxminiy {{approx}}",
+    "unknownSummary": "aniqlanmagan: {{n}}"
+  },
+  "map": {
+    "title": "Lidlar xaritasi",
+    "hint": "Nuqtasi bor lidlar xaritada (kanal rangida), filial atrofida radius doirasi",
+    "km": "{{n}} km",
+    "allChannels": "Barça kanallar",
+    "within": "{{n}} lid {{km}} km içida",
+    "nearest": "Eng yaqin filiali şu: {{n}} lid",
+    "suggested": "Tavsiya radius: {{km}} km",
+    "suggestedNone": "Tavsiya uçun nuqta yöq",
+    "applyShort": "Reklamaga qöllaş",
+    "applyTitle": "Radiusni qöllaş — {{name}}",
+    "applyHint": "Tanlangan kampaniyaning reklama töplamlari şu filial atrofidagi radiusga sozlanadi.",
+    "campaign": "Kampaniya",
+    "campaignPlaceholder": "Kampaniyani tanlang",
+    "radiusKm": "Radius, km",
+    "apply": "Qöllaş",
+    "branches": "Filiallar",
+    "noBranches": "Filiallarning xaritadagi joyi belgilanmagan — Sozlamalar → Filiallar",
+    "noPoints": "Bu davrda nuqtasi qöyilgan lid yöq — pastda viloyat/şahar böyiça taqsimot",
+    "stat": {
+      "total": "Jami lid",
+      "points": "Xaritada",
+      "regions": "Hududi bilan",
+      "unknown": "Noma'lum",
+      "online": "Online"
+    },
+    "regionsTitle": "Nuqtasiz lidlar",
+    "regionsHint": "Viloyat va şahar — anketa yoki manzil matnidan",
+    "regionsEmpty": "Hududi aniqlangan nuqtasiz lid yöq",
+    "col": {
+      "region": "Viloyat / şahar",
+      "leads": "Lidlar",
+      "paid": "Tölov",
+      "district": "Tuman / mahalla"
+    },
+    "unknownRow": "Joyi noma'lum",
+    "onlineTitle": "{{label}} — virtual filial",
+    "onlineHint": "Onlayn kursga qiziqqan lidlar hudud böyiça",
+    "onlineEmpty": "Onlayn kurs lidi yöq",
+    "onlineTotal": "Jami {{n}} ta onlayn lid",
+    "districtsTitle": "Tuman / mahalla",
+    "districtsHint": "Anketada tuman körsatilgan lidlar",
+    "districtsEmpty": "Tuman böyiça ma'lumot yöq",
+    "regionsApply": "Reklama geografiyasini viloyatlarga qöyiş",
+    "regionsApplyTitle": "Viloyatlarni qöllaş — onlayn kurs",
+    "regionsApplyHint": "Tanlangan kampaniyaning reklama töplamlari belgilangan viloyatlarga sozlanadi (radius örniga — onlayn kurs uçun).",
+    "regionsPick": "Viloyatlar",
+    "regionsPickEmpty": "Hududi aniqlangan onlayn lid yöq"
+  },
+  "rules": {
+    "subtitle": "Oy oxirigaça prognoz va marketing qoidalari",
+    "newTitle": "Yangi qoida",
+    "editTitle": "Qoidani tahrirlaş",
+    "field": {
+      "name": "Nomi",
+      "action": "Nima qilinsin",
+      "recipients": "Kimga xabar",
+      "cooldown": "Bir xil holat haqida xabar neça soatda köpi bilan bir marta kelsin?",
+      "text": "Izoh",
+      "active": "Qoida yoqilgan",
+      "kind": "Qoida turi"
+    },
+    "param": {
+      "threshold": "Çegara",
+      "percent": "Foiz",
+      "days": "Kunlar",
+      "minutes": "Daqiqa",
+      "campaign": "Kampaniya",
+      "cpl_up": {
+        "days": "Lid narxi oxirgi neça kun böyiça oldingi şunça kun bilan soliştirilsin?",
+        "percent": "Lid narxi oldingi davrga nisbatan neça foiz oşsa, xabar ketsin?",
+        "threshold": "Lid narxi qançaga yetsa, ösişidan qat'i nazar xabar ketsin?",
+        "thresholdHint": "0 — bu şart öçiq, faqat ösiş tekşiriladi.",
+        "campaign": "Lid narxi qaysi kampaniya böyiça kuzatilsin?"
+      },
+      "budget_out": {
+        "percent": "Kampaniya byudjeti yoki oylik reklama çegarasining neça foizi sarflansa, xabar ketsin?"
+      },
+      "viral_post": {
+        "threshold": "Post qamrovi yoki körişlari neçtaga yetsa, xabar ketsin?"
+      },
+      "ad_no_sale": {
+        "days": "Oxirgi neça kunda e'lon pul sarflab, birorta ham tölov keltirmasa, xabar ketsin?"
+      },
+      "direct_unanswered": {
+        "minutes": "Mijoz Direct yoki Messenger'da neça daqiqa javob kutsa, xabar ketsin?"
+      },
+      "leads_drop": {
+        "percent": "Keçagi lidlar ötgan haftaning kunlik örtaçasidan neça foiz kam bölsa, xabar ketsin?"
+      }
+    },
+    "unitName": {
+      "money": "söm",
+      "percent": "%",
+      "days": "kun",
+      "minutes": "daqiqa",
+      "count": "ta",
+      "campaign": "kampaniya"
+    },
+    "unit": {
+      "percent": "{{n}}%",
+      "days": "{{n}} kun",
+      "minutes": "{{n}} daqiqa",
+      "money": "{{n}} söm",
+      "count": "{{n}} qamrov",
+      "campaign": "kampaniya"
+    },
+    "allCampaigns": "Barça kampaniyalar",
+    "cooldownValue": "{{n}} soatda bir marta",
+    "pauseHint": "Kampaniyani töxtatiş uçun reklama kaliti va «Reklamani boşqariş» ruxsati kerak — bölmasa faqat xabar keladi.",
+    "recipientsDefault": "Böş — rahbariyatga",
+    "textPlaceholder": "Qoida nima uçun kerakligi (ixtiyoriy)",
+    "action": {
+      "notify": "Telegram xabar",
+      "pause_campaign": "Kampaniyani töxtatiş",
+      "suggest_post": "Post taklif qiliş"
+    },
+    "forecast": {
+      "plan": "Oyiga neçta lid kelişi rejalaştirilgan?",
+      "leadsTitle": "Oy oxirigaça lidlar",
+      "ofPlan": "/ {{plan}} reja",
+      "editPlan": "Rejani özgartiriş",
+      "soFar": "Hozirgaça",
+      "daily": "Kunlik örtaça",
+      "daysLeft": "Qolgan kun",
+      "planPct": "Reja bajarilişi",
+      "noPlan": "Oylik reja qöyilmagan",
+      "budgetTitle": "Byudjet qaçon tugaydi",
+      "daysValue": "{{n}} kun",
+      "noBudgets": "Umumiy byudjeti belgilangan kampaniya yöq",
+      "noSpend": "xarajat yöq",
+      "budgetLine": "qoldi {{left}} / {{budget}} · kuniga {{daily}}",
+      "cpsTitle": "Öquvçi narxi (şu oy)",
+      "paidCpl": "Reklama lidi narxi",
+      "cpsHint": "Xarajat / tölov qilgan öquvçilar"
+    },
+    "ai": {
+      "placeholder": "Qoidani söz bilan yozing… masalan: «lid narxi 30% oşsa menga Telegram'da yoz»",
+      "send": "Tuziş",
+      "hint": "AI qoralama tuzadi — siz körib «Qöşiş» bosasiz. Heç narsa özi saqlanmaydi.",
+      "running": "Qoida tuzilmoqda…",
+      "failed": "AI javob bermadi — birozdan keyin qayta urinib köring",
+      "add": "Qöşiş",
+      "openForm": "Formada oçiş",
+      "unsupported": "Bunday qoida hali imkonsiz.",
+      "sent": "Sörovingiz Sahab jamoasiga yuborildi.",
+      "close": "Yopiş"
+    },
+    "runsTitle": "Işlaş jurnali — {{name}}",
+    "runsEmpty": "Qoida hali işlamagan",
+    "menu": {
+      "label": "Qoida amallari",
+      "runs": "Jurnal",
+      "edit": "Tahrirlaş",
+      "delete": "Öçiriş"
+    },
+    "deleteTitle": "Qoidani öçiriş",
+    "deleteMessage": "Qoida öçiriladi va boşqa işlamaydi.",
+    "switchOff": "Öçiriş",
+    "switchOn": "Yoqiş",
+    "recipientsCount": "{{n}} ta xodimga",
+    "recipientsLeaders": "Rahbariyatga",
+    "fired": "{{n}} marta işladi",
+    "neverFired": "Hali işlamagan",
+    "presetsTitle": "Tayyor qoidalar",
+    "presetsHint": "Andozani tanlang — çegaralarni özingiz qöyasiz",
+    "listTitle": "Qoidalar",
+    "add": "Qoida",
+    "kindPlaceholder": "Tanlang…",
+    "empty": "Qoida yöq",
+    "emptyHint": "Tayyor qoidalardan birini tanlang yoki söz bilan yozing.",
+    "emptyReadonly": "Qoidalarni marketing rahbari qöyadi.",
+    "preset": "Tayyor",
+    "presetHint": "Tizim yaratgan tayyor qoida",
+    "weeklyHint": "Duşanba ertalab ötgan hafta: xarajat, lidlar, lid narxi, tölovlar, eng yaxşi e'lon va post. Markazda bitta — öçirilmaydi, faqat öçiq holatga qöyiladi."
+  },
+  "attributionMetrics": {
+    "month": "Şu oy",
+    "allTime": "Hammasi",
+    "campaign": "Kampaniya körsatkiçlari",
+    "ad": "E'lon körsatkiçlari",
+    "openCampaigns": "Kampaniyalar",
+    "openReport": "Hisobotda oçiş",
+    "unconvertedHint": "Kursi yöq valyutadagi xarajat sömga kirmagan: {{amounts}}"
+  }
+}

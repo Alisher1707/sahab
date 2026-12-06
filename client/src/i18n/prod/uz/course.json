@@ -1,0 +1,101 @@
+{
+  "title": "Kurslar",
+  "create": "Kurs yaratiş",
+  "edit": "Kursni tahrirlaş",
+  "delete": "Kursni öçiriş",
+  "deleteConfirm": "Bu kursni öçirişni xohlaysizmi? Bu amalni bekor qilib bölmaydi.",
+  "form": {
+    "name": "Nomi",
+    "price": "Narxi",
+    "courseDuration": "Kurs davomiyligi (oy)",
+    "lessonDuration": "Dars davomiyligi (daqiqa)",
+    "lessonsPerMonth": "Oylik darslar soni",
+    "description": "Izoh",
+    "save": "Saqlaş",
+    "lessonsCount": "Dars soni",
+    "descriptionPlaceholder": "Masalan: Fonetika, 4–6 yoşli bolalar uçun, haftasiga 2 marta, 1,5 soatdan",
+    "descriptionHint": "Nom qisqartirilgan bölsa, şu yerda töliq oçib yozing. Izoh kurslar röyxatida nom ostida körinadi, AI ham qönğiroqlarni baholaganda şundan tuşunadi."
+  },
+  "detail": {
+    "back": "Orqaga",
+    "edit": "Tahrirlaş",
+    "tag": "Kurs",
+    "perMonth": "{{price}} / oy",
+    "lessonsPerMonthShort": "oyiga {{n}} dars",
+    "minutesShort": "{{n}} daqiqa",
+    "coursesCount": "{{n}} ta kurs",
+    "lessonsUnit": "dars",
+    "minutesUnit": "daqiqa",
+    "monthsUnit": "oy",
+    "statistics": {
+      "title": "Statistika",
+      "groupsCount": "Guruhlar",
+      "studentsCount": "Öquvçilar",
+      "studentsPercentage": "Umumiy öquvçiga nisbatan",
+      "ltv": "LTV — örtaça öqiş muddati"
+    },
+    "info": {
+      "title": "Kurs ma'lumotlari",
+      "price": "Narxi",
+      "courseDuration": "Kurs davomiyligi",
+      "lessonDuration": "Dars davomiyligi",
+      "lessonsPerMonth": "Oylik darslar",
+      "description": "Izoh"
+    }
+  },
+  "common": {
+    "cancel": "Bekor qiliş"
+  },
+  "table": {
+    "searchPlaceholder": "Kurslarni qidiriş...",
+    "columns": {
+      "name": "Kurs nomi",
+      "price": "Narxi",
+      "courseDuration": "Kurs davomiyligi (oy)",
+      "lessonDuration": "Dars davomiyligi (daqiqa)",
+      "lessonsPerMonth": "Oylik darslar soni",
+      "description": "Izoh"
+    },
+    "mobile": {
+      "course": "Kurs",
+      "courseMonths": "Kurs (oy)",
+      "lessonMinutes": "Dars (daqiqa)"
+    },
+    "actions": {
+      "edit": "Tahrirlaş",
+      "delete": "Öçiriş",
+      "deleteSelected": "Öçiriş",
+      "deleteSelectedCount": "{{count}} ta kurs öçiriladi"
+    }
+  },
+  "modules": {
+    "title": "Modullar",
+    "rowTitle": "{{n}}-modul",
+    "name": "Modul nomi",
+    "lessonsCount": "Darslar soni",
+    "price": "Narxi (söm)",
+    "add": "Modul qöşiş",
+    "saveRow": "Saqlaş",
+    "newRow": "Yangi modul qöşiş",
+    "editHint": "Özgarişlar darhol saqlanadi. Guruh öqigan modulni öçirib bölmaydi.",
+    "lessonsShort": "{{n}} ta dars",
+    "tableSummary": "{{n}} modul · {{lessons}} dars",
+    "advancedToggle": "Bosqiçli modullar",
+    "advancedHint": "Har bosqiç (modul) alohida nom, dars soni va narx bilan kiritiladi.",
+    "simpleHint": "Kursning özi modul: narx va dars soni kiritiladi — darslar tugagaç yangi tölov davri özi boşlanadi.",
+    "simplePrice": "Modul narxi (söm)",
+    "simpleLessons": "Modul dars soni",
+    "autoName": "Kurs moduli"
+  },
+  "priceChange": {
+    "title": "Narx özgarişi bu oyga ham ta'sir qilsinmi?",
+    "summary": "Kurs narxi {{old}} → {{new}} söm.",
+    "affected": "Şu oyda {{students}} ta öquvçining yeçuvi qayta hisoblanadi.",
+    "increase": "Jami {{amount}} söm qöşimça yeçiladi.",
+    "decrease": "Jami {{amount}} söm öquvçilar balansiga qaytadi.",
+    "customHint": "Maxsus narxli {{count}} ta guruhga ta'sir qilmaydi.",
+    "nextHint": "«Yöq» tanlansa şu oy yeçuvlari özgarmaydi — yangi narx keyingi oydan işlaydi.",
+    "yes": "Ha, şu oyga ham",
+    "no": "Yöq, keyingi oydan"
+  }
+}

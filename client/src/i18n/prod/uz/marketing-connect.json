@@ -1,0 +1,382 @@
+{
+  "title": "Ulaş",
+  "subtitle": "Ijtimoiy tarmoqlar va sayt — bir marta ulanadi, qolgani özi",
+  "loadError": "Ulanişlar holatini yuklab bölmadi",
+  "noManage": "Ulaş uçun «Marketing: ulaş» ruxsati kerak",
+  "status": {
+    "notConnected": "Ulanmagan",
+    "reconnect": "Qayta ulaş kerak",
+    "ok": "Ulangan",
+    "warn": "Ogohlantiriş",
+    "error": "Xato"
+  },
+  "health": {
+    "ok": "Işlayapti",
+    "warn": "Ulanişda ogohlantiriş bor",
+    "error": "Ulaniş işlamayapti",
+    "lastEvent": "Oxirgi hodisa: {{date}}",
+    "noEvents": "Hali hodisa kelmagan"
+  },
+  "meta": {
+    "title": "Facebook",
+    "subtitle": "Meta — sahifa, reklama kabineti, anketalar",
+    "notConfigured": "Facebook ilovasi platformada hali sozlanmagan. Sahab qöllab-quvvatlaş xizmatiga yozing.",
+    "hero": "Bitta tugma — Facebook hisobingiz bilan kiring, qolganini Sahab özi topadi.",
+    "heroHint": "Meta oynasida barça sahifa va ruxsatlarni belgilang — keyin şu sahifaga qaytasiz.",
+    "connect": "Facebook bilan ulaş",
+    "what": {
+      "page": {
+        "title": "Sahifa",
+        "text": "Messenger xabarlari va postlar"
+      },
+      "ads": {
+        "title": "Reklama kabineti",
+        "text": "kampaniyalar, xarajat va lid narxi"
+      },
+      "forms": {
+        "title": "Lead Ads anketalari",
+        "text": "lidlar töğridan-töğri doskaga"
+      }
+    },
+    "connectedAt": "Ulangan: {{date}}",
+    "tokenExpires": "token muddati: {{date}}",
+    "reconnect": "Qayta ulaş",
+    "scopesMissing": "Qayta ulaş kerak: {{scopes}} ruxsatlari yöq",
+    "needsReconnect": "Meta ulanişi eskirgan — qayta ulang",
+    "scopesUnavailable": "Meta ilovasida bu ruxsatlar hali berilmagan: {{scopes}}",
+    "scopesUnavailableHint": "Avval Sahab jamoasi ularni Meta ilovasida yoqişi kerak, şundan keyin «Qayta ulaş» ni bosing. Şu paytgaça lidlar keladi, Messenger xabarlari esa kelmaydi.",
+    "pages": "Sahifalar",
+    "pagesEmpty": "Sahifa topilmadi — qayta ulab, Meta oynasida sahifalarni belgilang.",
+    "subscribed": "Webhook obuna",
+    "notSubscribed": "Obuna yöq",
+    "followers": "{{n}} obunaçi",
+    "igViaPage": "«{{page}}» sahifasi orqali",
+    "igFeature": {
+      "leads": "Reklama lidlari",
+      "direct": "Direct",
+      "comments": "Izohlar",
+      "publish": "Post joylaş",
+      "insights": "Statistika"
+    },
+    "igFeatureOn": "Işlayapti",
+    "igFeatureNoScope": "Işlamaydi — Meta ruxsati yöq: {{scopes}}",
+    "igFeatureNoWebhook": "Işlamaydi — sahifa webhook'ga obuna emas",
+    "noInstagram": "Instagram boğlanmagan. Akkauntni Business'ga ötkazing va Facebook sahifaga boğlang: Instagram → Sozlamalar → Akkaunt turi → Business, söng «Facebook sahifaga boğlaş» da şu sahifani tanlang va Meta'ni qayta ulang.",
+    "igNoPermission": "Instagram ruxsati berilmagan (instagram_basic) — sahifaga boğlangan bölsa ham Meta uni körsatmaydi. «Qayta ulaş» ni bosing va oynadagi barça ruxsatni belgilang.",
+    "igNoPermissionApp": "Instagram ruxsati (instagram_basic) Sahabning Meta ilovasida hali berilmagan — sahifaga boğlangan bölsa ham Meta uni körsatmaydi. Avval Sahab jamoasi uni Meta ilovasida yoqişi kerak, şundan keyin «Qayta ulaş» ni bosing.",
+    "adAccounts": "Reklama kabinetlari",
+    "adAccountsEmpty": "Reklama kabineti topilmadi.",
+    "adAccountsMore": "Yana {{n}} ta kabinet",
+    "adAccountsShowAll": "Kabinetlarni körsatiş ({{n}})",
+    "adAccountsLess": "Yiğiş",
+    "adAccountsHint": "Kabinetlar öçiq keladi — Sahabga kerakligini yoqing: faqat yoqilgan kabinetning kampaniyalari va xarajati Kampaniyalar va hisobotlarga keladi. Yoqilgani bir neça daqiqada tortiladi.",
+    "adAccountsOwnerOnly": "Kabinetlarni faqat Meta hisobini ulagan xodim yoqib-öçira oladi: {{name}}.",
+    "adAccountsOwnerOnlyNoName": "Kabinetlarni faqat Meta hisobini ulagan xodim yoqib-öçira oladi.",
+    "syncedAt": "yangilandi {{date}}",
+    "adActive": "Faol — xarajat öqiladi",
+    "adInactive": "Faolsiz — hisobotga kirmaydi",
+    "spendNoAccess": "Xarajat öqiş ruxsati yöq — qölda kiritiladi",
+    "sync": "Sinxronlaş",
+    "disconnect": "Uziş",
+    "disconnectTitle": "Meta hisobini uzasizmi?",
+    "disconnectConfirm": "Sahifalar, Instagram va reklama kabinetlaridan ma'lumot kelişi töxtaydi. Avval kelgan lidlar va hisobotlar saqlanib qoladi.",
+    "toastConnected": "Meta ulandi",
+    "toastPages": "Sahifalar: {{n}}",
+    "toastError": "Meta ulanmadi"
+  },
+  "instagram": {
+    "title": "Instagram",
+    "subtitle": "Sahifaga boğlangan biznes hisob — Direct, izohlar va postlar",
+    "hero": "Instagram Facebook sahifasi orqali ulanadi — alohida kiriş kerak emas. Facebook bilan ulang, sahifaga boğlangan akkaunt özi topiladi.",
+    "scopesUnavailableHint": "Avval Sahab jamoasi ularni Meta ilovasida yoqişi kerak, şundan keyin «Qayta ulaş» ni bosing. Şu paytgaça reklama lidlari keladi, Direct va izohlar esa kelmaydi."
+  },
+  "telegram": {
+    "title": "Telegram",
+    "subtitle": "Lid botlari va post joylanadigan kanal",
+    "bots": "Lid botlari",
+    "botsEmpty": "Bot hali qöşilmagan — Sotuv → Lid manbalari → Telegram'da qöşiladi.",
+    "addBot": "Bot qöşiş",
+    "channel": "Kanal",
+    "channelNeedsBot": "Kanal bot orqali ulanadi — avval bot qöşing.",
+    "channelEmpty": "Kanal ulanmagan.",
+    "chatLabel": "Kanal manzili yoki ID",
+    "chatPlaceholder": "@kanal yoki -100…",
+    "botLabel": "Qaysi bot orqali",
+    "adminHint": "Botni kanalga administrator qilib, «Xabar yoziş» huquqini bering — aks holda ulanmaydi.",
+    "connect": "Kanalni ulaş",
+    "viaBot": "@{{bot}} orqali",
+    "channelBroken": "Bot kanalga yoza olmayapti",
+    "disconnect": "Uziş",
+    "disconnectTitle": "Kanalni uzasizmi?",
+    "disconnectConfirm": "Sahabdan kanalga post joylaş töxtaydi. Kanalning özi va undagi postlar özgarmaydi."
+  },
+  "website": {
+    "title": "Sayt va landing",
+    "subtitle": "Ariza formasi va UTM belgilari",
+    "forms": "{{n}} ta forma",
+    "empty": "Forma yöq",
+    "hint": "Forma kodi saytga qöyiladi, UTM belgilarini Sahab özi öqiydi.",
+    "open": "Formalarni oçiş",
+    "add": "Forma qöşiş"
+  },
+  "youtube": {
+    "title": "YouTube",
+    "subtitle": "Kanal, videolar va ularning körsatkiçlari",
+    "notConfigured": "YouTube ulanişi platformada hali sozlanmagan. Sahab qöllab-quvvatlaş xizmatiga yozing.",
+    "hero": "Bitta tugma — Google hisobingiz bilan kiring, kanal va videolarni Sahab özi tortadi.",
+    "heroHint": "Google oynasida kanalingizni tanlang va barça ruxsatlarni bering — Sahab faqat siz aytgan işni qiladi: video joylaydi va izohlarga javob yozadi, heç narsani öçirmaydi.",
+    "terms": {
+      "text": "Ulaş bilan YouTube foydalaniş şartlariga rozilik bildirasiz. Uzilganda kanal ma'lumotlari Sahab'dan öçiriladi.",
+      "youtube": "YouTube şartlari",
+      "google": "Google maxfiylik siyosati"
+    },
+    "connect": "YouTube'ni ulaş",
+    "what": {
+      "channel": {
+        "title": "Kanal",
+        "text": "obunaçilar, körişlar va videolar soni"
+      },
+      "videos": {
+        "title": "Videolar",
+        "text": "har videoning körişlari, yoqtirişlari va izohlari — Hisobot → Postlar'da"
+      },
+      "comments": {
+        "title": "Izohlar",
+        "text": "kanal izohlariga AI yoki şablon javob; javobdagi Telegram havolasini bosgan odam — lid"
+      },
+      "publish": {
+        "title": "Video joylaş",
+        "text": "Postlar bölimidan videoni töğridan-töğri kanalga"
+      },
+      "leads": {
+        "title": "Lidlar",
+        "text": "video tavsifidagi Sahab havolasidan kelgan lid qaysi videodan ekani körinadi"
+      }
+    },
+    "channels": "Kanallar",
+    "subscribers": "{{n}} obunaçi",
+    "subscribersHidden": "obunaçilar yaşirilgan",
+    "views": "{{n}} köriş",
+    "videos": "{{n}} video",
+    "synced": "yangilangan: {{date}}",
+    "needsReconnect": "YouTube ulanişi eskirgan — qayta ulang",
+    "missingScopes": "Qayta ulang — Google'da ruxsat berilmagan: {{list}}",
+    "scope": {
+      "read": "kanalni köriş",
+      "comments": "izohlarga javob",
+      "upload": "video joylaş"
+    },
+    "sync": "Yangilaş",
+    "disconnect": "Uziş",
+    "disconnectTitle": "YouTube kanalini uzasizmi?",
+    "disconnectConfirm": "«{{name}}» kanali uziladi, Google'dagi ruxsat qaytarib olinadi va kanalning videolari, körsatkiçlari va izohlari Sahab'dan öçiriladi. Şu videolardan kelgan lidlar CRM'da qoladi.",
+    "makeLink": "Havola yasaş",
+    "addChannel": "Yana kanal ulaş",
+    "toastConnected": "YouTube ulandi",
+    "toastChannels": "Ulangan kanallar: {{n}}",
+    "toastError": "YouTube ulanmadi",
+    "guide": {
+      "title": "YouTube'dan lid qaçon keladi",
+      "comesTitle": "Lid keladi",
+      "comes": {
+        "descLink": "Video tavsifidagi Sahab havolasi bosilsa. Havola Telegram botga olib borsa — lid izoh havolasidagidek «Ijtimoiy tarmoqlar» doskasidagi «Yangi xabar» ustuniga tuşadi, manbasi YouTube; sayt formasi yoki landingga olib borsa — öşa forma sozlamasidagi doskaga. Sahab orqali joylangan videoga havola özi qöşiladi va izohlarga javobda ham aynan şu havola turadi; YouTube Studio'dan joylangan videoga havolani Postlar → «Tarmoqda joylanganlar» dagi video kartasidan «Bot havolasi» tugmasi bilan oling — u videoga boğlanadi va izohlarga javobda ham şu havola turadi.",
+        "replyLink": "Izohga avtojavobdagi Telegram havolasi bosilsa — bot raqam söraydi va lid «Ijtimoiy tarmoqlar» doskasidagi «Yangi xabar» ustuniga tuşadi: manbasi YouTube, qaysi videodan kelgani körinadi."
+      },
+      "notComesTitle": "Lid kelmaydi",
+      "notComes": {
+        "noClick": "Izoh yozib, havolani bosmagan odamdan — izohi faqat izohlar jurnalida qoladi. YouTube izohidan lid özi oçilmaydi.",
+        "noStart": "Havolani bosib, Telegram'da «Start» ni bosmagan odamdan.",
+        "shorts": "Shorts videolaridan (60 soniyagaça) — YouTube Shorts tavsifi va izohidagi havolani bosiladigan qilmaydi.",
+        "advanced": "Oddiy video tavsifidagi havoladan, agar kanalda «Kengaytirilgan funksiyalar» yoqilmagan bölsa — havola bosilmaydi (pastda qanday yoqiladi).",
+        "noBot": "Markazda «Mijozlar boti» ulanmagan yoki uning yozişmasi öçiq bölsa, yoki izoh qoidasida «Javobga Telegram havolasi qöşilsin» öçirilgan bölsa — javobga havola qöşilmaydi.",
+        "noRule": "Izohlar uçun faol avtojavob qoidasi bölmasa — izohga javob yozilmaydi. Bir odam bitta videoda faqat bir marta javob oladi."
+      },
+      "studioTitle": "Tavsifdagi havolani bosiladigan qiliş — YouTube Studio",
+      "studioIntro": "YouTube oddiy video tavsifidagi havolani kanal tasdiqlangandan keyingina bosiladigan qiladi. Buni kanal egasi bir marta qiladi:",
+      "steps": {
+        "open": "studio.youtube.com ga kiring → «Sozlamalar» → «Kanal» → «Funksiyalardan foydalaniş» (Feature eligibility).",
+        "phone": "«Oraliq funksiyalar» (Intermediate features) — telefon raqamini tasdiqlang.",
+        "advanced": "«Kengaytirilgan funksiyalar» (Advanced features) — ID yoki video orqali tasdiqlang yoki kanal tarixi yetarli bölişini kuting. YouTube buni bir neça kun tekşirişi mumkin.",
+        "check": "Yoqilgaç videoni oçib, tavsifdagi havola kök rangda bosiladigan bölganini tekşiring."
+      },
+      "stepsNote": "Shorts'da bu yordam bermaydi — u yerda havola baribir bosilmaydi.",
+      "openStudio": "YouTube Studio'ni oçiş",
+      "help": "YouTube yordami",
+      "advancedShort": "Tavsifdagi havola faqat kanalda «Kengaytirilgan funksiyalar» yoqilgan bölsa bosiladi.",
+      "howTo": "Qanday yoqiladi?",
+      "hideSteps": "Yaşiriş"
+    }
+  },
+  "sources": {
+    "title": "Lid manbalari",
+    "subtitle": "Sotuv → Lid manbalari bilan bir xil röyxat — sozlaş öşa yerda"
+  },
+  "leader": {
+    "title": "Rahbar kalitlari",
+    "subtitle": "Sozlama emas, qaror: faqat rahbar yoqadi va öçiradi",
+    "save": "Saqlaş",
+    "capValue": "Hozir: {{amount}} söm",
+    "noCap": "Hozir: çegarasiz",
+    "ads": {
+      "title": "Sahabdan reklama yoqişga ruxsat",
+      "on": "Yoqilgan: marketolog postni Sahabdan reklamaga çiqara oladi — quyidagi çegaradan oşmaydi.",
+      "off": "Yoqilsa, marketolog postni Sahabning özidan reklamaga çiqara oladi (Meta qayta ulaşda reklama ruxsatini söraydi).",
+      "daily": "Sahabdan yoqilgan reklamalarning kunlik byudjeti jami qançadan oşmasin?",
+      "monthly": "Oylik reklama xarajati qançadan oşadigan bölsa, Sahabdan yangi reklama yoqilmasin?",
+      "monthlyHint": "Hisobga kiradi: barça reklama kabinetlarining bu oydagi xarajati, Sahabdan yoqilgan reklamalarning qolgan rejasi va yangi reklama. Işlab turgan reklamalar töxtatilmaydi; «Byudjet tugayapti» qoidasi şu çegaraning foizini kuzatadi.",
+      "capHint": "0 — çegarasiz"
+    },
+    "audience": {
+      "title": "Reklama auditoriyasi",
+      "on": "Yoqilgan: lidlar va sotuvlar Meta'ga auditoriya va konversiya (CAPI) bölib yuboriladi.",
+      "off": "Yoqilsa, lidlar va sotuvlar Meta'ga yuboriladi — reklama sotib oladiganlarga öxşaş odamlarni topadi.",
+      "pixel": "Pixel ID",
+      "pixelPlaceholder": "123456789012345",
+      "token": "CAPI tokeni",
+      "tokenPlaceholder": "Events Manager'dagi token",
+      "tokenSaved": "Saqlangan: {{masked}}",
+      "tokenSet": "Saqlangan token: {{masked}} — almaştiriş uçun yangisini kiriting",
+      "tokenNotSet": "Token hali kiritilmagan"
+    }
+  },
+  "settings": {
+    "title": "Marketing sozlamalari",
+    "subtitle": "Haftalik xulosa va «5 daqiqa qoidasi»",
+    "save": "Saqlaş",
+    "unsaved": "Saqlanmagan özgarişlar bor",
+    "loadError": "Sozlamalarni yuklab bölmadi",
+    "weekly": {
+      "title": "Haftalik xulosa",
+      "on": "Har duşanba 08:30 da: xarajat, lidlar, lid narxi, tölovlar, eng yaxşi e'lon va post — ilovada va Telegram'da.",
+      "off": "Öçiq — haftalik xulosa yuborilmaydi.",
+      "recipients": "Kimga yuboriladi",
+      "recipientsPlaceholder": "Rahbariyat (standart)",
+      "recipientsHint": "Heç kim tanlanmasa — rahbariyatga (Asosçi va CEO). Telegram'ga faqat AI kassir botiga ulangan xodimga keladi.",
+      "test": "Hozir yuborib köriş",
+      "testHint": "Ötgan hafta xulosasi faqat sizga yuboriladi.",
+      "testNoTelegram": "Xulosa ilovada turibdi. Telegram'ga kelişi uçun profilingizdan AI kassir botiga ulaning."
+    },
+    "fiveMinute": {
+      "title": "«5 daqiqa qoidasi»",
+      "on": "Yangi reklama lidi (Lead Ads, Direct, Messenger) kelişi bilan navbatçining brauzer telefoni özi teradi.",
+      "off": "Öçiq — reklama lidlariga avtomatik qönğiroq qilinmaydi.",
+      "mode": "Kim qönğiroq qiladi",
+      "modes": {
+        "responsible": "Lid mas'uli",
+        "branch_operators": "Filial operatorlari",
+        "queue": "Umumiy navbat"
+      },
+      "modeHints": {
+        "responsible": "Lidga biriktirilgan xodim; mas'ul bölmasa — lid filialidagi operatorlar.",
+        "branch_operators": "Lid filialidagi içki raqami bor xodimlar — oxirgi urinişi eskisi birinçi.",
+        "queue": "Quyida tanlangan xodimlar navbat bilan; röyxat böş bölsa — filial operatorlari."
+      },
+      "operators": "Navbatdagi xodimlar",
+      "operatorsPlaceholder": "Xodimlarni tanlang",
+      "operatorsEmpty": "Navbat böş — qönğiroq filial operatorlariga tuşadi.",
+      "attempts": "Neça xodimga urinsin",
+      "attemptsHint": "Kötarilmasa 90 soniyadan keyin keyingisiga — 1 dan 10 gaça."
+    }
+  },
+  "campaigns": {
+    "title": "Kampaniyalar",
+    "subtitle": "Meta kabinetidan özi tortiladi · lidlar va sotuv — Sahabdan",
+    "periodLine": "{{from}} — {{to}}",
+    "periodDefault": "Oxirgi 30 kun",
+    "allAccounts": "Barça kabinetlar",
+    "tableTitle": "Kampaniya va e'lonlar",
+    "tableHint": "Qator bosilsa e'lonlar oçiladi, e'lon bosilsa — kreativ va lidlar",
+    "notConnected": "Meta ulanmagan",
+    "notConnectedHint": "Kampaniyalar Facebook reklama kabinetidan öqiladi — avval ulang.",
+    "goConnect": "Ulaş sahifasiga",
+    "noEnabled": "Yoqilgan reklama kabineti yöq",
+    "noEnabledHint": "Bu yerga faqat yoqilgan kabinet ma'lumoti keladi — Ulaş sahifasida keraklisini yoqing.",
+    "showIdle": "Töxtatilganlarni körsatiş ({{n}})",
+    "hideIdle": "Töxtatilganlarni yaşiriş",
+    "allIdle": "Bu davrda ishlagan kampaniya yöq",
+    "allIdleHint": "Töxtatilgan {{n}} ta kampaniyada bu davrda xarajat ham, lid ham yöq.",
+    "empty": "Bu davrda kampaniya yöq",
+    "emptyHint": "Davrni özgartiring yoki «Ulaş» sahifasida «Sinxronlaş»ni bosing.",
+    "footnote": "Xarajat va lid narxi reklama kabineti valyutasida. Lid narxi = xarajat ÷ lidlar. Sinov — sinov darsiga yozilgan yoki undan keyingi bosqiçdagi lidlar, sotuv — tölov qilganlar. Lidlar şu davrda kelganlari.",
+    "status": {
+      "active": "Faol",
+      "paused": "Töxtatilgan",
+      "archived": "Arxivda",
+      "issues": "Muammo",
+      "review": "Tekşiruvda"
+    },
+    "col": {
+      "name": "Kampaniya / e'lon",
+      "status": "Holat",
+      "spend": "Xarajat",
+      "impressions": "Körsatiş",
+      "clicks": "Bosiş",
+      "leads": "Lidlar",
+      "cpl": "Lid narxi",
+      "trial": "Sinov",
+      "sales": "Sotuv"
+    },
+    "manualPart": "şundan qölda {{amount}}",
+    "manualExtra": "+ {{amount}} {{currency}} qölda",
+    "link": "Havola",
+    "copyLink": "Nusxalaş",
+    "linkCopied": "Havola nusxalandi",
+    "createLink": "Havola yasaş",
+    "adsCount": "{{n}} e'lon",
+    "linksCount": "{{n}} havola",
+    "noCreativeText": "E'lon matni yöq",
+    "leadsTitle": "Kelgan lidlar",
+    "leadsPeriod": "{{from}} — {{to}}",
+    "leadsEmpty": "Bu davrda lid kelmagan",
+    "loadError": "Kampaniyalarni yuklab bölmadi",
+    "retry": "Qayta uriniş",
+    "objective": {
+      "leads": "Lidlar",
+      "traffic": "Trafik",
+      "awareness": "Taniliş",
+      "engagement": "Faollik",
+      "sales": "Sotuv",
+      "app_promotion": "Ilova"
+    },
+    "leadsMore": "Yana körsatiş ({{n}})"
+  },
+  "manual": {
+    "title": "Qölda kiritilgan xarajat",
+    "subtitle": "Meta öqiy olmaydigan kanallar: Telegram reklamasi, banner, flayer…",
+    "add": "Qöşiş",
+    "empty": "Bu davrda qölda xarajat yöq",
+    "addTitle": "Xarajat qöşiş",
+    "channel": "Kanal",
+    "period": "Davr",
+    "amount": "Summa",
+    "currency": "söm",
+    "campaign": "Kampaniya (ixtiyoriy)",
+    "noCampaign": "Kampaniyasiz — kanal böyiça",
+    "note": "Izoh",
+    "notePlaceholder": "Masalan: @kanal_nomi, 3 kunlik post",
+    "save": "Saqlaş",
+    "cancel": "Bekor qiliş",
+    "deleteTitle": "Xarajatni öçirasizmi?",
+    "deleteConfirm": "Bu qator hisobotlardan ham olib taşlanadi."
+  },
+  "channels": {
+    "facebook_ads": "Facebook reklama",
+    "instagram_ads": "Instagram reklama",
+    "messenger_ads": "Messenger reklama",
+    "instagram_organic": "Instagram (organik)",
+    "facebook_organic": "Facebook (organik)",
+    "messenger_organic": "Messenger (organik)",
+    "telegram_ads": "Telegram reklama",
+    "telegram_channel": "Telegram kanal",
+    "telegram_organic": "Telegram (organik)",
+    "youtube_organic": "YouTube (organik)",
+    "youtube_ads": "YouTube reklama",
+    "website": "Sayt",
+    "call": "Qönğiroq",
+    "walk_in": "Özi kelgan",
+    "referral": "Tavsiya",
+    "link": "Havola / QR",
+    "other": "Boşqa"
+  },
+  "retry": "Qayta uriniş"
+}

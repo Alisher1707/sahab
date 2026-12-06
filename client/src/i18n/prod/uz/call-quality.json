@@ -1,0 +1,1220 @@
+{
+  "title": "Qönğiroqlar sifati",
+  "myTitle": "Qönğiroqlarim",
+  "settingsLink": "Sozlamalar",
+  "callTypes": {
+    "new_lead": "Yangi lid",
+    "followup": "Qayta aloqa",
+    "incoming": "Kiruvçi sörov",
+    "debtor": "Qarzdor",
+    "hr": "Nomzod bilan suhbat"
+  },
+  "sources": {
+    "live": "Jonli",
+    "recording": "Yozuvdan",
+    "upload": "Fayl"
+  },
+  "statuses": {
+    "pending": "Navbatda",
+    "transcribing": "Matnga ögirilmoqda",
+    "evaluating": "Baholanmoqda",
+    "done": "Baholandi",
+    "skipped": "Baholanmadi",
+    "failed": "Xato"
+  },
+  "results": {
+    "pass": "Ötdi",
+    "fail": "Ötmadi",
+    "na": "Tegişli emas",
+    "unknown": "Aniqlanmadi",
+    "pending": "Tekşirilmoqda"
+  },
+  "severity": {
+    "critical": "Muhim",
+    "normal": "Oddiy"
+  },
+  "speakers": {
+    "seller": "Sotuvçi",
+    "client": "Mijoz"
+  },
+  "days": {
+    "1": "Du",
+    "2": "Se",
+    "3": "Çor",
+    "4": "Pay",
+    "5": "Ju",
+    "6": "Şa",
+    "7": "Yak"
+  },
+  "errors": {
+    "generic": "Amal bajarilmadi. Qaytadan urinib köring."
+  },
+  "filters": {
+    "allSellers": "Barça sotuvçilar",
+    "allTypes": "Barça turlar",
+    "search": "Ism, raqam yoki xulosa",
+    "quick": {
+      "critical": "Muhim xato",
+      "low": "Past ball",
+      "success": "Muvaffaqiyatli",
+      "sample": "Namunalar",
+      "skipped": "Baholanmaganlar"
+    }
+  },
+  "notStarted": {
+    "title": "Baholaş hali boşlanmagan",
+    "text": "«AI ga ma'lumot» ni töldirib, sotuvçilarni tanlang va «Baholaşni boşlaş» ni bosing — şundan keyin qönğiroqlar baholanadi.",
+    "open": "Sozlamalarga ötiş"
+  },
+  "kpi": {
+    "sellers": "Sotuvçilar",
+    "calls": "Qönğiroqlar",
+    "prevPeriod": "oldingi davrda {{value}}",
+    "success": "Muvaffaqiyatli",
+    "successHint": "{{count}} ta: ball ≥ {{high}} va muhim xatosiz",
+    "score": "Örtaça ball",
+    "critical": "Muhim xato",
+    "criticalHint": "qönğiroqlarda muhim mezon buzilgani",
+    "criticalQueued": "{{count}} tasi tasdiq kutmoqda",
+    "match": "AI aniqligi",
+    "matchBasis": "{{count}} ta belgi",
+    "matchEmpty": "Hali rahbar belgisi yöq"
+  },
+  "tabs": {
+    "calls": "Qönğiroqlar",
+    "sellers": "Sotuvçilar",
+    "criteria": "Mezonlar",
+    "disputes": "E'tirozlar",
+    "requests": "Skript sörovlari",
+    "unscripted": "Skriptda yöq",
+    "leads": "Lidlar"
+  },
+  "list": {
+    "empty": "Bu davrda baholangan qönğiroq yöq.",
+    "total": "Jami: {{count}}",
+    "more": "Yana körsatiş",
+    "unknownContact": "Noma'lum raqam"
+  },
+  "sellers": {
+    "empty": "Bu davrda baholangan sotuvçi yöq.",
+    "columns": {
+      "seller": "Sotuvçi",
+      "calls": "Qönğiroq",
+      "score": "Ball",
+      "success": "Muvaffaqiyatli",
+      "critical": "Muhim xato",
+      "live": "Jonli",
+      "weakest": "Eng zaif mezon"
+    }
+  },
+  "criteria": {
+    "title": "Mezonlar böyiça",
+    "hint": "Ötgan qönğiroqlar uluşi — eng zaifi tepada.",
+    "empty": "Hali ma'lumot yöq.",
+    "failedOf": "{{failed}} / {{total}} ta ötmadi",
+    "trial": "Sinovda",
+    "trialUntil": "{{date}} gaça sinovda — ballga kirmaydi",
+    "custom": "Markazniki",
+    "allTypes": "Barça sotuv turlari",
+    "version": "{{version}}-versiya",
+    "accuracy": "AI aniqligi {{rate}}% ({{total}} ta belgi)",
+    "notesLabel": "Aniqliklar",
+    "methods": {
+      "llm": "Suhbatdan",
+      "crm": "Sahab ma'lumotidan",
+      "facts": "Tizim bilan tekşiriladi"
+    },
+    "add": "Mezon qöşiş",
+    "addTitle": "Yangi mezon",
+    "editTitle": "Mezonni tahrirlaş",
+    "deleteTitle": "Mezonni öçiriş",
+    "deleteMessage": "«{{title}}» mezoni öçiriladi. Oldingi baholarga tegilmaydi.",
+    "trialHint": "Yangi mezon 14 kun «jim sinov»da: baholanadi, lekin ballga va xatolarga kirmaydi — şu orada AI ni tekşirib olasiz.",
+    "fields": {
+      "title": "Nomi (qisqa)",
+      "description": "Nima tekşiriladi — oddiy gap bilan",
+      "callTypes": "Qaysi qönğiroqlarga",
+      "callTypesHint": "Heç biri belgilanmasa — barça sotuv turlariga. «Nomzod bilan suhbat» faqat belgilansa.",
+      "severity": "Darajasi",
+      "weight": "Bu mezon ballda neça marta sanalsin?",
+      "weightHint": "1 dan 10 gaça: 1 — oddiy, 2 — ikki baravar oğir.",
+      "notes": "Aniqliklar (AI öqitişdan)",
+      "notesHint": "Masalan: «Mijoz ismini söramasa ham salomlaşib özini taniştirsa — ötdi»"
+    }
+  },
+  "skipped": {
+    "title": "Baholanmaganlar",
+    "none": "Bu davrda yöq.",
+    "inProgress": "{{count}} ta qönğiroq baholanmoqda",
+    "failed": "{{count}} ta qönğiroqda xato (yozuv olinmadi yoki AI javob bermadi)"
+  },
+  "drawer": {
+    "title": "Qönğiroq bahosi",
+    "notFound": "Baho topilmadi yoki körişga ruxsat yöq.",
+    "noAudio": "Audio saqlanmagan.",
+    "audioError": "Audioni yuklab bölmadi.",
+    "critical": "Muhim xato",
+    "success": "Muvaffaqiyatli",
+    "crmPending": "CRM tekşirilmoqda",
+    "noResults": "Mezonlar böyiça baho yöq.",
+    "meta": "Model: {{model}} · AI ma'lumoti {{version}}-versiya",
+    "sampleGood": "Yaxşi namuna",
+    "sampleBad": "Yomon namuna",
+    "reevaluate": "Qayta baholaş",
+    "reevaluateTitle": "Qayta baholaymizmi?",
+    "reevaluateMessage": "Suhbat matni özgarmaydi — joriy mezonlar, daraxt va faktlar bilan yangidan baholanadi. Rahbar belgilari saqlanadi.",
+    "tabs": {
+      "result": "Baho",
+      "path": "Yöl",
+      "transcript": "Transkript"
+    },
+    "summaryBeforeCorrection": "Bu AI ning dastlabki xulosasi — keyin ba'zi mezonlar rahbar tomonidan tuzatilgan."
+  },
+  "result": {
+    "correct": "Töğri",
+    "wrong": "Notöğri",
+    "explainAgain": "AI ga tuşuntiriş",
+    "markedCorrect": "{{name}}: AI töğri baholagan",
+    "markedWrong": "{{name}}: AI tuzatildi",
+    "systemChecked": "Tizim tekşirdi",
+    "corrected": "Tuzatilgan"
+  },
+  "claims": {
+    "title": "Aytilgan ma'lumot — Sahab bilan soliştiriş",
+    "said": "Aytildi",
+    "inSahab": "Sahab'da",
+    "kind": {
+      "price": "Narx",
+      "schedule": "Jadval",
+      "address": "Manzil",
+      "trial_date": "Sinov kuni",
+      "discount": "Çegirma",
+      "debt": "Qarz"
+    },
+    "status": {
+      "ok": "Mos",
+      "mismatch": "Farq qiladi",
+      "unknown": "Tekşirib bölmadi",
+      "skipped": "Tekşiruv öçiq"
+    }
+  },
+  "promises": {
+    "title": "Kelişilgan keyingi qadam"
+  },
+  "path": {
+    "noTree": "Bu turdagi qönğiroq uçun suhbat daraxti yöq edi — baho umumiy mezonlar bilan.",
+    "empty": "Suhbat daraxtga joylanmadi.",
+    "version": "{{version}}-versiya böyiça",
+    "newerExists": "hozir {{version}}-versiya",
+    "timeline": "Vaqt böyiça",
+    "wholeTree": "Butun daraxt",
+    "legend": {
+      "visited": "Bajarilgan tugun: {{count}}",
+      "deviation": "Oğiş: {{count}}",
+      "unscripted": "Skriptda yöq: {{count}}"
+    },
+    "deviation": {
+      "skipped": "Ötkazib yuborildi",
+      "wrong_answer": "Boşqa javob",
+      "missing_end_action": "Yakun amali qilinmadi"
+    },
+    "unscripted": "Skriptda yöq",
+    "script": "Skript",
+    "expected": "Skript böyiça"
+  },
+  "transcript": {
+    "empty": "Transkript yöq."
+  },
+  "train": {
+    "title": "AI ga tuşuntiriş",
+    "aiSaid": "AI bahosi:",
+    "correctAnswer": "Töğri javob qanday?",
+    "why": "Nega? (AI şundan örganadi)",
+    "whyPlaceholder": "Masalan: «Markaz nomini aytgan, faqat yozuvda aniq eşitilmagan. Salomlaşib özini taniştirsa yetarli.»",
+    "understand": "Tuşuniş",
+    "understandHint": "Heç narsa saqlanmaydi — avval AI qanday tuşunganini körasiz.",
+    "thinking": "AI öylayapti…",
+    "whereToSave": "Qayerga saqlansin?",
+    "aiSuggests": "AI taklifi",
+    "scopes": {
+      "call": {
+        "title": "Faqat şu qönğiroq",
+        "hint": "Bu holat takrorlanmaydi — faqat şu baho tuzatiladi."
+      },
+      "rule": {
+        "title": "Markaz qoidasi",
+        "hint": "Keyingi qönğiroqlarda ham şunday baholanadi (mezonning yangi versiyasi)."
+      },
+      "fact": {
+        "title": "Fakt",
+        "hint": "Sahab'da yöq ma'lumot — «AI ga ma'lumot» ga qöşiladi (aksiya, narx, guruh)."
+      }
+    },
+    "ruleNote": "Mezonga qöşiladigan aniqlik (tahrirlaş mumkin):",
+    "replayTitle": "Oxirgi qönğiroqlarda nima özgaradi",
+    "replayChanged": "{{total}} tadan {{count}} tasi özgaradi",
+    "replayEmpty": "Qayta sinaş uçun boşqa qönğiroq yöq.",
+    "factText": "Fakt matni:",
+    "save": "Saqlaş",
+    "saved": {
+      "call": "Baho tuzatildi",
+      "rule": "Qoida saqlandi — keyingi qönğiroqlar yangi qoida bilan baholanadi",
+      "fact": "Fakt «AI ga ma'lumot» ga qöşildi"
+    }
+  },
+  "dispute": {
+    "button": "Xato emas",
+    "title": "«Xato emas» — rahbarga e'tiroz",
+    "placeholder": "Nega xato emasligini yozing — masalan, aksiya narxi aytilgan edi.",
+    "hint": "Rahbar körib çiqadi; qabul qilinsa mezon «ötdi» böladi va ball qayta hisoblanadi.",
+    "send": "Yuboriş",
+    "sent": "E'tiroz rahbarga yuborildi",
+    "status": {
+      "open": "E'tiroz körib çiqilmoqda",
+      "accepted": "E'tiroz qabul qilindi",
+      "rejected": "E'tiroz rad etildi"
+    }
+  },
+  "disputes": {
+    "empty": "Oçiq e'tiroz yöq.",
+    "hint": "Sotuvçilar «Xato emas» degan baholar. Qabul qilsangiz — mezon «ötdi» böladi va bu AI aniqligiga «notöğri» belgisi bölib tuşadi.",
+    "openCall": "Qönğiroqni oçiş",
+    "aiSaid": "AI",
+    "accept": "Qabul qiliş",
+    "reject": "Rad etiş",
+    "rejectTitle": "E'tirozni rad etiş",
+    "rejectPlaceholder": "Sotuvçi nega ekanini bilsin — izoh şart."
+  },
+  "request": {
+    "button": "Gapimni özgartiriş",
+    "title": "Skriptni özgartiriş sörovi — {{code}}",
+    "current": "Hozirgi gap",
+    "proposed": "Taklifingiz",
+    "reason": "Nega? (ixtiyoriy)",
+    "reasonPlaceholder": "Masalan: mijozlar bu gapga yaxşiroq javob beryapti",
+    "hint": "Sörov sotuv bölimi rahbariga boradi — u sizning skriptingizga yoki hamma uçun standartga qöşadi.",
+    "send": "Yuboriş",
+    "sent": "Sörov rahbarga yuborildi"
+  },
+  "requests": {
+    "empty": "Kutilayotgan sörov yöq.",
+    "hint": "Sotuvçilar skriptdagi gapni özgartirişni söragan. Faqat özining skriptiga, hamma uçun standartga qöşing yoki izoh bilan rad eting.",
+    "current": "Hozirgi gap",
+    "proposed": "Taklif",
+    "reason": "Sabab",
+    "personal": "Sotuvçining skriptiga",
+    "standard": "Standart skriptga",
+    "reject": "Rad etiş",
+    "rejectTitle": "Sörovni rad etiş",
+    "rejectPlaceholder": "Sotuvçi nega ekanini bilsin — izoh şart.",
+    "done": {
+      "personal": "Sotuvçining skriptiga qöşildi",
+      "standard": "Standart skript yangilandi"
+    }
+  },
+  "unscripted": {
+    "empty": "Skriptda yöq mijoz gaplari hozirça yöq.",
+    "hint": "Mijozlar aytgan, lekin daraxtda şoxi yöq gaplar — öxşaşlari bitta qatorga yiğilgan. Eng yaxşi javobni şox qilib qöşing.",
+    "times": "{{count}} marta",
+    "afterNodeShort": "{{code}} dan keyin",
+    "noReply": "javob bermagan",
+    "addBranch": "Şox qöşiş",
+    "ignore": "E'tiborsiz qoldiriş",
+    "addTitle": "Daraxtga yangi şox",
+    "afterNode": "Qaysi tugundan keyin",
+    "afterNodePlaceholder": "Tugunni tanlang (böş — ildizga)",
+    "trigger": "Mijozning gapi (şox nomi)",
+    "sellerText": "Sotuvçi nima deyişi kerak",
+    "addHint": "Daraxtning yangi versiyasi saqlanadi; keyingi qönğiroqlar şu şox bilan baholanadi.",
+    "add": "Qöşiş",
+    "added": "Şox daraxtga qöşildi"
+  },
+  "my": {
+    "notOpenedTitle": "Baholaringiz hali oçilmagan",
+    "notOpened": "AI hozir öqitilmoqda. Rahbar baholarni oçganda şu yerda körinadi.",
+    "notOpenedEnabled": "Siz baholanadigan sotuvçilar röyxatidasiz — brauzer telefonida qönğiroq qilganingizda AI eşitadi. Baholar AI öqitilgaç oçiladi.",
+    "noPrev": "oldingi davr bahosi yöq",
+    "weakest": "Köp ötmagan mezonlar",
+    "allGood": "Bu davrda hamma mezon ötgan 👏",
+    "noRequests": "Hali sörov yubormagansiz.",
+    "tabs": {
+      "calls": "Baholarim",
+      "script": "Mening skriptim",
+      "requests": "Sörovlarim"
+    },
+    "requestStatus": {
+      "pending": "Rahbarda",
+      "personal": "Skriptingizga qöşildi",
+      "standard": "Standartga qöşildi",
+      "rejected": "Rad etildi"
+    },
+    "panel": {
+      "title": "Mening skriptim",
+      "close": "Yopiş",
+      "shortcutHint": "Şu tugmalar bilan istalgan sahifada oçiladi va yopiladi"
+    }
+  },
+  "script": {
+    "client": "Mijoz",
+    "standard": "Standart gap",
+    "yours": "Siz aytgan gap",
+    "personal": "Sizning skriptingiz (tasdiqlangan)",
+    "noYours": "Hali bu tugunda gapingiz yöq",
+    "yourRate": "Siz",
+    "centerRate": "Markaz",
+    "fewCalls": "{{count}} ta qönğiroq — foiz {{min}} tadan keyin çiqadi",
+    "best": "Markazda eng yaxşisi — {{name}}, {{rate}}%",
+    "requestSent": "Sörov rahbarda",
+    "summaryMine": "Sizning natijangiz",
+    "summaryCenter": "Markaz örtaçasi",
+    "growth": "Ösiş nuqtasi — {{code}}: siz {{mine}}%, markaz {{center}}%",
+    "minCallsHint": "Foiz — gapdan keyin sinovga yozilgan yoki tölov qilgan mijozlar uluşi; kamida {{min}} ta qönğiroqdan keyin körsatiladi.",
+    "noTree": "Suhbat daraxti hali yöq.",
+    "status": {
+      "sent": "Sörov yuborilgan",
+      "few": "Kam ma'lumot",
+      "down": "Markazdan past",
+      "up": "Yaxşi"
+    }
+  },
+  "live": {
+    "listening": "AI eşitmoqda",
+    "finishing": "Baholaşga yuborilmoqda…",
+    "chunksFailed": "{{count}} ta bölak ketmadi",
+    "help": "Yordam",
+    "helpTitle": "Qönğiroq paytida yordam",
+    "nextSay": "Hozir aytiş mumkin",
+    "hintWaiting": "Suhbat boşlanişi bilan AI maslahat beradi.",
+    "script": "Ssenariy",
+    "prices": "Narxlar",
+    "groups": "Guruhlar",
+    "freeSeats": "{{count}} ta joy",
+    "facts": "Aksiyalar va qoidalar"
+  },
+  "settingsPage": {
+    "title": "Qönğiroqlar sifati",
+    "subtitle": "AI sotuv va qarzdor qönğiroqlarini eşitib, markaz mezonlari va suhbat daraxti böyiça baholaydi. Avval AI ga ma'lumot bering, sotuvçilarni tanlang, keyin baholaşni boşlang.",
+    "openReport": "Baholarni köriş",
+    "tabs": {
+      "knowledge": "AI ga ma'lumot",
+      "evaluation": "Baholaş sozlamalari",
+      "leads": "Lidlarni baholaş"
+    }
+  },
+  "knowledge": {
+    "missingTitle": "Nima yetişmayapti",
+    "allSet": "AI ga ma'lumot töliq — baholaşni boşlaş mumkin.",
+    "sahab": {
+      "title": "Sahab'dan",
+      "hint": "Kurslar, narxlar, guruhlar jadvali, filiallar — AI şu yerdan özi oladi. Xato bölsa Sahab'ning özida töğrilang.",
+      "courses": "Kurslar",
+      "groups": "Faol guruhlar",
+      "branches": "Filiallar",
+      "facts": "Faktlar",
+      "incomplete": "{{count}} tasi töliq emas",
+      "noPrice": "narx yöq",
+      "fixCourses": "Kurslarni töğrilaş",
+      "fixAddresses": "Manzillarni töğrilaş",
+      "noteHint": "Kurs nomi qisqartirilgan bölsa, kurs sozlamasida «Izoh» yozing — AI nomni şundan tuşunadi."
+    },
+    "trees": {
+      "title": "Suhbat daraxti",
+      "hint": "Har qönğiroq turi uçun ssenariy: sotuvçi gapi va mijoz javobiga qarab şoxlar. Jadvaldan AI bilan import qiliş mumkin."
+    },
+    "criteria": {
+      "title": "Mezonlar",
+      "hint": "Har qönğiroqda nima tekşiriladi. «Muhim» mezon buzilsa qönğiroq muvaffaqiyatli hisoblanmaydi va Sifat nazoratçiga xato tuşadi."
+    },
+    "checks": {
+      "title": "Tizim bilan tekşiriş",
+      "hint": "Sotuvçi aytgan ma'lumot Sahab va faktlar bilan avtomatik soliştiriladi — AI taxminiga emas."
+    },
+    "center": {
+      "title": "Markaz ma'lumoti",
+      "hint": "Sahab'da yöq hamma narsa: aksiya, maxsus narx, oçilmagan guruh, markaz qoidasi va umumiy ma'lumot. AI bilan oddiy yozişing yoki fayl taşlang."
+    },
+    "claims": {
+      "title": "Operator aytgan",
+      "hint": "Qönğiroqlarda aytilgan, lekin Sahab'da ham, faktlarda ham yöq gaplar. Har birini alohida tasdiqlang yoki rad eting."
+    }
+  },
+  "checks": {
+    "price": {
+      "title": "Narx",
+      "hint": "Aytilgan narx kurs narxiga (yoki dars narxiga, faktga) mos keladimi."
+    },
+    "schedule": {
+      "title": "Jadval",
+      "hint": "Aytilgan kunlar va soat mavjud guruhga mos keladimi."
+    },
+    "address": {
+      "title": "Manzil",
+      "hint": "Aytilgan filial yoki manzil töğrimi."
+    },
+    "trial_date": {
+      "title": "Sinov kuni",
+      "hint": "Sinovga taklif qilingan kun guruhning dars kuniga töğri keladimi."
+    },
+    "discount": {
+      "title": "Çegirma",
+      "hint": "Va'da qilingan çegirma tasdiqlangan aksiya bormi."
+    },
+    "debt": {
+      "title": "Qarz summasi",
+      "hint": "Qarzdorga aytilgan summa Sahab'dagi qarzga tengmi."
+    }
+  },
+  "facts": {
+    "validUntil": "Amal qiladi (gaça)",
+    "empty": "Hali fakt yöq.",
+    "draft": "Tasdiqlanmagan",
+    "confirm": "Tasdiqlaş",
+    "until": "gaça:",
+    "expired": "Muddati ötgan:",
+    "lessons": "oyiga {{count}} dars",
+    "deleteTitle": "Faktni öçiriş",
+    "deleteMessage": "Fakt «AI ga ma'lumot» dan olib taşlanadi.",
+    "kinds": {
+      "promo": "Aksiya",
+      "price": "Narx",
+      "group": "Guruh",
+      "rule": "Qoida",
+      "other": "Boşqa",
+      "info": "Umumiy ma'lumot"
+    },
+    "savedTitle": "Saqlangan ma'lumot",
+    "sources": {
+      "correction": "Baholaşdan",
+      "chat": "Yozişmadan",
+      "file": "Fayldan",
+      "call": "Qönğiroqdan"
+    }
+  },
+  "tree": {
+    "none": "Daraxt yöq — bu turdagi qönğiroqlar faqat umumiy mezonlar bilan baholanadi.",
+    "meta": "{{count}} ta tugun · {{version}}-versiya",
+    "edit": "Tahrirlaş",
+    "create": "Yaratiş",
+    "import": "Jadvaldan import",
+    "editTitle": "Suhbat daraxtini tahrirlaş",
+    "createTitle": "Yangi suhbat daraxti",
+    "title": "Daraxt nomi",
+    "hint": "Har tugun: kod, mijozning javobi (şu şoxga olib kelgan gap), sotuvçi aytişi kerak bölgan gap va yakun amali. Har saqlaş yangi versiya böladi — eski baholar öz versiyasini eslaydi.",
+    "trigger": "Mijoz javobi (şox)",
+    "triggerRoot": "Boşlaniş (ixtiyoriy)",
+    "text": "Sotuvçi gapi",
+    "endNote": "Yakun amali izohi (masalan: «viloyat» sababi bilan yopiladi)",
+    "addChild": "Bola tugun qöşiş",
+    "deleteNode": "Tugunni öçiriş",
+    "addRoot": "Tugun qöşiş",
+    "deleteTitle": "Tugunni öçiriş",
+    "deleteWithChildren": "Tugun va uning ostidagi {{count}} ta tugun öçiriladi.",
+    "nodesCount": "{{count}} ta tugun",
+    "save": "Saqlaş",
+    "saved": "Daraxt saqlandi",
+    "endActions": {
+      "none": "Yakun amali yöq",
+      "reminder": "Eslatma qöyiladi",
+      "close": "Lid yopiladi",
+      "trial": "Sinovga yoziladi",
+      "transfer": "Boşqa joyga uzatiladi"
+    },
+    "importTitle": "Jadvaldan import",
+    "importHint": "Google Sheets jadvalini CSV qilib yuklang (Fayl → Yuklab oliş → CSV) yoki matnini qöying. AI uni tugunlarga ajratadi, keyin tahrirlagiçda töğrilab saqlaysiz.",
+    "importFile": "CSV fayl tanlaş",
+    "importPlaceholder": "Yoki jadval matnini şu yerga qöying…",
+    "importing": "AI jadvalni öqiyapti (10–30 soniya)…",
+    "importRun": "AI bilan ajratiş",
+    "importEmpty": "Jadvaldan tugun topilmadi.",
+    "modeText": "Matn",
+    "modeTree": "Sxema",
+    "useSample": "Namunani qöyiş",
+    "useSampleTitle": "Namunani qöyiş",
+    "useSampleConfirm": "Hozirgi tugunlar şu turdagi namuna bilan almaştiriladi. Saqlamaguningizça heç narsa özgarmaydi.",
+    "sampleBadge": "Namuna",
+    "sampleHint": "Tizim qöygan namuna — öz markazingizga moslab tahrirlang, keyin yoqing.",
+    "textHelpTitle": "Qanday yoziladi",
+    "textHelp": [
+      "«1.», «2.» — sotuvçining asosiy qadamlari; «2.1», «2.2» — 2-qadamdan keyingi şoxlar (mijozning boşqa javoblari).",
+      "«(1 dan keyin)» — tugun qaysi tugundan keyin kelişi; raqamdan aniq bölsa yozilmaydi.",
+      "«Mijoz:» — şu şoxga olib kelgan mijoz javobi; «Sotuvçi:» — sotuvçi aytişi kerak bölgan gap.",
+      "«Yakun:» — Eslatma, Lid yopiladi, Sinovga yoziladi yoki Uzatiladi; «—» dan keyin izoh.",
+      "Qavsdagi böş joylar — (kurs nomi), (narx), (dars kunlari) — Sahab'dagi ma'lumot bilan töldiriladi."
+    ],
+    "textPlaceholder": "1. Sotuvçi: Assalomu alaykum, (mijoz ismi)! …\n\n1.1 Mijoz: Hozir bandman\n    Sotuvçi: Qaçon qönğiroq qilsam qulay?\n    Yakun: Eslatma — mijoz aytgan vaqtga",
+    "textErrorsTitle": "Matnda {{count}} ta xato — tuzatmaguningizça saqlab bölmaydi:",
+    "textErrors": {
+      "orphanLine": "{{line}}-qator: tugun raqam bilan boşlanişi kerak — masalan «1.» yoki «2.1».",
+      "duplicate": "{{line}}-qator: «{{code}}» raqami takrorlangan.",
+      "missingParent": "{{line}}-qator: «{{code}}» ning otasi «{{parent}}» topilmadi.",
+      "cycle": "{{line}}-qator: «{{code}}» tuguni öziga qaytib kelyapti — «… dan keyin» ni tekşiring."
+    }
+  },
+  "flow": {
+    "start": "Qönğiroq boşlanişi",
+    "noText": "Sotuvçi gapi yozilmagan",
+    "empty": "Hali qadam yöq — birinçi gapdan boşlang.",
+    "emptyText": "Çap tomonda yozing — sxema şu yerda darhol çiziladi.",
+    "emptyView": "Skriptda hali qadam yöq.",
+    "legend": {
+      "seller": "Sotuvçi gapi",
+      "client": "Mijoz javobi",
+      "end": "Yakun amali",
+      "code": "Qadam raqami",
+      "slot": "Sahab töldiradi"
+    },
+    "zoomIn": "Kattalaştiriş",
+    "zoomOut": "Kiçraytiriş",
+    "zoomReset": "100% ga qaytariş",
+    "fit": "Siğdiriş",
+    "addBranch": "Javob şoxi qöşiş",
+    "addBranchHint": "Şu gapdan keyin mijoz boşqaça javob berişi mumkin bölsa — har bir javobga alohida şox qöşing.",
+    "addFirst": "Birinçi gapni qöşiş",
+    "stepTitle": "Qadam",
+    "after": "«{{code}}» dan keyin",
+    "afterStart": "Qönğiroq boşida",
+    "parent": "Qaysi gapdan keyin",
+    "parentHint": "Sxemada şu qadam qaysi gapdan keyin turadi. Masalan, 2-qadam 1-qadamdan keyin keladi — şunda ular bitta qatorga tizilib boradi.",
+    "closePanel": "Panelni yopiş",
+    "triggerHint": "Mijoz şu gapni aytsa, sotuvçi pastdagi gapni aytadi. Birinçi qadamda böş qoldiriladi.",
+    "textHint": "Qavsdagi böş joylar — (mijoz ismi), (narx), (dars kunlari) — qönğiroqda Sahab'dagi ma'lumot bilan töldiriladi.",
+    "endHint": "Suhbat şu yerda tugasa, CRM'da nima qilinadi.",
+    "codeHint": "«2.1» — 2-qadamdan keyingi şox. Raqam özgarsa, ostidagi qadamlar ham unga ergaşadi.",
+    "discardTitle": "Özgarişlar saqlanmagan",
+    "discardMessage": "Oynani yopsangiz, kiritilgan özgarişlar yöqoladi.",
+    "discardConfirm": "Saqlamay yopiş",
+    "endsCount": "{{count}} ta yakun amali",
+    "expand": "Katta oynada oçiş",
+    "list": "Röyxat",
+    "scheme": "Sxema",
+    "selectHint": "Batafsil köriş uçun blokni bosing.",
+    "minimap": "Kiçik xarita",
+    "focusPath": "Yölni körsatiş"
+  },
+  "units": {
+    "points": "ball",
+    "minutes": "daqiqa",
+    "hours": "soat",
+    "days": "kun",
+    "months": "oy",
+    "calls": "ta",
+    "leads": "ta",
+    "times": "marta",
+    "percent": "%"
+  },
+  "evaluation": {
+    "active": "Baholaş yoqilgan",
+    "inactive": "Baholaş öçiq",
+    "activeHint": "{{date}} dan beri tanlangan sotuvçilarning qönğiroqlari baholanmoqda.",
+    "inactiveHint": "Heç bir qönğiroq baholanmaydi. AI ga ma'lumotni töldirib, sotuvçilarni tanlang.",
+    "start": "Baholaşni boşlaş",
+    "stop": "Töxtatiş",
+    "startTitle": "Baholaşni boşlaymizmi?",
+    "startMessage": "{{count}} ta sotuvçining qönğiroqlari eşitilib baholanadi. Baholar avval faqat sizga körinadi — AI ni öqitgaç sotuvçilarga oçasiz.",
+    "openToSellers": "Baholarni sotuvçilarga oçiş",
+    "readiness": "AI aniqligi {{rate}}% (oxirgi {{total}} ta belgi böyiça) · oçiş uçun kamida {{min}}%",
+    "open": "Sotuvçilarga oçiş",
+    "close": "Sotuvçilardan yopiş",
+    "openTitle": "Baholarni sotuvçilarga oçamizmi?",
+    "openMessage": "Har sotuvçi öz baholarini, «Mening skriptim»ni köradi va «Xato emas» deb e'tiroz bildira oladi.",
+    "openEarly": "AI hali yetarli öqitilmagan (kamida 50 ta belgi va 80% aniqlik tavsiya etiladi). Baribir oçasizmi?",
+    "sellers": "Baholanadigan sotuvçilar",
+    "sellersIntro": "Har sotuvçi alohida yoqiladi — boşida bitta-ikkitasi bilan sinab köring. Içki raqami yöq xodimning qönğiroqlari «Egasiz» bölib qoladi.",
+    "sellersSearch": "Xodimni qidiriş",
+    "sellersHint": "Tanlangan: {{count}}",
+    "extension": "içki raqam {{ext}}",
+    "noExtension": "içki raqami yöq",
+    "howTitle": "Qanday baholansin",
+    "live": "Brauzer telefonida jonli eşitiş",
+    "liveHint": "Sotuvçi Sahab'dagi telefon bilan gaplaşayotganda AI darhol eşitadi — baho qönğiroq tugaşi bilan çiqadi. Öçirilsa faqat yozuvdan baholanadi.",
+    "coverage": "Qaysi qönğiroqlar baholansin?",
+    "coverageAll": "Hammasi",
+    "coverageSample": "Namuna",
+    "samplePerDay": "Har sotuvçining kuniga neçta qönğiroği baholansin?",
+    "samplePerDayHint": "Kunning birinçi qönğiroqlari olinadi, qolganlari baholanmaydi.",
+    "successThreshold": "Ball kamida neça bölsa, qönğiroq muvaffaqiyatli hisoblansin?",
+    "successThresholdHint": "Muhim mezon ötmagan qönğiroq ball qança bölsa ham muvaffaqiyatsiz.",
+    "reviewThreshold": "Ball neçadan past bölsa, baho qizil bölsin va «Past ball»ga tuşsin?",
+    "reviewThresholdHint": "Lid baholari ham şu çegara bilan böyaladi va «Past ball»ga tuşadi.",
+    "crmWindow": "Sotuvçi qönğiroqdan keyin neça daqiqa içida lidni yangilaşi kerak?",
+    "crmWindowHint": "Izoh, eslatma yoki ustun köçişi bölsa, «CRM yangilandi» mezoni ötadi.",
+    "limitTitle": "Limit va saqlaş",
+    "usage": "Şu oy: {{minutes}} daqiqa, {{evaluations}} ta baho",
+    "limitOf": "limit {{limit}} daqiqa",
+    "platformLimit": "Tarif çegarasi: {{limit}} daqiqa",
+    "monthlyLimit": "Bir oyda köpi bilan neça daqiqalik qönğiroq baholansin?",
+    "monthlyLimitHint": "böş — faqat tarif çegarasi",
+    "monthlyLimitHintOwnKey": "böş — çeklanmagan",
+    "limitBehavior": "Oylik limit tugasa, nima qilinsin?",
+    "limitSample": "Namunaga ötiş",
+    "limitStop": "Töxtatiş",
+    "retention": "Qönğiroq audiosi neça oy saqlansin?",
+    "retentionHint": "Keyin audio öçiriladi, matn va baho qoladi. Böş — öçirilmaydi.",
+    "testTitle": "Sinab köriş",
+    "testHint": "Qönğiroq yozuvini (mp3/wav) yuklang — telefoniyasiz ham butun zanjir (matnga ögiriş → baho) tekşiriladi. Sarf odatdagidek hisoblanadi.",
+    "testFile": "Audio fayl",
+    "chooseFile": "Fayl tanlaş",
+    "testSeller": "Sotuvçi",
+    "testType": "Qönğiroq turi",
+    "testPhone": "Mijoz raqami (ixtiyoriy)",
+    "testRun": "Baholaş",
+    "testQueued": "Navbatga qöyildi — bir neça soniyada tayyor böladi",
+    "testOpen": "Bahoni oçiş →",
+    "ownKeyNoPlatformLimit": "Öz AI kalitingiz bilan — tarif çegarasi qöllanmaydi"
+  },
+  "aiKey": {
+    "button": "Gemini kaliti",
+    "title": "AI kaliti (Gemini)",
+    "statusTitle": "Hozir:",
+    "statusOwn": "Öz kalitingiz",
+    "statusPlatform": "Platforma kaliti",
+    "statusNone": "Ulanmagan",
+    "subtitle": "Qönğiroqlarni matnga ögiriş va baholaş Google Gemini orqali işlaydi. Standartda platformaning kaliti işlatiladi va tarif çegarasi amal qiladi. Öz kalitingizni qöysangiz — hisob sizning Google loyihangizga yoziladi va tarif çegarasi qöllanmaydi.",
+    "shared": "Kalit markazda bitta: AI kassir, Sifat nazoratçi va Firdavs (AI yordamçi) ham şu kalit bilan işlaydi.",
+    "noneHint": "Platformada ham kalit yöq — kalitni ulamaguningizça qönğiroqlar baholanmaydi.",
+    "steps": [
+      "aistudio.google.com/apikey ni oçing va Google hisobingiz bilan kiring.",
+      "«Create API key» bosib loyiha tanlang — sarf öşa loyihaning hisobiga yoziladi.",
+      "Berilgan kalitni nusxalab, quyidagi maydonga joylang."
+    ],
+    "placeholder": "AQ.…",
+    "connect": "Kalitni ulaş",
+    "connected": "Gemini kaliti ulandi — AI çaqiruvlari markaz hisobidan ketadi",
+    "failed": "Kalit ulanmadi",
+    "keyLabel": "Kalit",
+    "connectedAt": "Ulangan: {{date}}",
+    "ownHint": "Çaqiruvlar şu kalit hisobidan ketadi. Tarif çegarasi qöllanmaydi, markazning öz oylik çegarasi (Baholaş sozlamalari) esa amal qilaveradi.",
+    "platformHint": "Kalit qöyilmasa platformaning kaliti işlatiladi va tarif çegarasi amal qiladi.",
+    "disconnect": "Kalitni uziş",
+    "disconnectTitle": "Gemini kalitini uziş",
+    "disconnectConfirm": "Markaz kaliti uziladi va AI platformaning kaliti bilan işlaydi — tarif çegarasi qaytadan amal qiladi. Davom etasizmi?",
+    "disconnectNoPlatform": "Markaz kaliti uziladi, platformaning kaliti esa sozlanmagan — qönğiroqlarni baholaş, AI kassir va Firdavs (AI yordamçi) işlamay qoladi. Davom etasizmi?",
+    "disconnected": "Gemini kaliti uzildi",
+    "healthTitle": "Kalit holati",
+    "health": {
+      "ok": "Işlayapti",
+      "balance": "Balans tugagan",
+      "billing": "Tölov sozlanmagan",
+      "key": "Kalit rad etildi",
+      "limit": "Limitga yetildi",
+      "unavailable": "Google javob bermadi",
+      "error": "Xato",
+      "unknown": "Tekşirilmagan"
+    },
+    "healthHint": {
+      "ok": "Sönggi sörov muvaffaqiyatli ötdi.",
+      "balance": "Google'dagi oldindan tölangan (Prepay) balans tugagan — Google bu kalitdagi barça AI sörovlarini rad etyapti. «Balansni töldiriş» orqali kredit sotib oling.",
+      "billing": "Google loyihasida tölov (billing) yoqilmagan yoki bu hududda bepul tarif yöq. «Balansni töldiriş» orqali AI Studiöda tölovni sozlang.",
+      "key": "Google kalitni rad etdi — u öçirilgan, muddati ötgan yoki ruxsati yöq. AI Studiöda yangi kalit yarating va şu yerda qayta ulang.",
+      "limit": "Google daqiqalik yoki kunlik sörov limitiga yetildi — odatda özi tiklanadi. Tez-tez takrorlansa «Foydalaniş» sahifasida tarifingiz limitini köring.",
+      "unavailable": "Google serverlari vaqtinça javob bermadi — odatda özi tiklanadi.",
+      "error": "Google sörovni bajara olmadi — sababi pastda.",
+      "unknown": "Bu kalit bilan hali sörov bölmagan — «Tekşiriş» bilan sinab köring."
+    },
+    "check": "Tekşiriş",
+    "checkFailed": "Kalitni tekşirib bölmadi",
+    "lastRequest": "Sönggi sörov: {{date}}",
+    "lastOk": "oxirgi muvaffaqiyatli: {{date}}",
+    "googleSays": "Google javobi: «{{message}}»",
+    "billing": {
+      "title": "Balans va tölov",
+      "note": "Google kalit balansini faqat AI Studiöda körsatadi — Sahab uni öqiy olmaydi, tölovni ham Google'ning özi qabul qiladi. Tugmalar Google sahifasini yangi oynada oçadi: kalit yaratilgan Google hisobi bilan kiring.",
+      "topUp": "Balansni töldiriş",
+      "spend": "Xarajatlar",
+      "usage": "Foydalaniş",
+      "steps": [
+        "«Balansni töldiriş» → Billing sahifasida kredit sotib oling («Buy credits», kamida $5) va karta bilan tölang.",
+        "AI töxtab qolmasligi uçun öşa sahifada «Auto-reload» ni yoqing — balans kamayganda Google uni özi töldiradi."
+      ]
+    },
+    "usage": {
+      "title": "Sahab orqali sarf",
+      "tokens": "token",
+      "requests": "Sörovlar: {{n}}",
+      "requestsShort": "{{n}} ta sörov",
+      "input": "Kiriş: {{n}}",
+      "output": "Çiqiş: {{n}}",
+      "audio": "şundan ovoz {{n}}",
+      "thinking": "şundan fikrlaş {{n}}",
+      "features": {
+        "kassir": "AI kassir",
+        "chat": "Telegram yozişma (ovozli xabar)",
+        "call_quality": "Qönğiroqlar sifati",
+        "quality": "Sifat nazoratçi",
+        "assistant": "Firdavs — AI yordamçi",
+        "check": "Kalitni tekşiriş",
+        "filter": "AI filtr",
+        "spelling": "Imlo tekşiruvi"
+      },
+      "empty": "Bu oy Sahab orqali bu kalit bilan hali sörov bölmagan.",
+      "previous": "Ötgan oy ({{month}}): {{tokens}} token, {{requests}} ta sörov.",
+      "since": "Sahab bu kalit sarfini {{date}} dan beri sanaydi.",
+      "note": "Bu — tokenlar soni; pul miqdori Google'ning «Xarajatlar» sahifasida (narx modelga va tarifga boğliq, ovozli kiriş matndan qimmatroq)."
+    }
+  },
+  "analysis": {
+    "title": "Lid tahlili",
+    "openCall": "bahoni oçiş",
+    "notFound": "Lid topilmadi yoki u sizga körinmaydi.",
+    "empty": "Bu mijoz bilan bölgan suhbatlar hali baholanmagan. Lid tasmasidagi qönğiroq qatoridan «AI bilan baholaş» ni bosing.",
+    "direction": {
+      "outbound": "Çiquvçi",
+      "inbound": "Kiruvçi",
+      "internal": "Içki",
+      "unknown": "Qönğiroq"
+    },
+    "mistakes": {
+      "title": "Mezonlar böyiça xatolar",
+      "hint": "Qaysi mezon ötmagan va neça marta — köp takrorlangani tepada; öqitiş şu yerdan boşlanadi.",
+      "critical": "Muhim",
+      "count": "{{count}} marta"
+    },
+    "map": {
+      "title": "Skript xaritasi",
+      "hint": "Suhbat daraxtining özi: yaşil — bosib ötilgan, sariq — çetga çiqilgan, xira — tegilmagan qadam; binafşa nişon — mijoz skriptda yöq savol bergan joy. Belgilar şu mijoz bilan bölgan HAMMA qönğiroq böyiça.",
+      "visited": "Bosib ötilgan: {{count}}",
+      "deviated": "Çetga çiqilgan: {{count}}",
+      "muted": "Tegilmagan: {{count}}",
+      "calls": "{{count}} qönğiroq",
+      "selectHint": "Sxemadagi qadamni bosing — skriptda nima deyilişi kerak edi va suhbatda nima bölgani yonma-yon çiqadi.",
+      "visitedTimes": "{{count}} qönğiroqda aytilgan",
+      "deviatedTimes": "{{count}} marta çetga çiqilgan",
+      "noIssue": "Bu qadamda xato yöq.",
+      "orphan": "Bu xatolar hozirgi daraxtda yöq qadamlarda qilingan — qadam keyin özgartirilgan yoki öçirilgan.",
+      "summary": "Çetga çiqilgan qadamlar: {{count}}",
+      "unscripted": "Skriptda yöq: {{count}}",
+      "jumpDeviated": "Xato qilingan qadamlar:",
+      "jumpUnscripted": "Skriptda yöq savollar:",
+      "inScript": "Skriptda",
+      "inCall": "Suhbatda",
+      "unscriptedTimes": "Skriptda yöq savol: {{count}}",
+      "unscriptedHere": "Şu qadamdan keyin mijoz söradi — skriptda javobi yöq",
+      "notReached": "Suhbat bu qadamga yetib bormagan.",
+      "badgeUnscripted": "{{count}} savol",
+      "summaryNoScript": "Skriptsiz baholangan"
+    },
+    "setup": {
+      "title": "Skript böyiça xatolar hali tekşirilmagan",
+      "lead": "Bu lidning {{count}} ta qönğiroği faqat mezonlar böyiça baholangan, çunki markazda skript yoqilmagan. Xatolar ketma-ketligini köriş uçun ikki qadam qoldi:",
+      "leadDone": "Tayyor: qönğiroqlar skript böyiça tekşirildi.",
+      "leadRecheck": "Skript yoqildi. Endi {{count}} ta qönğiroqni qayta baholaş qoldi — bitta tugma.",
+      "leadWaiting": "AI qönğiroqlarni skript böyiça tekşiryapti — odatda bir-ikki daqiqa. Natija şu yerda özi çiqadi.",
+      "enabledList": "Yoqildi: {{types}}",
+      "askManager": "Skriptni sozlaş huquqi bor xodim (rahbar) uni yoqişi kerak: «Qönğiroqlar sifati» hisoboti → «Sozlamalar» → «AI ga ma'lumot» → «Suhbat daraxti».",
+      "printNote": "{{count}} ta qönğiroq skriptsiz baholangan — skript qadamlari tekşirilmagan.",
+      "step1": "Skriptni yoqing",
+      "step1Hint": "Namuna — umumiy skript. Sotuvçilaringiz boşqaça gaplaşsa, avval «Tahrirlab yoqiş» ni bosing.",
+      "step2": "Qönğiroqlarni qayta baholang",
+      "step2Hint": "AI ularni yoqilgan skript böyiça qadamma-qadam tekşiradi.",
+      "step2Wait": "Avval 1-qadamni bajaring.",
+      "step3": "Natija şu sahifada çiqadi",
+      "step3Hint": "Skript xaritasi: qaysi qadam ötkazib yuborilgan, qayerda boşqaça javob berilgan.",
+      "sample": "Namuna",
+      "steps": "{{count}} qadam",
+      "noTree": "Bu tur uçun skript yöq",
+      "on": "Yoqildi",
+      "enable": "Yoqiş",
+      "editEnable": "Tahrirlab yoqiş",
+      "create": "Skript yoziş",
+      "recheck": "{{count}} ta qönğiroqni qayta baholaş",
+      "rechecking": "Baholanmoqda… sahifa özi yangilanadi",
+      "recheckError": "{{count}} ta qönğiroqni qayta baholab bölmadi",
+      "openMap": "Xaritani oçiş",
+      "enabled": "«{{type}}» skripti yoqildi"
+    },
+    "script": {
+      "expected": "Skriptda"
+    },
+    "actions": {
+      "title": "Suhbatdan keyin qilinişi kerak bölgan işlar",
+      "hint": "Mijozga berilgan va'dalar va CRM'ning yangilanişi — bajarilgani Sahab'dan tekşiriladi.",
+      "summaryMissing": "Bajarilmagan: {{count}}",
+      "summaryDone": "Hammasi bajarilgan yoki tekşirib bölmaydi"
+    },
+    "claims": {
+      "title": "Aytilgan faktlar",
+      "hint": "Sotuvçi aytgan narx, jadval va manzil Sahab'dagi ma'lumotga mos keldimi.",
+      "expected": "Sahab'da",
+      "summaryMismatch": "Sahab'dagiga mos emas: {{count}}",
+      "summaryOk": "Hammasi Sahab'dagiga mos"
+    },
+    "unscripted": {
+      "title": "Skriptda yöq savollar",
+      "hint": "Mijoz söragan, lekin daraxtda javobi yöq gaplar — yangi şox uçun.",
+      "answer": "Sotuvçi javobi",
+      "closed": "Şox allaqaçon qöşilgan yoki yozuv yopilgan"
+    },
+    "emptyTitle": "Hali tahlil qilinadigan suhbat yöq",
+    "print": "Çop etiş",
+    "printedAt": "Çop etilgan: {{at}}",
+    "kpi": {
+      "calls": "Qönğiroqlar",
+      "callsHint": "Baholangan: {{count}}",
+      "score": "Örtaça ball",
+      "success": "Muvaffaqiyatli",
+      "successHint": "80 ball va muhim xatosiz",
+      "critical": "Muhim xato",
+      "criticalHint": "Qaysi mezon — pastdagi blokda",
+      "criticalNone": "Muhim xato yöq",
+      "talk": "Suhbat vaqti",
+      "callsGo": "Qönğiroqlarni vaqt çiziğida körsatiş",
+      "mistakesGo": "Xatolarni körsatiş"
+    },
+    "compare": {
+      "title": "Soliştiruv",
+      "days": "Örtaça ball · oxirgi {{count}} kun",
+      "lead": "Şu mijoz",
+      "seller": "Sotuvçi",
+      "center": "Markaz örtaçasi",
+      "calls": "qönğiroqlar: {{count}}"
+    },
+    "timeline": {
+      "title": "Vaqt çiziği",
+      "hint": "Mijoz bilan nima böldi va qanday tartibda: qönğiroqlar, ustunlar, eslatmalar va kelişuvlar.",
+      "filters": {
+        "all": "Hammasi",
+        "call": "Qönğiroqlar",
+        "stage": "Ustunlar",
+        "task": "Eslatmalar",
+        "promise": "Kelişuvlar"
+      },
+      "earlier": "Oldingilarni körsatiş ({{count}})",
+      "next": "Keyingi qadamlar",
+      "notEvaluated": "Baholanmagan",
+      "evaluatedHidden": "Baholangan",
+      "evaluatedHiddenHint": "Bu qönğiroq baholangan, lekin bahosi sizga oçilmagan",
+      "listen": "Tinglaş",
+      "details": "Batafsil",
+      "stage": "Ustun:",
+      "task": {
+        "done": "Bajarildi",
+        "open": "Rejada",
+        "overdue": "Muddati ötgan"
+      },
+      "promise": "Kelişildi",
+      "empty": "Bu mijoz böyiça hali hodisa yöq.",
+      "emptyFilter": "Bu turdagi hodisa yöq.",
+      "created": "Lid oçildi:",
+      "reviewTitle": "Lid tahlili",
+      "reviewHint": "Har etap (ustun) qatorida — xulosa, xatolar va aytilgan faktlar; pastda — keyingi qadamlar."
+    },
+    "next": {
+      "title": "Keyingi qadam",
+      "none": "Rejalaştirilgan qadam yöq — mijoz unutilib qolişi mumkin.",
+      "overdue": "Muddati ötgan eslatma: {{count}}",
+      "missing": "Bajarilmagan kelişuv: {{count}}",
+      "crm": "CRM yangilanmagan qönğiroq: {{count}}"
+    },
+    "player": {
+      "title": "Qönğiroqni tinglaş",
+      "close": "Yopiş",
+      "noAudio": "Bu qönğiroqning yozuvi yöq.",
+      "error": "Yozuvni oçib bölmadi."
+    },
+    "act": {
+      "train": "AI ni öqitiş",
+      "addBranch": "Skriptga şox qöşiş",
+      "task": "Eslatma qöyiş"
+    },
+    "back": "Lidga qaytiş",
+    "openLead": "Lidni oçiş",
+    "since": "{{date}} dan · {{count}} kun",
+    "sinceToday": "Bugun oçilgan"
+  },
+  "leadReview": {
+    "title": "Lidning umumiy bahosi",
+    "emptyTitle": "Butun lidni bitta tugma bilan baholang",
+    "emptyText": "Bitta tugma: baholanmagan suhbatlar AI ga yuboriladi, söng butun iş jarayoni tekşiriladi — birinçi qönğiroq tezligi, javobsiz qönğiroqqa qayta qönğiroq, suhbatdan keyingi qadam, eslatmalar, ustunlar va yozişmalar. Xulosa va xatolar har etap (ustun) qatorida çiqadi.",
+    "running": "Qönğiroqlar, ustunlar, eslatmalar va yozişmalar tekşirilmoqda…",
+    "run": "Butun lidni tahlil qiliş",
+    "rerun": "Qayta tahlil qiliş",
+    "autoOn": "Avtomatik baholaş yoqilgan — lid yopilganda yoki özgarganda özi baholanadi.",
+    "checks": {
+      "calls": "Qönğiroqlar bahosi",
+      "first_call": "Birinçi qönğiroq",
+      "callback": "Qayta qönğiroq",
+      "tasks": "Eslatmalar",
+      "stages": "Ustunlar",
+      "chat": "Yozişma"
+    },
+    "calls": "Qönğiroqlar",
+    "callsHint": "{{count}} ta baholangan qönğiroq örtaçasi",
+    "callsNone": "Baholangan qönğiroq yöq — ball faqat jarayondan",
+    "process": "Jarayon",
+    "processRules": "Jarayon mezonlari",
+    "processHint": "Lid bilan qanday işlangani — mezonlar böyiça",
+    "stale": "Yangi ma'lumot bor",
+    "staleHint": "Bahodan keyin yangi qönğiroq, eslatma, ustun yoki xabar qöşilgan — qayta tahlil qiling.",
+    "atStage": "«{{stage}}» ustunida",
+    "trigger": {
+      "manual": "qölda",
+      "closed": "avtomatik: lid yopilganda",
+      "daily": "avtomatik: keçki tekşiruv"
+    },
+    "summary": "Xulosa",
+    "problems": "Kamçiliklar",
+    "strengths": "Yaxşi qilingan",
+    "steps": "Keyingi 3 qadam",
+    "lessons": "Keyingi safar",
+    "ai": {
+      "off": "AI xulosasi sozlamada öçirilgan — ball mezonlardan hisoblandi.",
+      "no_key": "AI kaliti ulanmagan — ball mezonlardan hisoblandi. Xulosa uçun: Sozlamalar → Sun'iy intellekt.",
+      "error": "AI javob bermadi — ball mezonlardan hisoblandi. Qayta tahlil qilib köring.",
+      "empty": "AI xulosa yozmadi — qayta tahlil qilib köring."
+    },
+    "noProblems": "Muammo topilmadi — hamma mezon joyida.",
+    "showRest": "Joyidagilar ({{ok}}) va tegişli emaslar ({{na}})",
+    "hideRest": "Faqat muammolarni körsatiş",
+    "counts": {
+      "fail": "{{count}} ta muammo",
+      "warn": "{{count}} ta e'tibor",
+      "ok": "{{count}} ta joyida"
+    },
+    "time": {
+      "d": "{{d}} kun",
+      "dh": "{{d}} kun {{h}} soat",
+      "h": "{{h}} soat",
+      "hm": "{{h}} soat {{m}} daq",
+      "m": "{{m}} daq"
+    },
+    "na": {
+      "default": "Bu lidga tegişli emas.",
+      "no_sales": "Sotuv doskasi emas.",
+      "waiting": "Hali me'yor içida.",
+      "inbound": "Mijozning özi qönğiroq qilgan.",
+      "talked": "Lid suhbatdan keyin oçilgan.",
+      "copy": "Nusxa lid — suhbat boşqa kartada.",
+      "closed": "Lid yopilgan.",
+      "not_lost": "Lid yöqotilmagan.",
+      "no_calls": "Hali qönğiroq qilinmagan.",
+      "won": "Lid sotilgan."
+    },
+    "rules": {
+      "first_call": {
+        "title": "Birinçi qönğiroq tezligi",
+        "desc": "Lid tuşgandan keyin sotuvçi qança vaqtda (iş vaqtida) birinçi marta qönğiroq qildi. Me'yor — sotuv hisobotidagi «Tezlik» sozlamasidan.",
+        "ok": "Lid tuşganidan {{time}} keyin qönğiroq qilindi (iş vaqtida {{work}}, me'yor {{norm}} daq).",
+        "warn": "Lid tuşganidan {{time}} keyin qönğiroq qilindi (iş vaqtida {{work}}, me'yor {{norm}} daq).",
+        "fail": "Lid tuşganidan {{time}} keyin qönğiroq qilindi (iş vaqtida {{work}}, me'yor {{norm}} daq).",
+        "waiting": "Lid tuşganiga {{time}} böldi (iş vaqtida {{work}}) — hali qönğiroq qilinmagan, me'yor {{norm}} daq."
+      },
+      "callback": {
+        "title": "Javobsiz qönğiroqqa qayta qönğiroq",
+        "desc": "Mijozning javobsiz qolgan kiruvçi qönğiroğiga me'yor içida qayta qönğiroq qilindimi.",
+        "ok": "{{missed}} ta javobsiz qönğiroqqa vaqtida qayta qönğiroq qilindi.",
+        "warn": "{{late}} ta javobsiz qönğiroqqa keç qayta qönğiroq qilindi (eng uzoği {{delay}}, me'yor {{limit}} daq).",
+        "fail": "{{not_called}} ta javobsiz qönğiroqqa umuman qayta qönğiroq qilinmagan.",
+        "na": "Mijozdan javobsiz qolgan qönğiroq yöq."
+      },
+      "attempts": {
+        "title": "Javob bermagan mijozga urinişlar",
+        "desc": "Mijoz bir marta ham kötarmagan bölsa — kamida neça marta qönğiroq qilingan.",
+        "ok": "{{attempts}} marta qönğiroq qilingan ({{days}} kunda).",
+        "warn": "Hozirça {{attempts}} ta uriniş — kamida {{min}} ta kerak.",
+        "fail": "Lid {{attempts}} ta urinişdan keyin yöqotilgan — kamida {{min}} ta kerak edi.",
+        "na_talked": "Mijoz bilan gaplaşilgan."
+      },
+      "follow_up": {
+        "title": "Suhbatdan keyingi qadam",
+        "desc": "Har suhbatdan keyin me'yor içida eslatma, izoh yoki ustun özgarişi qayd etildimi.",
+        "ok": "Har suhbatdan keyin keyingi qadam qayd etilgan ({{talks}} ta suhbat).",
+        "warn": "{{missing}} ta suhbatdan keyin {{hours}} soat içida heç narsa qayd etilmagan ({{talks}} tadan).",
+        "fail": "{{missing}} ta suhbatdan keyin {{hours}} soat içida heç narsa qayd etilmagan ({{talks}} tadan).",
+        "na": "Hali suhbat bölmagan."
+      },
+      "plan": {
+        "title": "Keyingi qadam rejalaştirilgan",
+        "desc": "Oçiq lidda kelajakdagi eslatma bormi — eslatmasiz lid unutiladi.",
+        "ok": "Keyingi eslatma: {{date}}.",
+        "warn": "Faqat muddati ötgan eslatma bor ({{overdue}} ta).",
+        "fail": "Oçiq lidda eslatma yöq — lid unutilişi mumkin."
+      },
+      "tasks_on_time": {
+        "title": "Eslatmalar öz vaqtida",
+        "desc": "Eslatmalar muddatida (keçikiş çegarasi bilan) bajarildimi.",
+        "ok": "{{on_time}} ta eslatma vaqtida bajarilgan.",
+        "warn": "{{late}} ta eslatma keç bajarilgan.",
+        "fail": "{{overdue}} ta eslatmaning muddati ötgan va bajarilmagan.",
+        "na": "Muddati kelgan eslatma yöq."
+      },
+      "activity": {
+        "title": "Lid bilan muntazam işlanmoqda",
+        "desc": "Oçiq lidda oxirgi harakatdan (qönğiroq, izoh, eslatma, ustun, xabar) beri neça kun ötgan.",
+        "ok": "Oxirgi harakat {{days}} kun oldin.",
+        "planned": "Eslatma bilan kutilmoqda (oxirgi harakat {{days}} kun oldin).",
+        "warn": "{{days}} kundan beri lid bilan heç narsa qilinmagan (me'yor {{limit}} kun).",
+        "fail": "{{days}} kundan beri lid bilan heç narsa qilinmagan (me'yor {{limit}} kun)."
+      },
+      "stage_time": {
+        "title": "Ustunda qotib qolmagan",
+        "desc": "Oçiq lid bir ustunda me'yordan uzoq turib qolmadimi.",
+        "ok": "«{{stage}}» ustunida {{days}} kun.",
+        "warn": "«{{stage}}» ustunida {{days}} kundan beri turibdi (me'yor {{limit}} kun).",
+        "fail": "«{{stage}}» ustunida {{days}} kundan beri turibdi (me'yor {{limit}} kun)."
+      },
+      "chat_reply": {
+        "title": "Yozişmaga javob tezligi",
+        "desc": "Mijoz yozganda (Telegram, Instagram) me'yor içida javob yozildi yoki qönğiroq qilindimi. Bot anketasi hisobga olinmaydi.",
+        "ok": "Mijozning {{turns}} ta murojaatiga vaqtida javob berildi.",
+        "warn": "{{late}} ta murojaatga keç javob berildi (eng uzoği {{delay}}, me'yor {{limit}} daq).",
+        "fail": "{{unanswered}} ta murojaat javobsiz qolgan.",
+        "na": "Mijoz yozmagan."
+      },
+      "promises": {
+        "title": "Mijozga berilgan va'dalar",
+        "desc": "Suhbatda kelişilgan sanali qadamlarga (masalan «ertaga qönğiroq qilaman») eslatma qöyildimi.",
+        "ok": "{{done}} ta va'daga eslatma qöyilgan.",
+        "fail": "{{missing}} ta va'da böyiça öşa kunga eslatma yöq.",
+        "na": "Suhbatlarda sanali va'da yöq."
+      },
+      "closing": {
+        "title": "Yöqotiş sababi yozilgan",
+        "desc": "Lid yöqotilganda sababi yoki izohi qoldirildimi.",
+        "ok": "Yöqotiş sababi yoki izohi bor.",
+        "warn": "Lid sababsiz yöqotilgan — izoh qoldirilmagan."
+      }
+    },
+    "card": {
+      "title": "Lid bahosi",
+      "details": "Batafsil",
+      "empty": "Lid hali baholanmagan. Qönğiroqlar, eslatmalar, ustunlar va yozişmalar tekşiriladi.",
+      "run": "Baholaş",
+      "rerun": "Qayta baholaş",
+      "more": "+{{count}} ta muammo",
+      "badge": "Lid bahosi: {{score}} / 100",
+      "parts": "Qönğiroqlar {{calls}} · Jarayon {{process}}",
+      "problems": "{{count}} ta muammo",
+      "noProblems": "Muammo topilmadi",
+      "open": "Bosilsa — «Lid tahlili»",
+      "task": "Eslatma qiliş",
+      "taskTitle": "Eslatma",
+      "errors_one": "{{count}} ta xato",
+      "errors_other": "{{count}} ta xato"
+    },
+    "evaluating": "Suhbatlar baholanmoqda: {{done}} / {{total}} — tugagaç butun lid tahlil qilinadi.",
+    "generalProblems": "Umumiy kamçiliklar",
+    "showRules": "Barça mezonlar",
+    "hideRules": "Mezonlarni yaşiriş",
+    "stepsAi": "Tavsiya etilgan qadamlar",
+    "stage": {
+      "problems": "Xatolar",
+      "strengths": "Yaxşi qilingan",
+      "facts": "Aytilgan faktlar"
+    },
+    "feed": {
+      "aiNotes": "AI izohlari",
+      "aiNotesHint": "Tarixda etap xulosalari va xatolar. Öçirilsa tarix oddiy körinişiga qaytadi.",
+      "reviewedAt": "Tahlil: {{date}}",
+      "fresh_one": "Tahlildan keyin {{count}} ta yangi hodisa böldi — u xulosaga kirmagan.",
+      "fresh_other": "Tahlildan keyin {{count}} ta yangi hodisa böldi — ular xulosaga kirmagan.",
+      "refresh": "Yangilaş",
+      "errors_one": "{{count}} ta xato",
+      "errors_other": "{{count}} ta xato",
+      "noErrors": "Xato yöq",
+      "open": "Etap tahlilini oçiş",
+      "close": "Etap tahlilini yopiş",
+      "rowErrors": "Tahlil şu yerda xato topdi",
+      "span": {
+        "d": "{{count}} kun",
+        "h": "{{count}} soat",
+        "m": "{{count}} daq"
+      }
+    }
+  },
+  "leadReviews": {
+    "search": "Lid ismi yoki telefoni",
+    "quick": {
+      "low": "Past ball",
+      "open": "Oçiq",
+      "won": "Sotilgan",
+      "lost": "Yöqotilgan",
+      "auto": "Avtomatik"
+    },
+    "stats": "{{count}} ta lid · örtaça {{avg}} · past ball {{low}}",
+    "parts": "qönğiroqlar {{calls}} · jarayon {{process}}",
+    "empty": "Bu davrda baholangan lid yöq. «Lid tahlili» sahifasida «Butun lidni tahlil qiliş» ni bosing yoki avtomatik baholaşni yoqing.",
+    "emptyAuto": "Bu davrda baholangan lid yöq. Avtomatik baholaş yoqilgan — lidlar yopilganda şu yerda paydo böladi.",
+    "setup": "Avtomatik baholaşni sozlaş"
+  },
+  "leadReviewSettings": {
+    "autoTitle": "Lidlarni avtomatik baholaş",
+    "autoText": "Yoqilsa, lidlar «Lid tahlili» sahifasini oçmasdan ham özi baholanadi: qönğiroqlar bahosi va butun iş jarayoni. Natijalar hisobotdagi «Lidlar» tabida.",
+    "on": "Yoqilgan",
+    "off": "Öçiq",
+    "when": "Qaçon baholansin",
+    "onClose": "Lid yopilganda",
+    "onCloseHint": "Lid «Muvaffaqiyatli» yoki «Yöqotilgan» turidagi ustunga tuşganidan 15 daqiqa keyin.",
+    "daily": "Har keça — özgargan oçiq lidlar",
+    "dailyHint": "Kun davomida yangi qönğiroq, eslatma, ustun yoki xabar bölgan oçiq lidlar keçasi qayta baholanadi.",
+    "pipelines": "Qaysi doskalar",
+    "allPipelines": "Hamma sotuv doskalari",
+    "dailyLimit": "Kuniga köpi bilan neçta lid avtomatik baholansin?",
+    "dailyLimitHint": "Qölda bosilgan tahlil sanalmaydi. «AI xulosasi» öçiq bölsa ham şu son amal qiladi.",
+    "useAi": "AI xulosasi ham yozilsin",
+    "useAiHint": "Öçirilsa faqat mezonlar va ball hisoblanadi (bepul). Qölda bosilgan tahlilda AI har doim işlaydi.",
+    "scoreTitle": "Umumiy ball qanday hisoblanadi",
+    "scoreText": "Umumiy ball = qönğiroqlar bahosi × {{calls}}% + jarayon × {{process}}%. Baholangan qönğiroq bölmasa — faqat jarayon.",
+    "callWeight": "Lid umumiy balining qança qismi qönğiroqlar bahosidan olinsin?",
+    "callWeightHint": "Qolgani — jarayon mezonlari",
+    "rulesTitle": "Jarayon mezonlari",
+    "rulesText": "Har mezon lidning ma'lumotidan tekşiriladi (AI siz): «joyida» — töliq ball, «e'tibor» — yarmi, «muammo» — nol. Oğirligi kattasi ballga köproq ta'sir qiladi; lidga tegişli bölmagan mezon hisobga kirmaydi.",
+    "weight": "Oğirligi",
+    "weightValue": "{{count}}×",
+    "params": {
+      "callback_minutes": "Javobsiz kiruvçi qönğiroqqa neça daqiqa içida qayta qönğiroq qilinişi kerak?",
+      "min_attempts": "Javob bermagan mijozga kamida neça marta qönğiroq qilinişi kerak?",
+      "follow_up_hours": "Suhbatdan keyin neça soat içida eslatma, izoh yoki ustun özgarişi bölişi kerak?",
+      "grace_hours": "Eslatma muddatidan neça soat keçiksa ham öz vaqtida hisoblansin?",
+      "idle_days": "Oçiq lid neça kungaça harakatsiz tursa ham «joyida» hisoblansin?",
+      "stuck_days": "Oçiq lid bir ustunda neça kungaça tursa ham «joyida» hisoblansin?",
+      "chat_minutes": "Mijoz yozgaç, neça daqiqa içida javob yoki qönğiroq bölişi kerak?"
+    }
+  },
+  "chat": {
+    "welcome": "Markaz haqida nima bilişim kerak? Oddiy gap bilan yozing — masalan «Oktabr oxirigaça ikki kursga birdan yozilganlarga 10% çegirma». Fayl ham taşlasangiz böladi: PDF, rasm, Word, Excel yoki matn. Tuşunmagan joyimni özim sörayman.",
+    "placeholder": "Yozing…",
+    "attach": "Fayl",
+    "send": "Yuboriş",
+    "sendHint": "Ctrl+Enter — yuboriş",
+    "clear": "Tozalaş",
+    "clearTitle": "Yozişmani tozalaş",
+    "clearMessage": "Yozişma öçiriladi. Saqlangan ma'lumotlar joyida qoladi.",
+    "save": "Saqlaş",
+    "saved": "Saqlandi",
+    "factsHint": "Şularni tuşundim — tekşirib saqlang yoki öçiring.",
+    "removeDraft": "Öçiriş",
+    "removeDraftTitle": "Taklifni öçiriş",
+    "removeDraftMessage": "Bu taklif yozişmadan olib taşlanadi va saqlanmaydi."
+  },
+  "sellerClaims": {
+    "times": "{{count}} marta",
+    "expected": "Sahab'da: {{value}}",
+    "showExamples": "{{count}} ta misolni köriş",
+    "hideExamples": "Misollarni yaşiriş",
+    "confirm": "Tasdiqlaş",
+    "reject": "Notöğri",
+    "ignore": "E'tiborsiz",
+    "done": {
+      "confirm": "Tasdiqlandi — endi markaz ma'lumoti bölib saqlandi",
+      "reject": "Notöğri deb belgilandi",
+      "ignore": "E'tiborsiz qoldirildi"
+    },
+    "empty": "Tasdiq kutayotgan gap yöq.",
+    "emptyOther": "Bu rö'yxatda yozuv yöq.",
+    "kinds": {
+      "price": "Narx",
+      "schedule": "Jadval",
+      "address": "Manzil",
+      "trial_date": "Sinov kuni",
+      "discount": "Çegirma",
+      "debt": "Qarz",
+      "other": "Boşqa"
+    },
+    "statuses": {
+      "open": "Oçiq",
+      "confirmed": "Tasdiqlangan",
+      "rejected": "Notöğri",
+      "ignored": "E'tiborsiz"
+    }
+  }
+}

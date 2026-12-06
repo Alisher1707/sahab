@@ -1,0 +1,95 @@
+{
+  "title": "Dars jadvali sozlamalari",
+  "subtitle": "Guruh kartoçkalaridagi rang belgilari va körinişi",
+  "tabs": {
+    "colors": "Rang sozlamalari",
+    "display": "Köriniş sozlamalari"
+  },
+  "colors": {
+    "title": "Rang belgilari",
+    "description": "Guruh kartoçkalarida körsatiladigan maxsus rang belgilarini sozlang.",
+    "nearThreshold": "Deyarli tölgan çegarasi",
+    "nearThresholdUnit": "%",
+    "nearThresholdHint": "Şu foizdan yuqori tölganlik 'deyarli tölgan' sifatida körsatiladi",
+    "validation": {
+      "min": "Kamida 1% bölişi kerak",
+      "max": "Köpi bilan 99% bölişi kerak",
+      "required": "Majburiy maydon"
+    },
+    "addThreshold": "Holat qöşiş",
+    "overCapacityHint": "Oxirgi qator: siğimdan oşganda (>100%) doimo körsatiladi va öçirib bölmaydi",
+    "reset": "Standartga qaytariş",
+    "save": "Saqlaş",
+    "states": {
+      "over": "Haddan oşgan",
+      "overDesc": "100% dan ortiq",
+      "full": "Töliq",
+      "fullDesc": "Aynan 100%",
+      "near": "Deyarli tölgan",
+      "nearDesc": "{{threshold}}% – 99%",
+      "free": "Joy bor",
+      "freeDesc": "{{threshold}}% dan kam",
+      "empty": "Böş",
+      "emptyDesc": "0 ta öquvçi"
+    },
+    "colorNames": {
+      "red": "Qizil",
+      "orange": "Töq sariq",
+      "yellow": "Sariq",
+      "green": "Yaşil",
+      "teal": "Moviy-yaşil",
+      "blue": "Kök",
+      "purple": "Binafşa",
+      "gray": "Kulrang",
+      "white": "Oq"
+    },
+    "notePlaceholder": "Izoh...",
+    "table": {
+      "status": "Holat",
+      "name": "Nom",
+      "namePlaceholder": "Masalan, Sariq",
+      "condition": "Çegara",
+      "note": "Izoh",
+      "color": "Rang",
+      "preview": "Köriniş"
+    },
+    "labels": {
+      "title": "Maxsus rang belgilari",
+      "description": "Dars jadvalidagi rang standardlari",
+      "addLabel": "Rang belgisi qöşiş",
+      "empty": "Hali maxsus belgi qöşilmagan.",
+      "notePlaceholder": "Izoh...",
+      "table": {
+        "name": "Izoh",
+        "color": "Rang",
+        "preview": "Köriniş"
+      },
+      "validation": {
+        "nameRequired": "Nom kiritilişi şart"
+      }
+    }
+  },
+  "display": {
+    "title": "Guruh kartoçkasi tartibi",
+    "description": "Har bir qator va ustun uçun körsatiladigan ma'lumotni tanlang.",
+    "reset": "Standartga qaytariş",
+    "save": "Saqlaş",
+    "preview": "Kartoçka körinişi",
+    "previewHint": "Guruh kartoçkasi şunday körinadi",
+    "row": "Qator {{n}}",
+    "left": "Çap",
+    "right": "Öng",
+    "slotEmpty": "(Böş)",
+    "slots": {
+      "time": "Dars vaqti",
+      "lesson_day_time": "Dars kunlari va vaqti",
+      "group_name": "Guruh nomi",
+      "course_name": "Kurs nomi",
+      "teacher": "Öqituvçi",
+      "students_count": "Faol öquvçilar / siğim (+ sinov)",
+      "trial_count": "Sinov öquvçilar",
+      "frozen_count": "Muzlatilganlar",
+      "debtor_count": "Qarzdorlar soni"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Attendance history",
+  "empty": "No changes yet",
+  "loadMore": "Show more",
+  "count_one": "{{count}} entry",
+  "count_other": "{{count}} entries",
+  "unknownAuthor": "author unknown",
+  "wholeGroup": "Whole group",
+  "lateHint": "Done after the lesson day",
+  "segment": {
+    "activity": "Activity",
+    "group": "Group",
+    "attendance": "Attendance"
+  },
+  "filters": {
+    "author": "Who",
+    "action": "Action",
+    "editedOnly": "Edited only",
+    "all": "All"
+  },
+  "actions": {
+    "created": "marked",
+    "changed": "changed the mark",
+    "removed": "removed the mark",
+    "restored": "restored the mark",
+    "lesson_canceled": "cancelled the lesson",
+    "lesson_uncanceled": "brought the lesson back",
+    "lesson_moved": "moved the lesson",
+    "substitute_set": "assigned a substitute",
+    "substitute_removed": "removed the substitute"
+  },
+  "marks": {
+    "present": "Present",
+    "late": "Late",
+    "absent": "Absent",
+    "excused": "Excused"
+  },
+  "sources": {
+    "journal": "from the journal",
+    "student_card": "from the student card",
+    "import": "from an import"
+  },
+  "changed": {
+    "note": "note",
+    "note_template": "note template",
+    "excuse": "reason",
+    "exam_score": "exam score"
+  },
+  "cell": {
+    "title": "History",
+    "marked": "Marked by",
+    "edited": "Edited by",
+    "none": "No history for this cell"
+  },
+  "day": {
+    "title": "Day history",
+    "marksPut": "put {{count}} marks",
+    "marksChanged": "changed {{count}} marks",
+    "marksRemoved": "removed {{count}} marks"
+  },
+  "report": {
+    "title": "Marks edited later",
+    "hint": "Marks put or changed after the lesson day",
+    "all": "Show all",
+    "empty": "No such marks in this period"
+  },
+  "teacherScope": {
+    "byAuthor": "Their actions",
+    "inGroups": "In their groups"
+  },
+  "countedIn": "counted in: {{groups}}"
+}

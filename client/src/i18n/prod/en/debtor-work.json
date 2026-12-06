@@ -1,0 +1,113 @@
+{
+  "start": "Work with debtors",
+  "startHint": "Debtors from the queue are assigned to you one by one and the phone dials them automatically",
+  "noPhone": "Phone is not ready: no extension is assigned to you or the phone is still connecting",
+  "title": "Work with debtors",
+  "queue": "In queue: {{count}}",
+  "stats": "Today: {{calls}} calls · {{answered}} talks",
+  "pause": "Pause",
+  "resume": "Resume",
+  "stop": "Finish",
+  "phase": {
+    "loading": "Getting the next debtor…",
+    "dialing": "Dialing",
+    "talking": "Talking",
+    "wrapup": "Mark the result",
+    "waiting": "No answer — next one in a few seconds",
+    "paused": "Paused. Press to continue.",
+    "empty": "No debtors left in the queue",
+    "error": "Error"
+  },
+  "errors": {
+    "phone": "Phone is not connected — the call failed",
+    "request": "Could not reach the server",
+    "attempt": "The attempt was not saved — the server did not respond. This debtor may return to the queue."
+  },
+  "reason": {
+    "reminder": "Reminder is due: {{time}}",
+    "lesson_today": "Lesson today at {{time}} · {{group}}",
+    "lesson_tomorrow": "Lesson tomorrow at {{time}} · {{group}}",
+    "lesson_later": "Lesson on {{date}} · {{group}}",
+    "no_lesson": "No lessons in the coming days"
+  },
+  "phoneLabel": {
+    "student": "Student",
+    "lead": "Lead number",
+    "extra": "Extra number"
+  },
+  "numberOf": "Number {{index}} of {{total}}",
+  "siblings": "Same number also: {{names}}",
+  "days": "{{count}} days",
+  "attemptsToday": "Attempts today: {{count}}",
+  "skip": "Skip",
+  "nextNumber": "Next number",
+  "hangup": "End call",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "now": "Now",
+  "retry": "Check again",
+  "openLead": "Open card",
+  "callBlock": {
+    "label": "Calls",
+    "allowed": "Allowed",
+    "do_not_call": "Do not call",
+    "wrong_number": "Wrong number"
+  },
+  "aiSkip": {
+    "badge": "AI: call postponed",
+    "clear": "Clear",
+    "until": "Not in queue until {{date}}"
+  },
+  "aiDraft": {
+    "loading": "AI is listening to the call…",
+    "suggested": "AI suggestion — review and edit if needed"
+  },
+  "result": {
+    "promised": "Promised to pay",
+    "callback": "Call back",
+    "talked": "Talked",
+    "problem": "Problem",
+    "wrong_number": "Wrong number"
+  },
+  "reminder": {
+    "promised": "Check the promised payment",
+    "callback": "Call back"
+  },
+  "dueLabel": {
+    "promised": "Payment date",
+    "callback": "When to call back"
+  },
+  "notePlaceholder": "Note (optional)",
+  "notePlaceholderRequired": "Describe the problem briefly",
+  "save": "Save and next",
+  "saveOnly": "Save",
+  "saveAfterCall": "Can be saved after the call",
+  "saveError": "The result was not saved",
+  "settings": {
+    "open": "Work mode settings",
+    "title": "Work with debtors — settings",
+    "attempts": "At most how many times a day should one debtor be called?",
+    "attemptsHint": "Days of the month are split into ranges. One attempt = all of the debtor's numbers dialed once. 0 = no calls on those days; days not in the table get 2.",
+    "fromDay": "From which day of the month?",
+    "toDay": "Up to which day?",
+    "max": "How many a day, at most?",
+    "addRow": "Add range",
+    "gap": "How many minutes after the previous attempt before the debtor is called again?",
+    "ring": "How many seconds without an answer before the next number is dialed?",
+    "units": {
+      "times": "times",
+      "minutes": "min",
+      "seconds": "sec"
+    },
+    "excluded": "Columns excluded from the queue",
+    "onlyOwn": "A debtor with another responsible person goes only to that person",
+    "saveMode": "Who confirms the AI draft",
+    "saveModeStaff": "Staff confirms",
+    "saveModeAi": "AI confirms",
+    "saveModeHint": "The AI writer comes in the next stage; for now staff marks the result.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Settings saved",
+    "invalid": "Invalid ranges: days 1–31, count 0–20"
+  }
+}

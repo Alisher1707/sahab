@@ -1,0 +1,101 @@
+{
+  "title": "Courses",
+  "create": "Create Course",
+  "edit": "Edit Course",
+  "delete": "Delete Course",
+  "deleteConfirm": "Are you sure you want to delete this course? This action cannot be undone.",
+  "form": {
+    "name": "Name",
+    "price": "Price",
+    "courseDuration": "Course duration (month)",
+    "lessonDuration": "Lesson duration (min)",
+    "lessonsPerMonth": "Lessons per month",
+    "description": "Note",
+    "save": "Save",
+    "lessonsCount": "Lessons count",
+    "descriptionPlaceholder": "For example: Phonetics, kids aged 4–6, twice a week, 1.5 hours each",
+    "descriptionHint": "If the name is abbreviated, spell it out here. The note shows under the name in the course list, and the AI uses it when evaluating calls."
+  },
+  "detail": {
+    "back": "Back",
+    "edit": "Edit",
+    "tag": "Course",
+    "perMonth": "{{price}} / mo",
+    "lessonsPerMonthShort": "{{n}} lessons a month",
+    "minutesShort": "{{n}} min",
+    "coursesCount": "{{n}} courses",
+    "lessonsUnit": "lessons",
+    "minutesUnit": "min",
+    "monthsUnit": "mo",
+    "statistics": {
+      "title": "Statistics",
+      "groupsCount": "Groups",
+      "studentsCount": "Students",
+      "studentsPercentage": "Share of all students",
+      "ltv": "LTV — avg. study duration"
+    },
+    "info": {
+      "title": "Course info",
+      "price": "Price",
+      "courseDuration": "Course duration",
+      "lessonDuration": "Lesson duration",
+      "lessonsPerMonth": "Lessons per month",
+      "description": "Note"
+    }
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "table": {
+    "searchPlaceholder": "Search courses...",
+    "columns": {
+      "name": "Course Name",
+      "price": "Price",
+      "courseDuration": "Course Duration (months)",
+      "lessonDuration": "Lesson Duration (minutes)",
+      "lessonsPerMonth": "Lessons Per Month",
+      "description": "Note"
+    },
+    "mobile": {
+      "course": "Course",
+      "courseMonths": "Course (months)",
+      "lessonMinutes": "Lesson (minutes)"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteSelected": "Delete",
+      "deleteSelectedCount": "{{count}} courses will be deleted"
+    }
+  },
+  "modules": {
+    "title": "Modules",
+    "rowTitle": "Module {{n}}",
+    "name": "Module name",
+    "lessonsCount": "Lessons count",
+    "price": "Price (UZS)",
+    "add": "Add module",
+    "saveRow": "Save",
+    "newRow": "New module",
+    "editHint": "Changes are saved immediately. A module the group has studied cannot be deleted.",
+    "lessonsShort": "{{n}} lessons",
+    "tableSummary": "{{n}} modules · {{lessons}} lessons",
+    "advancedToggle": "Staged modules",
+    "advancedHint": "Each stage (module) has its own name, lesson count and price.",
+    "simpleHint": "The course itself is the module: set price and lesson count — a new billing period starts automatically when lessons run out.",
+    "simplePrice": "Module price (UZS)",
+    "simpleLessons": "Lessons per module",
+    "autoName": "Course module"
+  },
+  "priceChange": {
+    "title": "Should the price change affect this month too?",
+    "summary": "Course price {{old}} → {{new}} UZS.",
+    "affected": "This month's charges of {{students}} students will be recalculated.",
+    "increase": "{{amount}} UZS will be charged additionally in total.",
+    "decrease": "{{amount}} UZS will be returned to students' balances in total.",
+    "customHint": "Groups with a custom price are not affected: {{count}}.",
+    "nextHint": "If you choose “No”, this month's charges stay as they are — the new price applies from next month.",
+    "yes": "Yes, this month too",
+    "no": "No, from next month"
+  }
+}

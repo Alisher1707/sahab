@@ -1,0 +1,146 @@
+{
+  "callBar": {
+    "calling": "Qönğiroq qilinmoqda...",
+    "mute": "Ovozsiz",
+    "unmute": "Ovozni yoqiş",
+    "hangup": "Tugatiş",
+    "failed": "Qönğiroqni boşlab bölmadi",
+    "cancelled": "Qönğiroq bekor qilindi",
+    "region": "Faol qönğiroq",
+    "muted": "Mikrofon öçiq",
+    "keypad": "Klaviatura",
+    "collapse": "Kiçraytiriş",
+    "expand": "Kengaytiriş",
+    "responsible": "Mas'ul: {{name}}",
+    "noResponsible": "Mas'ulsiz lid",
+    "newLead": "Yangi lid",
+    "newLeadHint": "Birinçi marta qönğiroq qilmoqda — bu raqamda avval lid bölmagan",
+    "existingClientHint": "Bu raqamda lid bor, lekin u boşqa xodimda",
+    "openLead": "Lidni oçiş",
+    "dragHint": "Surib joyini özgartiriş mumkin · ikki marta bosilsa joyiga qaytadi",
+    "script": "Skript"
+  },
+  "callLogList": {
+    "title": "Qönğiroqlar tarixi",
+    "loading": "Yuklanmoqda...",
+    "empty": "Hali qönğiroqlar yöq",
+    "unknownCaller": "Noma'lum operator",
+    "branchPhone": "{{branch}} filiali telefoni",
+    "simPhone": "«{{name}}» telefoni",
+    "simBadge": "SIM",
+    "simBadgeHint": "«Sahab Qo'ng'iroq» telefoni yozib yuklagan qönğiroq",
+    "listen": "Tinglaş",
+    "recordingError": "Audio yozuvni yuklab bölmadi",
+    "emptyHint": "Bu profil bilan qönğiroq bölganda şu yerda körinadi",
+    "emptyFiltered": "Tanlangan filtr böyiça qönğiroq yöq",
+    "stats": "Jami: {{total}} · Javobsiz: {{unanswered}}",
+    "lastCall": "Oxirgisi: {{date}}",
+    "recipient": {
+      "student": "Öquvçi",
+      "parent": "Qöşimça aloqa"
+    },
+    "outcome": {
+      "missed": "Javobsiz",
+      "busy": "Band",
+      "cancelled": "Bekor qilindi",
+      "rejected": "Rad etildi",
+      "unknown": "Noma'lum"
+    },
+    "day": {
+      "today": "Bugun",
+      "yesterday": "Keça",
+      "unknown": "Sanasi noma'lum"
+    },
+    "transcript": {
+      "show": "Matn",
+      "hide": "Matnni yiğiş",
+      "loading": "Matnga aylantirilmoqda…",
+      "empty": "Yozuvda gap eşitilmadi",
+      "error": "Matnga aylantirib bölmadi",
+      "speaker": {
+        "seller": "Xodim",
+        "client": "Mijoz",
+        "peer": "Suhbatdoş"
+      }
+    },
+    "summary": {
+      "show": "AI xulosa",
+      "hide": "Xulosani yiğiş",
+      "loading": "AI xulosa yozmoqda…",
+      "error": "Xulosa yasab bölmadi",
+      "points": "Muhim gaplar",
+      "agreements": "Kelişilganlar"
+    }
+  },
+  "panel": {
+    "title": "Telefon",
+    "ready": "Ulangan",
+    "connecting": "Ulanmoqda...",
+    "disconnected": "Ulanmagan",
+    "close": "Yopiş",
+    "resize": "Panel enini özgartiriş",
+    "resizeHint": "Sudrab enini özgartiring. Ikki marta bosilsa — standart en",
+    "tabs": {
+      "history": "Qönğiroqlar",
+      "dialpad": "Teriş",
+      "colleagues": "Hamkasblar"
+    }
+  },
+  "dialpad": {
+    "placeholder": "Raqamni kiriting",
+    "backspace": "Öçiriş",
+    "call": "Qönğiroq qiliş"
+  },
+  "callHistory": {
+    "empty": "Qönğiroqlar topilmadi",
+    "missed": "Javobsiz",
+    "today": "Bugun",
+    "yesterday": "Keça",
+    "callBack": "Qayta qönğiroq qiliş",
+    "filters": {
+      "all": "Hammasi",
+      "inbound": "Kiruvçi",
+      "outbound": "Çiquvçi",
+      "missed": "Javobsiz",
+      "mine": "Qönğiroqlarim"
+    },
+    "scopes": {
+      "mine": "Meniki",
+      "all": "Hammasi"
+    },
+    "openLead": "Lidni oçiş",
+    "noLead": "Bu raqamda sizga oçiq lid yöq",
+    "leadError": "Lidni oçib bölmadi",
+    "unknownDate": "Sanasi noma'lum",
+    "searchPlaceholder": "Ism, raqam yoki lid ma'lumoti",
+    "notFound": "Qidiruv böyiça heç narsa topilmadi",
+    "createLeadTitle": "Bu raqamning lidi yöq",
+    "createLeadMessage": "{{phone}} — şu raqam bilan yangi lid oçişni hohlaysizmi?",
+    "createLeadConfirm": "Ha, oçilsin",
+    "createLeadDone": "Lid oçildi"
+  },
+  "incoming": {
+    "title": "Kiruvçi qönğiroq",
+    "answer": "Qabul qiliş",
+    "reject": "Rad etiş",
+    "connecting": "Ulanmoqda...",
+    "unknownNumber": "Yaşirin raqam",
+    "microphoneDenied": "Mikrofonga ruxsat berilmagan — brauzer sozlamalarida ruxsat bering",
+    "answerFailed": "Qönğiroqqa javob berib bölmadi — u allaqaçon tugagan bölişi mumkin",
+    "line": "{{name}} SIM'iga"
+  },
+  "colleagues": {
+    "title": "Hamkasblar",
+    "transferHint": "Mijozni ulaş — u siz bilan kutib turadi",
+    "search": "Ism yoki içki raqam",
+    "sellers": "Sotuvçilar",
+    "busy": "Gaplaşyapti",
+    "free": "Böş",
+    "transfer": "Ulaş",
+    "inCall": "Qönğiroq davom etyapti.",
+    "freeCount": "{{free}}/{{total}} böş",
+    "none": "Hali heç kimga içki raqam boğlanmagan",
+    "notFound": "Heç kim topilmadi",
+    "noTransferCode": "Ulaş kodi sozlanmagan — mijozni ulab bölmaydi"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Help",
+  "sidebarItem": "Help",
+  "back": "Back",
+  "close": "Close",
+  "loadError": "Help text failed to load. Try refreshing the page.",
+  "missing": "Help for this section has not been written yet.",
+  "badgeHint": "what is this?"
+}

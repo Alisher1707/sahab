@@ -1,0 +1,134 @@
+{
+  "title": "AI cashier (Telegram)",
+  "subtitle": "Staff record payments in a Telegram bot — by text, voice or a receipt photo. The bot finds the student and shows a card; once the staff member confirms, the payment is written to Sahab in their name.",
+  "status": {
+    "enabled": "Enabled",
+    "moduleOff": "Not enabled for this center",
+    "botOff": "Bot not configured"
+  },
+  "moduleOffHint": "The AI cashier section is enabled per center by the Sahab team. Contact Sahab to enable it — afterwards staff connect using the steps on this page.",
+  "botOffHint": "The platform bot is not configured yet — it will work once the Sahab team sets it up.",
+  "openBot": "Open the bot",
+  "copyLink": "Bot link",
+  "copied": "Bot link copied",
+  "aiKey": {
+    "title": "AI key (Gemini)",
+    "subtitle": "Speech recognition, receipt checks and text extraction run through AI. By default the platform's key is used and the center gets a monthly call limit. With your own key all AI in this center runs on it, the bill is yours, and the platform limit no longer applies.",
+    "statusOwn": "Center key",
+    "statusPlatform": "Platform key",
+    "statusNone": "No key",
+    "steps": [
+      "Open aistudio.google.com/apikey and sign in with your Google account.",
+      "Click “Create API key” and pick a project — usage is billed to that project.",
+      "Copy the key you get and paste it into the field below."
+    ],
+    "placeholder": "AQ.…",
+    "connect": "Connect key",
+    "connected": "AI key connected — calls are billed to the center",
+    "failed": "Could not connect the key",
+    "keyLabel": "Key",
+    "connectedAt": "Connected: {{date}}",
+    "ownHint": "Calls are billed to this key; the platform's monthly limit does not apply.",
+    "platformHint": "Without your own key the platform's key is used and the monthly limit applies.",
+    "disconnect": "Disconnect key",
+    "disconnectTitle": "Disconnect AI key",
+    "disconnectConfirm": "The center key will be disconnected and AI will fall back to the platform key — the monthly limit applies again. Continue?",
+    "disconnectNoPlatform": "The center key will be disconnected and the platform key is not configured — voice, receipt checks and Firdavs (the AI assistant) will stop working. Continue?",
+    "disconnected": "AI key disconnected"
+  },
+  "ownBot": {
+    "title": "Your own bot",
+    "subtitle": "A center can connect its own Telegram bot, so it no longer depends on the platform bot. You paste the token; Sahab sets up the rest (webhook, commands, the Menu button).",
+    "statusOn": "Connected: @{{name}}",
+    "statusOff": "Not connected",
+    "steps": [
+      "Open @BotFather in Telegram and send the /newbot command.",
+      "Give the bot a name and a username (it must end with “bot”).",
+      "Copy the token BotFather gives you and paste it into the field below."
+    ],
+    "placeholder": "123456789:AAE…",
+    "connect": "Connect bot",
+    "connected": "Bot connected: @{{name}}",
+    "revokedHint": "Previous links were revoked ({{count}}) — staff reconnect in the new bot.",
+    "failed": "Could not connect the bot",
+    "tokenLabel": "Token",
+    "webhookAt": "Configured: {{date}}",
+    "disconnect": "Disconnect bot",
+    "disconnectTitle": "Disconnect bot",
+    "disconnectConfirm": "The bot will be disconnected and staff links to it will be revoked. Continue?",
+    "disconnected": "Bot disconnected",
+    "warning": "Note: once your own bot is connected, staff reconnect in it — existing links are revoked."
+  },
+  "month": {
+    "title": "This month via the bot:",
+    "count": "{{count}} payments",
+    "total": "{{amount}} UZS"
+  },
+  "ai": {
+    "title": "AI this month:",
+    "voice": "{{count}} voice",
+    "receipt": "{{count}} receipts",
+    "remaining": "{{count}} left of the limit",
+    "limitReached": "monthly limit reached"
+  },
+  "howTo": {
+    "title": "How to connect",
+    "viaProfile": {
+      "title": "Option 1 — from Sahab",
+      "steps": [
+        "Settings → Profile → “AI cashier (Telegram)” → “Connect Telegram”.",
+        "The link opens the bot (the link is valid for 10 minutes).",
+        "In the bot tap “Share my number” — Telegram verifies the number itself.",
+        "If the number matches your Sahab login, the bot replies “Connected”."
+      ]
+    },
+    "viaBot": {
+      "title": "Option 2 — from the bot itself",
+      "steps": [
+        "Open the bot in Telegram (“Open the bot” above, or by its username).",
+        "Tap “Start” — the bot shows the “Share my number” button.",
+        "Tap it — the bot looks your number up in Sahab.",
+        "If a staff account with that number exists you are connected right away; if there are several centers, the bot asks which one."
+      ]
+    }
+  },
+  "requirements": {
+    "title": "Who can connect",
+    "items": [
+      "The Telegram account must be registered to the phone number used in Sahab — the bot verifies the number through Telegram.",
+      "The staff member needs permission for at least one of the bot's actions: payment, expense, payroll or handing over money (via role or personal permission).",
+      "An active staff or teacher profile — archived or closed accounts cannot connect.",
+      "If the permission is revoked, the staff member is archived or the number changes, the connection is dropped automatically."
+    ]
+  },
+  "capabilities": {
+    "title": "What the bot does",
+    "items": [
+      "Understands any format: “Aziza 300k cash”, “Karimova 300k payme”, a voice message.",
+      "Finds the student and shows a card; when unsure it offers candidates — the payment is recorded only after the staff member confirms.",
+      "For any method other than cash a receipt photo is required; the receipt is read, and if the amount does not match what was stated it is rejected.",
+      "A receipt is never counted twice; after the payment it issues a receipt to forward to parents."
+    ]
+  },
+  "links": {
+    "title": "Connected staff",
+    "hint": "A connection works with the rights of the staff member's Sahab account and is re-checked on every message. “Branch” is the branch they picked in the bot with /filial; when none is picked the bot searches across all of their branches.",
+    "allBranches": "All their branches",
+    "empty": "Nobody is connected yet — staff connect using one of the two options above.",
+    "columns": {
+      "staff": "Staff member",
+      "branch": "Branch",
+      "phone": "Phone",
+      "linkedAt": "Connected",
+      "lastSeen": "Last activity"
+    },
+    "never": "no messages yet",
+    "unlink": "Disconnect",
+    "unlinkTitle": "Disconnect {{name}}?",
+    "unlinkText": "They will no longer be able to record payments in the bot. To reconnect, they take a link from their own profile or share their number in the bot again.",
+    "unlinked": "Connection removed"
+  },
+  "errors": {
+    "generic": "Something went wrong"
+  }
+}

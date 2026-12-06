@@ -1,0 +1,234 @@
+{
+  "title": "SMS Sozlamalari",
+  "subtitle": "Avtomatik xabarlar, şablonlar va integratsiya",
+  "tabs": {
+    "autoSms": "Avto-SMS",
+    "templates": "SMS Şablonlari",
+    "integration": "SMS Integratsiyasi"
+  },
+  "autoSms": {
+    "title": "Avto-SMS Xizmati",
+    "subtitle": "Talabalar va öqituvçilarga avtomatik SMS yuboriş",
+    "saved": "Avto-SMS sozlamalari saqlandi",
+    "events": {
+      "balance_low": "Qarzdorlarga yuboriladigan xabarnoma",
+      "payment_made": "Tölov amalga oşirildi",
+      "birthday": "Talaba tuğilgan kuni",
+      "absent": "Ota-onalar uçun (Davomat)",
+      "new_teacher": "Yangi ustoz SMS",
+      "lead_after_hours": "Iş vaqtidan taşqari tuşgan lid"
+    },
+    "eventHints": {
+      "lead_after_hours": "Call center yopiq paytda (heç kim smenada emas) tuşgan yangi lidga yuboriladi — bitta raqamga 12 soatda bir marta.",
+      "new_teacher": "Ustoz qöşilganda unga tizimga kiriş ma'lumotlari yuboriladi.",
+      "balance_low": "Balansi manfiy öquvçilarga belgilangan kun va vaqtlarda yuboriladi.",
+      "payment_made": "Tölov kiritilgan zahoti yuboriladi.",
+      "absent": "Öquvçi darsga kelmagan deb belgilanganda yuboriladi.",
+      "birthday": "Öquvçining tuğilgan kunida belgilangan vaqtda yuboriladi."
+    },
+    "notifications": {
+      "balanceWarning": "Balans yetarli emas",
+      "balanceWarningDays": "Neça kun oldin xabarnoma yuboriladi",
+      "paymentNotification": "Tölov amalga oşirildi",
+      "birthdayGreeting": "Talaba tuğilgan kuni",
+      "parentNotification": "Ota-onalar uçun",
+      "parentNotificationSubtitle": "Davomat hisoboti, talaba darsga kelmadi"
+    },
+    "newTeacherPreview": {
+      "label": "Ustoz telefoniga avtomatik yuboriladigan SMS:",
+      "text": "Salom, {ustoz ismi}!\nSizning akkauntingiz yaratildi.\nFilial: {filial nomi}\nLogin: {telefon raqami}\nParol: {parol}"
+    },
+    "noTemplates": "Hali SMS şablonlari mavjud emas",
+    "createTemplate": "Şablon yaratiş",
+    "templateRequired": "Şablon tanlanişi kerak",
+    "sendTimes": {
+      "label": "Yuboriş vaqtlari (kuniga neça marta)",
+      "add": "Vaqt qöşiş",
+      "hint": "Kuniga {{count}} marta yuboriladi",
+      "labelSingle": "Yuboriş vaqti (kuniga bir marta)"
+    },
+    "skipWeekends": "Dam oliş kunlari (şanba/yakşanba) yuborilmasin",
+    "contentLabel": "SMS matni",
+    "contentPlaceholder": "SMS matnini kiriting...",
+    "contentRequired": "SMS matni kiritilişi şart",
+    "contentHint": "Matn avto-SMS uçun yaşirin şablon sifatida saqlanadi (Eskiz moderatsiyasidan ötadi) va şablonlar röyxatida körinmaydi.",
+    "insertVariable": "Özgaruvçi qöşiş",
+    "moderationStatus": "Moderatsiya:",
+    "days": {
+      "weekdaysLabel": "Haftaning kunlari",
+      "monthDaysLabel": "Oyning kunlari",
+      "everyDay": "Böş qoldirilsa — har kuni yuboriladi",
+      "wd1": "Du",
+      "wd2": "Se",
+      "wd3": "Ç",
+      "wd4": "Pa",
+      "wd5": "Ju",
+      "wd6": "Ş",
+      "wd7": "Ya"
+    },
+    "daySchedule": {
+      "label": "Yuboriş jadvali (kun + vaqtlar)",
+      "day": "Kun",
+      "addDay": "Kun qöşiş",
+      "empty": "Hali kun qöşilmagan — «Kun qöşiş» bilan oy kunini va vaqtlarini belgilang.",
+      "everyDay": "Har kuni",
+      "specificDays": "Aniq kunlar",
+      "everyDayTimes": "Har kuni yuboriş vaqtlari"
+    },
+    "minDebt": {
+      "label": "Eng kam qarz (söm)",
+      "hint": "Qarzi şu summadan kam bölgan öquvçiga eslatma yuborilmaydi — tölov qilgan-u yaxlitlaşdan kiçik qoldiq qolganlarga xabar ketmasin. Böş yoki 0 — har qanday qarzga."
+    },
+    "presetsLabel": "Tayyor namunalar:",
+    "preset": "{{n}}-namuna",
+    "presetHint": "Namunani qöyib, xohlagança özgartiring",
+    "presets": {
+      "lead_after_hours": [
+        "Rahmat, {STUDENT}! Arizangiz qabul qilindi. Iş vaqtida operatorimiz sizga qönğiroq qiladi. {LC}",
+        "Assalomu alaykum! {LC} ga murojaatingiz uçun rahmat — ertalab sizga albatta qönğiroq qilamiz."
+      ],
+      "balance_low": [
+        "Hurmatli ota-ona! {STUDENT}ning {GROUP} guruhi böyiça {INDEBTEDNESS} söm qarzdorligi bor. Iltimos, tölovni öz vaqtida amalga oşiring. {LC}",
+        "{STUDENT}, tölov muddati keldi. Qarzdorlik: {INDEBTEDNESS} söm. Tölovni amalga oşirişingizni söraymiz. {LC}"
+      ],
+      "payment_made": [
+        "{STUDENT} uçun {AMOUNT} söm tölov qabul qilindi. Joriy balans: {BALANCE} söm. Rahmat! {LC}",
+        "Tölovingiz qabul qilindi: {AMOUNT} söm ({GROUP}). Işonçingiz uçun rahmat! {LC}"
+      ],
+      "birthday": [
+        "Hurmatli {STUDENT}! Tuğilgan kuningiz bilan çin qalbdan tabriklaymiz! Sizga soğlik, baxt va öqişda katta muvaffaqiyatlar tilaymiz. {LC} jamoasi",
+        "{STUDENT}, tavallud ayyomingiz muborak! Yangi yoşingiz yangi yutuqlarga boy bölsin. {LC}"
+      ],
+      "absent": [
+        "Hurmatli ota-ona! Farzandingiz {STUDENT} bugun {GROUP} guruhidagi darsga kelmadi. {LC}",
+        "{STUDENT} bugungi darsda qatnaşmadi ({GROUP}, ustoz: {TEACHER}). Sababini biliş uçun biz bilan boğlaning. {LC}"
+      ]
+    }
+  },
+  "templates": {
+    "title": "SMS Şablonlari",
+    "subtitle": "SMS şablonlaringizni yarating va boşqaring",
+    "template": "Şablon",
+    "chooseTemplate": "Şablon tanlang",
+    "newTemplate": "Yangi şablon",
+    "availableVariables": "Mavjud özgaruvçilar:",
+    "variables": {
+      "student": "Talaba ismi",
+      "group": "Guruh nomi",
+      "teacher": "Ustoz ismi",
+      "time": "Vaqt",
+      "room": "Xona",
+      "days": "Kunlar",
+      "balance": "Talabaning joriy balansi",
+      "exId": "Talabaning qöşimça ID",
+      "hours": "Guruhning boşlaniş va tugaş vaqtlari",
+      "course": "Talabaning kurs nomi",
+      "indebtedness": "Talabaning qarzi",
+      "groupInfo": "Guruh ma'lumotlari",
+      "lc": "Öquv markaz nomi",
+      "telegram": "Telegram taklif havolasi (lid uçun)",
+      "amount": "Tölov summasi"
+    },
+    "smsText": "SMS matni:",
+    "characters": "belgi",
+    "smsCount": "SMS",
+    "example": "Misol:",
+    "usedVariables": "Işlatilgan özgaruvçilar:",
+    "noTemplatesYet": "Hali şablonlar yöq",
+    "createFirstTemplate": "Birinçi SMS şabloningizni yarating",
+    "createNewTemplate": "Yangi şablon yaratiş",
+    "copy": "Nusxalaş",
+    "copied": "Nusxalandi",
+    "edit": "Tahrirlaş",
+    "delete": "Öçiriş",
+    "eskizStatus": {
+      "not_sent": "Eskiz'ga yuborilmagan",
+      "moderation": "Moderatsiyada",
+      "approved": "Tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "error": "Yuborişda xato"
+    },
+    "eskizWarning": {
+      "moderation": "Bu şablon Eskiz moderatsiyasidan hali ötmagan — tasdiqlanmagunça u bilan SMS yuborib bölmaydi.",
+      "rejected": "Bu şablon Eskiz tomonidan rad etilgan — u bilan SMS yuborib bölmaydi. Matnni özgartirib qayta yuboring.",
+      "error": "Şablonni Eskiz'ga yuborişda xato böldi — u bilan SMS yuborib bölmasligi mumkin. Matnni saqlab qayta urinib köring."
+    },
+    "importEskiz": "Eskiz'dan yuklaş",
+    "categoriesManage": "Kategoriyalar",
+    "filterAll": "Barçasi",
+    "filterNone": "Kategoriyasiz",
+    "category": "Kategoriya",
+    "categoryManager": {
+      "title": "Kategoriyalar",
+      "placeholder": "Kategoriya nomi",
+      "add": "Qöşiş",
+      "empty": "Hali kategoriya yöq",
+      "deleteConfirm": "Kategoriya öçirilsinmi? Şablonlar öçmaydi.",
+      "templatesCount": "ta şablon"
+    }
+  },
+  "templateForm": {
+    "newTemplate": "Yangi şablon",
+    "editTemplate": "Şablonni tahrirlaş",
+    "templateName": "Şablon nomi",
+    "templateNamePlaceholder": "Masalan: Dars izohi",
+    "templateType": "Şablon turi",
+    "description": "Izoh (ixtiyoriy)",
+    "descriptionPlaceholder": "Izoh (ixtiyoriy)",
+    "addVariables": "Özgaruvçilar qöşiş:",
+    "smsText": "SMS matni",
+    "smsTextPlaceholder": "Hurmatli {STUDENT}, sizning {GROUP} guruhingiz {TIME} da boşlanadi. Xona: {ROOM}.",
+    "charactersCount": "belgi",
+    "smsCount": "SMS",
+    "example": "Misol:",
+    "usedVariables": "Işlatilgan özgaruvçilar:",
+    "create": "Yaratiş",
+    "save": "Saqlaş",
+    "eskizModerationNotice": "Şablon Eskiz moderatsiyasiga yuborildi. Tasdiqlanmagunça bu şablon bilan SMS yuborib bölmaydi.",
+    "category": "Kategoriya",
+    "categoryNone": "Kategoriyasiz",
+    "newCategory": "Yangi kategoriya",
+    "categoryPlaceholder": "Yangi kategoriya nomi",
+    "encodingGsm": "Lotin",
+    "encodingUnicode": "Unicode",
+    "smsParts": "SMS",
+    "charsLeft": "belgi qoldi"
+  },
+  "templateDelete": {
+    "title": "SMS şablonini öçiriş",
+    "subtitle": "Bu SMS şablonini öçirişni xohlaysizmi? Bu amalni bekor qilib bölmaydi."
+  },
+  "templateNames": {
+    "balance_warning": "Balans ogohlantirişi",
+    "payment_notification": "Tölov haqida xabar",
+    "birthday_greeting": "Tuğilgan kun tabriki",
+    "parent_notification": "Ota-onalar uçun xabar",
+    "lesson_reminder": "Dars izohi",
+    "attendance_reminder": "Qatnaşiş izohi",
+    "payment_reminder": "Tölov izohi",
+    "welcome_message": "Xuş kelibsiz xabari",
+    "course_completion": "Kurs yakunlanişi",
+    "exam_reminder": "Imtihon izohi"
+  },
+  "integration": {
+    "eskiz": {
+      "title": "Eskiz SMS",
+      "enabled": "Eskiz SMS yoqilgan",
+      "email": "Eskiz email (login)",
+      "secretKey": "Eskiz maxfiy kaliti (parol)",
+      "nickname": "Eskiz laqabi",
+      "balance": "Eskiz balansi",
+      "balanceUnavailable": "Balans mavjud emas (Eskiz sozlanmagan yoki xato)",
+      "refresh": "Yangilaş",
+      "smsUnit": "SMS",
+      "lowBalanceThreshold": "Eskiz balansida neçta SMS qolganda boş sahifada ogohlantiriş çiqsin?",
+      "lowBalanceThresholdHint": "0 — ogohlantiriş çiqmaydi. Uni faqat «SMS balansi kam qolgani ogohlantirişini köriş» ruxsati borlar köradi."
+    }
+  },
+  "balanceBanner": {
+    "balance": "Eskiz SMS balansi",
+    "low": "SMS balansi kam qoldi! Iltimos, Eskiz hisobini töldiring.",
+    "unit": "SMS",
+    "threshold": "çegara"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "menu": "Surveys",
+  "menuHint": "Answer and see results",
+  "title": "Surveys",
+  "subtitle": "Created with Firdavs, delivered by the Firdavs bot as a Telegram poll",
+  "new": "New survey",
+  "newPrompt": "Create a survey for teachers. Questions:\n1. \nOptions: Yes, I use it / No, I don't know",
+  "howTo": "Write to Firdavs in plain words: “create a survey for teachers with these 8 questions”. It shows a card — who gets it (how many people, how many are in the bot), named or anonymous, who sees the results, deadline. After “Approve” the Firdavs bot sends each person a Telegram poll; people not connected to the bot get it in Sahab.",
+  "tabs": {
+    "all": "All",
+    "mine": "Created by me",
+    "inbox": "Sent to me"
+  },
+  "empty": {
+    "title": "No surveys yet",
+    "inbox": "No surveys were sent to you",
+    "manager": "Click “New survey” or write to Firdavs.",
+    "member": "When management sends a survey, it appears here and in the Firdavs bot."
+  },
+  "status": {
+    "scheduled": "Scheduled",
+    "sending": "Sending",
+    "active": "Active",
+    "closed": "Closed"
+  },
+  "anonymous": "Anonymous",
+  "named": "Named",
+  "questionsCount_one": "{{count}} question",
+  "questionsCount_other": "{{count}} questions",
+  "answeredOf": "{{count}} / {{total}} answered",
+  "deadlineAt": "Deadline: {{when}}",
+  "youAnswered": "You answered",
+  "youShouldAnswer": "Waiting for your answer ({{count}}/{{total}})",
+  "multiple": "You can choose several options",
+  "back": "Surveys",
+  "notFound": "Survey not found",
+  "notFoundHint": "It was deleted or isn't visible to you.",
+  "by": "{{name}}",
+  "remind": "Remind",
+  "close": {
+    "button": "Close",
+    "title": "Close the survey?",
+    "message": "{{done}} / {{total}} people answered. Closing also closes the Telegram polls; new answers are not accepted.",
+    "confirm": "Yes, close"
+  },
+  "stats": {
+    "answered": "Answered every question",
+    "channels": "In the Firdavs bot",
+    "inBot": "people",
+    "inApp": "In Sahab: {{count}}",
+    "deadline": "Deadline",
+    "noDeadline": "None"
+  },
+  "closedAt": "Closed: {{when}}",
+  "sendAt": "Sends at: {{when}}",
+  "visibility": {
+    "leaders": "Only managers see the results",
+    "teachers": "Teachers also see the results",
+    "staff": "Staff also see the results",
+    "all": "All participants see the results"
+  },
+  "answer": {
+    "title": "Your answer",
+    "telegramHint": "You can also answer in the Firdavs bot — it is the same answer.",
+    "appHint": "You aren't connected to the Firdavs bot — answer here.",
+    "missing": "Questions left: {{count}}",
+    "ready": "Every question is marked",
+    "send": "Send answer",
+    "doneTitle": "Your answer is saved",
+    "doneHint": "Thank you! You can change it while the survey is open.",
+    "change": "Change",
+    "notYet": "The survey hasn't been sent yet",
+    "closed": "The survey is closed",
+    "closedDone": "You answered every question.",
+    "closedMissed": "You answered {{count}} / {{total}} questions."
+  },
+  "results": "Results",
+  "live": "Live — refreshes every few seconds",
+  "final": "Final results",
+  "resultsHidden": "The author opened the results of this survey to managers only.",
+  "noResults": "Results aren't available to you",
+  "people": {
+    "title": "Who answered what",
+    "hint": "By name — named surveys only",
+    "search": "Search by name",
+    "done": "All",
+    "partial": "Partly",
+    "none": "No answer",
+    "name": "Name",
+    "progress": "Answered",
+    "viaBot": "Via the Firdavs bot",
+    "viaApp": "Via Sahab (not connected to the bot)",
+    "empty": "Nobody found"
+  },
+  "pendingTitle": "Not answered: {{count}}",
+  "remindedAt": "Last reminder: {{when}} ({{count}} times)",
+  "anonymousNote": "Anonymous survey: who answered what, and who didn't answer, is never shown — the system sends reminders to non-respondents itself.",
+  "screen": {
+    "open": "Big screen",
+    "answered": "answered ({{percent}}%)",
+    "one": "One by one",
+    "all": "All on one screen",
+    "fullscreen": "Full screen (F)",
+    "exit": "Exit (Esc)"
+  },
+  "toast": {
+    "answered": "Your answer is saved",
+    "closed": "Survey closed",
+    "reminded": "Reminder sent to {{count}} people"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "title": "Firdavs",
+  "subtitle": "AI assistant",
+  "greetingTitle": "Hi, I'm Firdavs! What shall we start with?",
+  "greeting": "Ask about students, groups, finance or the schedule — answers always stay within your permissions.",
+  "suggestionsTitle": "Suggested questions",
+  "suggestion": {
+    "today": {
+      "label": "Today's schedule",
+      "prompt": "Which groups have lessons today? Show the time and room."
+    },
+    "debtors": {
+      "label": "Students in debt",
+      "prompt": "List the students who owe money, sorted by debt amount descending."
+    },
+    "income": {
+      "label": "This month's finances",
+      "prompt": "Show this month's income, expenses and net profit."
+    },
+    "newStudents": {
+      "label": "Newly enrolled students",
+      "prompt": "How many new students joined this month, and which groups are they in?"
+    }
+  },
+  "placeholder": "Type your question...",
+  "inputHint": "Enter to send, Shift+Enter for a new line",
+  "send": "Send",
+  "attach": "Attach image",
+  "attachHint": "Attach an image or screenshot (Ctrl+V or drag and drop also work)",
+  "removeImage": "Remove image",
+  "placeholderImage": "Question about the image (optional)",
+  "dropHere": "Drop the image here",
+  "imageTooMany": "Up to {{max}} images per question",
+  "imageTooBig": "The image is too large — keep it under 10 MB",
+  "imageBad": "This file is not an image or could not be read",
+  "imageCount": "Images: {{count}}",
+  "imageNotKept": "The image itself is not stored — it is only visible in the current chat window",
+  "thinking": "Thinking...",
+  "close": "Close",
+  "expand": "Expand",
+  "collapse": "Collapse",
+  "scrollDown": "Scroll to latest",
+  "copy": "Copy",
+  "copied": "Copied",
+  "rateGood": "Helpful",
+  "rateBad": "Not helpful",
+  "retry": "Retry",
+  "approve": "Approve",
+  "dismiss": "Dismiss",
+  "approved": "Done",
+  "proposalDone": "Done: {{title}}",
+  "proposalDetails": "Details ({{n}})",
+  "executeError": "Could not perform the action",
+  "chatError": "Sorry, I couldn't respond right now. Please try again shortly.",
+  "tab": {
+    "chat": "Chat",
+    "history": "History",
+    "actions": "Actions"
+  },
+  "tool": {
+    "students": "Students",
+    "groups": "Groups",
+    "finance": "Finance",
+    "schedule": "Schedule",
+    "people": "Staff",
+    "search": "Search",
+    "catalog": "Courses & rooms",
+    "overview": "Overview",
+    "write": "Write action"
+  },
+  "newChat": "New chat",
+  "searchConversations": "Search conversations",
+  "noConversations": "No conversations yet",
+  "noSearchResults": "No matching conversations",
+  "untitled": "Untitled chat",
+  "group": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "week": "This week",
+    "older": "Earlier"
+  },
+  "kind": {
+    "chat": "Chat",
+    "execute": "Action",
+    "generate": "Created",
+    "delete": "Deleted"
+  },
+  "filterAll": "All",
+  "statusError": "Error",
+  "actionsEmpty": "No actions yet",
+  "actionsError": "Could not load actions",
+  "actionsOwnerHint": "Actions across all users",
+  "hello": "Hello, {{name}}!",
+  "helloAnon": "Hello!",
+  "helloSub": "How can I help today?",
+  "youAreOn": "You are on:",
+  "disclaimer": "Firdavs can make mistakes — double-check important numbers",
+  "resize": "Resize panel",
+  "resizeHint": "Drag to change the width. Double-click for the default width",
+  "page": {
+    "dashboard": {
+      "s1": {
+        "label": "Today at a glance",
+        "prompt": "What is the overall picture at the center today: lessons, payments, new students?"
+      },
+      "s2": {
+        "label": "This month's income",
+        "prompt": "Show this month's income, expenses and net profit."
+      },
+      "s3": {
+        "label": "How many debtors",
+        "prompt": "How many students are in debt right now and what is the total debt?"
+      }
+    },
+    "students": {
+      "s1": {
+        "label": "Show debtors",
+        "prompt": "Show students in debt, sorted by debt amount, largest first."
+      },
+      "s2": {
+        "label": "Who is frozen?",
+        "prompt": "Which students are frozen and which groups are they in?"
+      },
+      "s3": {
+        "label": "New this month",
+        "prompt": "How many students were added this month and which groups are they in?"
+      }
+    },
+    "groups": {
+      "s1": {
+        "label": "Today's lessons",
+        "prompt": "Which groups have lessons today? Show the time and room."
+      },
+      "s2": {
+        "label": "Groups and students",
+        "prompt": "Show active groups with their number of students."
+      },
+      "s3": {
+        "label": "Most debtors",
+        "prompt": "Which groups have the most students in debt?"
+      }
+    },
+    "teachers": {
+      "s1": {
+        "label": "Teachers and groups",
+        "prompt": "List the teachers with their groups and number of students."
+      },
+      "s2": {
+        "label": "Teaching today",
+        "prompt": "Which teachers have lessons today?"
+      },
+      "s3": {
+        "label": "Most students",
+        "prompt": "Which teacher has the most active students?"
+      }
+    },
+    "finance": {
+      "s1": {
+        "label": "Income and expenses",
+        "prompt": "Show this month's income, expenses and net profit."
+      },
+      "s2": {
+        "label": "Today's payments",
+        "prompt": "Show today's payments by payment method."
+      },
+      "s3": {
+        "label": "Largest debtors",
+        "prompt": "Show the 10 students with the largest debt."
+      }
+    }
+  },
+  "callCheck": {
+    "running": "Listening to calls…",
+    "queued": "Check is queued…",
+    "progress": "{{done}} of {{total}} leads done",
+    "hint": "the result will appear in this chat",
+    "stop": "Stop",
+    "stopHint": "Stops the check — results for the finished part will appear in this chat",
+    "stopFailed": "Could not stop the check"
+  }
+}

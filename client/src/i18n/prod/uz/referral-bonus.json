@@ -1,0 +1,48 @@
+{
+  "card": {
+    "label": "Bonus",
+    "pending": "Kutilmoqda: {{n}} ta öquvçi",
+    "earned": "Oylikka qöşilgan: {{n}} ta öquvçi",
+    "empty": "Öquvçi olib kelganlik uçun"
+  },
+  "title": "Öquvçi olib kelganlik bonusi",
+  "rules": {
+    "title": "Bonus qaçon beriladi",
+    "student": "Olib kelingan öquvçi bazaga kiritilgan va guruhda öqiyotgan bölişi kerak.",
+    "payment": "Öquvçi birinçi tölovni — kursning bir oylik töliq narxini — tölagan kuni bonus şu oy oyligiga «Bonus» bölib qöşiladi.",
+    "left": "Töliq tölamasdan öqişni taşlasa, bonus bekor böladi.",
+    "once": "Bitta öquvçi uçun bonus bir marta beriladi."
+  },
+  "summary": {
+    "earned": "Oylikka qöşilgan",
+    "pending": "Kutilmoqda",
+    "cancelled": "Bekor qilingan"
+  },
+  "count": "{{n}} ta öquvçi",
+  "status": {
+    "pending": "Kutilmoqda",
+    "earned": "Oylikka qöşildi",
+    "cancelled": "Bekor qilindi"
+  },
+  "paidOf": "Tölandi: {{paid}} / {{target}} UZS",
+  "earnedIn": "{{period}} oyligiga qöşildi",
+  "by": "{{name}}, {{date}}",
+  "add": "Bonus qöşiş",
+  "save": "Saqlaş",
+  "back": "Orqaga",
+  "cancel": "Bekor qiliş",
+  "commentLabel": "Izoh",
+  "commentPlaceholder": "Masalan: tanişi orqali kelgan",
+  "hint": "Bonus darhol oylikka tuşmaydi: olib kelingan öquvçi kurs narxini töliq tölaganda öşa oy oyligiga qöşiladi. Tölamasdan ketsa bekor böladi.",
+  "totalLabel": "Oylikka qöşiladi",
+  "empty": "Hali bonus yozilmagan",
+  "cancelTitle": "Bonusni bekor qiliş",
+  "cancelEarned": "{{amount}} UZS oylikdan olib taşlanadi.",
+  "cancelPending": "Bonus oylikka qöşilmaydi.",
+  "cancelConfirm": "Bekor qiliş",
+  "validation": {
+    "referrals": "Kamida bitta olib kelingan öquvçini tanlang",
+    "group": "Har bir olib kelingan öquvçi uçun guruhni tanlang",
+    "amount": "Har bir olib kelingan öquvçi uçun bonus summasini kiriting"
+  }
+}

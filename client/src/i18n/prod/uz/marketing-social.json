@@ -1,0 +1,443 @@
+{
+  "common": {
+    "cancel": "Bekor qiliş",
+    "save": "Saqlaş"
+  },
+  "errors": {
+    "generic": "Xatolik yuz berdi. Qayta urinib köring."
+  },
+  "channels": {
+    "instagram": "Instagram",
+    "messenger": "Messenger",
+    "telegram_bot": "Mijozlar boti"
+  },
+  "mode": {
+    "confirm": "Tasdiq bilan",
+    "auto": "Özi yuboradi"
+  },
+  "tone": {
+    "friendly": "Samimiy",
+    "formal": "Rasmiy"
+  },
+  "offHours": {
+    "reply": "Odatdagidek javob beradi",
+    "note": "Iş vaqtini aytib javob beradi",
+    "silent": "Faqat iş vaqtida",
+    "replyHint": "Iş vaqtidan taşqari ham AI odatdagidek javob beradi.",
+    "noteHint": "AI javob beradi va operator iş vaqtida boğlanişini aytadi.",
+    "silentHint": "Iş vaqtidan taşqari AI jim — xabar ertalab körib çiqiladi."
+  },
+  "units": {
+    "minutes": "daq.",
+    "hours": "soat",
+    "days": "kun"
+  },
+  "sources": {
+    "course": "Kurs",
+    "group": "Guruh",
+    "branch": "Filial",
+    "fact": "Markaz fakti",
+    "hours": "Iş vaqti"
+  },
+  "replyStatus": {
+    "proposed": "Tasdiq kutmoqda",
+    "sending": "Yuborilmoqda",
+    "sent": "Yuborildi",
+    "edited": "Tahrirlab yuborildi",
+    "rejected": "Rad etildi"
+  },
+  "action": {
+    "reply": "Javob",
+    "handoff": "Operatorga ötkazdi",
+    "clarify": "Aniqlaştiruvçi savol",
+    "phone": "Telefon söradi"
+  },
+  "status": {
+    "connected": "Ulangan",
+    "connect": "Ulaş",
+    "off": "AI öçiq",
+    "offHint": "AI suhbatdoş öçiq — yozişmalar doskaga tuşadi, lekin AI javob bermaydi. Sozlamalarda yoqing.",
+    "openSettings": "Sozlamalar",
+    "noChannel": "Hali birorta kanal ulanmagan — Instagram, Messenger yoki Mijozlar botini ulang.",
+    "accuracy": "Aniqlik {{value}}",
+    "accuracyHint": "Oxirgi 50 bahodagi töğri javoblar uluşi. «Özi yuboradi» rejimiga kamida {{min_total}} ta baho va {{min_rate}} % aniqlik kerak.",
+    "verdicts": "{{total}}/{{min}} baho",
+    "ready": "Özi yuborişga tayyor",
+    "remaining": "Özi yuborişga {{n}} ta baho qoldi",
+    "needRate": "Özi yuborişga {{rate}} % aniqlik kerak",
+    "unread": "Öqilmagan xabarlar",
+    "unreadHint": "Mijoz yozgan, lekin hali heç kim öqimagan lidlar — bosing, doskada faqat ular qoladi. Lidni oçib xabarni öqisangiz son kamayadi",
+    "unreadClear": "Hamma lidlarni körsatiş",
+    "pending": "Tasdiq kutayotgan javoblar",
+    "noMessaging": "Ulangan, lekin Meta xabar ruxsatini bermagan — xabarlar kelmaydi",
+    "openAccount": "Sahifani oçiş",
+    "notRouted": "Bot ulangan, lekin yozişmalari bu doskaga tuşmaydi — faqat YouTube havolasidan kelganlari tuşadi. Sozlamalarda «Telegram lid boti ham şu doskaga» ni yoqing.",
+    "turnOn": "Yoqiş"
+  },
+  "ai": {
+    "state": {
+      "working": "AI işlayapti",
+      "stopped": "AI töxtatilgan",
+      "no_channel": "AI javob bermayapti",
+      "no_permission": "Xabarlar kelmayapti",
+      "channels_off": "AI javob bermayapti",
+      "no_key": "AI javob bermayapti",
+      "off_hours": "AI iş vaqtini kutyapti"
+    },
+    "hint": {
+      "working_confirm": "Yangi xabarlarga AI javob tayyorlaydi — mijozga siz «Yuboriş» ni bosgandan keyin ketadi.",
+      "working_auto": "AI işonçli javoblarni mijozga özi yuboradi, qolgani tasdiqqa tuşadi.",
+      "stopped": "Yozişmalar doskaga tuşaveradi, lekin AI javob yozmaydi va eslatma yubormaydi.",
+      "no_channel": "Hali birorta kanal ulanmagan — AI javob beradigan joy yöq.",
+      "no_permission": "Instagram va Facebook sahifasi ulangan, lekin Meta Sahab ilovasiga xabarlarni öqiş ruxsatini hali bermagan — Direct va Messenger xabarlari Sahab'ga kelmaydi. Ruxsat berilgaç eski yozişmalarni ham olib kelib böladi.",
+      "channels_off": "Ulangan kanallarning hammasida AI sozlamada öçirilgan — AI javob yozmaydi.",
+      "no_key": "AI kaliti ulanmagan — AI javob yoza olmaydi.",
+      "off_hours": "Iş vaqtidan taşqari kelgan xabarlarga AI iş vaqti boşlanganda javob beradi."
+    },
+    "fact": {
+      "lastIncoming": "Mijozning oxirgi xabari",
+      "noIncoming": "hali xabar kelmagan",
+      "lastReply": "AI ning oxirgi javobi",
+      "noReply": "hali javob yozmagan",
+      "today": "Bugun",
+      "todayValue_one": "{{count}} ta javob · {{sent}} tasi yuborildi",
+      "todayValue_other": "{{count}} ta javob · {{sent}} tasi yuborildi",
+      "todayNone": "hali javob yöq",
+      "startedBy": "Yoqdi",
+      "stoppedBy": "Töxtatdi"
+    },
+    "time": {
+      "justNow": "hozirgina",
+      "minutesAgo": "{{count}} daqiqa oldin",
+      "hoursAgo": "{{count}} soat oldin",
+      "yesterday": "keça {{date}}"
+    },
+    "action": {
+      "key": "AI kalitini ulaş",
+      "connection": "Ulaş sahifasi"
+    },
+    "alert": {
+      "stoppedBy": "Töxtatdi: {{name}}, {{date}}.",
+      "noPermissionTitle": "Instagram va Messenger xabarlari Sahab'ga kelmayapti"
+    },
+    "stop": "AI ni töxtatiş",
+    "start": "AI ni yoqiş",
+    "stopConfirm": {
+      "title": "AI töxtatilsinmi?",
+      "message": "Yangi xabarlarga AI javob yozmaydi, eslatma yubormaydi, izohlarga ham qoidadagi matn ketadi. Yozişmalar doskaga tuşaveradi — ularga operator javob beradi.",
+      "pending_one": "Tasdiq kutayotgan {{count}} ta javob qoladi — uni özingiz yuborasiz yoki rad etasiz.",
+      "pending_other": "Tasdiq kutayotgan {{count}} ta javob qoladi — ularni özingiz yuborasiz yoki rad etasiz."
+    },
+    "startConfirm": {
+      "title": "AI yoqilsinmi?",
+      "autoMessage": "Rejim — «Özi yuboradi»: işonçli javoblar mijozga darhol ketadi."
+    },
+    "detailsLabel": "AI holati tafsilotlari",
+    "noPermission": "Yoqiş va töxtatiş uçun «Marketing: AI suhbatdoş sozlamalari» ruxsati kerak."
+  },
+  "backfill": {
+    "title": "Eski yozişmalarni olib keliş",
+    "button": "Eski yozişmalar",
+    "intro": "Instagram va Messenger'dagi oxirgi {{days}} kun yozişmalari doskaga lid bölib tuşadi. Bir xabar ikki marta yozilmaydi — qayta bossangiz faqat yangilari qöşiladi.",
+    "ruleOpen": "Mijoz javob kutayotgan va oxirgi xabaridan 24 soat ötmagan bölsa — «Yangi xabar» ustuniga tuşadi, AI javob tayyorlaydi; uni «Tasdiq kutayotgan javoblar» da öqib yuborasiz.",
+    "ruleClosed": "24 soatdan oşgan bölsa — «Operator kerak» ustuniga: Meta bunday mijozga javob yozişga ruxsat bermaydi, qönğiroq yoki SMS kerak.",
+    "ruleAnswered": "Oxirgi xabarga javob berilgan bölsa — «AI suhbatda» ustuniga.",
+    "noPermissionTitle": "Meta ruxsati hali yöq",
+    "noPermission": "Sahab ilovasi Meta'dan Instagram va Messenger xabarlarini öqiş ruxsatini olmaguncha eski yozişmalarni olib bölmaydi. Ruxsat kelgan kuni şu tugma işlaydi.",
+    "start": "Olib keliş",
+    "again": "Yana tekşiriş",
+    "close": "Yopiş",
+    "running": "Olib kelinmoqda… ({{time}} da boşlangan)",
+    "done": "Tayyor — {{time}}",
+    "channelResult": "{{leads}} ta yangi lid, {{messages}} ta xabar · AI {{ai}} ta javob tayyorladi · {{closed}} tasi operatorga (oyna yopiq)",
+    "skippedNoPermission": "Ötkazib yuborildi — Meta xabar ruxsatini bermagan",
+    "channelError": "Meta xatosi: {{error}}",
+    "error": "Olib keliş yiqildi. Birozdan keyin qayta urinib köring.",
+    "timeout": "Olib keliş uzilib qoldi (30 daqiqada tugamadi). Qayta urinib köring."
+  },
+  "empty": {
+    "noAccess": "Doskani oçib bölmadi",
+    "noAccessHint": "Bu doskani köriş uçun ruxsat yöq.",
+    "loadError": "Doska yuklanmadi",
+    "loadErrorHint": "Server javob bermadi yoki tarmoqda uziliş böldi — qayta urinib köring.",
+    "retry": "Qayta uriniş",
+    "moduleOff": "Marketing moduli yoqilmagan",
+    "moduleOffHint": "«Ijtimoiy tarmoqlar» doskasi Marketing moduli bilan işlaydi — uni yoqiş uçun Sahab jamoasiga murojaat qiling."
+  },
+  "pending": {
+    "title": "AI javoblari",
+    "subtitle": "Mijozga ketişidan oldin köring, tahrirlang yoki baho bering",
+    "tabProposed": "Tasdiq kutmoqda",
+    "tabSent": "Yuborilganlar",
+    "count_one": "{{count}} ta javob",
+    "count_other": "{{count}} ta javob",
+    "emptyProposed": "Tasdiq kutayotgan javob yöq",
+    "emptyProposedHint": "AI yangi xabarga javob tayyorlasa, şu yerda paydo böladi.",
+    "emptySent": "Hali yuborilgan javob yöq",
+    "more": "Yana körsatiş"
+  },
+  "reply": {
+    "customer": "Mijoz",
+    "aiAnswer": "AI javobi",
+    "confidence": "Işonç {{value}}%",
+    "confidenceHint": "AI öz javobiga qançalik işonadi",
+    "phone": "Telefon raqami topildi: {{phone}}",
+    "send": "Yuboriş",
+    "sendEdited": "Tahrirlab yuboriş",
+    "reject": "Rad etiş",
+    "openLead": "Lidni oçiş",
+    "windowClosed": "24 soatlik oyna yopilgan — SMS yoki Telegram orqali davom eting.",
+    "continueSms": "SMS yoziş",
+    "sentBy": "{{name}} yubordi · {{time}}",
+    "sentAuto": "AI özi yubordi · {{time}}",
+    "lastError": "Oxirgi uriniş yuborilmadi: {{error}}",
+    "noSendPermission": "Yuboriş uçun ruxsat yöq",
+    "noSendPermissionHint": "Javobni yuboriş — mijozga xabar jönatiş. Buning uçun «Yozişma yuboriş» ruxsati kerak."
+  },
+  "verdict": {
+    "correct": "Töğri",
+    "wrong": "Notöğri",
+    "wrongReason": "Notöğri — sababi",
+    "isCorrect": "Töğri deb baholandi",
+    "isWrong": "Notöğri deb baholandi"
+  },
+  "train": {
+    "title": "AI ga tuşuntiriş",
+    "why": "Nima notöğri edi?",
+    "whyPlaceholder": "Masalan: «Bolalar guruhida narx 450 000, 400 000 emas» yoki «Çegirma va'da qilmasin».",
+    "understand": "Tuşuniş",
+    "understandHint": "Baho şu bosqiçda saqlanadi. AI sababni öz sözi bilan qaytaradi va nimani eslab qolişni taklif qiladi.",
+    "thinking": "AI öylayapti…",
+    "whereToSave": "Nimani eslab qolsin",
+    "aiSuggests": "AI taklifi",
+    "noneHint": "AI bu sababni faqat şu suhbatga tegişli deb hisobladi. Baribir saqlamoqçi bölsangiz, turini tanlang.",
+    "kinds": {
+      "fact": {
+        "title": "Fakt",
+        "hint": "Markaz haqida aniq ma'lumot: narx, aksiya, guruh, qoida."
+      },
+      "instruction": {
+        "title": "Körsatma",
+        "hint": "Javob beriş usuli: ohang, nima demaslik, nimani söraş."
+      }
+    },
+    "factText": "Fakt matni (AI keyingi javoblarda şundan foydalanadi)",
+    "instructionText": "Körsatma matni (sozlamalardagi qöşimça körsatmalarga qöşiladi)",
+    "branch": "Filial",
+    "allBranches": "Hamma filiallar",
+    "save": "Saqlaş",
+    "onlyMark": "Faqat belgilab qöyiş",
+    "marked": "Baho saqlandi",
+    "markedCorrect": "Töğri deb belgilandi",
+    "noPermission": "Saqlaş uçun «Ijtimoiy tarmoqlar»ni sozlaş ruxsati kerak — hozirça faqat baho saqlanadi."
+  },
+  "card": {
+    "title": "AI suhbatdoş",
+    "state": {
+      "working": "AI şu suhbatda işlayapti",
+      "operator": "Operator kutilmoqda",
+      "silent": "Mijoz javob bermadi",
+      "phone": "Telefon olindi",
+      "off": "AI suhbatdoş öçiq",
+      "other": "AI kuzatmayapti"
+    },
+    "stateHint": {
+      "working": "Mijoz yozsa, AI javob beradi va kartani özi köçiradi.",
+      "operator": "AI jim — mijozga siz javob bering yoki suhbatni AI ga qaytaring.",
+      "silent": "Mijoz qayta yozsa, AI suhbatni davom ettiradi.",
+      "phone": "Lid filial varonkasiga uzatildi — keyingi iş öşa yerda.",
+      "off": "Sozlamalarda yoqilmagunça AI javob bermaydi.",
+      "other": "Lid markazning öz ustunida — AI bu yerda javob bermaydi."
+    },
+    "returnToAi": "AI ga qaytariş",
+    "stopAi": "Şu suhbatda AI ni töxtatiş",
+    "returnNoPermission": "AI ga qaytariş uçun «Ijtimoiy tarmoqlar»ni sozlaş yoki yozişma yuboriş ruxsati kerak.",
+    "replies_one": "AI javoblari: {{count}}",
+    "replies_other": "AI javoblari: {{count}}",
+    "noReplies": "Hali AI javobi yöq",
+    "showAll": "Yana {{count}} ta javob",
+    "handoff": {
+      "title": "Telefon kelganda lid boradi",
+      "none": "Uzatiş qoidasi yöq — lid şu doskada qoladi"
+    },
+    "phoneByAi": "AI aniqladi",
+    "phoneByAiHint": "Raqamni AI suhbatdoş yozişmadan oldi"
+  },
+  "settings": {
+    "title": "AI suhbatdoş sozlamalari",
+    "enabled": "AI suhbatdoş yoqilgan",
+    "enabledHint": "Öçiq bölsa yozişmalar doskaga tuşaveradi, lekin AI javob bermaydi.",
+    "channels": "Kanallar",
+    "channelHint": {
+      "instagram": "Instagram Direct xabarlariga AI javob beradi.",
+      "messenger": "Facebook Messenger xabarlariga AI javob beradi.",
+      "telegram_bot": "Telegram lid boti yozişmalariga AI javob beradi."
+    },
+    "telegramToSocial": "Telegram lid boti ham şu doskaga",
+    "telegramToSocialHint": "Botdan kelgan yangi yozişma sotuv varonkasi örniga şu doskada lid bölib oçiladi.",
+    "mode": "Rejim",
+    "modeConfirmHint": "AI javobni tayyorlaydi, mijozga esa siz «Yuboriş» bosgandan keyin ketadi.",
+    "modeAutoHint": "AI işonçi çegaradan yuqori bölsa javobni özi yuboradi, qolgani tasdiqqa tuşadi.",
+    "notReadyTitle": "AI hali tayyor emas",
+    "notReady": "Aniqlik {{accuracy}} %, baholar {{total}} ta. Tavsiya: kamida {{min_total}} ta baho va {{min_rate}} % aniqlik. Tayyor bölgunça javoblar baribir tasdiqqa tuşadi.",
+    "threshold": "Işonç çegarasi",
+    "thresholdHint": "Şundan past işonçli javob baribir tasdiqqa tuşadi.",
+    "style": "Javob uslubi",
+    "tellsPrice": "Narxni aytadi",
+    "tellsPriceHint": "Öçiq bölsa narx söralganda AI telefon raqamini söraydi.",
+    "discount": "Çegirmani muhokama qiladi",
+    "discountHint": "Öçiq bölsa çegirma haqida operator gaplaşadi.",
+    "tone": "Ohang",
+    "customerLanguage": "Mijoz tilida javob beradi",
+    "customerLanguageHint": "Mijoz rusça yozsa — rusça, özbekça yozsa — özbekça.",
+    "timing": "Vaqt",
+    "offHours": "Iş vaqtidan taşqari AI nima qilsin?",
+    "quiet": "Operator mijozga özi yozgaç, AI neça daqiqa aralaşmasin?",
+    "quietHint": "Sahab'dan ham, tarmoqning öz ilovasidan (masalan, Instagram) yozgani ham hisoblanadi. 0 — AI kutmaydi.",
+    "nudge": "Mijoz neça soat javob bermasa, AI unga bir marta eslatma yozsin?",
+    "nudgeHint": "Faqat «AI suhbatda» ustunidagi kartalarga, bitta suhbatga bir marta.",
+    "silent": "Yozişma neça kun jim tursa, karta «Javob bermadi» ustuniga ötsin?",
+    "silentHint": "Faqat «AI suhbatda» ustunidan; AI yoki operator yozgan xabar ham sanoqni qaytadan boşlaydi.",
+    "extra": "Qöşimça körsatmalar",
+    "extraPlaceholder": "Masalan: «Har javob oxirida bepul sinov darsiga taklif qil».",
+    "extraHint": "«Notöğri» bahosidagi körsatmalar ham şu yerga qöşiladi.",
+    "aiKey": "AI kaliti va modeli — Sozlamalar → Sun'iy intellekt",
+    "aiKeyOpen": "Oçiş",
+    "followupSms": "Oyna yopilsa SMS bilan davom",
+    "followupSmsHint": "Instagram/Messenger'da mijoz 24 soatdan beri yozmagan bölsa Meta javobga ruxsat bermaydi — turtki Telegram yozişmasiga (ulangan bölsa) yoki SMS bilan ketadi. SMS pul: bir lidga bir marta.",
+    "followupTemplate": "SMS şabloni",
+    "followupTemplateHint": "Eskiz tasdiqlagan, qölda yuboriladigan şablon. {NAME} — mijoz ismi.",
+    "followupTemplatePlaceholder": "Şablonni tanlang",
+    "followupNotApproved": "Eskiz tasdiqlamagan"
+  },
+  "comments": {
+    "title": "Izoh avtomati",
+    "button": "Izoh avtomati",
+    "intro": "Post ostidagi izohda kalit söz bölsa — izohga qisqa javob, Direct'ga xabar va lid.",
+    "add": "Qoida",
+    "newTitle": "Yangi qoida",
+    "editTitle": "Qoidani tahrirlaş",
+    "back": "Qoidalar",
+    "empty": "Hali qoida yöq",
+    "emptyHint": "Masalan: «narx» yozganlarga Direct'da narxlarni yuboriş.",
+    "allPosts": "Hamma postlar",
+    "anyComment": "Har qanday izoh",
+    "postsGone": "Postlari öçirilgan — qoida işlamayapti",
+    "postsGoneHint": "Bu qoidaning postlari öçirilgan. Post tanlang — böş qolsa, qoida hamma postlarga işlaydi.",
+    "keywords": "Kalit sözlar",
+    "keywordsPlaceholder": "Söz yozib Enter bosing",
+    "keywordsHint": "Böş bölsa — har bir izohga işlaydi.",
+    "removeKeyword": "Olib taşlaş",
+    "replyText": "Izohga javob",
+    "replyPlaceholder": "Masalan: «Batafsil ma'lumotni Direct'ga yubordik»",
+    "dmText": "Direct'ga xabar",
+    "replyTextAi": "Zaxira javob (ixtiyoriy)",
+    "replyPlaceholderAi": "AI javob yoza olmasa şu matn ketadi",
+    "dmTextOptional": "Direct'ga xabar (ixtiyoriy)",
+    "aiModeNote": "Izohga javobni AI yozadi — matn yoziş şart emas. Direct'ga xabar faqat yozilsa ketadi.",
+    "aiWrites": "AI yozadi",
+    "dmPlaceholder": "Mijozga şaxsiy xabar — keyin suhbatni AI davom ettiradi",
+    "needOne": "Izohga javob yoki Direct xabari — kamida bittasi yozilsin.",
+    "openLead": "Lid oçilsin",
+    "active": "Faol",
+    "deleteTitle": "Qoidani öçiriş",
+    "deleteMessage": "Qoida öçiriladi, izoh jurnali qoladi.",
+    "eventsEmpty": "Hali izoh kelmagan.",
+    "noRule": "Qoidasiz",
+    "repeat": "Takror izoh",
+    "repeatHint": "Bu odamga şu post ostida avval javob berilgan — avtomat bir odamga bir post ostida bir marta javob yozadi.",
+    "notSent": "Javob ketmadi",
+    "notSentHint": "Qoida işladi, lekin odamga heç narsa yetmadi. Uning keyingi izohiga avtomat yana javob yozadi.",
+    "replied": "Javob berildi",
+    "dmSent": "Direct ketdi",
+    "replyMode": "Izohga javobni kim yozadi",
+    "replyModeTemplate": "Şablon",
+    "replyModeAi": "AI yozadi",
+    "replyModeHintTemplate": "Izohga pastdagi matn aynan yoziladi, Direct xabari ham şablondan.",
+    "aiBlocked": {
+      "stopped": "AI suhbatdoş hozir töxtatilgan",
+      "no_key": "AI kaliti ulanmagan",
+      "fallback": "— izohga zaxira matn ketadi.",
+      "noReply": "— zaxira matn yöq, izoh javobsiz qoladi."
+    },
+    "aiRepliesHint": "AI izohga yozgan har bir javobni baholang: notöğri bölsa sababini yozing — AI eslab qoladi va keyingi izohlarga şunga qarab javob beradi.",
+    "aiRepliesEmpty": "AI hali izohga javob yozmagan.",
+    "aiNotePlaceholder": "Nima notöğri edi? Masalan: «Izohda narx yozmasin» yoki «Qisqaroq yozsin».",
+    "aiNoteSave": "Saqlaş va örgatiş",
+    "telegramLinkHint": "YouTube'da Direct yöq — ommaviy javob oxiriga Mijozlar botining havolasi qöşiladi (yozişmasi yoqilgan bölişi kerak). Havola bitta videoning hamma javobida bir xil. YouTube izohidan lid oçilmaydi: kim havolani bossa, unga alohida lid oçiladi va qaysi videodan kelgani körinadi. Matnda {TELEGRAM} yozilsa havola öşa joyga tuşadi.",
+    "copyTitle": "Nusxadan yangi qoida",
+    "addFirst": "Birinçi qoidani qöşiş",
+    "tabs": {
+      "rules": "Qoidalar",
+      "ai": "AI javoblari",
+      "events": "Izohlar jurnali"
+    },
+    "untitled": {
+      "post": "{{network}} posti",
+      "video": "{{network}} video",
+      "short": "{{network}} Shorts"
+    },
+    "ago": {
+      "justNow": "hozirgina",
+      "minutesAgo": "{{count}} daqiqa oldin",
+      "hoursAgo": "{{count}} soat oldin",
+      "yesterday": "keça {{date}}"
+    },
+    "act": {
+      "aiReply": "AI javob",
+      "fallback": "zaxira: {{text}}",
+      "reply": "Izohga javob",
+      "dm": "Direct",
+      "lead": "Lid",
+      "telegram": "Telegram havola"
+    },
+    "morePostsShort_one": "+{{count}} post",
+    "morePostsShort_other": "+{{count}} post",
+    "neverFired": "Hali işlamagan",
+    "firedShort_one": "{{count}} marta işladi",
+    "firedShort_other": "{{count}} marta işladi",
+    "lastFired": "oxirgisi {{when}}",
+    "turnOff": "Qoidani öçiriş",
+    "turnOn": "Qoidani yoqiş",
+    "menu": {
+      "title": "Amallar",
+      "edit": "Tahrirlaş",
+      "copy": "Nusxa olish",
+      "delete": "Öçiriş"
+    },
+    "filter": {
+      "all": "Hammasi",
+      "any": "Hamma postlarga",
+      "unrated": "Baholanmagan"
+    },
+    "aiAllRated": "Hammasi baholangan",
+    "openLeadLink": "Lidni oçiş",
+    "telegramLinkShort": "Javobga Telegram havolasi qöşilsin",
+    "preview": {
+      "title": "Mijoz şuni köradi",
+      "sampleComment": "Narxi qança?",
+      "client": "Mijoz",
+      "center": "Markaz javobi",
+      "aiWrites": "AI izohga mos qisqa javob yozadi",
+      "telegram": "oxirida Telegram havolasi",
+      "dm": "Direct'ga xabar",
+      "lead": "«Ijtimoiy tarmoqlar» doskasida lid oçiladi"
+    },
+    "form": {
+      "whenTitle": "Qaysi izohlarga",
+      "thenTitle": "Nima qilinadi",
+      "selectedPosts": "Tanlangan postlar",
+      "allPostsHint": "Instagram, Facebook va YouTube'dagi hamma postlar — keyin joylanganlari ham.",
+      "pickPosts": "Postni tanlang",
+      "pickPostsHint": "Kamida bitta post tanlang.",
+      "noDmOnYouTube": "YouTube'da şaxsiy xabar yöq — faqat izohga javob yoziladi.",
+      "openLeadHint": "Izoh yozgan odam lid bölib doskaga tuşadi.",
+      "openLeadNotYouTube": "YouTube izohlaridan lid oçilmaydi — u yerda lid Telegram havolasi bosilganda oçiladi.",
+      "youtubeEvery": "YouTube izohlari har 10 daqiqada tortiladi.",
+      "create": "Qoidani yaratiş",
+      "addMorePosts": "Yana post qöşiş"
+    }
+  },
+  "postGuess": "Taxmin",
+  "postGuessHint": "Sahab taxmini: şu mijozning izohi yoki reklamasi böyiça, bölmasa eng sönggi post"
+}

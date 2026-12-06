@@ -1,0 +1,39 @@
+{
+  "title": "Xonalar",
+  "columns": {
+    "branch": "Filial",
+    "rooms": "Xonalar",
+    "seats": "Örinlar"
+  },
+  "create": "Xona yaratiş",
+  "edit": "Xonani tahrirlaş",
+  "delete": "Xonani öçiriş",
+  "deleteConfirm": "Bu xonani öçirişni xohlaysizmi? Bu amalni bekor qilib bölmaydi.",
+  "subtitle": "{{rooms}} ta xona · {{branches}} ta filial",
+  "searchPlaceholder": "Xona nomi",
+  "allBranches": "Barçasi",
+  "branchSummary": "{{rooms}} ta xona · {{seats}} örin",
+  "byBranch": "Filiallar böyiça",
+  "total": "Jami",
+  "empty": "Xona topilmadi",
+  "form": {
+    "name": "Nomi",
+    "capacity": "Siğim",
+    "save": "Saqlaş"
+  },
+  "table": {
+    "columns": {
+      "name": "Xona nomi",
+      "capacity": "Siğim"
+    },
+    "mobile": {
+      "room": "Xona",
+      "capacity": "Siğim"
+    },
+    "actions": {
+      "edit": "Tahrirlaş",
+      "delete": "Öçiriş"
+    },
+    "seats": "örin"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "title": "Kitoblar",
+  "pages": {
+    "sell": "Kitob sotiş",
+    "sales": "Tuşum",
+    "arrivals": "Kelgan kitoblar",
+    "stock": "Qoldiq",
+    "expenses": "Xarajat",
+    "finance": "Moliya",
+    "catalog": "Kitob ma'lumotlari",
+    "inventory": "Ombor"
+  },
+  "common": {
+    "date": "Sana",
+    "month": "Oy",
+    "book": "Kitob",
+    "category": "Turkum",
+    "quantity": "Soni",
+    "unitPrice": "Donasi narxi",
+    "amount": "Summa",
+    "total": "Jami",
+    "paymentMethod": "Tölov turi",
+    "note": "Izoh",
+    "actions": "Amallar",
+    "search": "Qidiriş",
+    "save": "Saqlaş",
+    "cancel": "Bekor qiliş",
+    "add": "Qöşiş",
+    "edit": "Tahrirlaş",
+    "delete": "Öçiriş",
+    "dateRange": "Sana oraliği",
+    "selectPlaceholder": "Tanlang...",
+    "noMethod": "Körsatilmagan",
+    "createdBy": "Kiritdi",
+    "all": "Barçasi"
+  },
+  "buyerTypes": {
+    "student": "Öquvçi",
+    "teacher": "Ustoz",
+    "staff": "Xodim",
+    "other": "Boşqa"
+  },
+  "sell": {
+    "title": "Kitob sotiş",
+    "pickBook": "Kitobni tanlang",
+    "searchBook": "Kitob nomi böyiça qidiriş",
+    "remaining": "Qoldi",
+    "outOfStock": "Tugagan",
+    "lowStock": "Kam qoldi",
+    "cart": "Sotuv",
+    "noBookSelected": "Çapdan kitob tanlang",
+    "buyer": "Xaridor",
+    "buyerSearch": "Ism yoki telefon böyiça qidiriş",
+    "buyerName": "Xaridor ismi",
+    "buyerRequired": "Xaridor tanlanişi kerak",
+    "buyerNameRequired": "Xaridor ismi kiritilişi kerak",
+    "bookRequired": "Kitob tanlanişi kerak",
+    "paymentMethodRequired": "Tölov turi tanlanişi kerak",
+    "quantityMin": "Soni kamida 1 bölişi kerak",
+    "sellButton": "Sotiş — {{total}} UZS",
+    "overSell": "Diqqat: omborda {{remaining}} dona qoldi, siz {{quantity}} dona sotmoqçisiz",
+    "notFound": "Heç narsa topilmadi",
+    "startTyping": "Qidiriş uçun yozing...",
+    "seller": "Sotuvçi",
+    "priceOverride": "Narx qölda özgartirilgan",
+    "branchRequired": "Kitoblar bölimi filial kesimida işlaydi — sotiş uçun avval aniq filialni tanlang.",
+    "split": {
+      "title": "Bölib tölaş",
+      "hint": "Bir neçta turni tanlasangiz, summa ular orasida bölinadi",
+      "paid": "Bölingan",
+      "balanced": "Mos",
+      "left": "Taqsimlanmadi: {{amount}}",
+      "over": "Ortiqça: {{amount}}",
+      "remove": "Olib taşlaş",
+      "amountRequired": "Har bir tölov turi uçun summa kiritilişi kerak",
+      "mismatch": "Tölovlar yiğindisi ({{paid}}) sotuv summasiga ({{total}}) teng emas"
+    },
+    "saleDate": "Sotuv sanasi",
+    "pickBranch": "Avval sotuv filialini tanlang — kitoblar öşa filialning qoldiği bilan körinadi."
+  },
+  "sales": {
+    "title": "Tuşum — sotilgan kitoblar",
+    "summary": {
+      "total": "Umumiy tuşum",
+      "quantity": "Sotilgan kitoblar soni",
+      "byMethod": "Tölov turlari böyiça",
+      "grossProfit": "Yalpi foyda",
+      "costTotal": "Tannarx"
+    },
+    "table": {
+      "buyer": "Xaridor",
+      "seller": "Sotuvçi",
+      "allocations": "Partiyalar"
+    },
+    "filters": {
+      "buyerType": "Xaridor turi"
+    },
+    "sellButton": "Kitob sotiş",
+    "editTitle": "Sotuvni tahrirlaş",
+    "delete": {
+      "title": "Sotuvni öçiriş",
+      "subtitle": "Sotuv öçirilsa kitob soni qoldiqqa qaytadi. Bu amalni ortga qaytarib bölmaydi."
+    }
+  },
+  "arrivals": {
+    "title": "Kelgan kitoblar",
+    "summary": {
+      "quantity": "Kelgan kitoblar soni",
+      "cost": "Keliş umumiy",
+      "saleValue": "Sotiş umumiy",
+      "profit": "Kutilayotgan foyda"
+    },
+    "table": {
+      "unitSalePrice": "Sotiş narxi",
+      "saleTotal": "Sotiş umumiy",
+      "unitCostPrice": "Keliş narxi",
+      "costTotal": "Keliş umumiy",
+      "profit": "Umumiy foyda"
+    },
+    "form": {
+      "title": "Kelgan kitob qöşiş",
+      "editTitle": "Kelgan kitobni tahrirlaş",
+      "bookRequired": "Kitob tanlanişi kerak",
+      "dateRequired": "Sana kiritilişi kerak",
+      "quantityRequired": "Soni kiritilişi kerak",
+      "priceFromBook": "Narxlar kitob kartasidan olinadi — bu yerda kiritilmaydi."
+    },
+    "delete": {
+      "title": "Kelgan kitobni öçiriş",
+      "subtitle": "Yozuv öçirilsa qoldiq qayta hisoblanadi."
+    }
+  },
+  "inventory": {
+    "title": "Ombor",
+    "subtitle": "Kitoblar, qoldiq va kelgan partiyalar — bitta sahifada",
+    "view": {
+      "books": "Kitoblar",
+      "arrivals": "Kelganlar jurnali",
+      "transfers": "Köçirişlar"
+    },
+    "receive": "Kitob qabul qiliş",
+    "newBook": "Yangi kitob",
+    "inactiveBadge": "Nofaol",
+    "card": {
+      "title": "Kitob kartasi",
+      "open": "Kitob kartasini oçiş",
+      "margin": "Foyda / dona",
+      "stats": "Qoldiq holati",
+      "level": "Kelganning {{percent}}% i omborda",
+      "arrivals": "Partiyalar",
+      "arrivalsEmpty": "Bu kitob hali qabul qilinmagan",
+      "arrivalsEmptyHint": "«Qöşiş» bilan birinçi partiyani kiriting — qoldiq şundan hisoblanadi",
+      "pcs": "dona",
+      "moreInJournal": "Yana {{count}} ta partiya — jurnalda köriş",
+      "branches": "Filiallar kesimida",
+      "branchLine": "Kelgan {{arrived}} · sotilgan {{sold}}",
+      "branchMoved": "köçiriş {{value}}"
+    },
+    "bookCount": "{{count}} ta kitob",
+    "searchPlaceholder": "Kitob nomi böyiça qidiriş",
+    "inactiveChip": "Nofaollar",
+    "state": {
+      "all": "Barçasi",
+      "ok": "Yetarli",
+      "low": "Kam qoldi",
+      "out": "Tugagan"
+    },
+    "priceHint": "Bu narx hamma partiyaga amal qiladi — özgartirsangiz eski partiyalardagi kitoblar ham şu narxda sotiladi.",
+    "subtitleAll": "Barça filiallar: qoldiq yiğindisi, holat — eng kam qolgan filial böyiça"
+  },
+  "stock": {
+    "title": "Kitoblar qoldiği",
+    "summary": {
+      "arrived": "Jami kelgan",
+      "sold": "Jami sotilgan",
+      "remaining": "Qoldiq",
+      "planValue": "Qoldiq qiymati (reja)",
+      "soldAmount": "Sotilgan summa (fakt)",
+      "lowStock": "Kam qolganlar"
+    },
+    "table": {
+      "arrived": "Kelgan",
+      "sold": "Sotildi",
+      "remaining": "Qoldi",
+      "salePrice": "Sotiş narxi",
+      "planValue": "Summa (reja)",
+      "soldAmount": "Summa (fakt)"
+    },
+    "lowStockOnly": "Faqat kam qolganlar",
+    "lowBadge": "Kam qoldi",
+    "outBadge": "Tugagan",
+    "outInBranches": "{{count}} filialda tugagan",
+    "lowInBranches": "{{count}} filialda kam"
+  },
+  "expenses": {
+    "title": "Kitob xarajatlari",
+    "summary": {
+      "total": "Jami xarajat",
+      "byCategory": "Turkumlar böyiça",
+      "byMethod": "Tölov turlari böyiça"
+    },
+    "table": {
+      "name": "Xarajat nomi",
+      "recipient": "Oluvçi"
+    },
+    "form": {
+      "title": "Yangi xarajat",
+      "editTitle": "Xarajatni tahrirlaş",
+      "recipientName": "Oluvçi (ism)",
+      "amountRequired": "Summa kiritilişi kerak",
+      "amountNotZero": "Summa nol bölişi mumkin emas",
+      "categoryRequired": "Turkum tanlanişi kerak",
+      "dateRequired": "Sana kiritilişi kerak",
+      "negativeHint": "Manfiy summa — tuzatiş/oydan oyga köçiriş uçun"
+    },
+    "delete": {
+      "title": "Xarajatni öçiriş",
+      "subtitle": "Yozuv öçirilsa moliya qayta hisoblanadi."
+    },
+    "categories": {
+      "title": "Turkumlar",
+      "name": "Turkum nomi",
+      "nameRequired": "Turkum nomi kiritilişi kerak",
+      "hint": "Turkum — xarajat nomlari röyxati. Moliyadagi oylik hisobot va reja ham şu turkumlar kesimida yuritiladi.",
+      "delete": {
+        "title": "Turkumni öçiriş",
+        "subtitle": "Mavjud xarajatlar tarixda turkum nomi bilan qoladi, turkum yangi tanlovlardan yöqoladi."
+      }
+    }
+  },
+  "finance": {
+    "title": "Kitoblar moliyasi",
+    "overall": {
+      "title": "Umumiy moliya",
+      "income": "Umumiy tuşum",
+      "expense": "Umumiy xarajat",
+      "remaining": "Qolgan summa",
+      "soldQuantity": "Sotilgan kitoblar",
+      "allTime": "Butun davr",
+      "byMethodTitle": "Tölov turlari kesimida",
+      "colIncome": "Tuşum",
+      "colExpense": "Xarajat",
+      "colRemaining": "Qoldiq"
+    },
+    "monthly": {
+      "title": "Oylik hisobot",
+      "income": "Umumiy tuşum",
+      "expensesTotal": "Jami xarajat",
+      "netProfit": "Sof foyda",
+      "share": "Uluş"
+    },
+    "plan": {
+      "title": "Oylik reja",
+      "plan": "Reja",
+      "fact": "Fakt",
+      "remaining": "Qoldi",
+      "saveButton": "Rejani saqlaş",
+      "total": "Jami",
+      "pickBranch": "Barça filiallar yiğindisi — rejani kiritiş uçun yuqorida filialni tanlang."
+    }
+  },
+  "catalog": {
+    "title": "Kitob ma'lumotlari",
+    "books": {
+      "table": {
+        "salePrice": "Sotiş narxi",
+        "costPrice": "Keliş narxi",
+        "minStock": "Min. qoldiq",
+        "remaining": "Qoldi",
+        "active": "Faol"
+      },
+      "form": {
+        "title": "Yangi kitob",
+        "editTitle": "Kitobni tahrirlaş",
+        "name": "Kitob nomi",
+        "nameRequired": "Kitob nomi kiritilişi kerak",
+        "minStockHint": "Qoldiq şu sondan kam bölsa qoldiq sahifasida ogohlantiriş çiqadi",
+        "inactive": "Nofaol (sotuvda körinmaydi)",
+        "imageUpload": "Rasm yuklaş",
+        "imageChange": "Rasmni almaştiriş",
+        "imageInvalid": "Faqat rasm fayli tanlang (JPG, PNG, GIF, WebP)",
+        "imageTooLarge": "Rasm hajmi 5MB dan oşmasin",
+        "imageUploadFailed": "Rasm yuklanmadi — qayta urinib köring"
+      },
+      "delete": {
+        "title": "Kitobni öçiriş",
+        "subtitle": "Kitob röyxatlardan yöqoladi, tarix (sotuvlar, kelganlar) saqlanib qoladi.",
+        "blockedTitle": "Kitobni öçirib bölmaydi",
+        "blockedText": "Bu kitob filiallarda bor. Katalog hamma filialga umumiy — öçirilsa uning qoldiği ham hamma filialdan yöqoladi.",
+        "blockedHint": "Bir xil kitob ikki xil nom bilan kiritilgan bölsa — uni boşqasiga birlaştiring: filiallardagi qoldiqlar qöşiladi. Endi sotilmasa — faolsiz qiling: sotuvda körinmaydi, qoldiği saqlanadi.",
+        "deactivate": "Faolsiz qiliş",
+        "count": "{{n}} ta"
+      },
+      "merge": {
+        "action": "Boşqa kitobga birlaştiriş",
+        "title": "Kitobni birlaştiriş",
+        "source": "Birlaştiriladigan kitob",
+        "target": "Qaysi kitobga",
+        "targetPlaceholder": "Qoladigan kitobni tanlang",
+        "inactive": "nofaol",
+        "explain": "«{{source}}» öçiriladi. Uning kelgan, sotilgan va köçirilgan yozuvlari «{{target}}» ga ötadi — filiallardagi qoldiqlar qöşiladi. Nom, narx va min. qoldiq «{{target}}» niki qoladi.",
+        "colSource": "Şu kitob",
+        "colTarget": "Tanlangan",
+        "colAfter": "Keyin",
+        "total": "Jami",
+        "confirm": "Birlaştiriş"
+      }
+    }
+  },
+  "paymentTypes": {
+    "title": "Tölov turlari",
+    "name": "Tölov turi nomi",
+    "nameRequired": "Tölov turi nomi kiritilişi kerak",
+    "hint": "Kitoblar bölimining öz tölov turlari — sotuv va xarajatlarda şu röyxatdan tanlanadi.",
+    "empty": "Tölov turi hali qöşilmagan — tepadagi tugma orqali qöşing.",
+    "legacy": "{{name}} (eski tur)",
+    "delete": {
+      "title": "Tölov turini öçiriş",
+      "subtitle": "Eski sotuv/xarajatlar tarixda nom bilan qoladi, tur yangi tanlovlardan yöqoladi."
+    }
+  },
+  "branch": {
+    "label": "Filial",
+    "placeholder": "Filialni tanlang",
+    "all": "Barça filiallar",
+    "required": "Filialni tanlang",
+    "none": "Filialsiz"
+  },
+  "transfers": {
+    "action": "Köçiriş",
+    "from": "Qaysi filialdan",
+    "to": "Qaysi filialga",
+    "form": {
+      "title": "Kitobni boşqa filialga köçiriş",
+      "editTitle": "Köçirişni tahrirlaş",
+      "toRequired": "Qabul qiluvçi filialni tanlang",
+      "available": "Bu filialda bor: {{count}} ta",
+      "overStock": "Filialda {{remaining}} ta bor, {{quantity}} ta köçirilmoqda — qoldiq minusga tuşadi."
+    },
+    "delete": {
+      "title": "Köçirişni öçiriş",
+      "subtitle": "Kitoblar manba filialga qaytadi (qoldiq qayta hisoblanadi)."
+    },
+    "summary": {
+      "count": "Köçirişlar",
+      "in": "Kelgan",
+      "out": "Ketgan",
+      "quantity": "Jami dona"
+    },
+    "dir": {
+      "in": "Kelgan",
+      "out": "Ketgan"
+    },
+    "table": {
+      "route": "Yönaliş",
+      "createdBy": "Kiritgan"
+    }
+  }
+}

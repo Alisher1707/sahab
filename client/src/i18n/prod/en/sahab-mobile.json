@@ -1,0 +1,468 @@
+{
+  "title": "Sahab Qo'ng'iroq",
+  "subtitle": "Each center connects its operator phones with a QR code or a connection code. SMS through the SIM, call recording upload and the SIM line are enabled together by one «Sahab Qo'ng'iroq» service.",
+  "tabs": {
+    "devices": "Phones",
+    "telephony": "Telephony",
+    "sms": "SMS route and queue",
+    "recordings": "Call recordings"
+  },
+  "capability": {
+    "sms": "SMS",
+    "calls": "Calls"
+  },
+  "status": {
+    "active": "Active",
+    "revoked": "Revoked"
+  },
+  "fields": {
+    "label": "Name",
+    "branch": "Branches",
+    "branchPlaceholder": "Whole center",
+    "branchesHint": "Leave empty for a whole-center phone. If you pick branches, staff of any of them see the phone and its recordings.",
+    "smsPerMinute": "At most how many new SMS per minute should this phone send?",
+    "deviceId": "Phone ID"
+  },
+  "units": {
+    "sms": "SMS"
+  },
+  "columns": {
+    "device": "Phone",
+    "noLabel": "Unnamed",
+    "branch": "Branches",
+    "allBranches": "Whole center",
+    "operators": "Employees",
+    "sharedPhone": "Shared phone · {{count}} employees",
+    "lastSeen": "Last seen"
+  },
+  "devices": {
+    "hint": "Click “Add new phone” and scan the QR code in the app; if the camera does not work, copy the connection code from the same window. No phone ID, server or token to type.",
+    "staffHint": "Employees are assigned on the «Telephony» tab: whoever gets a phone there calls through its SIM, answers its calls and hears its recordings.",
+    "assignStaff": "Assign employees"
+  },
+  "edit": {
+    "title": "Edit phone",
+    "branchHint": "Branches can be changed by leadership or by staff who work in every branch of the phone. The list decides who sees the phone's whole history, so it needs permission for every purpose the phone has ever had.",
+    "smsPerMinuteHint": "0 means no limit. Check the SIM and carrier limits."
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "menu": "Actions",
+    "revoke": "Disconnect {{capability}}",
+    "retry": "Try again",
+    "reconnect": "Reconnect"
+  },
+  "confirm": {
+    "revokeTitle": "Disconnect {{capability}}?",
+    "revokeText": "The phone loses access immediately. Queued messages and stored recordings stay in place, and messages do not move to another phone. Reconnecting needs a new code — the QR code or the connection code."
+  },
+  "route": {
+    "title": "How SMS is sent",
+    "hint": "Eskiz is the default. The phone SIM is used only if you choose it here, separately for manual and automatic SMS. Verification codes and passwords always go through Eskiz.",
+    "manual": "Manual SMS",
+    "automatic": "Automatic SMS",
+    "device": "Phone",
+    "devicePlaceholder": "Choose a phone with an active SMS token",
+    "provider": {
+      "eskiz": "Eskiz",
+      "phone": "Phone SIM"
+    },
+    "phoneWarning": "If the phone is off or its token is revoked, messages are not switched to Eskiz: they wait or are shown as failed.",
+    "saved": "Saved"
+  },
+  "jobs": {
+    "title": "Phone SMS queue",
+    "new": "New SMS",
+    "newTitle": "New SMS through the phone",
+    "phone": "Number",
+    "text": "Text",
+    "state": "Status",
+    "createdAt": "Created",
+    "allStates": "All statuses",
+    "enqueue": "Add to queue",
+    "segments": "{{length}} characters · {{parts}} SMS",
+    "realSmsWarning": "This sends a real SMS from the phone's SIM to this number.",
+    "noRetryHint": "Failed and unknown messages are never resent automatically: that could deliver the SMS twice."
+  },
+  "state": {
+    "queued": "Queued",
+    "claimed": "Taken by phone",
+    "accepted": "Accepted by phone",
+    "sending": "Sending",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "failed": "Failed",
+    "unknown": "Outcome unknown",
+    "expired": "Expired"
+  },
+  "recordings": {
+    "title": "Recording",
+    "startedAt": "Call time",
+    "phone": "Number",
+    "direction": "Direction",
+    "duration": "Duration",
+    "size": "Size",
+    "phoneFilter": "Search by number",
+    "allDirections": "All directions",
+    "play": "Listen",
+    "download": "Download",
+    "sharedOperator": "Caller unknown · {{count}} employees"
+  },
+  "direction": {
+    "incoming": "Incoming",
+    "outgoing": "Outgoing",
+    "unknown": "Unknown"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "loadFailed": "Could not load the data. Please try again."
+  },
+  "pairing": {
+    "title": "Add new phone",
+    "name": "Phone name",
+    "nameRequired": "Enter a phone name.",
+    "capabilities": "What it connects for",
+    "capabilityRequired": "Select at least one capability.",
+    "showQr": "Show QR code",
+    "qrAlt": "QR code to connect the phone",
+    "instructions": "Open the Sahab Qo'ng'iroq app on the phone and scan this QR code. The code works once. No camera? Use “Connect without a camera” below.",
+    "expiresIn": "Expires in {{time}}",
+    "refresh": "Refresh",
+    "newQr": "New QR",
+    "cancel": "Cancel",
+    "done": "Done",
+    "status": {
+      "pending": "Waiting for the phone",
+      "connected": "Phone connected",
+      "expired": "Expired",
+      "revoked": "Cancelled"
+    },
+    "expiredHint": "This code no longer works. Create a new one.",
+    "revokedHint": "This code was cancelled and no longer works.",
+    "connectedDevice": "{{name}} is connected to the center.",
+    "partial": "Not connected: {{names}}. The service is off for this center or the employee who made the QR lost permission.",
+    "smsRouteHint": "The SMS route did not change. To send SMS from this phone, choose the route yourself.",
+    "useForSms": "Use for SMS",
+    "manualTitle": "Connect without a camera",
+    "manualCodeLabel": "Connection code",
+    "manualHint": "Open the Sahab Qo'ng'iroq app on the phone, choose «Kod bilan ulanish» (connect with a code) and paste this code. It carries the same thing as the QR code and expires at the same moment. Keep this window open: closing it cancels the code.",
+    "copyCode": "Copy the code",
+    "codeCopied": "Code copied.",
+    "copyFailed": "Could not copy. Select the code in the field and copy it by hand."
+  },
+  "telephony": {
+    "notAvailable": "Automatic setup is not configured on this server yet. Contact the Sahab team.",
+    "otherPbx": "Telephony is set up manually on another PBX. Contact the Sahab team to change it.",
+    "moduleOff": "The «Sahab Qo'ng'iroq» service is not enabled for this center. Contact the Sahab team to enable it.",
+    "noPermission": "Connecting requires the “Edit call settings” permission.",
+    "connect": {
+      "title": "Connect telephony",
+      "text": "Operators make and take calls from Sahab through your center's SIM phone. Connecting takes one click: the server settings and security key are created automatically, then you pick the SIM phone and the operators.",
+      "button": "Connect",
+      "done": "Telephony connected. Now add a SIM phone."
+    },
+    "line": "SIM line",
+    "enabled": "On",
+    "disabled": "Off",
+    "enabledHint": "Operators can call from Sahab.",
+    "readyHint": "Everything is ready — turn the line on.",
+    "notReadyHint": "Before turning it on, choose at least one SIM phone and one operator.",
+    "switch": "Turn the line on",
+    "enabledDone": "The line is on",
+    "disabledDone": "The line is off",
+    "sync": {
+      "button": "Send again",
+      "done": "Settings sent to the PBX again"
+    },
+    "disconnect": {
+      "title": "Disconnect telephony",
+      "text": "The center will be removed from the PBX completely: the SIM phone and operators are disconnected from the line and calls stop. You can connect again later.",
+      "button": "Disconnect telephony",
+      "done": "Telephony disconnected"
+    },
+    "live": {
+      "online": "Connected",
+      "onlineRtt": "Connected · {{ms}} ms",
+      "offline": "Not connected"
+    },
+    "gateway": {
+      "title": "SIM phones",
+      "text": "The phones whose SIM cards carry the calls. Add several phones and they all work at the same time: each one carries one conversation, and each operator talks only through the phone assigned to them. The «Sahab Qo'ng'iroq» app on the phone must be connected for calls with a QR code.",
+      "placeholder": "Choose a phone",
+      "noDevices": "No phone is connected for calls.",
+      "openDevices": "Connect a phone",
+      "lastSeen": "Last seen: {{date}}",
+      "done": "SIM phone added",
+      "remove": "Remove",
+      "removed": "The SIM phone was disconnected from the line",
+      "appHint": "On the phone: “Sahab Qo'ng'iroq” → “SIM gateway” → “Enable gateway”. The settings reach the phone by themselves; the status turns “Connected” within a few seconds.",
+      "count": "{{count}} / {{max}}",
+      "addMore": "Add another phone",
+      "noMoreDevices": "To add another phone, first connect it for calls with a QR code.",
+      "full": "Up to {{max}} SIM phones.",
+      "removeTitle": "Remove SIM phone",
+      "removeText": "Calls through «{{name}}» will stop. Operators assigned to it move to the main SIM (the first phone in the list).",
+      "operators": "Operators: {{names}}",
+      "noOperators": "No one is assigned — calls to this SIM will not ring for anyone."
+    },
+    "operators": {
+      "title": "Operators",
+      "text": "Staff who make calls from Sahab. Each one calls only through the SIM phone assigned to them and answers only calls to that SIM.",
+      "count": "{{count}} / {{max}}",
+      "addPlaceholder": "Add a staff member",
+      "added": "Operator added",
+      "remove": "Remove",
+      "removeTitle": "Remove the operator",
+      "removeText": "{{name}} will no longer be able to call through this line.",
+      "removed": "Operator removed",
+      "noCallPermission": "Their role lacks the “Make calls” permission — they have a line but cannot call.",
+      "full": "At most {{max}} operators.",
+      "simHint": "Choose each operator's phone: outgoing calls go only from that SIM (if it is busy or offline, the call does not go through), and incoming calls ring only for operators assigned to that SIM. Operators without a choice use the main SIM.",
+      "simLabel": "Operator's SIM phone",
+      "simDone": "Operator's SIM phone saved",
+      "mainSim": "{{name}} (main)"
+    }
+  },
+  "guide": {
+    "tab": "Guide",
+    "open": "Guide and apps",
+    "title": "Sahab Qo'ng'iroq — guide for the center",
+    "intro": "Operators make and take calls right from Sahab through your center's SIM card, and every conversation is recorded. Setup takes four steps and needs no server access.",
+    "video": {
+      "title": "Video guide",
+      "hint": "All five steps in one video: installing the apps, connecting the phone to the center, turning on telephony, leads from calls and a test call.",
+      "lang": "The video is in Uzbek, with on-screen captions.",
+      "open": "Open on YouTube"
+    },
+    "apps": {
+      "title": "Apps for the phone",
+      "hint": "Scan the QR code with the SIM phone's camera — the app downloads straight to that phone. You can also download it to a computer and copy it to the phone.",
+      "size": "{{size}} MB",
+      "sahab": {
+        "name": "Sahab Qo'ng'iroq",
+        "desc": "Installed on the center's SIM phone; it carries calls through the SIM card.",
+        "version": "Version {{version}}",
+        "download": "Download",
+        "qr": "Scan on the phone",
+        "qrAlt": "QR code to download the Sahab Qo'ng'iroq app",
+        "linkHint": "The link works for 7 days and always gives the latest version.",
+        "notConfigured": "App download is not set up on this server yet — contact the Sahab team.",
+        "preparing": "The latest version of the app is being prepared. It will appear here in a few minutes.",
+        "error": "Could not load the app details."
+      },
+      "shizuku": {
+        "name": "Shizuku",
+        "desc": "Lets Sahab Qo'ng'iroq control call audio. Free.",
+        "version": "Version {{version}}",
+        "play": "Install from Google Play",
+        "apk": "Download APK",
+        "qr": "Scan — Google Play opens",
+        "qrAlt": "QR code to install Shizuku from Google Play",
+        "apkHint": "No Google Play on the phone? Download the APK from GitHub."
+      }
+    },
+    "flow": {
+      "title": "How it works",
+      "caption": "A call goes from Sahab to the client through the center's SIM card",
+      "nodes": [
+        {
+          "name": "Operator",
+          "lines": [
+            "Sahab, computer",
+            "with a headset"
+          ]
+        },
+        {
+          "name": "Sahab PBX",
+          "lines": [
+            "over the internet",
+            "records the call"
+          ]
+        },
+        {
+          "name": "SIM phone",
+          "lines": [
+            "stays at the center",
+            "Sahab Qo'ng'iroq"
+          ],
+          "accent": true
+        },
+        {
+          "name": "Client",
+          "lines": [
+            "an ordinary phone",
+            "sees the SIM number"
+          ]
+        }
+      ],
+      "text": "The operator calls from Sahab, and the SIM phone at the center passes it to the client as an ordinary call. The client sees the center's SIM number. An incoming call takes the way back and rings in Sahab."
+    },
+    "sections": [
+      {
+        "id": "needs",
+        "title": "What you need",
+        "lead": "Have everything ready before you start — tick it off as you go.",
+        "list": "check",
+        "items": [
+          "The «Sahab Qo'ng'iroq» service is enabled for your center. The Sahab team enables it — if you see this page, it is on.",
+          "One Android phone used only for this. It stays at the center and carries calls through the SIM card.",
+          "An active SIM card in the phone (slot 1) — clients call this number.",
+          "A steady Wi-Fi connection for the phone.",
+          "The «Sahab Qo'ng'iroq» app — download it from the «Apps for the phone» block above.",
+          "The «Shizuku» app on the phone — from the same block or Google Play (free).",
+          "The person setting up Sahab has the «Edit call settings» permission in their role.",
+          "Operators have the «Make calls» permission in their role, plus a microphone and headset on their computer."
+        ]
+      },
+      {
+        "id": "step1",
+        "title": "Step 1. Prepare the phone",
+        "lead": "The phone is set up once; after that it just stays at the center, charging and on Wi-Fi.",
+        "list": "ordered",
+        "items": [
+          "Install «Sahab Qo'ng'iroq»: on the SIM phone, scan the QR code above and open the file. If the phone asks, allow installing from this file.",
+          "Open the app and grant every permission it asks for: phone, microphone, SMS, notifications, running without battery restrictions.",
+          "Install and start «Shizuku». The steps to turn it on through «Wireless debugging» are inside the Shizuku app. Its status must be «running».",
+          "**On Xiaomi, Redmi or POCO:** Settings → «Additional settings» → «Developer options» → turn on «USB debugging (Security settings)». If «Developer options» is missing: Settings → «About phone» → tap the system version (MIUI or HyperOS) 7 times.",
+          "Turn mobile data off — the phone should use Wi-Fi only. If the connection keeps switching between Wi-Fi and mobile data, calls drop."
+        ],
+        "after": [
+          "After the phone restarts, Shizuku may need to be started again — the app tells you on screen."
+        ]
+      },
+      {
+        "id": "step2",
+        "title": "Step 2. Connect the phone to the center",
+        "lead": "The phone joins the center with a QR code — no IDs, servers or passwords to type.",
+        "list": "ordered",
+        "items": [
+          "On this page: the «Phones» tab → «Add new phone».",
+          "Give the phone a name (for example «Reception SIM»).",
+          "In «What it connects for» tick **«Calls»**. If you also want to send SMS through the SIM, tick «SMS» too.",
+          "If needed, pick «Branches»: staff of those branches will see the phone and its recordings. Leave it empty for a whole-center phone.",
+          "Click «Show QR code».",
+          "On the phone, scan the QR code in the «Sahab Qo'ng'iroq» app. If the camera doesn't work, copy the «Connection code» from the Sahab window and paste it into «Connect with a code» in the app.",
+          "The Sahab window shows «Phone connected»."
+        ],
+        "after": [
+          "The QR code works once and expires in 10 minutes; keep the Sahab window open until the phone is connected."
+        ]
+      },
+      {
+        "id": "step3",
+        "title": "Step 3. Connect telephony in Sahab",
+        "lead": "On this page — the «Telephony» tab. Everything happens here; no server access is needed.",
+        "list": "ordered",
+        "items": [
+          "Click **«Connect»**. The server settings and security key are created automatically. The line stays off for now.",
+          "**SIM phone** — choose the phone you connected in step 2.",
+          "**Operators** — add the staff who will make calls (up to 20). Choose a SIM phone for each: they call only through that SIM, and only calls to that SIM ring for them. If a warning says someone lacks the «Make calls» permission, add it to their role.",
+          "Switch on **«Turn the line on»**. It stays disabled until a SIM phone and at least one operator are chosen."
+        ],
+        "after": [
+          "While the page is open, every phone and operator shows a status: «Connected · 180 ms» or «Not connected». The SIM phone becomes «Connected» after step 4.",
+          "The menu has two more buttons: **«Send again»** — resends the settings to the server, the first thing to try if something stops working; **«Disconnect telephony»** — removes the center from the line completely; you can connect again later."
+        ]
+      },
+      {
+        "id": "step4",
+        "title": "Step 4. Turn the gateway on in the phone",
+        "lead": "The gateway is the part that connects the phone's SIM card to Sahab. Its settings come from Sahab automatically.",
+        "list": "ordered",
+        "items": [
+          "In «Sahab Qo'ng'iroq», tap the slider icon in the top right of the home screen → **«SIP gateway»**.",
+          "Tap **«Turn the gateway on»**. «Settings received» appears, and a few seconds later the SIM phone shows «Connected» in Sahab's «Telephony» tab.",
+          "Open **«Gateway control»** and turn on «Take over incoming calls on SIM 0». After that, clients' calls ring in Sahab; when it is off they ring on the phone itself.",
+          "**On Xiaomi, Redmi or POCO:** at the bottom of the same screen, «Advanced settings» → «Cellular audio» → **«Direct telephony»**. Turn off «Mute call audio on this phone». Without this, calls connect and drop at once, or the client can't hear the operator.",
+          "In «Health», all four rows should be green: Shizuku, Call audio access, Doze allowlisted, SIP registration."
+        ],
+        "after": [
+          "**Try it:** call your own mobile number from Sahab and check that both sides hear each other. Then call the center's number from your mobile — it should ring in Sahab."
+        ]
+      },
+      {
+        "id": "daily",
+        "title": "Daily work (for operators)",
+        "lead": "Operators do everything in Sahab itself; nobody needs to touch the SIM phone.",
+        "list": "bullet",
+        "items": [
+          "**Make a call.** The «Phone» panel → «Dial» → number → «Call». You can also click a number on a lead card. The first time, the browser asks for the microphone — click «Allow».",
+          "**Take a call.** In the «Incoming call» window click «Answer» or «Decline». The call rings for the operators assigned to that SIM, in every Sahab window they have open; whoever answers first takes it, and it stops for the rest.",
+          "**One line.** There is one SIM card, so there is one call at a time. While the line is busy, a second call doesn't go through: an operator's outgoing call won't connect, and an incoming client hears a busy tone.",
+          "**History.** The «Phone» panel → «Calls»: incoming, outgoing and missed calls, with a «Call back» button. The call also shows on the client's lead and student card.",
+          "**Recordings.** Every answered conversation is recorded and can be played in Sahab a few seconds after it ends (with the permission to view calls).",
+          "**Sound quality.** Use a headset: sound from the computer speakers gets back into the microphone and the client hears an echo."
+        ]
+      },
+      {
+        "id": "rules",
+        "title": "Rules for the SIM phone",
+        "lead": "The SIM phone is the center's phone line. If it is down, no operator can make a call.",
+        "list": "bullet",
+        "items": [
+          "Keep the phone charging and on one stable Wi-Fi network; mobile data off.",
+          "Don't close or uninstall «Sahab Qo'ng'iroq» and «Shizuku».",
+          "Don't make calls from this phone by hand — the line becomes busy.",
+          "Don't change the SIM card; if you do, tell the Sahab team.",
+          "Update the app only with «Download» on this page — install over the old one. If you uninstall and reinstall the app, the phone has to be connected again from step 2.",
+          "After the phone restarts: check that Shizuku is running and «SIP registration» is green in the app."
+        ]
+      },
+      {
+        "id": "trouble",
+        "title": "If something goes wrong",
+        "lead": "First look at the «Telephony» tab: are the SIM phone and operators «Connected»? Most problems show up there.",
+        "table": {
+          "head": [
+            "What happens",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "The tab says «service not enabled» or «not set up»",
+              "Contact the Sahab team"
+            ],
+            [
+              "The list of SIM phones is empty",
+              "The phone isn't connected for «Calls» — repeat step 2 and tick «Calls»"
+            ],
+            [
+              "The SIM phone is «Not connected»",
+              "On the phone, check Wi-Fi, Shizuku and «Turn the gateway on»; «SIP registration» should be green in the app"
+            ],
+            [
+              "The app shows «SIP registration: not configured»",
+              "The app is outdated — download the new version on this page and install it over the old one"
+            ],
+            [
+              "An operator can't make calls",
+              "Check that the operator is on the list and their role has «Make calls»; the line must be on"
+            ],
+            [
+              "«Microphone access denied»",
+              "The lock icon in the browser's address bar → Microphone → Allow"
+            ],
+            [
+              "A call connects and drops after 2 seconds, or the client can't hear the operator",
+              "On Xiaomi/Redmi/POCO choose «Direct telephony» and turn off «Mute call audio on this phone» (step 4)"
+            ],
+            [
+              "A call drops by itself after half a minute, no sound",
+              "Turn off mobile data on the phone, keep only Wi-Fi"
+            ],
+            [
+              "Incoming calls ring on the phone, not in Sahab",
+              "In «Gateway control» turn on «Take over incoming calls on SIM 0»"
+            ],
+            [
+              "Something else stopped working",
+              "Click «Send again» in the «Telephony» tab; if that doesn't help, write to the Sahab team"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

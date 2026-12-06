@@ -1,0 +1,234 @@
+{
+  "title": "SMS Settings",
+  "subtitle": "Automatic messages, templates and integration",
+  "tabs": {
+    "autoSms": "Auto-SMS",
+    "templates": "SMS Templates",
+    "integration": "SMS Integration"
+  },
+  "autoSms": {
+    "title": "Auto-SMS Service",
+    "subtitle": "Automatically send SMS to students and teachers",
+    "saved": "Auto-SMS settings saved",
+    "events": {
+      "balance_low": "Debtor notification",
+      "payment_made": "Payment Processed",
+      "birthday": "Student Birthday",
+      "absent": "For Parents (Attendance)",
+      "new_teacher": "New Teacher SMS",
+      "lead_after_hours": "Lead after working hours"
+    },
+    "eventHints": {
+      "lead_after_hours": "Sent to a new lead that arrives while the call center is closed (nobody on shift) — at most once per number in 12 hours.",
+      "new_teacher": "When a teacher is added, they receive their login details.",
+      "balance_low": "Sent to students with a negative balance on the chosen days and times.",
+      "payment_made": "Sent right after a payment is recorded.",
+      "absent": "Sent when a student is marked absent.",
+      "birthday": "Sent on the student's birthday at the chosen time."
+    },
+    "notifications": {
+      "balanceWarning": "Insufficient Balance",
+      "balanceWarningDays": "How many days before to send notification",
+      "paymentNotification": "Payment Processed",
+      "birthdayGreeting": "Student Birthday",
+      "parentNotification": "For Parents",
+      "parentNotificationSubtitle": "Attendance report, student did not attend class"
+    },
+    "newTeacherPreview": {
+      "label": "SMS sent automatically to the teacher:",
+      "text": "Hello, {teacher name}!\nYour account has been created.\nBranch: {branch name}\nLogin: {phone number}\nPassword: {password}"
+    },
+    "noTemplates": "No SMS templates available yet",
+    "createTemplate": "Create Template",
+    "templateRequired": "Template must be selected",
+    "sendTimes": {
+      "label": "Send times (how many per day)",
+      "add": "Add time",
+      "hint": "Sent {{count}} time(s) per day",
+      "labelSingle": "Send time (once per day)"
+    },
+    "skipWeekends": "Skip weekends (Sat/Sun)",
+    "contentLabel": "SMS text",
+    "contentPlaceholder": "Enter SMS text...",
+    "contentRequired": "SMS text is required",
+    "contentHint": "The text is saved as a hidden template for auto-SMS (goes through Eskiz moderation) and is not shown in the template list.",
+    "insertVariable": "Insert variable",
+    "moderationStatus": "Moderation:",
+    "days": {
+      "weekdaysLabel": "Days of week",
+      "monthDaysLabel": "Days of month",
+      "everyDay": "Empty — sent every day",
+      "wd1": "Mon",
+      "wd2": "Tue",
+      "wd3": "Wed",
+      "wd4": "Thu",
+      "wd5": "Fri",
+      "wd6": "Sat",
+      "wd7": "Sun"
+    },
+    "daySchedule": {
+      "label": "Send schedule (day + times)",
+      "day": "Day",
+      "addDay": "Add day",
+      "empty": "No days added yet — use “Add day” to set a day of month and its times.",
+      "everyDay": "Every day",
+      "specificDays": "Specific days",
+      "everyDayTimes": "Daily send times"
+    },
+    "minDebt": {
+      "label": "Minimum debt (UZS)",
+      "hint": "Students owing less than this amount get no reminder, so those who paid and only have a small leftover are not messaged. Empty or 0 — any debt."
+    },
+    "presetsLabel": "Ready-made samples:",
+    "preset": "Sample {{n}}",
+    "presetHint": "Insert a sample and edit it as you like",
+    "presets": {
+      "lead_after_hours": [
+        "Thank you, {STUDENT}! Your request is received. Our operator will call you during working hours. {LC}",
+        "Hello! Thank you for contacting {LC} — we will call you in the morning."
+      ],
+      "balance_low": [
+        "Dear parents! {STUDENT} has an outstanding balance of {INDEBTEDNESS} UZS for the {GROUP} group. Please pay on time. {LC}",
+        "{STUDENT}, your payment is due. Outstanding balance: {INDEBTEDNESS} UZS. Please make the payment. {LC}"
+      ],
+      "payment_made": [
+        "A payment of {AMOUNT} UZS for {STUDENT} has been received. Current balance: {BALANCE} UZS. Thank you! {LC}",
+        "Your payment has been received: {AMOUNT} UZS ({GROUP}). Thank you for your trust! {LC}"
+      ],
+      "birthday": [
+        "Dear {STUDENT}! Happy birthday from all of us! We wish you health, happiness and great success in your studies. The {LC} team",
+        "{STUDENT}, happy birthday! May your new year be full of achievements. {LC}"
+      ],
+      "absent": [
+        "Dear parents! Your child {STUDENT} did not attend today's class in the {GROUP} group. {LC}",
+        "{STUDENT} was absent from today's class ({GROUP}, teacher: {TEACHER}). Please contact us to let us know the reason. {LC}"
+      ]
+    }
+  },
+  "templates": {
+    "title": "SMS Templates",
+    "subtitle": "Create and manage your SMS templates",
+    "template": "Template",
+    "chooseTemplate": "Choose template",
+    "newTemplate": "New Template",
+    "availableVariables": "Available variables:",
+    "variables": {
+      "student": "Student's name",
+      "group": "Group name",
+      "teacher": "Teacher's name",
+      "time": "Time",
+      "room": "Room",
+      "days": "Days",
+      "balance": "Student's current balance",
+      "exId": "Student's additional ID",
+      "hours": "Group's start and end times",
+      "course": "Student's course name",
+      "indebtedness": "Student's debt",
+      "groupInfo": "Group information",
+      "lc": "Learning center name",
+      "telegram": "Telegram invite link (for a lead)",
+      "amount": "Payment amount"
+    },
+    "smsText": "SMS text:",
+    "characters": "characters",
+    "smsCount": "SMS",
+    "example": "Example:",
+    "usedVariables": "Used variables:",
+    "noTemplatesYet": "No templates yet",
+    "createFirstTemplate": "Create your first SMS template",
+    "createNewTemplate": "Create new template",
+    "copy": "Copy",
+    "copied": "Copied",
+    "edit": "Edit",
+    "delete": "Delete",
+    "eskizStatus": {
+      "not_sent": "Not sent to Eskiz",
+      "moderation": "In moderation",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "error": "Submit error"
+    },
+    "eskizWarning": {
+      "moderation": "This template is pending Eskiz moderation — SMS cannot be sent with it until approved.",
+      "rejected": "This template was rejected by Eskiz — SMS cannot be sent with it. Edit the text and resubmit.",
+      "error": "Failed to submit the template to Eskiz — SMS may not be sent with it. Save the text again to retry."
+    },
+    "importEskiz": "Import from Eskiz",
+    "categoriesManage": "Categories",
+    "filterAll": "All",
+    "filterNone": "Uncategorized",
+    "category": "Category",
+    "categoryManager": {
+      "title": "Categories",
+      "placeholder": "Category name",
+      "add": "Add",
+      "empty": "No categories yet",
+      "deleteConfirm": "Delete category? Templates will not be deleted.",
+      "templatesCount": "templates"
+    }
+  },
+  "templateForm": {
+    "newTemplate": "New Template",
+    "editTemplate": "Edit Template",
+    "templateName": "Template name",
+    "templateNamePlaceholder": "For example: Lesson reminder",
+    "templateType": "Template type",
+    "description": "Note (optional)",
+    "descriptionPlaceholder": "Note (optional)",
+    "addVariables": "Add variables:",
+    "smsText": "SMS text",
+    "smsTextPlaceholder": "Dear {STUDENT}, your {GROUP} group starts at {TIME}. Room: {ROOM}.",
+    "charactersCount": "characters",
+    "smsCount": "SMSes",
+    "example": "Example:",
+    "usedVariables": "Used variables:",
+    "create": "Create",
+    "save": "Save",
+    "eskizModerationNotice": "The template was submitted for Eskiz moderation. SMS cannot be sent with it until it is approved.",
+    "category": "Category",
+    "categoryNone": "Uncategorized",
+    "newCategory": "New category",
+    "categoryPlaceholder": "New category name",
+    "encodingGsm": "Latin",
+    "encodingUnicode": "Unicode",
+    "smsParts": "SMS",
+    "charsLeft": "chars left"
+  },
+  "templateDelete": {
+    "title": "Delete SMS Template",
+    "subtitle": "Are you sure you want to delete this SMS template? This action cannot be undone."
+  },
+  "templateNames": {
+    "balance_warning": "Balance Warning",
+    "payment_notification": "Payment Notification",
+    "birthday_greeting": "Birthday Greeting",
+    "parent_notification": "Parent Notification",
+    "lesson_reminder": "Lesson Reminder",
+    "attendance_reminder": "Attendance Reminder",
+    "payment_reminder": "Payment Reminder",
+    "welcome_message": "Welcome Message",
+    "course_completion": "Course Completion",
+    "exam_reminder": "Exam Reminder"
+  },
+  "integration": {
+    "eskiz": {
+      "title": "Eskiz SMS",
+      "enabled": "Eskiz SMS enabled",
+      "email": "Eskiz email (login)",
+      "secretKey": "Eskiz secret key (password)",
+      "nickname": "Eskiz nickname",
+      "balance": "Eskiz balance",
+      "balanceUnavailable": "Balance unavailable (Eskiz not configured or error)",
+      "refresh": "Refresh",
+      "smsUnit": "SMS",
+      "lowBalanceThreshold": "At how many SMS left on the Eskiz balance should a warning show on the main page?",
+      "lowBalanceThresholdHint": "0 — no warning. Only holders of the “View low SMS balance warning” permission see it."
+    }
+  },
+  "balanceBanner": {
+    "balance": "Eskiz SMS balance",
+    "low": "Low SMS balance! Please top up your Eskiz account.",
+    "unit": "SMS",
+    "threshold": "threshold"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Teglar",
+  "subtitle": "{{n}} ta teg",
+  "emptyTitle": "Hali teg qöşilmagan",
+  "emptyHint": "Teglar öquvçi va guruhlarni özingiz xohlagança belgilaşga yordam beradi — masalan «VIP» yoki «Ota-onasi bilan gaplaşiş kerak».",
+  "emptyCta": "Birinçi tegni qöşiş",
+  "create": "Teg yaratiş",
+  "edit": "Tegni tahrirlaş",
+  "delete": "Tegni öçiriş",
+  "deleteConfirm": "Uşbu tegni öçirişni tasdiqlaysizmi? Bu amalni bekor qilib bölmaydi.",
+  "moduleTypes": {
+    "students": "Talabalar",
+    "groups": "Guruhlar",
+    "tasks": "Vazifalar"
+  },
+  "form": {
+    "name": "Nomi",
+    "color": "Rang",
+    "moduleType": "Modul",
+    "moduleTypePlaceholder": "Modulni tanlang",
+    "save": "Saqlaş"
+  },
+  "table": {
+    "searchPlaceholder": "Teg nomi böyiça qidiriş",
+    "openList": "Şu teg qöyilganlar röyxatini oçiş",
+    "columns": {
+      "name": "Teg nomi",
+      "color": "Rang",
+      "moduleType": "Modul",
+      "usageCount": "Işlatilişi"
+    },
+    "actions": {
+      "edit": "Tahrirlaş",
+      "delete": "Öçiriş"
+    }
+  }
+}

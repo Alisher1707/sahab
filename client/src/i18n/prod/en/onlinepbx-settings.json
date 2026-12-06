@@ -1,0 +1,97 @@
+{
+  "title": "OnlinePBX (calling) integration",
+  "subtitle": "Each academy connects its own OnlinePBX account — operators can then call students, teachers and staff straight from the browser, from their profile page. All telephony settings — the call path, extensions, groups, queues, greetings and the blocklist — are managed here too.",
+  "connected": "Connected",
+  "notConnected": "Not connected",
+  "domain": "OnlinePBX domain",
+  "domainPlaceholder": "academy.onpbx.ru",
+  "authKey": "API key (auth_key)",
+  "authKeySaved": "Key saved — enter a new one to change it",
+  "authKeyPlaceholder": "Enter the API key",
+  "authKeyHint": "Domain and API key live in the OnlinePBX panel: Integration → API. The domain looks like `academy.onpbx.ru` (not the panel address).",
+  "enabled": "Telephony enabled",
+  "connect": "Connect",
+  "reconnect": "Save",
+  "extensionsTitle": "Operator extensions",
+  "extensionsHint": "Link an OnlinePBX extension number to every operator allowed to make calls.",
+  "columns": {
+    "staff": "Staff",
+    "extensionNum": "Extension number",
+    "actions": ""
+  },
+  "selectStaffPlaceholder": "Select a staff member",
+  "extensionNumPlaceholder": "e.g. 101",
+  "add": "Add",
+  "remove": "Remove",
+  "empty": {
+    "connectTitle": "Connect an OnlinePBX account first",
+    "connectText": "Enter the domain and API key above to link extension numbers.",
+    "extensionsTitle": "No operator has an extension linked yet",
+    "extensionsText": "Pick a staff member and extension number in the row below and add it."
+  },
+  "toasts": {
+    "connected": "OnlinePBX settings saved",
+    "extensionSaved": "Extension saved",
+    "extensionRemoved": "Extension removed",
+    "enabled": "Telephony enabled",
+    "disabled": "Telephony disabled"
+  },
+  "errors": {
+    "generic": "Couldn't complete the action.",
+    "selectStaffAndNumber": "Select a staff member and enter an extension number."
+  },
+  "lastSynced": "Last synced: {{date}}",
+  "neverSynced": "Not synced yet",
+  "enabledHint": "When off, operators can't place calls; history is kept.",
+  "table": {
+    "edit": "Edit",
+    "remove": "Remove"
+  },
+  "modal": {
+    "createTitle": "Assign an extension",
+    "editTitle": "Edit extension",
+    "staffRequired": "Select a staff member",
+    "extensionRequired": "Enter the extension number",
+    "extensionHint": "The operator's number in the OnlinePBX panel — usually three digits (101, 102 …).",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "deleteTitle": "Remove extension",
+  "deleteConfirm": "This staff member won't be able to call from the browser. Call history is kept.",
+  "webhook": {
+    "title": "Webhook — notified the moment a call comes in",
+    "hint": "Call history syncs every 5 minutes. With the webhook, a lead from an unknown number is created THE MOMENT the call comes in, and the lead page opens by itself in the answering operator's browser (Sales → Lead sources → Telephony).",
+    "url": "Webhook URL",
+    "copy": "Copy",
+    "copied": "URL copied",
+    "steps": "In the OnlinePBX panel: Услуги → Интеграция → Вебхуки → «Добавить» — paste the URL and tick these events:",
+    "events": {
+      "call_start": "Call start (call_start)",
+      "call_user_start": "Ringing at user (call_user_start) — which operator's phone is ringing",
+      "call_answer": "Answered (call_answer) — the lead page opens on this event",
+      "call_missed": "Missed (call_missed)",
+      "call_end": "Call end (call_end)"
+    },
+    "recentTitle": "Recently received events",
+    "recentHint": "To check what OnlinePBX actually sends — the last 10 raw events.",
+    "recentEmpty": "No events yet. Save the webhook in the panel and make a test call."
+  },
+  "route": {
+    "title": "Known client — straight to the owner",
+    "hint": "onlinePBX’s «HTTP-запрос» module asks Sahab before the greeting plays: if the number has an open lead, the call goes straight to the lead owner’s extension. Students, parents, staff and unknown callers go to the robot (greeting), as they do when the owner is busy. If the owner doesn’t answer, their own forwarding chain applies.",
+    "url": "HTTP request address",
+    "copied": "Address copied",
+    "steps": "In the onlinePBX panel: Настройка АТС → Входящие → add an «HTTP-запрос» module. Put this address in «Адрес» with ?fallback=<greeting number> at the end (e.g. ?fallback=5002), and set «Перенаправить на» to the greeting number as well. Then route incoming calls (the time rule) to this module instead of the greeting.",
+    "recentTitle": "Recent decisions",
+    "recentEmpty": "No requests yet.",
+    "toResponsible": "Sent to the owner: {{target}}",
+    "reasons": {
+      "busy": "Owner busy — to the robot",
+      "no_lead": "No open lead — to the robot",
+      "no_extension": "Owner has no extension — to the robot",
+      "known_person": "Student, parent or staff — to the robot",
+      "no_phone": "Number not recognised — to the robot",
+      "error": "Error — to the robot"
+    }
+  }
+}

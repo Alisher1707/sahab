@@ -1,61 +1,120 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { cn } from '@/utils/cn';
 
-const PLACEMENTS = {
-  'bottom-end': 'top-[calc(100%+6px)] end-0',
-  'bottom-start': 'top-[calc(100%+6px)] start-0',
-  'right-start': 'start-[calc(100%+8px)] top-0',
-};
+const GAP = 6;
+const VIEWPORT_PAD = 8;
 
 /**
- * Trigger'ga bog'langan ochiluvchi oyna. Tashqariga bosilganda yoki Escape'da yopiladi.
- * Holat tashqarida boshqariladi: `open` + `onOpenChange`.
+ * Trigger'ga bog'langan ochiluvchi oyna. Portal + fixed joylashuv — modal yoki
+ * aylantiriladigan blok ichida ham qirqilmaydi; pastda joy bo'lmasa yuqoriga ochiladi.
+ * Tashqariga bosilganda yoki Escape'da yopiladi. Holat tashqarida: `open` + `onOpenChange`.
+ *
+ * placement: 'bottom-start' | 'bottom-end' | 'right-start'
+ * matchWidth: panel kengligi trigger bilan bir xil bo'ladi
  */
 export function Popover({
   open,
   onOpenChange,
   trigger,
   placement = 'bottom-end',
+  matchWidth = false,
   className,
   wrapperClassName,
   children,
 }) {
   const rootRef = useRef(null);
+  const panelRef = useRef(null);
+  const [position, setPosition] = useState(null);
+
+  const updatePosition = useCallback(() => {
+    const anchor = rootRef.current?.getBoundingClientRect();
+    if (!anchor) return;
+    const panel = panelRef.current;
+    const panelWidth = matchWidth ? anchor.width : (panel?.offsetWidth ?? 0);
+    const panelHeight = panel?.offsetHeight ?? 0;
+
+    let top;
+    let left;
+    if (placement === 'right-start') {
+      top = anchor.top;
+      left = anchor.right + GAP + 2;
+    } else {
+      const below = anchor.bottom + GAP;
+      const fitsBelow = below + panelHeight <= window.innerHeight - VIEWPORT_PAD;
+      top =
+        fitsBelow || anchor.top - GAP - panelHeight < VIEWPORT_PAD
+          ? below
+          : anchor.top - GAP - panelHeight;
+      left = placement === 'bottom-end' ? anchor.right - panelWidth : anchor.left;
+    }
+
+    left = Math.min(Math.max(VIEWPORT_PAD, left), window.innerWidth - panelWidth - VIEWPORT_PAD);
+    setPosition({ top, left, width: matchWidth ? anchor.width : undefined });
+  }, [matchWidth, placement]);
+
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    updatePosition();
+    // Panel o'lchami ma'lum bo'lgach — aniq joylashtirish
+    const frame = requestAnimationFrame(updatePosition);
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [open, updatePosition]);
 
   useEffect(() => {
     if (!open) return undefined;
 
     const handlePointerDown = (event) => {
-      if (!rootRef.current?.contains(event.target)) onOpenChange(false);
+      if (rootRef.current?.contains(event.target) || panelRef.current?.contains(event.target)) {
+        return;
+      }
+      onOpenChange(false);
     };
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onOpenChange(false);
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onOpenChange(false);
+      }
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown, true);
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', handleKeyDown, true);
     };
   }, [open, onOpenChange]);
 
   return (
     <div ref={rootRef} className={cn('relative', wrapperClassName)}>
       {trigger}
-      {open && (
-        <div
-          role="dialog"
-          className={cn(
-            'absolute z-40 overflow-hidden rounded-xl bg-float text-primary shadow-[var(--sh-float-shadow)]',
-            PLACEMENTS[placement],
-            className,
-          )}
-        >
-          {children}
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div
+            ref={panelRef}
+            role="dialog"
+            style={{
+              top: position?.top ?? -9999,
+              left: position?.left ?? -9999,
+              width: position?.width,
+              visibility: position ? 'visible' : 'hidden',
+            }}
+            className={cn(
+              'fixed z-[1100] overflow-hidden rounded-xl bg-float text-primary shadow-[var(--sh-float-shadow)]',
+              className,
+            )}
+          >
+            {children}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

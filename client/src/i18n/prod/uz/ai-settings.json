@@ -1,0 +1,124 @@
+{
+  "title": "Sun'iy intellekt",
+  "subtitle": "Sahabda AI işlaydigan har joy va uning kaliti — bitta sahifada. Har bölim umumiy kalitda yoki öz alohida kalitida işlaydi.",
+  "shared": {
+    "title": "Umumiy kalit",
+    "own": "Öz kalitingiz",
+    "platform": "Platforma kaliti",
+    "none": "Kalit yöq",
+    "ownHint": "Alohida kaliti yöq hamma bölim şu kalit bilan işlaydi, platforma limiti qöllanmaydi. Firdavs bundan mustasno — u Sahab kalitida yoki öz alohida kalitida işlaydi.",
+    "platformHint": "Hozir Sahab kaliti işlayapti — sarfni Sahab tölaydi, markazga oylik limit qöllanadi.",
+    "noneHint": "Na markaz kaliti, na platforma kaliti bor — AI bölimlari işlamaydi.",
+    "key": "Kalit: {{key}}",
+    "connectedAt": "Ulangan: {{date}}",
+    "connect": "Ulaş",
+    "replace": "Almaştiriş",
+    "cancel": "Bekor qiliş",
+    "disconnect": "Uziş",
+    "disconnectTitle": "Umumiy kalit uzilsinmi?",
+    "disconnectConfirm": "Alohida kaliti yöq bölimlar platforma kalitiga qaytadi.",
+    "disconnectNoPlatform": "Platforma kaliti yöq — alohida kaliti yöq bölimlar işlamay qoladi.",
+    "placeholder": "Google AI Studio kalitini joylang",
+    "steps": [
+      "aistudio.google.com/apikey sahifasida «Create API key» ni bosing.",
+      "Kalitni nusxalab şu yerga joylang va «Ulaş» ni bosing — Sahab uni Google bilan tekşiradi."
+    ],
+    "billing": "Balans va tölov"
+  },
+  "usage": {
+    "title": "Şu oy sarfi",
+    "tokens": "{{n}} token",
+    "unit": "token — AI ga yuborilgan va qaytgan matn hajmi",
+    "previous": "Ötgan oy: {{n}}",
+    "top": "Eng köp: {{name}}",
+    "none": "Öz kalitingiz bilan hali sarf yöq.",
+    "platformOnly": "Platforma kaliti bilan ketgan sarf körsatilmaydi — uni Sahab tölaydi.",
+    "cost": "≈ {{amount}} (taxminiy narx)"
+  },
+  "separate": {
+    "title": "Alohida kalitlar",
+    "count": "{{n}} ta bölimda",
+    "hint": "Bölim qatorida «Alohida» ni tanlang — öşa bölim faqat öz kaliti bilan işlaydi."
+  },
+  "table": {
+    "title": "AI işlaydigan joylar",
+    "where": "Qayerda",
+    "key": "Kalit",
+    "model": "Provayder va model",
+    "usage": "Şu oy, token",
+    "advice": "Sahab tavsiyasi",
+    "planned": "Reja",
+    "moduleOff": "Bölim yoqilmagan",
+    "openSection": "Bölim sahifasi",
+    "plannedHint": "Bu joy hali qurilmagan — tayyor bölganda şu yerda sozlanadi.",
+    "adviceNote": "Tavsiya — Sahab jamoasining tajribasi va ölçovi, majburiy emas."
+  },
+  "kinds": {
+    "text": "Matn",
+    "audio": "Ovoz",
+    "vision": "Rasm öqiş",
+    "image": "Rasm yasaş"
+  },
+  "mode": {
+    "shared": "Umumiy",
+    "separate": "Alohida",
+    "platform": "Sahab kaliti"
+  },
+  "source": {
+    "feature": "Alohida kalit",
+    "center": "Umumiy kalit",
+    "platform": "Platforma kaliti",
+    "": "Kalit yöq"
+  },
+  "model": {
+    "defaultShort": "Standart",
+    "loading": "Modellar yuklanmoqda…",
+    "noKey": "Avval kalit ulang",
+    "saved": "Model saqlandi",
+    "failed": "Modelni saqlab bölmadi"
+  },
+  "row": {
+    "provider": "Provayder",
+    "soon": "tez orada",
+    "keyPlaceholder": "Şu bölim uçun alohida kalit",
+    "connect": "Tekşiriş va ulaş",
+    "connectHint": "Kalit saqlaşdan oldin provayderning özi bilan tekşiriladi va heç qaçon töliq körsatilmaydi.",
+    "connected": "Alohida kalit ulandi",
+    "disconnect": "Uziş",
+    "disconnectTitle": "Alohida kalit uzilsinmi?",
+    "disconnectConfirm": "Bölim umumiy kalitga qaytadi.",
+    "disconnected": "Alohida kalit uzildi",
+    "replace": "Almaştiriş",
+    "why": "Nega: {{reason}}",
+    "failed": "Amal bajarilmadi",
+    "providerPick": "Kalit provayderi",
+    "providerHint": "Rasm bölimi OpenAI (GPT Image) yoki Ideogram kaliti bilan ham işlaydi — kalit şu provayderning özi bilan tekşiriladi.",
+    "noCenterKey": "Markazning umumiy kaliti bu bölimga işlatilmaydi.",
+    "disconnectConfirmPlatform": "Bölim Sahab (dashboard) kalitiga qaytadi."
+  },
+  "status": {
+    "title": "AI kaliti",
+    "own": "Umumiy kalit · öz kalitingiz",
+    "platform": "Platforma kaliti (Sahab)",
+    "none": "Kalit ulanmagan",
+    "separate": "Şu bölim · alohida kalit",
+    "manage": "Sun'iy intellekt sahifasi",
+    "hint": "Kalitlar endi «Sozlamalar → Sun'iy intellekt» sahifasida boşqariladi."
+  },
+  "credit": {
+    "title": "Taxminiy qoldiq",
+    "prompt": "Google balansni Sahab'ga bermaydi. AI Studiödagi hozirgi balansni yozing — Sahab özi orqali ketgan sarfni ayirib, taxminiy qoldiqni körsatib turadi.",
+    "placeholder": "Masalan 10",
+    "save": "Saqlaş",
+    "openStudio": "AI Studiöda köriş",
+    "of": "{{amount}} dan",
+    "spent": "{{date}} dan beri Sahab orqali ~{{amount}} sarflandi",
+    "low": "Balans kam qoldi — AI Studiöda töldiring.",
+    "empty": "Taxminan balans tugagan — AI Studiöda tekşiring va töldiring.",
+    "note": "Taxminiy: Sahabdan taşqaridagi sarf va Google narx özgarişlari hisobga olinmaydi. Aniq qoldiq — AI Studiöda.",
+    "update": "Balansni yangilaş",
+    "clear": "Olib taşlaş",
+    "saved": "Balans saqlandi",
+    "cleared": "Balans olib taşlandi"
+  }
+}

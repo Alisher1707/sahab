@@ -1,0 +1,72 @@
+{
+  "title": "Davomat tarixi",
+  "empty": "Hozirça özgariş yöq",
+  "loadMore": "Yana körsatiş",
+  "count_one": "{{count}} ta yozuv",
+  "count_other": "{{count}} ta yozuv",
+  "unknownAuthor": "muallif noma'lum",
+  "wholeGroup": "Butun guruh",
+  "lateHint": "Dars kunidan keyin bajarilgan",
+  "segment": {
+    "activity": "Faoliyat",
+    "group": "Guruh",
+    "attendance": "Davomat"
+  },
+  "filters": {
+    "author": "Kim",
+    "action": "Amal",
+    "editedOnly": "Faqat tahrirlanganlar",
+    "all": "Barçasi"
+  },
+  "actions": {
+    "created": "belgi qöydi",
+    "changed": "belgini özgartirdi",
+    "removed": "belgini öçirdi",
+    "restored": "belgini qaytardi",
+    "lesson_canceled": "darsni bekor qildi",
+    "lesson_uncanceled": "bekor qilingan darsni qaytardi",
+    "lesson_moved": "darsni köçirdi",
+    "substitute_set": "örinbosar biriktirdi",
+    "substitute_removed": "örinbosarni olib taşladi"
+  },
+  "marks": {
+    "present": "Keldi",
+    "late": "Keç qoldi",
+    "absent": "Kelmadi",
+    "excused": "Sababli"
+  },
+  "sources": {
+    "journal": "jurnaldan",
+    "student_card": "öquvçi kartasidan",
+    "import": "importdan"
+  },
+  "changed": {
+    "note": "izoh",
+    "note_template": "izoh şabloni",
+    "excuse": "sababi",
+    "exam_score": "imtihon bahosi"
+  },
+  "cell": {
+    "title": "Tarix",
+    "marked": "Belgiladi",
+    "edited": "Tahrirladi",
+    "none": "Bu katakda tarix yöq"
+  },
+  "day": {
+    "title": "Kun tarixi",
+    "marksPut": "{{count}} ta belgi qöydi",
+    "marksChanged": "{{count}} ta belgini özgartirdi",
+    "marksRemoved": "{{count}} ta belgini öçirdi"
+  },
+  "report": {
+    "title": "Keyin tahrirlangan belgilar",
+    "hint": "Dars kunidan keyin qöyilgan yoki özgartirilgan belgilar soni",
+    "all": "Hammasini köriş",
+    "empty": "Bu davrda keyin tahrirlangan belgi yöq"
+  },
+  "teacherScope": {
+    "byAuthor": "Özi qilgan",
+    "inGroups": "Öz guruhlarida"
+  },
+  "countedIn": "hisob: {{groups}}"
+}

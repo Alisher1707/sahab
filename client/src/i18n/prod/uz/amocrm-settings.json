@@ -1,0 +1,55 @@
+{
+  "title": "amoCRM integratsiyasi",
+  "subtitle": "Sdelka kerakli statusga ötganda öquvçini Sahabda sinov darsiga avtomatik qöşing.",
+  "connected": "Ulangan",
+  "notConnected": "Ulanmagan",
+  "connectTitle": "Hisobni ulaş",
+  "step1": "amoCRM'da Sozlamalar → Integratsiyalar → «Integratsiya yaratiş».",
+  "step2": "Uzoq muddatli access tokenni nusxalang.",
+  "step3": "Hisob manzili va tokenni kiriting, «Ulaş»ni bosing.",
+  "account": "amoCRM hisob manzili",
+  "token": "Uzoq muddatli access token",
+  "tokenSaved": "Token saqlangan — özgartiriş uçun yangisini kiriting",
+  "tokenPlaceholder": "Access tokenni kiriting",
+  "connect": "Ulaş",
+  "reconnect": "Yangilaş",
+  "sync": "amoCRM ma'lumotlarini yangilaş",
+  "rulesTitle": "Avtomatlaştiriş qoidalari",
+  "rulesHint": "Sinov darsiga ötkazadigan statusni yoqing va talaba maydonlarini sozlang. Filial va guruh har bir lead uçun Основное sahifasidagi Sahab widget panelida tanlanadi.",
+  "rulesHintShort": "Sinov darsiga ötkazadigan status va talaba maydonlari",
+  "statusCount_one": "{{count}} ta status",
+  "statusCount_other": "{{count}} ta status",
+  "expandAll": "Hammasini oçiş",
+  "collapseAll": "Hammasini yopiş",
+  "trialEnabled": "Sinov darsi",
+  "trialDisabled": "Öçirilgan",
+  "remove": "Qoidani olib taşlaş",
+  "fieldMapping": {
+    "title": "Talaba yaratiş şabloni",
+    "hint": "Talaba yaratiş uçun majburiy maydonlarni amoCRM'dagi şu sdelka şablonining fieldlari bilan boğlang. Bir neçta manbani tanlasangiz, ular böş joy bilan birlaştiriladi.",
+    "full_name": "Talabaning töliq ismi",
+    "phone_number": "Talabaning telefon raqami",
+    "selectSource": "amoCRM maydonini tanlang",
+    "cancel": "Bekor qiliş",
+    "save": "Saqlaş",
+    "edit": "Tahrirlaş"
+  },
+  "widget": {
+    "title": "amoCRM lead kartasi widgeti",
+    "hint": "Widgetni amoCRMga yuklaganda quyidagi uçta qiymatni uning sozlamalariga kiriting.",
+    "apiUrl": "Widget API URL",
+    "tenant": "Taşkilot kodi",
+    "token": "Widget token",
+    "copy": "Nusxalaş",
+    "copied": "Nusxalandi"
+  },
+  "empty": {
+    "connectTitle": "amoCRM hisobini ulang",
+    "connectText": "Voronka va statuslarni oliş uçun yuqorida hisob manzili va tokenni kiriting.",
+    "pipelinesTitle": "Voronkalar topilmadi",
+    "pipelinesText": "amoCRMdagi voronka va statuslarni qayta yangilang."
+  },
+  "errors": {
+    "generic": "Amalni bajarib bölmadi."
+  }
+}

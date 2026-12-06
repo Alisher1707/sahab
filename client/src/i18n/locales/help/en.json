@@ -1,0 +1,46 @@
+{
+  "branch": {
+    "title": "Choosing a branch",
+    "body": "The line under the center's name shows a green dot and the branch you are currently in. The arrow on the right opens the list of branches."
+  },
+  "search": {
+    "title": "Search",
+    "body": "Clicking Search opens a search panel next to the menu. It searches the whole system — you don't need to open the Students page first to find a student."
+  },
+  "addStudent": {
+    "title": "Add student",
+    "body": "You don't have to go to the Students page to enroll a new student: the Add student button always sits at the top of the menu and opens the add dialog on any page. When the dialog closes you stay on the same page."
+  },
+  "marketing": {
+    "title": "Marketing",
+    "body": "Marketing is all the work before a lead arrives: connecting social networks, ad spend and cost per lead, posts, links and QR codes, reports, Instagram Direct and Messenger chats. Once a lead arrives it moves to Sales — Marketing records where it came from and shows what worked."
+  },
+  "sales": {
+    "title": "Sections",
+    "body": "Items in the middle of the menu work in two ways: some open a page directly, others open a list next to them where you pick the page you need."
+  },
+  "students": {
+    "title": "Students",
+    "body": "Students is the list of people who study or have studied at the center. Groups shows a student inside a group; here each student has their own page: all groups, payments, attendance, notes and history in one place. Most daily work — taking payments, writing notes, adding to a group — is done right here."
+  },
+  "groups": {
+    "title": "Groups",
+    "body": "Groups are the heart of the center. Everything else in the app grows from here: the timetable is built from groups, a student's fee is charged by their seat in a group, and a teacher's salary is calculated from the group's lessons. That's why this is the biggest section."
+  },
+  "hr": {
+    "title": "Staff",
+    "body": "Staff is the list of people working at the center. Teachers aren't here: they are kept in a separate section. This is where managers, admins, cashiers, sales people, cleaners — in short, every non-teaching employee — are listed."
+  },
+  "finance": {
+    "title": "Sections",
+    "body": "Items in the middle of the menu work in two ways: some open a page directly, others open a list next to them where you pick the page you need."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "body": "The bell icon. When there are unread messages, a red circle with their count appears on it. Above 99 it shows «99+» — a three-digit number would break the button."
+  },
+  "profile": {
+    "title": "Profile, role and sign out",
+    "body": "At the very bottom of the menu are your photo, your name and a role badge under it. The badge color depends on the role, so who you are is clear at a glance."
+  }
+}

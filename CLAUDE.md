@@ -16,18 +16,19 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 client/
   public/            logo/, img/sky/ (bulutlar), flags/, manifest.webmanifest
   src/
-    app/             App, router, providers (Query, Theme)
+    app/             App, router, guards (loader'lar), queryClient, providers (Query, Theme)
     components/
-      ui/            Button, TextInput, PasswordInput, PhoneInput, FormField, Alert, DropdownMenu, Spinner
+      ui/            Button, TextInput, PasswordInput, PhoneInput, FormField, Alert, DropdownMenu,
+                     Popover, Modal, MonthPicker, DateRangePicker, Spinner
       common/        ThemeToggle, LanguageSwitcher, InstallAppButton, SahabLogo
-      layout/        AuthLayout, CloudScene
+      layout/        AuthLayout, CloudScene, AppLayout, helpMode (context), sidebar/
       auth/          AuthHeading, OrganizationBadge
-    pages/           marshrut sahifalari (auth/LoginPage, auth/ResetOtpPage, NotFoundPage)
-    hooks/           useTheme, useInstallPrompt, useOrganization
+    pages/           auth/, dashboard/ (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
+    hooks/           useTheme, useAccount, useDashboard, useBranchId, useToday, useElementWidth, ...
     services/        api (axios), *.service.js, tokenStorage, mocks (vaqtinchalik)
-    i18n/            uz/ru/en, uzAlphabet (o' → ö, sh → ş ...)
-    config/          env, routes
-    utils/           cn, phone, storage
+    i18n/            locales/{uz,ru,en}.json, locales/help/ (yordam matnlari, o'girilmaydi), uzAlphabet
+    config/          env, routes (ROUTES, BRANCH_PAGES, branchPath)
+    utils/           cn, phone, storage, date, number
     styles/          index.css (Tailwind + @theme), tokens.css, phone-input.css, cloud-scene.css
 ```
 
@@ -35,7 +36,8 @@ client/
 - Javob va izohlar o'zbek tilida. Kod, nomlar va commit xabarlari inglizcha.
 - Dizayn prod bilan 1:1. Ranglar faqat `styles/tokens.css` dagi tokenlardan (`bg-ctl`, `text-secondary`, `border-glass-line` ...), qo'lda rang yozilmaydi.
 - Har bir matn i18n orqali (`uz.json`, `ru.json`, `en.json` — uchalasi ham to'ldiriladi). O'zbekcha matn odatiy lotinda yoziladi, `uzAlphabet.js` uni prod ko'rinishiga (ö, ğ, ş, ç) o'giradi.
-- Marshrutlar faqat `config/routes.js` dagi `ROUTES` orqali.
+- Marshrutlar faqat `config/routes.js` orqali. Tizim ichidagi sahifalar prod kabi `/:branchId/...` (`branchPath()`).
+- Oy va hafta nomlari `utils/date.js` da (prod'da ular yangi alifboga o'girilmaydi).
 - API chaqiruvlari faqat `services/` orqali, komponentlarda TanStack Query hook'lari bilan.
 - Prettier formatiga amal qil: o'zgarishdan keyin `npm run format` va `npm run lint`.
 - Maxfiy ma'lumot faqat `.env`da. Yangi o'zgaruvchi qo'shilsa, `.env.example` ni ham yangila.

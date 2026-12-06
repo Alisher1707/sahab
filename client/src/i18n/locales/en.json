@@ -47,9 +47,219 @@
     "title": "Page not found",
     "backHome": "Back to home"
   },
-  "home": {
-    "title": "You are signed in",
-    "subtitle": "The home page will be built in the next step.",
-    "logout": "Sign out"
+  "common": {
+    "close": "Close"
+  },
+  "nav": {
+    "main": "Main menu",
+    "search": "Search",
+    "addStudent": "Add student",
+    "marketing": "Marketing",
+    "sales": "Sales",
+    "students": "Students",
+    "groups": "Groups",
+    "oquv": "Learning",
+    "hr": "HR",
+    "finance": "Finance",
+    "more": "More",
+    "books": "Books",
+    "settings": "Settings",
+    "help": "Help",
+    "notifications": "Notifications",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu"
+  },
+  "roles": {
+    "founder": "Founder",
+    "director": "Director",
+    "admin": "Administrator",
+    "teacher": "Teacher"
+  },
+  "ai": {
+    "assistant": "AI assistant · Ctrl + J"
+  },
+  "comingSoon": {
+    "title": "This section is coming soon",
+    "subtitle": "It will be built in the next steps."
+  },
+  "dashboard": {
+    "pageTitle": "Home",
+    "trial": "Trial period: {{count}} days left. Your data is kept — choose a plan and work continues right here.",
+    "chooseTariff": "Choose a plan",
+    "quality": {
+      "title": "Quality control",
+      "errors": "Errors",
+      "fixed": "Fixed",
+      "unfixable": "Can't be fixed",
+      "queued": "Queued"
+    },
+    "schedule": "Timetable",
+    "scheduleShortcut": "Timetable · Ctrl + D",
+    "attendance": {
+      "title": "Attendance",
+      "done": "Taken",
+      "came": "Came"
+    },
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "helpToggle": "About the cards",
+    "settingsToggle": "Customize cards",
+    "cardSettings": {
+      "title": "Customize cards",
+      "showAll": "Show all",
+      "reset": "Reset",
+      "pin": "Show card",
+      "unpin": "Hide card",
+      "drag": "Drag to reorder"
+    },
+    "cardHelp": {
+      "question": "What does this card count?",
+      "currentValue": "Current value",
+      "meaning": "What it means",
+      "includes": "What's included",
+      "excludes": "What's not included",
+      "example": "Example"
+    },
+    "debtorsBoard": "Open on the debtors board",
+    "cards": {
+      "activeGroups": "Active groups",
+      "activeStudents": "Active students",
+      "paidThisMonth": "Paid this month",
+      "debtors": "Students in debt",
+      "oldDebtors": "Debt from past months",
+      "joinedThisMonth": "Joined this month",
+      "newDebtors": "In debt among new students",
+      "trial": "On a trial lesson",
+      "trialExpired": "Trial period expired",
+      "notAttending": "Missed 3 lessons in a row",
+      "frozen": "Frozen students",
+      "leftFromActive": "Left an active group",
+      "leftFromTrial": "Left after a trial lesson",
+      "leftButActive": "Still active among leavers",
+      "restoredFromFrozen": "Restored from freeze",
+      "restoredFromArchive": "Came back after leaving"
+    },
+    "growth": {
+      "title": "Active students growth",
+      "students": "{{count}} students"
+    },
+    "income": {
+      "title": "Student income",
+      "current": "Current",
+      "previous": "Last month",
+      "change": "Growth",
+      "changeHint": "number of payers",
+      "count": "{{count}} payers",
+      "note": "Current month (from the 1st to today) compared with income for the same share of last month. If it falls on the month's end, last month's final day is used. Under the amount — the number of students who paid (unique); under the percentage — the change in that number. Change the period with the date picker in the header — it is then compared with the matching days of last month."
+    },
+    "debt": {
+      "title": "Student debt",
+      "current": "Current",
+      "previous": "Last month",
+      "change": "Change",
+      "changeHint": "number of debtors",
+      "count": "{{count}} debtors",
+      "note": "Current total debt compared with the debt for the same (proportional) share of last month. Less debt is good (green), more is red. Under the amount — the number of students in debt; under the percentage — the change in that number. If a period is selected — the debt on its last day."
+    },
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "cardsHelp": {
+      "activeGroups": {
+        "meaning": "Number of running groups (not archived, course not finished) with at least one actively studying student.",
+        "includes": "A group that is not archived, has not finished its course and has at least one active student.",
+        "excludes": "Archived or finished groups; newly opened empty groups; groups made up only of trial students.",
+        "example": "\"Group 79\" has 9 students studying — counted. Nobody has enrolled in the \"Starts 01.09\" group yet — not counted."
+      },
+      "activeStudents": {
+        "meaning": "Number of active learners — a student is counted once for every group they study in.",
+        "includes": "Every group seat where the student is actively studying. In several groups — counted several times.",
+        "excludes": "Seats on a trial lesson, frozen or left.",
+        "example": "Ali studies in 2 groups — counted twice. Vali is still on a trial lesson — not counted."
+      },
+      "paidThisMonth": {
+        "meaning": "Students who paid this month and currently have no debt in any group.",
+        "includes": "A student who paid this month AND has no debt in any group right now.",
+        "excludes": "Those who paid but still owe — they are in \"Students in debt\". One student is never in both cards.",
+        "example": "Ali paid in full — counted. Vali paid 300 000 and still owes 260 000 — not counted."
+      },
+      "debtors": {
+        "meaning": "Students whose balance is negative (in debt) in at least one group.",
+        "includes": "A student with a negative balance in any group — even after a partial payment.",
+        "excludes": "Students with a balance of 0 or above.",
+        "example": "The course costs 560 000. Ali did not pay — in debt. Guli paid 300 000, −260 000 left — still in debt."
+      },
+      "oldDebtors": {
+        "meaning": "Students whose debt is left over from past months, not this one — incoming payments close the oldest debt first.",
+        "includes": "Those still negative even without this month's charge — the debt comes from past months.",
+        "excludes": "Those whose debt is only for this month. A payment closes the oldest debt first — its date doesn't matter.",
+        "example": "Ali owes 560 000 for July and another 560 000 for August. Pays 560 000 — July is closed, not an old debtor. Pays 300 000 — 260 000 left for July, an old debtor."
+      },
+      "joinedThisMonth": {
+        "meaning": "Students who became \"Active\" for the first time this month and study in at least one group. The trial lesson is ignored — the month is taken from the activation date.",
+        "includes": "A student activated for the first time this month — even if the trial lesson was last month.",
+        "excludes": "Those still on a trial lesson; a former active student activated in a new group (they aren't new to the center).",
+        "example": "A student came to a trial lesson on 28 September and was activated on 3 October — counted in October."
+      },
+      "newDebtors": {
+        "meaning": "Students in debt among those who joined the center this month.",
+        "includes": "A student who joined this month and owes money in any group.",
+        "excludes": "Debts of existing students — they are in the general \"Students in debt\" card.",
+        "example": "61 of the 349 students who joined this month have not paid yet — the card shows 61."
+      },
+      "trial": {
+        "meaning": "Seats currently on a trial — a student is counted once for every group they are trying.",
+        "includes": "Every group seat on a trial lesson (not yet activated).",
+        "excludes": "Activated seats or those who left after the trial.",
+        "example": "Madina is on a trial in 2 groups — counted as 2."
+      },
+      "frozen": {
+        "meaning": "Students whose studies are frozen right now (temporarily paused, no charges).",
+        "includes": "A student frozen in at least one group (holiday, illness...).",
+        "excludes": "Those returned from freeze or who left.",
+        "example": "Malika studies in one group and is frozen in another — she is in both \"Active students\" and this card. This is intentional."
+      },
+      "leftFromActive": {
+        "meaning": "Students who left a group this month and were active (not on a trial) before leaving.",
+        "includes": "Every seat removed from a group this month where the student was active before (left 2 groups — 2).",
+        "excludes": "Those who left in past months; those who left after a trial lesson (they have their own card).",
+        "example": "Ali studied for 3 months and was removed on 15 August — counted. Removed in July — not counted this month."
+      },
+      "leftFromTrial": {
+        "meaning": "Students who came to a trial lesson this month and left without being activated.",
+        "includes": "Those who came to a trial lesson and were removed this month without ever being activated.",
+        "excludes": "Those who studied actively and then left — they are in \"Left an active group\".",
+        "example": "Ali came to a trial, didn't like it and was removed without activation — counted. Vali studied for 2 months and left — not counted here."
+      },
+      "trialExpired": {
+        "meaning": "Seats whose trial has ended (the next lesson day has come) but no decision was made — a student is counted once for every such group.",
+        "includes": "Every group seat that completed the trial lesson limit (set in settings), reached the next lesson day, but was neither activated nor removed.",
+        "excludes": "Seats whose trial lessons are not over yet, or where a decision was made.",
+        "example": "Limit: 1 lesson. Ali came to a trial on Monday; the group meets Mon/Wed. Wednesday arrived with no decision — expired. If Ali is like this in 2 groups, counted as 2."
+      },
+      "notAttending": {
+        "meaning": "Active students who missed 3 lessons in a row — at risk of dropping out. No month boundary: counted backwards from the latest lessons.",
+        "includes": "An active student who missed the last 3 lessons in a row in one group. Excused absences count too. The threshold is in organization settings.",
+        "excludes": "Those who attended at least once in between — attending resets the count; those who missed many lessons but not in a row.",
+        "example": "Guli missed the last 3 lessons in a row — counted. Karim: missed, came, missed, missed — the last 3 are not consecutive, not counted."
+      },
+      "leftButActive": {
+        "meaning": "Removed from one group this month but didn't leave the center — still studying in another group.",
+        "includes": "A student removed from one group this month who is actively studying in another group right now.",
+        "excludes": "Those who left the center completely.",
+        "example": "Ali left math but continues English — counted. \"Left 705, active 148\" = 557 left completely."
+      },
+      "restoredFromFrozen": {
+        "meaning": "Students who were frozen and reactivated this month.",
+        "includes": "A previously frozen student reactivated this month.",
+        "excludes": "Those still frozen; those who returned in past months.",
+        "example": "Malika was frozen in June and reactivated on 10 August — counted this month, not in this card in September."
+      },
+      "restoredFromArchive": {
+        "meaning": "Students who left a group, then came back and became active in a group this month.",
+        "includes": "A student who earlier left (was removed from) a group and this month came back and is actively studying.",
+        "excludes": "Those who did not rejoin a group or came back only for a trial; returns from freeze (they are in \"Restored from freeze\"); transfers from one group to another.",
+        "example": "Ali left his group in June and rejoined in August as active — counted. If he came back and is still on a trial — not counted."
+      }
+    }
   }
 }

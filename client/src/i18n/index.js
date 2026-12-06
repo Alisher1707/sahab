@@ -4,19 +4,28 @@ import { initReactI18next } from 'react-i18next';
 
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages';
 import en from './locales/en.json';
+import helpEn from './locales/help/en.json';
+import helpRu from './locales/help/ru.json';
+import helpUz from './locales/help/uz.json';
 import ru from './locales/ru.json';
 import uz from './locales/uz.json';
 import { transformResources } from './uzAlphabet';
 
+/*
+ * Namespace'lar:
+ *  - translation — interfeys matnlari (uz uchun yangi alifboga o'giriladi)
+ *  - help        — yordam hujjatlari (prod'dagi kabi o'girilmaydi)
+ */
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
-      uz: { translation: transformResources(uz) },
-      ru: { translation: ru },
-      en: { translation: en },
+      uz: { translation: transformResources(uz), help: helpUz },
+      ru: { translation: ru, help: helpRu },
+      en: { translation: en, help: helpEn },
     },
+    defaultNS: 'translation',
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
     load: 'languageOnly',

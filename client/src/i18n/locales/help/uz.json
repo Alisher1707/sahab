@@ -1,0 +1,46 @@
+{
+  "branch": {
+    "title": "Filial tanlash",
+    "body": "Markaz nomining ostidagi qatorda yashil nuqta va hozir qaysi filialda turganingiz yozilgan bo'ladi. O'ng chetidagi strelka bosilganda filiallar ro'yxati ochiladi."
+  },
+  "search": {
+    "title": "Qidirish",
+    "body": "Qidirish ni bosganingizda menyu yonida qidiruv paneli ochiladi. Bu butun tizim bo'ylab qidiradi — ya'ni talabani topish uchun avval Talabalar sahifasiga o'tish shart emas."
+  },
+  "addStudent": {
+    "title": "Talaba qo'shish",
+    "body": "Yangi talabani ro'yxatga olish uchun Talabalar sahifasiga borish shart emas: Talaba qo'shish tugmasi menyuning yuqorisida doim turadi va qaysi sahifada bo'lsangiz ham qo'shish oynasini ochadi. Oyna yopilgach siz turgan sahifa o'zgarmaydi."
+  },
+  "marketing": {
+    "title": "Marketing bo'limi",
+    "body": "Marketing — lid kelguniga qadar bo'ladigan hamma ish: ijtimoiy tarmoqlarni ulash, reklama xarajati va lid narxi, postlar, havola va QR, hisobotlar, Instagram Direct va Messenger yozishmalari. Lid kelgach u Sotuv bo'limiga tushadi — Marketing esa qayerdan kelganini yozib boradi va nima samara berganini ko'rsatadi."
+  },
+  "sales": {
+    "title": "Bo'limlar",
+    "body": "Menyuning o'rta qismidagi punktlar ikki xil ishlaydi: bir qismi to'g'ridan-to'g'ri sahifani ochadi, bir qismi esa yonida ro'yxat ochadi va siz undan kerakli sahifani tanlaysiz."
+  },
+  "students": {
+    "title": "Talabalar bo'limi",
+    "body": "Talabalar — markazda o'qiyotgan va o'qigan odamlarning ro'yxati. Guruhlar qismi o'quvchini guruh ichidan ko'rsatadi; bu yerda esa o'quvchining o'z sahifasi bor: hamma guruhlari, puli, davomati, izohlari va tarixi bir joyda. Kundalik ishning ko'p qismi — to'lov qabul qilish, izoh yozish, guruhga qo'shish — aynan shu yerdan bajariladi."
+  },
+  "groups": {
+    "title": "Guruhlar bo'limi",
+    "body": "Guruhlar — markazning yuragi. Ilovadagi qolgan hamma narsa shu yerdan tarqaladi: dars jadvali guruhlardan quriladi, o'quvchining puli guruhdagi o'rniga qarab yechiladi, ustozning oyligi guruhdagi darslardan hisoblanadi. Shuning uchun bu qism eng uzuni."
+  },
+  "hr": {
+    "title": "Xodimlar bo'limi",
+    "body": "Xodimlar — markazda ishlaydigan odamlarning ro'yxati. Ustozlar bu yerga kirmaydi: ular alohida bo'limda yuritiladi. Bu yerda menejer, admin, kassir, sotuvchi, farrosh — qisqasi, ustoz bo'lmagan hamma xodim turadi."
+  },
+  "finance": {
+    "title": "Bo'limlar",
+    "body": "Menyuning o'rta qismidagi punktlar ikki xil ishlaydi: bir qismi to'g'ridan-to'g'ri sahifani ochadi, bir qismi esa yonida ro'yxat ochadi va siz undan kerakli sahifani tanlaysiz."
+  },
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "body": "Qo'ng'iroq ikonkasi. O'qilmagan xabar bo'lsa, uning ustida qizil doiracha chiqadi va ichida soni yoziladi. Soni 99 dan oshsa «99+» deb ko'rsatiladi — uch xonali raqam tugmani buzib yuborardi."
+  },
+  "profile": {
+    "title": "Profil, rol va chiqish",
+    "body": "Menyuning eng pastida rasmingiz, ismingiz va ostida rol nishonchasi turadi. Nishoncha rangi rolga qarab beriladi, ya'ni kim ekaningiz bir qarashda bilinadi."
+  }
+}

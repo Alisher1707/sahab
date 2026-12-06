@@ -9,3 +9,30 @@ export const ROUTES = {
     createBusiness: '/auth/create-business',
   },
 };
+
+/**
+ * Filial ichidagi sahifalar: /:branchId/...
+ * Masalan: branchPath(id, 'students') → "/<id>/students"
+ */
+export const BRANCH_PAGES = {
+  dashboard: '',
+  marketing: 'marketing',
+  sales: 'sales',
+  students: 'students',
+  groups: 'groups',
+  oquv: 'oquv',
+  hr: 'hr/davomat',
+  finance: 'finance/all-payments',
+  books: 'books',
+  settings: 'settings/general',
+  notifications: 'notifications',
+  tariffs: 'settings/organization',
+  qualityReport: 'reports/quality',
+  attendanceReport: 'reports/attendance',
+  debtorsBoard: 'finance/debtors',
+};
+
+export function branchPath(branchId, page = '', search = '') {
+  const path = page ? `/${branchId}/${page}` : `/${branchId}`;
+  return search ? `${path}?${search}` : path;
+}

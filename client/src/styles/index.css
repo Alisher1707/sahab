@@ -37,6 +37,26 @@
   --color-float: var(--sh-float);
   --color-hover: var(--sh-hover);
   --color-disabled: var(--sh-disabled);
+  --color-selection: var(--sh-selection);
+  --color-info-light: var(--sh-info-light);
+  --color-positive: var(--sh-positive);
+  --color-warning: var(--sh-warning);
+  --color-modal: var(--sh-modal);
+  --color-aside: var(--sh-aside);
+  --color-aside-line: var(--sh-aside-line);
+}
+
+/* Shisha karta: dashboard kartalari va panellar uchun umumiy ko'rinish */
+@utility glass-card {
+  border: 1px solid var(--sh-glass-line);
+  background-color: var(--sh-glass);
+  box-shadow: var(--sh-glass-shadow);
+}
+
+/* Ingichka, temaga mos scrollbar */
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sh-line-hover) transparent;
 }
 
 @layer base {

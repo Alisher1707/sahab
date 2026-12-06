@@ -47,9 +47,219 @@
     "title": "Sahifa topilmadi",
     "backHome": "Bosh sahifaga qaytish"
   },
-  "home": {
-    "title": "Tizimga kirdingiz",
-    "subtitle": "Bosh sahifa keyingi bosqichda quriladi.",
-    "logout": "Chiqish"
+  "common": {
+    "close": "Yopish"
+  },
+  "nav": {
+    "main": "Asosiy menyu",
+    "search": "Qidirish",
+    "addStudent": "Talaba qo'shish",
+    "marketing": "Marketing",
+    "sales": "Sotuv bo'limi",
+    "students": "Talabalar",
+    "groups": "Guruhlar",
+    "oquv": "O'quv",
+    "hr": "HR bo'limi",
+    "finance": "Moliya",
+    "more": "More",
+    "books": "Kitoblar",
+    "settings": "Sozlamalar",
+    "help": "Yordam",
+    "notifications": "Bildirishnomalar",
+    "collapse": "Menyuni yig'ish",
+    "expand": "Menyuni yoyish"
+  },
+  "roles": {
+    "founder": "Asoschi",
+    "director": "Direktor",
+    "admin": "Administrator",
+    "teacher": "Ustoz"
+  },
+  "ai": {
+    "assistant": "AI yordamchi · Ctrl + J"
+  },
+  "comingSoon": {
+    "title": "Bu bo'lim tez orada",
+    "subtitle": "Bo'lim keyingi bosqichlarda quriladi."
+  },
+  "dashboard": {
+    "pageTitle": "Bosh sahifa",
+    "trial": "Sinov muddati: {{count}} kun qoldi. Ma'lumotlaringiz saqlanadi — tarif tanlasangiz ish shu joydan davom etadi.",
+    "chooseTariff": "Tarif tanlash",
+    "quality": {
+      "title": "Sifat nazoratchi",
+      "errors": "Xatolar",
+      "fixed": "Tuzatilgan",
+      "unfixable": "Tuzatib bo'lmaydi",
+      "queued": "Navbatda"
+    },
+    "schedule": "Dars jadvali",
+    "scheduleShortcut": "Dars jadvali · Ctrl + D",
+    "attendance": {
+      "title": "Davomat",
+      "done": "Qilindi",
+      "came": "Keldi"
+    },
+    "prevMonth": "Oldingi oy",
+    "nextMonth": "Keyingi oy",
+    "helpToggle": "Kartalar haqida ma'lumot",
+    "settingsToggle": "Kartalarni sozlash",
+    "cardSettings": {
+      "title": "Kartalarni sozlash",
+      "showAll": "Barchasini ko'rsatish",
+      "reset": "Qayta o'rnatish",
+      "pin": "Kartani ko'rsatish",
+      "unpin": "Kartani yashirish",
+      "drag": "Sudrab tartiblash"
+    },
+    "cardHelp": {
+      "question": "Bu karta nimani sanaydi?",
+      "currentValue": "Hozirgi qiymat",
+      "meaning": "Nimani anglatadi",
+      "includes": "Nimalar kiradi",
+      "excludes": "Nimalar kirmaydi",
+      "example": "Misol"
+    },
+    "debtorsBoard": "Qarzdorlar doskasida ochish",
+    "cards": {
+      "activeGroups": "Faol guruhlar",
+      "activeStudents": "Faol talabalar",
+      "paidThisMonth": "Bu oy to'lov qilgan talabalar",
+      "debtors": "Qarzdor talabalar",
+      "oldDebtors": "Eski oylardagi qarzdorlar",
+      "joinedThisMonth": "Bu oy qo'shilgan talabalar",
+      "newDebtors": "Bu oy qo'shilgandan qarzdorlar",
+      "trial": "Sinov darsidagi talabalar",
+      "trialExpired": "Sinov muddati o'tgan talabalar",
+      "notAttending": "Ketma-ket 3 darsga kelmaganlar",
+      "frozen": "Muzlatilgan talabalar",
+      "leftFromActive": "Faol guruhni tark etganlar",
+      "leftFromTrial": "Sinov darsdan tark etganlar",
+      "leftButActive": "Ketganlar ichidagi faollar",
+      "restoredFromFrozen": "Muzlagandan tiklangan talabalar",
+      "restoredFromArchive": "Ketgandan so'ng qaytib kelgan talabalar"
+    },
+    "growth": {
+      "title": "Faol talabalarning o'sishi",
+      "students": "{{count}} ta o'quvchi"
+    },
+    "income": {
+      "title": "O'quvchilar tushumi",
+      "current": "Joriy",
+      "previous": "O'tgan oy",
+      "change": "O'sish",
+      "changeHint": "to'lovchilar soni",
+      "count": "{{count}} ta to'lovchi",
+      "note": "Joriy oy (1-kundan bugungacha) — o'tgan oyning shu ulushidagi tushumi bilan. Oy oxiriga to'g'ri kelsa, o'tgan oyning oxirgi kuni olinadi. Summa ostida — to'lov qilgan o'quvchilar soni (takrorsiz), foiz ostida — shu son bo'yicha o'zgarish. Oraliqni sarlavhadagi sana tanlagichidan o'zgartirish mumkin — u holda o'tgan oyning mos kunlari bilan solishtiriladi."
+    },
+    "debt": {
+      "title": "O'quvchilar qarzdorligi",
+      "current": "Joriy",
+      "previous": "O'tgan oy",
+      "change": "O'zgarish",
+      "changeHint": "qarzdorlar soni",
+      "count": "{{count}} ta qarzdor",
+      "note": "Hozirgi jami qarz — o'tgan oyning shu ulushidagi (proporsional) qarzi bilan. Qarz kamaysa — yaxshi (yashil), oshsa — qizil. Summa ostida — qarzdor o'quvchilar soni, foiz ostida — shu son bo'yicha o'zgarish. Oraliq tanlansa — uning oxirgi kunidagi qarz."
+    },
+    "collapse": "Yig'ish",
+    "expand": "Yoyish",
+    "cardsHelp": {
+      "activeGroups": {
+        "meaning": "Ishlab turgan (arxivlanmagan, kursni tugatmagan) va ichida kamida bitta faol o'qiyotgan o'quvchisi bor guruhlar soni.",
+        "includes": "Arxivlanmagan, kursni tugatmagan va ichida kamida bitta faol o'qiyotgan o'quvchisi bor guruh.",
+        "excludes": "Arxivlangan yoki tugagan guruh; endi ochilgan bo'sh guruh; faqat sinov darsidagi o'quvchilardan iborat guruh.",
+        "example": "\"79-guruh\"da 9 o'quvchi o'qiyapti — ko'rinadi. \"01.09 ochiladi\" guruhiga hali hech kim yozilmagan — ko'rinmaydi."
+      },
+      "activeStudents": {
+        "meaning": "Hozir faol o'qiyotganlar soni — o'quvchi nechta guruhda o'qisa, shuncha marta ko'rinadi.",
+        "includes": "Faol o'qiyotgan har bir guruhdagi o'rin. O'quvchi nechta guruhda o'qisa — shuncha marta ko'rinadi.",
+        "excludes": "Sinov darsidagi, muzlatilgan yoki chiqib ketgan o'rinlar.",
+        "example": "Ali 2 guruhda o'qiydi — 2 bo'lib ko'rinadi. Vali hali sinov darsda — ko'rinmaydi."
+      },
+      "paidThisMonth": {
+        "meaning": "Shu oy to'lov qilgan va hozir birorta guruhida qarzi qolmagan o'quvchilar.",
+        "includes": "Shu oy to'lov qilgan VA hozir birorta guruhida qarzi yo'q o'quvchi.",
+        "excludes": "To'lagan bo'lsa-yu qarzi qolganlar — ular \"Qarzdor talabalar\"da. Bitta o'quvchi ikkala kartada birdan bo'lmaydi.",
+        "example": "Ali to'liq to'ladi — ko'rinadi. Vali 300 000 to'ladi, 260 000 qarzi bor — ko'rinmaydi."
+      },
+      "debtors": {
+        "meaning": "Kamida bitta guruhida hisobi minusda bo'lgan (qarzi bor) o'quvchilar.",
+        "includes": "Birorta guruhdagi hisobi minusda bo'lgan o'quvchi — qisman to'lagan bo'lsa ham.",
+        "excludes": "Hisobi 0 yoki plyusda bo'lganlar.",
+        "example": "Kurs narxi 560 000. Ali to'lamadi — qarzdor. Guli 300 000 to'ladi, −260 000 qoldi — baribir qarzdor."
+      },
+      "oldDebtors": {
+        "meaning": "Qarzi shu oydan emas, o'tgan oylardan qolib ketgan o'quvchilar — kelgan to'lov avval eng eski qarzni yopadi.",
+        "includes": "Shu oyning yechuvini hisobdan chiqarganda ham hisobi minusda qolganlar — qarzi o'tgan oylardan.",
+        "excludes": "Qarzi faqat shu oydan bo'lganlar. Kelgan to'lov avval eng eski qarzni yopadi — sanasi ahamiyatsiz.",
+        "example": "Ali iyulga 560 000 qarz, avgustga yana 560 000. 560 000 to'lasa — iyul yopiladi, eski qarzdor emas. 300 000 to'lasa — iyuldan 260 000 qoldi, eski qarzdor."
+      },
+      "joinedThisMonth": {
+        "meaning": "Shu oy birinchi marta «Faol bo'ldi» ga o'tgan va hozir kamida bitta guruhda o'qiyotgan o'quvchilar. Sinov darsi hisobga olinmaydi — oy faollashgan sanadan olinadi.",
+        "includes": "Shu oy birinchi marta faollashgan o'quvchi — sinov darsiga o'tgan oyda kelgan bo'lsa ham.",
+        "excludes": "Hali sinov darsida turganlar; oldin ham faol bo'lgan eski o'quvchi yangi guruhda faollashsa (u markazga yangi emas).",
+        "example": "O'quvchi 28-sentabrda sinov darsiga keldi, 3-oktabrda faollashdi — oktabrda ko'rinadi."
+      },
+      "newDebtors": {
+        "meaning": "Markazga shu oy qo'shilganlarning ichida qarzi borlari.",
+        "includes": "Markazga shu oy qo'shilgan va birorta guruhida qarzi bor o'quvchi.",
+        "excludes": "Eski o'quvchilarning qarzlari — ular umumiy \"Qarzdor talabalar\"da.",
+        "example": "Shu oy kelgan 349 o'quvchidan 61 tasi hali to'lamagan — karta 61 ni ko'rsatadi."
+      },
+      "trial": {
+        "meaning": "Hozir sinov darsida yurgan o'rinlar — o'quvchi nechta guruhda sinovda bo'lsa, shuncha sanaladi.",
+        "includes": "Sinov darsidagi har bir guruh o'rni (hali faollashtirilmagan).",
+        "excludes": "Faollashgan yoki sinovdan keyin ketgan o'rinlar.",
+        "example": "Madina 2 guruhda sinovda — 2 deb sanaladi."
+      },
+      "frozen": {
+        "meaning": "Hozir muzlatib qo'yilgan (o'qishi vaqtincha to'xtatilgan, pul yechilmaydigan) o'quvchilar.",
+        "includes": "Kamida bitta guruhda muzlatilgan o'quvchi (ta'til, kasallik...).",
+        "excludes": "Muzlatishdan qaytarilgan yoki chiqib ketganlar.",
+        "example": "Malika bir guruhda o'qiyapti, ikkinchisida muzlatilgan — u ham \"Faol talabalar\"da, ham shu kartada. Bu ataylab shunday."
+      },
+      "leftFromActive": {
+        "meaning": "Shu oy guruhdan chiqib ketgan, chiqishdan oldin faol o'quvchi bo'lganlar (sinov darsidagi o'quvchi emas).",
+        "includes": "Shu oy guruhdan chiqarilgan va chiqishdan oldin faol o'quvchi bo'lgan har bir o'rin (2 guruhdan chiqsa — 2).",
+        "excludes": "O'tgan oylarda ketganlar; sinov darsdan keyin ketganlar (ular alohida kartada).",
+        "example": "Ali 3 oy o'qib, 15-avgustda chiqarildi — ko'rinadi. Iyulda chiqarilgan — bu oy ko'rinmaydi."
+      },
+      "leftFromTrial": {
+        "meaning": "Shu oy sinov darsiga kelib, faollashmasdan ketgan o'quvchilar.",
+        "includes": "Sinov darsiga kelib, hech qachon faollashtirilmasdan shu oy chiqarilganlar.",
+        "excludes": "Faollashib o'qib yurib ketganlar — ular \"Faol guruhni tark etganlar\"da.",
+        "example": "Ali sinovga keldi, yoqmadi, faollashtirilmasdan chiqarildi — ko'rinadi. Vali 2 oy o'qib ketdi — bu kartada ko'rinmaydi."
+      },
+      "trialExpired": {
+        "meaning": "Sinov muddati tugagan (keyingi dars kuni kelgan), lekin qaror qilinmagan o'rinlar — o'quvchi nechta guruhda shunday holatda bo'lsa, shuncha sanaladi.",
+        "includes": "Sinov darslari sonini (sozlamada belgilanadi) o'qib bo'lgan, keyingi dars kuni ham yetib kelgan, lekin hali faollashtirilmagan ham, chiqarilmagan ham har bir guruh o'rni.",
+        "excludes": "Sinov darslari hali tugamagan yoki qaror qilingan o'rinlar.",
+        "example": "Limit 1 dars. Ali dushanba sinov darsga keldi, guruh Du/Chor o'qiydi. Chorshanba yetib keldi, qaror yo'q — muddati o'tgan. Ali 2 guruhda shunday bo'lsa, 2 deb sanaladi."
+      },
+      "notAttending": {
+        "meaning": "Ketma-ket 3 ta darsga kelmagan faol o'quvchilar — tashlab ketish xavfi. Oy chegarasi yo'q: hisob oxirgi darslardan orqaga qarab yuritiladi.",
+        "includes": "Bitta guruhda oxirgi 3 ta darsga ketma-ket kelmagan faol o'quvchi. Sababli kelmagan ham hisobga olinadi. Chegara Tashkilot sozlamalarida.",
+        "excludes": "Orada bir marta bo'lsa ham kelganlar — kelgani hisobni 0 dan boshlaydi; jami ko'p qoldirgan, lekin ketma-ket emaslar.",
+        "example": "Guli oxirgi 3 darsga ketma-ket kelmadi — ko'rinadi. Karim: kelmadi, keldi, kelmadi, kelmadi — oxirgi 3 tasi ketma-ket emas, ko'rinmaydi."
+      },
+      "leftButActive": {
+        "meaning": "Shu oy bitta guruhdan chiqarilgan, lekin markazdan ketmagan — boshqa guruhda o'qishda davom etayotganlar.",
+        "includes": "Shu oy bitta guruhdan chiqarilgan, lekin ayni paytda boshqa guruhda faol o'qiyotgan o'quvchi.",
+        "excludes": "Markazdan butunlay ketganlar.",
+        "example": "Ali matematikadan chiqdi, ingliz tilida davom etyapti — ko'rinadi. \"Tark etganlar 705, faollar 148\" = 557 tasi butunlay ketgan."
+      },
+      "restoredFromFrozen": {
+        "meaning": "Muzlatilgan bo'lib, shu oy qayta faollashtirilgan o'quvchilar.",
+        "includes": "Ilgari muzlatilgan va shu oy qayta faollashtirilgan o'quvchi.",
+        "excludes": "Hali muzlatilgan turganlar; o'tgan oylarda qaytganlar.",
+        "example": "Malika iyunda muzlatilgan, 10-avgustda qayta faollashtirildi — shu oy ko'rinadi, sentyabrda bu kartada ko'rinmaydi."
+      },
+      "restoredFromArchive": {
+        "meaning": "Guruhdan chiqib ketgan, keyin qaytib kelib shu oy guruhda faol bo'lgan o'quvchilar.",
+        "includes": "Ilgari biror guruhdan chiqib ketgan (chiqarilgan) va shu oy qaytib guruhda faol — o'qiyotgan — bo'lgan o'quvchi.",
+        "excludes": "Qaytib guruhga qo'shilmagan yoki qaytib faqat sinovda turganlar; muzlatishdan qaytganlar (ular \"Muzlagandan tiklangan talabalar\"da); bir guruhdan boshqasiga ko'chirilganlar.",
+        "example": "Ali iyunda guruhdan chiqib ketgan edi, avgustda qaytib guruhga qo'shildi va faol bo'ldi — ko'rinadi. Qaytib kelib hali sinov darsida bo'lsa — ko'rinmaydi."
+      }
+    }
   }
 }

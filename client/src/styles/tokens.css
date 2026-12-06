@@ -35,6 +35,21 @@
   --sh-hover: rgba(255, 255, 255, 0.05);
   --sh-disabled: rgba(255, 255, 255, 0.07);
 
+  --sh-selection: color-mix(in srgb, var(--sh-brand) 12%, transparent);
+  --sh-info-light: rgba(54, 151, 241, 0.2);
+  --sh-positive: rgb(77, 182, 122);
+  --sh-warning: rgb(255, 190, 92);
+  --sh-modal: rgb(19, 25, 41);
+
+  --sh-glass-hover: rgba(255, 255, 255, 0.085);
+  --sh-icon-bg: rgba(255, 255, 255, 0.08);
+  --sh-text-complementary: rgba(255, 255, 255, 0.7);
+
+  --sh-aside: rgba(9, 13, 25, 0.66);
+  --sh-aside-line: rgba(255, 255, 255, 0.09);
+  --sh-aside-decor: color-mix(in srgb, var(--sh-brand) 15%, transparent);
+  --sh-badge-ring: rgb(14, 19, 33);
+
   --sh-mesh-1: color-mix(in srgb, var(--sh-brand) 34%, transparent);
   --sh-mesh-2: rgba(147, 51, 234, 0.3);
   --sh-mesh-3: rgba(13, 148, 136, 0.28);
@@ -75,6 +90,21 @@
   --sh-float-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 20px 1px rgba(30, 41, 99, 0.12);
   --sh-hover: rgba(0, 0, 0, 0.05);
   --sh-disabled: rgba(0, 0, 0, 0.07);
+
+  --sh-selection: color-mix(in srgb, var(--sh-brand) 10%, transparent);
+  --sh-info-light: rgba(54, 151, 241, 0.15);
+  --sh-positive: rgb(48, 170, 110);
+  --sh-warning: rgb(209, 132, 0);
+  --sh-modal: rgb(255, 255, 255);
+
+  --sh-glass-hover: rgba(255, 255, 255, 0.88);
+  --sh-icon-bg: rgba(30, 41, 99, 0.06);
+  --sh-text-complementary: rgba(0, 0, 0, 0.7);
+
+  --sh-aside: rgba(255, 255, 255, 0.6);
+  --sh-aside-line: rgba(0, 0, 0, 0.08);
+  --sh-aside-decor: color-mix(in srgb, var(--sh-brand) 10%, transparent);
+  --sh-badge-ring: rgb(255, 255, 255);
 
   --sh-mesh-1: color-mix(in srgb, var(--sh-brand) 26%, transparent);
   --sh-mesh-2: rgba(168, 85, 247, 0.22);

@@ -12,14 +12,22 @@ const VARIANTS = {
     'disabled:text-hint',
   ),
   flat: 'bg-transparent text-secondary hover:bg-hover hover:text-primary disabled:text-hint',
+  'flat-action': 'bg-transparent text-text-brand hover:bg-selection disabled:text-hint',
+  'outlined-action': 'border border-brand bg-ctl text-text-brand hover:bg-selection',
+  /** Yoqilgan holatdagi toggle tugma (masalan, yordam rejimi) */
+  selected: 'bg-brand text-white hover:bg-brand-hover',
 };
 
 const SIZES = {
+  s: 'h-6 gap-1.5 rounded-lg px-2 text-[13px]',
+  m: 'h-7 gap-2 rounded-[10px] px-3 text-[13px]',
   l: 'h-8 gap-2 rounded-xl px-4 text-[13px]',
   xl: 'h-11 gap-2.5 rounded-2xl px-6 text-[15px]',
 };
 
 const ICON_SIZES = {
+  s: 'w-6 px-0',
+  m: 'w-7 px-0',
   l: 'w-8 px-0',
   xl: 'w-11 px-0',
 };
@@ -55,7 +63,7 @@ export function Button({
         VARIANTS[variant],
         SIZES[size],
         iconOnly && ICON_SIZES[size],
-        fullWidth && 'w-full',
+        fullWidth && 'w-full min-w-0 shrink',
         className,
       )}
       {...props}

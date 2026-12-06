@@ -1,9 +1,10 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 
+import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { ROUTES } from '@/config/routes';
 
-import { requireAuth, requireGuest } from './guards';
+import { redirectToBranch, requireAuth, requireGuest } from './guards';
 
 /** Sahifalar alohida bo'laklarga bo'linib, kerak bo'lganda yuklanadi (lazy). */
 const lazyPage = (importer) => async () => ({ Component: (await importer()).default });
@@ -11,9 +12,7 @@ const lazyPage = (importer) => async () => ({ Component: (await importer()).defa
 export const router = createBrowserRouter([
   {
     path: ROUTES.home,
-    loader: requireAuth,
-    // Vaqtinchalik bosh sahifa — dashboard qurilganda almashtiriladi
-    lazy: lazyPage(() => import('@/pages/HomePage')),
+    loader: redirectToBranch,
   },
   {
     path: ROUTES.auth.root,
@@ -23,6 +22,17 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to={ROUTES.auth.login} replace /> },
       { path: 'login', lazy: lazyPage(() => import('@/pages/auth/LoginPage')) },
       { path: 'reset-otp', lazy: lazyPage(() => import('@/pages/auth/ResetOtpPage')) },
+    ],
+  },
+  {
+    // Filial ichidagi barcha sahifalar: /:branchId/...
+    path: '/:branchId',
+    loader: requireAuth,
+    element: <AppLayout />,
+    children: [
+      { index: true, lazy: lazyPage(() => import('@/pages/dashboard/DashboardPage')) },
+      // Hali qurilmagan bo'limlar — menyu ishlashda davom etadi
+      { path: '*', lazy: lazyPage(() => import('@/pages/ComingSoonPage')) },
     ],
   },
   {

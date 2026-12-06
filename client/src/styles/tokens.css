@@ -42,6 +42,9 @@
   --sh-modal: rgb(19, 25, 41);
 
   --sh-panel-bg: rgba(14, 19, 33, 0.9);
+  --sh-modal-body: rgb(14, 19, 33);
+  --sh-card-bg: rgb(17, 23, 38);
+  --sh-modal-line: rgba(255, 255, 255, 0.15);
   --sh-seg-track: rgba(255, 255, 255, 0.06);
   --sh-seg-on: rgba(255, 255, 255, 0.14);
   --sh-glass-hover: rgba(255, 255, 255, 0.085);
@@ -101,6 +104,9 @@
   --sh-modal: rgb(255, 255, 255);
 
   --sh-panel-bg: rgba(255, 255, 255, 0.92);
+  --sh-modal-body: rgb(255, 255, 255);
+  --sh-card-bg: rgb(244, 246, 251);
+  --sh-modal-line: rgba(0, 0, 0, 0.1);
   --sh-seg-track: rgba(30, 41, 99, 0.06);
   --sh-seg-on: rgb(255, 255, 255);
   --sh-glass-hover: rgba(255, 255, 255, 0.88);

@@ -296,5 +296,9 @@
       "rooms": "Rooms",
       "leads": "Leads"
     }
+  },
+  "datePicker": {
+    "placeholder": "DD/MM/YYYY",
+    "open": "Open calendar"
   }
 }

@@ -72,7 +72,12 @@ export function Popover({
     if (!open) return undefined;
 
     const handlePointerDown = (event) => {
-      if (rootRef.current?.contains(event.target) || panelRef.current?.contains(event.target)) {
+      // Ichma-ich ochilgan popover (masalan, popover ichidagi Select) ham 'ichki' hisoblanadi
+      if (
+        rootRef.current?.contains(event.target) ||
+        panelRef.current?.contains(event.target) ||
+        event.target.closest?.('[data-popover-panel]')
+      ) {
         return;
       }
       onOpenChange(false);
@@ -100,6 +105,7 @@ export function Popover({
           <div
             ref={panelRef}
             role="dialog"
+            data-popover-panel
             style={{
               top: position?.top ?? -9999,
               left: position?.left ?? -9999,

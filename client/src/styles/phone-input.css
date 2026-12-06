@@ -114,3 +114,20 @@
 .sh-phone .react-international-phone-country-selector-dropdown__list-item-country-name {
   margin-right: 8px;
 }
+
+/* Formalar ichidagi kichikroq o'lcham (talaba qo'shish va boshqalar) */
+.sh-phone--l {
+  --react-international-phone-height: 36px;
+  --react-international-phone-dropdown-top: 38px;
+}
+
+.sh-phone--l .react-international-phone-country-selector-button {
+  min-width: 70px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.sh-phone--l .react-international-phone-input {
+  height: 36px;
+  border-radius: 12px;
+}

@@ -27,6 +27,8 @@ import { cn } from '@/utils/cn';
 import { storage } from '@/utils/storage';
 
 import { useHelpMode } from '../helpMode';
+import { AddStudentModal } from '@/components/students/addStudent/AddStudentModal';
+
 import { BranchPicker } from './BranchPicker';
 import { SearchPanel } from './SearchPanel';
 import { SidePanel } from './SidePanel';
@@ -49,6 +51,8 @@ export function Sidebar() {
   /** Menyu yonidagi ochiq panel: 'search' | null */
   const [panel, setPanel] = useState(null);
   const closePanel = useCallback(() => setPanel(null), []);
+  const [addStudentOpen, setAddStudentOpen] = useState(false);
+  const closeAddStudent = useCallback(() => setAddStudentOpen(false), []);
   const togglePanel = (name) => setPanel((current) => (current === name ? null : name));
 
   const link = (page, search) => branchPath(branchId, page, search);
@@ -113,6 +117,10 @@ export function Sidebar() {
             helpKey="addStudent"
             icon={<UserPlus {...ICON} />}
             title={t('nav.addStudent')}
+            onClick={() => {
+              closePanel();
+              setAddStudentOpen(true);
+            }}
           />
         </div>
 
@@ -285,6 +293,8 @@ export function Sidebar() {
       >
         <SearchPanel onClose={closePanel} />
       </SidePanel>
+
+      <AddStudentModal open={addStudentOpen} onClose={closeAddStudent} />
     </>
   );
 }

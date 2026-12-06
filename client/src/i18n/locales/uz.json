@@ -296,5 +296,9 @@
       "rooms": "Xonalar",
       "leads": "Lidlar"
     }
+  },
+  "datePicker": {
+    "placeholder": "KK/OO/YYYY",
+    "open": "Kalendarni ochish"
   }
 }

@@ -260,6 +260,21 @@
         "excludes": "Qaytib guruhga qo'shilmagan yoki qaytib faqat sinovda turganlar; muzlatishdan qaytganlar (ular \"Muzlagandan tiklangan talabalar\"da); bir guruhdan boshqasiga ko'chirilganlar.",
         "example": "Ali iyunda guruhdan chiqib ketgan edi, avgustda qaytib guruhga qo'shildi va faol bo'ldi — ko'rinadi. Qaytib kelib hali sinov darsida bo'lsa — ko'rinmaydi."
       }
+    },
+    "finance": {
+      "title": "Tushum, xarajat va sof foyda — oy kesimida",
+      "months": "{{count}} oy",
+      "income": "Tushumlar",
+      "expenses": "Xarajatlar",
+      "profit": "Sof foyda",
+      "note": "Plitkalar kursor turgan oyni ko'rsatadi; foiz — oldingi oyga nisbatan (xarajatning kamayishi yashil). Plitka bosilsa qator yashiriladi.",
+      "million": "mln"
     }
+  },
+  "branch": {
+    "all": "Barcha filiallar",
+    "choose": "Filialni tanlash",
+    "switching": "Filial almashtirilmoqda",
+    "total": "Umumiy"
   }
 }

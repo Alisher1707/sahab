@@ -21,4 +21,11 @@ export const accountService = {
     const { data } = await api.get('/accounts/branches/');
     return data;
   },
+
+  /** Foydalanuvchining joriy filialini saqlaydi ('all' — barcha filiallar) */
+  async setCurrentBranch(branchId) {
+    if (env.useMocks) return mocks.setCurrentBranch(branchId);
+    const { data } = await api.post('/accounts/set-current-branch/', { branch: branchId });
+    return data;
+  },
 };

@@ -2,7 +2,6 @@ import {
   Bell,
   BookOpen,
   ChartColumnIncreasing,
-  ChevronRight,
   CircleDollarSign,
   Clock,
   Ellipsis,
@@ -11,7 +10,6 @@ import {
   GraduationCap,
   Megaphone,
   MessageCircleWarning,
-  Network,
   Search,
   Settings,
   UserPlus,
@@ -23,12 +21,13 @@ import { useNavigate } from 'react-router';
 
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
-import { useBranches, useOrganization, useProfile } from '@/hooks/useAccount';
+import { useOrganization, useProfile } from '@/hooks/useAccount';
 import { useBranchId } from '@/hooks/useBranchId';
 import { cn } from '@/utils/cn';
 import { storage } from '@/utils/storage';
 
 import { useHelpMode } from '../helpMode';
+import { BranchPicker } from './BranchPicker';
 import { SidebarItem } from './SidebarItem';
 
 const ICON = { size: 18, 'aria-hidden': true };
@@ -42,12 +41,10 @@ export function Sidebar() {
 
   const { data: organization } = useOrganization();
   const { data: profile } = useProfile();
-  const { data: branches } = useBranches();
 
   const [compact, setCompact] = useState(() => storage.get(COMPACT_KEY) === 'true');
   const [openHelpKey, setOpenHelpKey] = useState(null);
 
-  const branch = branches?.find((item) => item.id === branchId);
   const link = (page, search) => branchPath(branchId, page, search);
   const helpProps = { compact, openHelpKey, onHelpOpen: setOpenHelpKey };
 
@@ -95,18 +92,7 @@ export function Sidebar() {
           )}
         </button>
 
-        <SidebarItem
-          {...helpProps}
-          helpKey="branch"
-          icon={<Network {...ICON} />}
-          title={
-            <span className="flex items-center gap-2">
-              <span className="size-2 shrink-0 rounded-full bg-[#22c55e]" aria-hidden="true" />
-              <span className="truncate">{branch?.name}</span>
-            </span>
-          }
-          adornment={!helpMode && <ChevronRight size={16} className="ms-auto shrink-0" />}
-        />
+        <BranchPicker compact={compact} helpProps={helpProps} />
         <SidebarItem
           {...helpProps}
           helpKey="search"

@@ -1,11 +1,14 @@
 import { CircleCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { formatPercent } from '@/utils/number';
+
 import { HeadChip } from './HeadChip';
 
-const dash = (value) => (value === null || value === undefined ? '—' : value);
-
 function Pair({ label, first, second, firstClass, secondClass }) {
+  const { i18n } = useTranslation();
+  const dash = (value) => formatPercent(value, i18n.resolvedLanguage);
+
   return (
     <span className="flex items-baseline gap-1 whitespace-nowrap">
       <span className="text-[11px] leading-4 text-secondary">{label}</span>
@@ -20,7 +23,7 @@ function Pair({ label, first, second, firstClass, secondClass }) {
   );
 }
 
-/** Bugungi davomat: necha guruhda qilindi / qolgan; kelganlar / kelmaganlar. */
+/** Bugungi davomat foizlarda: qilindi / qolgan; kelganlar / kelmaganlar. Ma'lumot yo'q — "—". */
 export function AttendanceChip({ to, attendance }) {
   const { t } = useTranslation();
 

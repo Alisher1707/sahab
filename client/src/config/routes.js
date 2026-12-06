@@ -10,6 +10,9 @@ export const ROUTES = {
   },
 };
 
+/** "Barcha filiallar" rejimi: /all/... */
+export const ALL_BRANCHES = 'all';
+
 /**
  * Filial ichidagi sahifalar: /:branchId/...
  * Masalan: branchPath(id, 'students') → "/<id>/students"

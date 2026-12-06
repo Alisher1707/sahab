@@ -260,6 +260,21 @@
         "excludes": "Those who did not rejoin a group or came back only for a trial; returns from freeze (they are in \"Restored from freeze\"); transfers from one group to another.",
         "example": "Ali left his group in June and rejoined in August as active — counted. If he came back and is still on a trial — not counted."
       }
+    },
+    "finance": {
+      "title": "Income, expenses and net profit — by month",
+      "months": "{{count}} mo",
+      "income": "Income",
+      "expenses": "Expenses",
+      "profit": "Net profit",
+      "note": "Tiles show the month under the cursor; the percentage is vs. the previous month (lower expenses are green). Click a tile to hide its series.",
+      "million": "M"
     }
+  },
+  "branch": {
+    "all": "All branches",
+    "choose": "Choose a branch",
+    "switching": "Switching branch",
+    "total": "Total"
   }
 }

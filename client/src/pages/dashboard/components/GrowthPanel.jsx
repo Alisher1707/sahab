@@ -1,18 +1,27 @@
 import { useTranslation } from 'react-i18next';
 
 import { DateRangePicker } from '@/components/ui/DateRangePicker';
+import { cn } from '@/utils/cn';
 import { formatDateDash } from '@/utils/date';
-import { formatNumber, percentChange } from '@/utils/number';
+import { formatNumber, formatPercent, percentChange } from '@/utils/number';
 
 import { GrowthChart } from './GrowthChart';
 
-const formatPercent = (value) =>
-  value === null ? '—' : `${value > 0 ? '+' : ''}${value.toFixed(1).replace('.0', '')}%`;
+const toneOf = (value) => {
+  if (!value) return 'text-secondary';
+  return value > 0 ? 'text-positive' : 'text-danger';
+};
 
-/** "Faol talabalarning o'sishi": katta raqam, o'zgarish foizi va 6 oylik grafik. */
+/**
+ * "Faol talabalarning o'sishi": davr oxiridagi son, o'zgarish foizi,
+ * boshi → oxiri, farq (+N ta o'quvchi) va 6 oylik grafik.
+ */
 export function GrowthPanel({ range, onRangeChange, data }) {
-  const { t } = useTranslation();
-  const change = data ? percentChange(data.end, data.start) : null;
+  const { t, i18n } = useTranslation();
+  const start = data?.start ?? 0;
+  const end = data?.end ?? 0;
+  const diff = end - start;
+  const change = percentChange(end, start);
 
   return (
     <section className="space-y-4 rounded-[20px] glass-card px-5 py-[18px]">
@@ -32,23 +41,21 @@ export function GrowthPanel({ range, onRangeChange, data }) {
         <div>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-[42px] leading-[46px] font-bold tracking-[-0.02em] text-primary tabular-nums">
-              {formatNumber(data?.end ?? 0)}
+              {formatNumber(end)}
             </span>
-            <span
-              className={
-                change === null ? 'text-secondary' : change >= 0 ? 'text-positive' : 'text-danger'
-              }
-            >
-              {formatPercent(change)}
+            <span className={change === null ? 'text-secondary' : toneOf(change)}>
+              {formatPercent(change, i18n.resolvedLanguage, { signed: true })}
             </span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-secondary">
             <span className="tabular-nums">
-              {formatNumber(data?.start ?? 0)} → {formatNumber(data?.end ?? 0)}
+              {formatNumber(start)} → {formatNumber(end)}
             </span>
             <span className="text-hint">·</span>
-            <span className="font-medium tabular-nums">
-              {t('dashboard.growth.students', { count: data?.students ?? 0 })}
+            <span className={cn('font-medium tabular-nums', toneOf(diff))}>
+              {t('dashboard.growth.students', {
+                count: `${diff > 0 ? '+' : ''}${formatNumber(diff)}`,
+              })}
             </span>
           </div>
         </div>

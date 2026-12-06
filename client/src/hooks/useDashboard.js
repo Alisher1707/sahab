@@ -9,27 +9,35 @@ export const dashboardKeys = {
   summary: (branchId, ym) => ['dashboard', branchId, 'summary', ym.year, ym.month],
   growth: (branchId, range) => ['dashboard', branchId, 'growth', ...rangeKey(range)],
   incomeDebt: (branchId, range) => ['dashboard', branchId, 'income-debt', ...rangeKey(range)],
+  financeMonthly: (branchId, months) => ['dashboard', branchId, 'finance-monthly', months],
   cardPrefs: ['dashboard', 'card-prefs'],
 };
 
 export const useDashboardSummary = (branchId, ym) =>
   useQuery({
     queryKey: dashboardKeys.summary(branchId, ym),
-    queryFn: () => dashboardService.getSummary(ym),
+    queryFn: () => dashboardService.getSummary(branchId, ym),
     placeholderData: (previous) => previous,
   });
 
 export const useActiveStudentsGrowth = (branchId, range) =>
   useQuery({
     queryKey: dashboardKeys.growth(branchId, range),
-    queryFn: () => dashboardService.getActiveStudentsGrowth(range),
+    queryFn: () => dashboardService.getActiveStudentsGrowth(branchId, range),
     placeholderData: (previous) => previous,
   });
 
 export const useIncomeDebt = (branchId, range) =>
   useQuery({
     queryKey: dashboardKeys.incomeDebt(branchId, range),
-    queryFn: () => dashboardService.getIncomeDebt(range),
+    queryFn: () => dashboardService.getIncomeDebt(branchId, range),
+    placeholderData: (previous) => previous,
+  });
+
+export const useFinanceMonthly = (branchId, months) =>
+  useQuery({
+    queryKey: dashboardKeys.financeMonthly(branchId, months),
+    queryFn: () => dashboardService.getFinanceMonthly(branchId, months),
     placeholderData: (previous) => previous,
   });
 

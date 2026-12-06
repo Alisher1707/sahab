@@ -23,6 +23,7 @@ export function SidebarItem({
   openHelpKey,
   onHelpOpen,
   adornment,
+  ariaExpanded,
   height = 'h-10',
   className,
 }) {
@@ -60,7 +61,13 @@ export function SidebarItem({
           {({ isActive }) => content(isActive)}
         </NavLink>
       ) : (
-        <button type="button" onClick={onClick} className={itemClass}>
+        <button
+          type="button"
+          onClick={onClick}
+          aria-haspopup={ariaExpanded === undefined ? undefined : 'menu'}
+          aria-expanded={ariaExpanded}
+          className={itemClass}
+        >
           {content(false)}
         </button>
       )}

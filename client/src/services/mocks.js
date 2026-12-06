@@ -6,17 +6,23 @@
 import { env } from '@/config/env';
 import { storage } from '@/utils/storage';
 
+import { ALL_BRANCHES, BRANCH_DATA, branchDataFor, MOCK_BRANCHES } from './mockData';
+
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Backend'dagi kabi xato: { code } — getErrorKey uni tarjima kalitiga aylantiradi. */
 const apiError = (code) => Object.assign(new Error(code), { code });
 
-const BRANCHES = [
-  { id: 'b1f6a0d2-4c3e-4f5a-9b8c-2d7e6f1a3c90', name: "Xalqlar do'stligi filiali", isActive: true },
-  { id: 'c7d2e9a1-5b4f-4e6d-8a1c-3f9b2e7d4a60', name: 'IT Live sayxun filial', isActive: true },
-];
-
 const CARD_PREFS_KEY = 'mock_dashboard_cards';
+const CURRENT_BRANCH_KEY = 'mock_current_branch';
+
+/** Joriy oyni { amount, count } bilan, o'tgan oyni nol bilan qaytaradi (prod namunasidagidek). */
+const comparisonRow = (branch, value) => ({
+  branchId: branch.id,
+  branchName: branch.name,
+  current: value,
+  previous: { amount: 0, count: 0 },
+});
 
 export const mocks = {
   async getPublicOrganization() {
@@ -47,9 +53,15 @@ export const mocks = {
       firstName: 'Sahab',
       lastName: 'Admin',
       role: 'founder',
-      currentBranchId: BRANCHES[0].id,
+      currentBranchId: storage.get(CURRENT_BRANCH_KEY) ?? MOCK_BRANCHES[1].id,
       unreadNotifications: 39,
     };
+  },
+
+  async setCurrentBranch(branchId) {
+    await delay(500);
+    storage.set(CURRENT_BRANCH_KEY, branchId);
+    return { currentBranchId: branchId };
   },
 
   async getOrganization() {
@@ -65,65 +77,61 @@ export const mocks = {
 
   async getBranches() {
     await delay(120);
-    return BRANCHES;
+    return MOCK_BRANCHES;
   },
 
-  async getDashboard() {
+  async getDashboard(branchId) {
     await delay(250);
-    return {
-      stats: {
-        activeGroups: 0,
-        activeStudents: 0,
-        paidThisMonth: 0,
-        debtors: 0,
-        oldDebtors: 0,
-        joinedThisMonth: 0,
-        newDebtors: 0,
-        trial: 0,
-        trialExpired: 0,
-        notAttending: 0,
-        frozen: 0,
-        leftFromActive: 0,
-        leftFromTrial: 0,
-        leftButActive: 0,
-        restoredFromFrozen: 0,
-        restoredFromArchive: 0,
-      },
-      quality: { errors: 0, fixed: 0, unfixable: 0, queued: 1 },
-      attendance: null,
-    };
+    const { stats, quality, attendance } = branchDataFor(branchId);
+    return { stats, quality, attendance };
   },
 
-  async getActiveStudentsGrowth({ to }) {
+  async getActiveStudentsGrowth(branchId, { to }) {
     await delay(200);
+    const { growthStart, growthEnd } = branchDataFor(branchId);
     const end = new Date(to);
     const months = Array.from({ length: 6 }, (_, i) => {
       const date = new Date(end.getFullYear(), end.getMonth() - 5 + i, 1);
-      return { year: date.getFullYear(), month: date.getMonth(), count: 0 };
+      return { year: date.getFullYear(), month: date.getMonth(), count: i === 5 ? growthEnd : 0 };
     });
-    return { start: 0, end: 0, students: 0, months };
+    return { start: growthStart, end: growthEnd, months };
   },
 
-  async getIncomeDebt() {
+  /** Bitta filial — o'sha filial qatori; "Barcha filiallar" — umumiy + har bir filial. */
+  async getIncomeDebt(branchId) {
     await delay(200);
-    const branch = BRANCHES[0];
+    const branches =
+      branchId === ALL_BRANCHES ? MOCK_BRANCHES : MOCK_BRANCHES.filter((b) => b.id === branchId);
+
     return {
-      income: [
-        {
-          branchId: branch.id,
-          branchName: branch.name,
-          current: { amount: 0, count: 0 },
-          previous: { amount: 0, count: 0 },
-        },
-      ],
-      debt: [
-        {
-          branchId: branch.id,
-          branchName: branch.name,
-          current: { amount: 0, count: 0 },
-          previous: { amount: 0, count: 0 },
-        },
-      ],
+      total:
+        branchId === ALL_BRANCHES
+          ? {
+              income: {
+                current: branchDataFor(ALL_BRANCHES).income,
+                previous: { amount: 0, count: 0 },
+              },
+              debt: {
+                current: branchDataFor(ALL_BRANCHES).debt,
+                previous: { amount: 0, count: 0 },
+              },
+            }
+          : null,
+      income: branches.map((branch) => comparisonRow(branch, BRANCH_DATA[branch.id].income)),
+      debt: branches.map((branch) => comparisonRow(branch, BRANCH_DATA[branch.id].debt)),
+    };
+  },
+
+  /** Oylar kesimida tushum, xarajat va sof foyda. Faqat ma'lumoti bor oylar qaytadi. */
+  async getFinanceMonthly(branchId, months) {
+    await delay(200);
+    const { finance } = branchDataFor(branchId);
+    if (!finance) return { months: [] };
+
+    const today = new Date();
+    return {
+      range: months,
+      months: [{ year: today.getFullYear(), month: today.getMonth(), ...finance }],
     };
   },
 

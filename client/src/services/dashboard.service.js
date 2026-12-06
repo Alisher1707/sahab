@@ -5,28 +5,40 @@ import { toIsoDate } from '@/utils/date';
 
 const rangeParams = ({ from, to }) => ({ date_from: toIsoDate(from), date_to: toIsoDate(to) });
 
+/** branchId === 'all' bo'lsa — barcha filiallar (parametr yuborilmaydi) */
+const branchParams = (branchId) => (branchId === 'all' ? {} : { branch: branchId });
+
 export const dashboardService = {
   /** Kartalar raqamlari, sifat nazorati va davomat — tanlangan oy bo'yicha */
-  async getSummary({ year, month }) {
-    if (env.useMocks) return mocks.getDashboard({ year, month });
+  async getSummary(branchId, { year, month }) {
+    if (env.useMocks) return mocks.getDashboard(branchId, { year, month });
     const { data } = await api.get('/management/dashboard/', {
-      params: { year, month: month + 1 },
+      params: { ...branchParams(branchId), year, month: month + 1 },
     });
     return data;
   },
 
-  async getActiveStudentsGrowth(range) {
-    if (env.useMocks) return mocks.getActiveStudentsGrowth(range);
-    const { data } = await api.get('/management/dashboard/active-students/', {
-      params: rangeParams(range),
+  async getActiveStudentsGrowth(branchId, range) {
+    if (env.useMocks) return mocks.getActiveStudentsGrowth(branchId, range);
+    const { data } = await api.get('/management/dashboard/growth/', {
+      params: { ...branchParams(branchId), ...rangeParams(range) },
     });
     return data;
   },
 
-  async getIncomeDebt(range) {
-    if (env.useMocks) return mocks.getIncomeDebt(range);
+  async getIncomeDebt(branchId, range) {
+    if (env.useMocks) return mocks.getIncomeDebt(branchId, range);
     const { data } = await api.get('/management/dashboard/income-debt/', {
-      params: rangeParams(range),
+      params: { ...branchParams(branchId), ...rangeParams(range) },
+    });
+    return data;
+  },
+
+  /** Tushum, xarajat va sof foyda — oxirgi `months` oy kesimida */
+  async getFinanceMonthly(branchId, months) {
+    if (env.useMocks) return mocks.getFinanceMonthly(branchId, months);
+    const { data } = await api.get('/finance/payments/monthly-chart/', {
+      params: { ...branchParams(branchId), months },
     });
     return data;
   },

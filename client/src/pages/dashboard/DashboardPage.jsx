@@ -7,13 +7,19 @@ import { Button } from '@/components/ui/Button';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useOrganization } from '@/hooks/useAccount';
 import { useBranchId } from '@/hooks/useBranchId';
-import { useActiveStudentsGrowth, useDashboardSummary, useIncomeDebt } from '@/hooks/useDashboard';
+import {
+  useActiveStudentsGrowth,
+  useDashboardSummary,
+  useFinanceMonthly,
+  useIncomeDebt,
+} from '@/hooks/useDashboard';
 import { currentMonthRange, toYearMonth } from '@/utils/date';
 
 import { AttendanceChip } from './components/AttendanceChip';
 import { BranchComparisonPanel } from './components/BranchComparisonPanel';
 import { CardHelpModal } from './components/CardHelpModal';
 import { CardSettingsPopover } from './components/CardSettingsPopover';
+import { FinancePanel } from './components/FinancePanel';
 import { GrowthPanel } from './components/GrowthPanel';
 import { MonthSwitcher } from './components/MonthSwitcher';
 import { QualityChip } from './components/QualityChip';
@@ -31,6 +37,7 @@ export default function DashboardPage() {
   const [growthRange, setGrowthRange] = useState(() => currentMonthRange());
   const [incomeRange, setIncomeRange] = useState(() => currentMonthRange());
   const [debtRange, setDebtRange] = useState(() => currentMonthRange());
+  const [financeMonths, setFinanceMonths] = useState(6);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const [helpCard, setHelpCard] = useState(null);
 
@@ -39,6 +46,7 @@ export default function DashboardPage() {
   const { data: growth } = useActiveStudentsGrowth(branchId, growthRange);
   const { data: income } = useIncomeDebt(branchId, incomeRange);
   const { data: debt } = useIncomeDebt(branchId, debtRange);
+  const { data: finance } = useFinanceMonthly(branchId, financeMonths);
   const { cards, visibleCards, reorder, togglePin, showAll, reset } = useDashboardCards();
 
   const toggleSchedule = useCallback(() => setScheduleOpen((value) => !value), []);
@@ -114,13 +122,16 @@ export default function DashboardPage() {
             range={incomeRange}
             onRangeChange={setIncomeRange}
             rows={income?.income}
+            total={income?.total?.income}
           />
           <BranchComparisonPanel
             kind="debt"
             range={debtRange}
             onRangeChange={setDebtRange}
             rows={debt?.debt}
+            total={debt?.total?.debt}
           />
+          <FinancePanel data={finance} range={financeMonths} onRangeChange={setFinanceMonths} />
         </div>
       </div>
 

@@ -18,7 +18,8 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ✅ Bildirishnomalar paneli, `/notifications`, `/notifications/settings`
   (Import natijalari oynasi va jonli WebSocket yangilanishlari — backend bosqichida)
 - 🔄 Profil menyusi (rol, tema, til, chiqish), Yordam hujjatlari, AI yordamchi
-- ⬜ Dars jadvali paneli (dashboard, Ctrl + D)
+- ✅ Dars jadvali paneli (dashboard, Ctrl + D): kunlar, Hozir, qidiruv, filtr, ötmiş rejimi, ranglar, masshtab, to'liq ekran, filial tablari
+  (Karta ustidagi rang/izoh/o'quvchilar oynalari — navbatda)
 
 ## 2. Bosh sahifa
 - ✅ Dashboard (kartalar, grafiklar, jadvallar, yordam rejimi)

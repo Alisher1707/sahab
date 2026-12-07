@@ -36,6 +36,7 @@ export const BRANCH_PAGES = {
   qualityReport: 'reports/quality',
   attendanceReport: 'reports/attendance',
   debtorsBoard: 'finance/debtors',
+  scheduleSettings: 'settings/schedule',
   /** Profil menyusi */
   profile: 'settings/profile',
   mySalary: 'my-salary',

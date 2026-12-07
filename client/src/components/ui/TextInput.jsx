@@ -7,6 +7,8 @@ const SIZES = {
   l: { box: 'h-8 rounded-xl', input: 'py-[7px] text-[13px] leading-4' },
   /** Gravity size=xl: 44px, auth sahifalarida */
   xl: { box: 'h-11 rounded-2xl', input: 'py-[11px] text-[15px] leading-5' },
+  /** Gravity size=s: 24px (dars jadvali qidiruvi) */
+  s: { box: 'h-6 rounded-lg', input: 'py-[3px] text-[13px] leading-4' },
 };
 
 /**

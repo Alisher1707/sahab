@@ -95,6 +95,15 @@
   animation: sh-loader-bar 0.9s ease-in-out infinite;
 }
 
+/* Scrollbar ko'rinmaydi, lekin aylantirish ishlaydi (prod hide_scrollbar) */
+@utility hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Ingichka, temaga mos scrollbar */
 @utility thin-scrollbar {
   scrollbar-width: thin;
@@ -758,4 +767,47 @@
   .sh-card__tabs {
     padding: 0 14px 12px;
   }
+}
+
+/* Dars jadvali (prod ScheduleGrid) */
+.sh-schedule-panel {
+  background-color: var(--sh-canvas);
+  background-image: var(--sh-mesh);
+  background-attachment: fixed;
+}
+
+.sg-sticky {
+  background-color: var(--sh-canvas);
+  background-image: linear-gradient(var(--sh-glass), var(--sh-glass)), var(--sh-mesh);
+  background-attachment: fixed;
+}
+
+.sg-card {
+  background-color: var(--sh-ctl);
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.sg-card:hover {
+  z-index: 21;
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--sg-c) 80%, transparent),
+    0 8px 20px -8px color-mix(in srgb, var(--sg-c) 55%, transparent);
+}
+
+[data-sg-dim] .sg-card.sg-hot {
+  z-index: 20;
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--sg-c) 55%, transparent),
+    0 4px 14px -6px color-mix(in srgb, var(--sg-c) 45%, transparent);
+}
+
+.sg-mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  color: inherit;
+  background-color: color-mix(in srgb, var(--sh-line-brand) 22%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sh-line-brand) 45%, transparent);
 }

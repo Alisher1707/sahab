@@ -234,6 +234,19 @@
   --sh-out-completed: #1baf7a;
   --sh-out-frozen: #eda100;
   --sh-out-left: #e87ba4;
+
+  /* Dars jadvali (prod ScheduleGrid): bugungi kun, sinov/qarzdor nishonlari, kartaning standart rangi */
+  --sh-sched-today: #60a5fa;
+  --sh-sched-today-ink: #3b82f6;
+  --sh-sched-today-row: rgba(59, 130, 246, 0.04);
+  --sh-sched-today-cell: rgba(59, 130, 246, 0.06);
+  --sh-sched-today-lane: rgba(59, 130, 246, 0.02);
+  --sh-sched-trial-bg: rgba(59, 130, 246, 0.15);
+  --sh-sched-trial-ink: #2563eb;
+  --sh-sched-debt-bg: rgba(239, 68, 68, 0.15);
+  --sh-sched-debt-ink: #dc2626;
+  --sh-sched-frozen-bg: rgba(148, 163, 184, 0.2);
+  --sh-sched-frozen-ink: #64748b;
   --sh-mesh:
     radial-gradient(900px 640px at 30% -14%, var(--sh-mesh-1), transparent 64%),
     radial-gradient(820px 680px at 104% 4%, var(--sh-mesh-2), transparent 62%),

@@ -36,7 +36,6 @@ export default function DashboardPage() {
   const [incomeRange, setIncomeRange] = useState(() => currentMonthRange());
   const [debtRange, setDebtRange] = useState(() => currentMonthRange());
   const [financeMonths, setFinanceMonths] = useState(6);
-  const [scheduleOpen, setScheduleOpen] = useState(false);
   const [helpCard, setHelpCard] = useState(null);
 
   const { data: summary } = useDashboardSummary(branchId, month);
@@ -46,7 +45,6 @@ export default function DashboardPage() {
   const { data: finance } = useFinanceMonthly(branchId, financeMonths);
   const { cards, visibleCards, reorder, togglePin, showAll, reset } = useDashboardCards();
 
-  const toggleSchedule = useCallback(() => setScheduleOpen((value) => !value), []);
   const closeHelp = useCallback(() => setHelpCard(null), []);
   const link = (page) => branchPath(branchId, page);
 
@@ -65,7 +63,7 @@ export default function DashboardPage() {
               />
             </div>
 
-            <ScheduleToggle open={scheduleOpen} onToggle={toggleSchedule} />
+            <ScheduleToggle />
 
             <div className="flex shrink-0 items-center justify-end gap-2">
               <AttendanceChip

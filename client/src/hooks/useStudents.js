@@ -44,6 +44,32 @@ export function useCreateStudent() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       queryClient.invalidateQueries({ queryKey: ['students'] });
+      queryClient.invalidateQueries({ queryKey: ['groups'] });
+    },
+  });
+}
+
+export const useStudentsList = (branchId, params) =>
+  useQuery({
+    queryKey: ['students', 'list', branchId, params],
+    queryFn: () => studentsService.list(branchId, params),
+    placeholderData: (previous) => previous,
+  });
+
+export const useStudentChipStats = (branchId) =>
+  useQuery({
+    queryKey: ['students', 'chip-stats', branchId],
+    queryFn: () => studentsService.chipStats(branchId),
+  });
+
+export function useArchiveStudents() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: studentsService.archive,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['students'] });
+      queryClient.invalidateQueries({ queryKey: ['groups'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
   });
 }

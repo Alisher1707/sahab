@@ -39,6 +39,17 @@ export const router = createBrowserRouter([
         path: 'notifications/settings',
         lazy: lazyPage(() => import('@/pages/notifications/NotificationSettingsPage')),
       },
+      { path: 'students', lazy: lazyPage(() => import('@/pages/students/StudentsPage')) },
+      { path: 'groups', lazy: lazyPage(() => import('@/pages/groups/GroupsPage')) },
+      {
+        path: 'oquv',
+        lazy: lazyPage(() => import('@/pages/oquv/OquvLayout')),
+        children: [
+          { index: true, element: <Navigate to="ltv" replace /> },
+          { path: 'ltv', lazy: lazyPage(() => import('@/pages/oquv/LtvPage')) },
+          { path: 'qolish', lazy: lazyPage(() => import('@/pages/oquv/RetentionPage')) },
+        ],
+      },
       // Hali qurilmagan bo'limlar — menyu ishlashda davom etadi
       { path: '*', lazy: lazyPage(() => import('@/pages/ComingSoonPage')) },
     ],

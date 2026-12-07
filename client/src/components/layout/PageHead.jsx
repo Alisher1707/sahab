@@ -5,10 +5,12 @@ import { cn } from '@/utils/cn';
 
 /**
  * Sahifa sarlavhasi (prod `sh-page-head`): ikonka, sarlavha, izoh va o'ngda amallar.
- * `icon` — lucide komponenti; `onBack` berilsa, orqaga tugmasi chiqadi.
+ * `icon` — lucide komponenti (`iconTone` — prod sh-tone: brand, positive, info ...);
+ * `onBack` berilsa, orqaga tugmasi chiqadi.
  */
 export function PageHead({
   icon: Icon,
+  iconTone = 'brand',
   title,
   subtitle,
   tags,
@@ -20,9 +22,9 @@ export function PageHead({
   children,
 }) {
   return (
-    <header className={cn('flex min-w-0 flex-col gap-4', className)}>
-      <div className="flex min-h-11 flex-wrap items-center gap-x-3.5 gap-y-3">
-        <div className="flex min-w-0 flex-[1_1_320px] items-center gap-3.5">
+    <header className={cn('sh-page-head flex min-w-0 flex-col gap-4', className)}>
+      <div className="sh-page-head__row">
+        <div className="sh-page-head__lead">
           {onBack && (
             <Button size="l" iconOnly onClick={onBack} title={backLabel} aria-label={backLabel}>
               <ArrowLeft size={16} />
@@ -31,7 +33,12 @@ export function PageHead({
           {Icon && (
             <span
               aria-hidden="true"
-              className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-selection text-text-brand shadow-[inset_0_0_0_1px_var(--sh-glass-line),0_6px_16px_-10px_rgba(30,41,99,0.4)]"
+              className={cn(
+                'flex size-11 shrink-0 items-center justify-center rounded-[14px] shadow-[inset_0_0_0_1px_var(--sh-glass-line),0_6px_16px_-10px_rgba(30,41,99,0.4)]',
+                iconTone === 'brand'
+                  ? 'bg-selection text-text-brand'
+                  : `sh-tone_${iconTone} bg-[var(--tone-soft)] text-[var(--tone)]`,
+              )}
             >
               <Icon size={22} />
             </span>
@@ -50,10 +57,8 @@ export function PageHead({
             )}
           </div>
         </div>
-        {middle && (
-          <div className="flex min-w-[200px] flex-[1_1_100%] justify-center">{middle}</div>
-        )}
-        {actions && <div className="ms-auto flex flex-wrap items-center gap-2">{actions}</div>}
+        {middle && <div className="sh-page-head__middle">{middle}</div>}
+        {actions && <div className="sh-page-head__actions">{actions}</div>}
       </div>
       {children}
     </header>

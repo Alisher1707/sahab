@@ -36,3 +36,14 @@ export function isPhoneComplete(phone) {
 
   return national.length >= MIN_DIGITS && national.length <= MAX_DIGITS;
 }
+
+/** "+998913005617" → "+998 91 300 56 17" (prod jadvallaridagi ko'rinish) */
+export function formatPhone(phone) {
+  if (!phone) return '';
+  const digits = digitsOnly(phone);
+  if (digits.startsWith('998') && digits.length === 12) {
+    const n = digits.slice(3);
+    return `+998 ${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 7)} ${n.slice(7)}`;
+  }
+  return phone.startsWith('+') ? phone : `+${digits}`;
+}

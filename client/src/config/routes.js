@@ -24,6 +24,8 @@ export const BRANCH_PAGES = {
   students: 'students',
   groups: 'groups',
   oquv: 'oquv',
+  oquvLtv: 'oquv/ltv',
+  oquvRetention: 'oquv/qolish',
   hr: 'hr/davomat',
   finance: 'finance/all-payments',
   books: 'books',

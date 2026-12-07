@@ -107,3 +107,14 @@ export const previousMonthRange = ({ from, to }) => {
   };
   return { from: shift(from), to: shift(to) };
 };
+
+/** "07.12.2026" */
+export const formatDateDot = (date) =>
+  `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
+
+/** "2026-12-07" → Date (mahalliy vaqt) */
+export const parseIsoDate = (value) => {
+  if (!value) return null;
+  const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+  return new Date(y, m - 1, d);
+};

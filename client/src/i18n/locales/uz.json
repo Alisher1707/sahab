@@ -311,5 +311,36 @@
   "datePicker": {
     "placeholder": "KK/OO/YYYY",
     "open": "Kalendarni ochish"
+  },
+  "listFilters": {
+    "periods": {
+      "today": "Bugun",
+      "yesterday": "Kecha",
+      "tomorrow": "Ertaga",
+      "this_week": "Shu hafta",
+      "last_week": "O'tgan hafta",
+      "last_7": "Oxirgi 7 kun",
+      "next_7": "Keyingi 7 kun",
+      "last_30": "Oxirgi 30 kun",
+      "this_month": "Shu oy",
+      "last_month": "O'tgan oy",
+      "this_year": "Shu yil"
+    }
+  },
+  "weekdaysShort": {
+    "1": "Du",
+    "2": "Se",
+    "3": "Chor",
+    "4": "Pa",
+    "5": "Ju",
+    "6": "Sha",
+    "7": "Ya"
+  },
+  "lists": {
+    "exportDone": "Fayl yuklab olindi",
+    "notYet": "Bu amal keyingi bosqichda ulanadi",
+    "students": {
+      "heading": "Talabalar"
+    }
   }
 }

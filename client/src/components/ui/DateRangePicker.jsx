@@ -10,15 +10,25 @@ import { Popover } from './Popover';
 
 /**
  * Sana oralig'i tanlagich: "01-12-2026 — 06-12-2026".
- * Birinchi bosish — boshlanish, ikkinchisi — tugash. `max` dan keyingi kunlar o'chiq.
+ * Birinchi bosish — boshlanish, ikkinchisi — tugash. `max` dan keyingi kunlar o'chiq
+ * (`unbounded` — cheklovsiz). `size`: 's' (28px) | 'm' (34px, sahifa sarlavhasida).
+ * Boshlanish tugashdan keyin bo'lsa, maydon qizil chegarali (prod'dagi kabi).
  */
-export function DateRangePicker({ value, onChange, max: maxProp, className }) {
+export function DateRangePicker({
+  value,
+  onChange,
+  max: maxProp,
+  unbounded = false,
+  size = 's',
+  className,
+}) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(toYearMonth(value.to));
   const [draftFrom, setDraftFrom] = useState(null);
 
   const today = useToday();
   const maxDay = startOfDay(maxProp ?? today);
+  const invalid = value.from > value.to;
 
   const handleOpenChange = (next) => {
     setOpen(next);
@@ -56,9 +66,11 @@ export function DateRangePicker({ value, onChange, max: maxProp, className }) {
           aria-haspopup="dialog"
           aria-expanded={open}
           className={cn(
-            'flex h-7 w-full items-center justify-between rounded-[10px] border border-ctl-line bg-ctl ps-2 pe-1 text-[13px] text-primary tabular-nums transition-colors',
+            'flex w-full items-center justify-between border border-ctl-line bg-ctl ps-2 pe-1 text-[13px] text-primary transition-colors',
+            size === 'm' ? 'h-[34px] rounded-xl' : 'h-7 rounded-[10px]',
             'hover:border-line-hover',
             open && 'border-line-active',
+            invalid && 'border-danger hover:border-danger',
           )}
         >
           <span className="truncate">
@@ -75,10 +87,10 @@ export function DateRangePicker({ value, onChange, max: maxProp, className }) {
         onViewChange={setView}
         onPick={handlePick}
         today={maxDay}
-        maxMonth={toYearMonth(maxDay)}
+        maxMonth={unbounded ? undefined : toYearMonth(maxDay)}
         isSelected={(day) => isSameDay(day, rangeFrom) || isSameDay(day, rangeTo)}
         isInRange={(day) => Boolean(rangeTo) && day > rangeFrom && day < rangeTo}
-        isDisabled={(day) => day > maxDay}
+        isDisabled={(day) => !unbounded && day > maxDay}
       />
     </Popover>
   );

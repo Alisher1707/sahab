@@ -6,59 +6,14 @@
 import { storage } from '@/utils/storage';
 
 import { ALL_BRANCHES, MOCK_BRANCHES } from './mockData';
+import { ROSTER_GROUPS } from './mockRoster';
 
 const [SAYXUN] = MOCK_BRANCHES;
 
-/** days: 1 — dushanba ... 7 — yakshanba */
-export const MOCK_GROUPS = [
-  {
-    id: 'g-frontend-02',
-    name: 'Frontend-02',
-    course: 'Frontend dasturlash',
-    teacher: 'Sultonov Anvar',
-    days: [2, 4, 6],
-    time: '18:00',
-    room: 'Kompyuter xonasi',
-  },
-  {
-    id: 'g-foundation-01',
-    name: 'Foundation-01',
-    course: 'Foundation dasturlash (12-18 yosh)',
-    teacher: 'Qodirova Malika',
-    days: [2, 4, 6],
-    time: '09:00',
-    room: '101-xona',
-  },
-  {
-    id: 'g-savod-01',
-    name: 'Savodxonlik-01',
-    course: 'Kompyuter savodxonligi',
-    teacher: 'Qodirova Malika',
-    days: [1, 3, 5],
-    time: '10:00',
-    room: '102-xona',
-  },
-  {
-    id: 'g-python-01',
-    name: 'Python-01',
-    course: 'Python Backend',
-    teacher: 'Sultonov Anvar',
-    days: [2, 4, 6],
-    time: '16:00',
-    room: 'Kompyuter xonasi',
-  },
-  {
-    id: 'g-frontend-01',
-    name: 'Frontend-01',
-    course: 'Frontend dasturlash',
-    teacher: 'Sultonov Anvar',
-    days: [1, 3, 5],
-    time: '14:00',
-    room: 'Kompyuter xonasi',
-  },
-].map((group) => ({ ...group, branchId: SAYXUN.id }));
+/** Talaba qo'shish oynasidagi guruhlar — ro'yxat bilan bir xil manba */
+export const MOCK_GROUPS = ROSTER_GROUPS;
 
-const MOCK_TAGS = [
+export const MOCK_TAGS = [
   { id: 't-vip', name: 'VIP', color: '#f59e0b', branchId: SAYXUN.id },
   { id: 't-discount', name: 'Chegirma', color: '#22c55e', branchId: SAYXUN.id },
   { id: 't-online', name: 'Onlayn', color: '#3b82f6', branchId: SAYXUN.id },
@@ -103,7 +58,7 @@ export const mockStudents = {
 
   create(payload) {
     const created = storage.getJSON(CREATED_KEY) ?? [];
-    const student = { id: `s-${Date.now()}`, ...payload };
+    const student = { id: `s-${Date.now()}`, created_at: new Date().toISOString(), ...payload };
     storage.setJSON(CREATED_KEY, [...created, student]);
     return student;
   },

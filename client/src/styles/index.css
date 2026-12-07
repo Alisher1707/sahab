@@ -44,6 +44,31 @@
   --color-modal: var(--sh-modal);
   --color-aside: var(--sh-aside);
   --color-aside-line: var(--sh-aside-line);
+  --color-text-positive: var(--sh-text-positive);
+  --color-text-danger: var(--sh-text-danger);
+  --color-text-warning: var(--sh-text-warning);
+  --color-text-utility: var(--sh-text-utility);
+  --color-generic: var(--sh-generic);
+  --color-generic-hover: var(--sh-generic-hover);
+  --color-simple-hover: var(--sh-simple-hover);
+  --color-row-hover: var(--sh-row-hover);
+  --color-inset: var(--sh-inset);
+  --color-line-brand: var(--sh-line-brand);
+  --color-head-line: var(--sh-head-line);
+  --color-tone-normal-bg: var(--sh-tone-normal-bg);
+  --color-tone-normal-fg: var(--sh-tone-normal-fg);
+  --color-tone-misc-bg: var(--sh-tone-misc-bg);
+  --color-tone-misc-fg: var(--sh-tone-misc-fg);
+  --color-tone-success-bg: var(--sh-tone-success-bg);
+  --color-tone-success-fg: var(--sh-tone-success-fg);
+  --color-tone-info-bg: var(--sh-tone-info-bg);
+  --color-tone-info-fg: var(--sh-tone-info-fg);
+  --color-tone-warning-bg: var(--sh-tone-warning-bg);
+  --color-tone-warning-fg: var(--sh-tone-warning-fg);
+  --color-tone-danger-bg: var(--sh-tone-danger-bg);
+  --color-tone-danger-fg: var(--sh-tone-danger-fg);
+  --color-tone-utility-bg: var(--sh-tone-utility-bg);
+  --color-tone-utility-fg: var(--sh-tone-utility-fg);
 }
 
 /* Shisha karta: dashboard kartalari va panellar uchun umumiy ko'rinish */
@@ -118,5 +143,619 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+/* ---------- Ro'yxat sahifalari (prod sh-chips, sh-searchbar, g-table override) ---------- */
+
+/* Holat chiplari: "Faol 23", "Sinovda 3" ... */
+.sh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sh-chip {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid var(--sh-ctl-line);
+  border-radius: 999px;
+  background: var(--sh-ctl);
+  color: var(--sh-text-complementary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.sh-chip:hover {
+  background: var(--sh-ctl-hover);
+  color: var(--sh-text-primary);
+}
+
+.sh-chip b {
+  color: var(--sh-text-primary);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-chip__dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone, currentColor);
+}
+
+.sh-chip_on,
+.sh-chip_on:hover {
+  border-color: transparent;
+  background: var(--sh-brand);
+  color: #fff;
+}
+
+.sh-chip_on b {
+  color: #fff;
+}
+
+.sh-chip_on .sh-chip__dot {
+  box-shadow: 0 0 0 1.5px #ffffffd9;
+}
+
+.sh-chips__after {
+  padding-inline-start: 4px;
+  color: var(--sh-text-secondary);
+  font-size: 12.5px;
+}
+
+/* Qidiruv + filtr tugmasi bitta "bar" ichida */
+.sh-searchbar {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--sh-btn-line);
+  border-radius: 12px;
+  background: var(--sh-ctl);
+  box-shadow: var(--sh-btn-shadow);
+}
+
+.sh-searchbar:focus-within {
+  outline: 2px solid var(--sh-line-focus);
+  outline-offset: -1px;
+}
+
+/* Jadval: shaffof shisha karta, yopishqoq sarlavha */
+.sh-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sh-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--sh-sticky);
+  backdrop-filter: blur(10px);
+}
+
+.sh-table th,
+.sh-table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--sh-line);
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Qatlamsiz CSS Tailwind utilitlaridan ustun — o'ngga tekislashni shu yerda qaytaramiz */
+.sh-table th.text-end,
+.sh-table td.text-end {
+  text-align: end;
+}
+
+.sh-table th:first-child,
+.sh-table td:first-child {
+  padding-inline-start: 20px;
+}
+
+.sh-table th:last-child,
+.sh-table td:last-child {
+  padding-inline-end: 20px;
+}
+
+.sh-table th {
+  padding-block: 11px;
+  border-bottom-color: var(--sh-head-line);
+  color: var(--sh-text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* Dark temada sarlavha katakchalari kartaning o'zi kabi (canvas + shisha + mesh) */
+[data-theme='dark'] .sh-table th {
+  background-color: var(--sh-canvas);
+  background-image: linear-gradient(var(--sh-glass), var(--sh-glass)), var(--sh-mesh);
+  background-attachment: fixed;
+}
+
+.sh-table tbody tr {
+  height: 52px;
+}
+
+.sh-table tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+
+.sh-table tbody tr[data-interactive]:hover,
+.sh-table tbody tr:hover {
+  background-color: var(--sh-row-hover);
+}
+
+.sh-table tbody tr[data-danger] td {
+  background-color: var(--sh-tone-danger-bg);
+}
+
+.sh-row-actions {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.sh-table tr:hover .sh-row-actions,
+.sh-row-actions:focus-within {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .sh-table th,
+  .sh-table td {
+    padding: 8px 8px 7px;
+  }
+
+  .sh-table th:first-child,
+  .sh-table td:first-child {
+    padding-inline-start: 12px;
+  }
+
+  .sh-table th:last-child,
+  .sh-table td:last-child {
+    padding-inline-end: 12px;
+  }
+}
+
+/* Sahifa sarlavhasi (prod sh-page-head): o'rtadagi qidiruv bilan bir qatorda */
+.sh-page-head {
+  container-type: inline-size;
+}
+
+.sh-page-head__row {
+  display: flex;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+.sh-page-head__lead {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 14px;
+}
+
+.sh-page-head__middle {
+  display: flex;
+  min-width: 200px;
+  flex: 0 1 360px;
+  justify-content: center;
+}
+
+.sh-page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@media (min-width: 768px) {
+  .sh-page-head__row:has(> .sh-page-head__middle) > .sh-page-head__lead {
+    flex: 1 1 0;
+  }
+
+  .sh-page-head__row:has(> .sh-page-head__middle) > .sh-page-head__actions {
+    min-width: max-content;
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 767px) {
+  .sh-page-head__middle {
+    flex: 1 1 100%;
+    order: 3;
+  }
+}
+
+@container (max-width: 980px) {
+  .sh-page-head__row:has(> .sh-page-head__middle) > .sh-page-head__lead {
+    flex: 1 1 auto;
+  }
+
+  .sh-page-head__row:has(> .sh-page-head__middle) > .sh-page-head__middle {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .sh-page-head__row:has(> .sh-page-head__middle) > .sh-page-head__actions {
+    flex: 0 1 auto;
+  }
+}
+
+/* ---------- Kartalar va ko'rsatkichlar (prod sh-card, sh-stat, sh-tone) ---------- */
+
+.sh-tone_brand {
+  --tone: var(--sh-text-brand);
+  --tone-soft: var(--sh-selection);
+}
+.sh-tone_info {
+  --tone: var(--sh-text-info);
+  --tone-soft: var(--sh-tone-info-bg);
+}
+.sh-tone_positive {
+  --tone: var(--sh-text-positive);
+  --tone-soft: var(--sh-tone-success-bg);
+}
+.sh-tone_danger {
+  --tone: var(--sh-text-danger);
+  --tone-soft: var(--sh-tone-danger-bg);
+}
+.sh-tone_warning {
+  --tone: var(--sh-text-warning);
+  --tone-soft: var(--sh-tone-warning-bg);
+}
+.sh-tone_utility {
+  --tone: var(--sh-text-utility);
+  --tone-soft: var(--sh-tone-utility-bg);
+}
+.sh-tone_teal {
+  --tone: #0b8a7d;
+  --tone-soft: rgba(20, 184, 166, 0.16);
+}
+.sh-tone_pink {
+  --tone: #d0287f;
+  --tone-soft: rgba(236, 72, 153, 0.15);
+}
+.sh-tone_orange {
+  --tone: #df560f;
+  --tone-soft: rgba(249, 115, 22, 0.15);
+}
+.sh-tone_neutral {
+  --tone: var(--sh-text-secondary);
+  --tone-soft: var(--sh-seg-track);
+}
+[data-theme='dark'] .sh-tone_teal {
+  --tone: #5eead4;
+  --tone-soft: rgba(94, 234, 212, 0.15);
+}
+[data-theme='dark'] .sh-tone_pink {
+  --tone: #f9a8d4;
+  --tone-soft: rgba(249, 168, 212, 0.15);
+}
+[data-theme='dark'] .sh-tone_orange {
+  --tone: #fdba74;
+  --tone-soft: rgba(253, 186, 116, 0.15);
+}
+
+.sh-icon-box {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--sh-icon-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--sh-glass-line),
+    0 6px 16px -10px #1e296366;
+  color: var(--tone, var(--sh-text-brand));
+}
+
+[data-theme='dark'] .sh-icon-box {
+  background: var(--tone-soft, rgba(255, 255, 255, 0.08));
+}
+
+.sh-icon-box_l {
+  width: 36px;
+  height: 36px;
+}
+
+.sh-stat-grid {
+  --sh-n: var(--sh-cols, 4);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(200px, calc((100% - (var(--sh-n) - 1) * 16px) / var(--sh-n) - 0.1px)), 1fr)
+  );
+}
+
+.sh-stat,
+.sh-card {
+  min-width: 0;
+  border: 1px solid var(--sh-glass-line);
+  border-radius: var(--sh-r-card);
+  background: var(--sh-glass);
+  box-shadow: var(--sh-glass-shadow);
+}
+
+.sh-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.sh-stat__head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.sh-stat__label {
+  min-width: 0;
+  color: var(--sh-text-complementary);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.sh-stat__action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.sh-stat__value {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--sh-text-primary);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  container-type: inline-size;
+}
+
+.sh-stat__value small {
+  color: var(--sh-text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.sh-stat__num {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 7px;
+  font-size: max(15px, min(1em, 12cqi));
+}
+
+.sh-stat__value_tone {
+  color: var(--tone);
+}
+
+.sh-stat__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 11px;
+  border-top: 1px solid var(--sh-line);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.sh-stat__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+
+.sh-stat__row > span {
+  min-width: 0;
+  color: var(--sh-text-secondary);
+  overflow-wrap: break-word;
+}
+
+.sh-stat__row > b {
+  margin-inline-start: auto;
+  color: var(--sh-text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.sh-stat__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  color: var(--sh-text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sh-stat_click {
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.sh-stat_click:hover {
+  box-shadow:
+    var(--sh-glass-shadow),
+    0 16px 34px -18px #1e296359;
+  transform: translateY(-1px);
+}
+
+.sh-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sh-seg-track);
+}
+
+.sh-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tone, var(--sh-brand));
+}
+
+.sh-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sh-card_grow {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.sh-card__head {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px 14px;
+}
+
+.sh-card__titles {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sh-card__title {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--sh-text-primary);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sh-card__count {
+  color: var(--sh-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.sh-card__sub {
+  color: var(--sh-text-secondary);
+  font-size: 12.5px;
+}
+
+.sh-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.sh-card__tabs {
+  margin-bottom: -8px;
+  padding: 0 20px 12px;
+}
+
+.sh-card__tabs:first-child {
+  padding-top: 14px;
+}
+
+.sh-card__body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 20px 20px;
+}
+
+.sh-card__tabs + .sh-card__body {
+  padding-top: 16px;
+}
+
+.sh-card__flush {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+/* Karta ichidagi ichki blok (prod: bg-base-generic → sh-inset) */
+.sh-inset-box {
+  border-radius: 12px;
+  background: var(--sh-inset);
+  box-shadow: inset 0 0 0 1px var(--sh-inset-line);
+}
+
+@media (max-width: 1023px) {
+  .sh-stat-grid {
+    --sh-n: min(var(--sh-cols, 4), 3);
+  }
+}
+
+@media (max-width: 767px) {
+  .sh-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sh-stat {
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .sh-stat__value {
+    font-size: 20px;
+  }
+
+  .sh-card__head {
+    min-height: 0;
+    flex-wrap: wrap;
+    padding: 12px 14px 10px;
+  }
+
+  .sh-card__body {
+    padding: 0 14px 14px;
+  }
+
+  .sh-card__tabs {
+    padding: 0 14px 12px;
   }
 }

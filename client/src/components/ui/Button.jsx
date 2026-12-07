@@ -14,6 +14,12 @@ const VARIANTS = {
   flat: 'bg-transparent text-secondary hover:bg-hover hover:text-primary disabled:text-hint',
   'flat-action': 'bg-transparent text-text-brand hover:bg-selection disabled:text-hint',
   'outlined-action': 'border border-brand bg-ctl text-text-brand hover:bg-selection',
+  'outlined-danger':
+    'border border-[var(--sh-tone-danger-fg)] bg-ctl text-tone-danger-fg hover:bg-tone-danger-bg disabled:text-hint',
+  'outlined-warning':
+    'border border-[var(--sh-tone-warning-fg)] bg-ctl text-tone-warning-fg hover:bg-tone-warning-bg disabled:text-hint',
+  /** Gravity normal: kulrang fon (masalan, filtr faol bo'lganda) */
+  normal: 'bg-generic text-primary hover:bg-generic-hover disabled:text-hint',
   /** Yoqilgan holatdagi toggle tugma (masalan, yordam rejimi) */
   selected: 'bg-brand text-white hover:bg-brand-hover',
 };

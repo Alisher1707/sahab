@@ -311,5 +311,36 @@
   "datePicker": {
     "placeholder": "DD/MM/YYYY",
     "open": "Open calendar"
+  },
+  "listFilters": {
+    "periods": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "tomorrow": "Tomorrow",
+      "this_week": "This week",
+      "last_week": "Last week",
+      "last_7": "Last 7 days",
+      "next_7": "Next 7 days",
+      "last_30": "Last 30 days",
+      "this_month": "This month",
+      "last_month": "Last month",
+      "this_year": "This year"
+    }
+  },
+  "weekdaysShort": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  },
+  "lists": {
+    "exportDone": "File downloaded",
+    "notYet": "This action will be connected in the next stage",
+    "students": {
+      "heading": "Students"
+    }
   }
 }

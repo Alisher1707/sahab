@@ -24,12 +24,14 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ✅ Dashboard (kartalar, grafiklar, jadvallar, yordam rejimi)
 
 ## 3. Talabalar
-- ⬜ `students` ro'yxati (filtrlar, ustunlar, eksport/import, SMS)
+- ✅ `students` ro'yxati (filtrlar, ustunlar, saralash, eksport CSV)
+  (Import, SMS, tahrirlash, birlashtirish, faollashtirish — tugmalar bor, oynalari navbatda)
 - ⬜ `students/:studentId` (guruhlar, to'lovlar, izohlar, vazifalar, tarix, SMS) va undagi oynalar
   (to'lov, chegirma, qaytarish, ayirish, ko'chirish, muzlatish, arxivlash)
 
 ## 4. Guruhlar
-- ⬜ `groups` ro'yxati, `create`, `:groupId/edit|sms|delete`
+- ✅ `groups` ro'yxati (filtrlar, ustunlar, eksport CSV; qatorlarni sudrab tartiblash — navbatda)
+- ⬜ `groups/create`, `:groupId/edit|sms|delete`
 - ⬜ `groups/:groupId` (o'quvchilar, davomat, imtihonlar `create-exam`, `exams/:examId/results`, chegirma)
 
 ## 5. Sotuv bo'limi
@@ -41,7 +43,10 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ⬜ `marketing`, `connect`, `campaigns`, `links`, `posts`, `reports/:tab`, `social`
 
 ## 7. O'quv
-- ⬜ `oquv/ltv`, `oquv/qolish`, kurslar `course/:courseId`, materiallar `material/:materialId`, darslar
+- ✅ `oquv/ltv` (10 kesim, drill-down, jalb xarajati, o'quvchilar oynasi, Modme tarixi oynasi)
+- ✅ `oquv/qolish` (umumiy, kelgan oyi va kurs, sabablar, xavf ostida, muzlatganlar, sozlamalar, natija)
+  (Eksport hozircha CSV; prod'da xlsx — backend bosqichida)
+- ⬜ Kurslar `course/:courseId`, materiallar `material/:materialId`, darslar
 
 ## 8. HR
 - ⬜ `hr/org-chart`, `hr/recruiting/*`, `hr/davomat`, `teachers`, `teacher/:teacherId`, `staff`, `staff/:staffId`

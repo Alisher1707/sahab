@@ -54,13 +54,16 @@ function AddStudentForm({ onClose }) {
   const message = (error) => error && t(error.message);
 
   const onSubmit = handleSubmit((values) =>
-    create.mutate(toPayload(values), {
-      onSuccess: () => {
-        toast.success(t('common:success'));
-        onClose();
+    create.mutate(
+      { ...toPayload(values), branch: branchId },
+      {
+        onSuccess: () => {
+          toast.success(t('common:success'));
+          onClose();
+        },
+        onError: (error) => toast.error(t(getErrorKey(error))),
       },
-      onError: (error) => toast.error(t(getErrorKey(error))),
-    }),
+    ),
   );
 
   return (

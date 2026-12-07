@@ -65,6 +65,40 @@
   --sh-icon-bg: rgba(255, 255, 255, 0.08);
   --sh-text-complementary: rgba(255, 255, 255, 0.7);
 
+  /* Ro'yxat sahifalari: jadval sarlavhasi, qator hover, ichki fon (prod sh-*) */
+  --sh-sticky: rgba(16, 21, 34, 0.86);
+  --sh-head-line: rgba(255, 255, 255, 0.14);
+  --sh-row-hover: rgba(255, 255, 255, 0.04);
+  --sh-inset: rgba(255, 255, 255, 0.035);
+  --sh-btn-line: rgba(255, 255, 255, 0.12);
+  --sh-inset-line: rgba(255, 255, 255, 0.07);
+  --sh-generic: rgba(255, 255, 255, 0.1);
+  --sh-generic-hover: rgba(255, 255, 255, 0.15);
+  --sh-simple-hover: rgba(255, 255, 255, 0.1);
+  --sh-line-focus: rgba(96, 128, 156, 0.8);
+  --sh-line-brand: rgb(0, 104, 255);
+  /* Gravity semantik ranglari: *-bg — label foni (base-*-light), *-fg — label matni (text-*-heavy) */
+  --sh-tone-normal-bg: var(--sh-inset);
+  --sh-tone-normal-fg: var(--sh-text-secondary);
+  --sh-tone-misc-bg: rgba(96, 128, 156, 0.2);
+  --sh-tone-misc-fg: rgb(128, 153, 176);
+  --sh-tone-success-bg: rgba(77, 176, 155, 0.2);
+  --sh-tone-success-fg: rgb(95, 184, 165);
+  --sh-tone-info-bg: rgba(54, 151, 241, 0.2);
+  --sh-tone-info-fg: rgb(74, 161, 242);
+  --sh-tone-warning-bg: rgba(255, 190, 92, 0.2);
+  --sh-tone-warning-fg: rgb(255, 197, 108);
+  --sh-tone-danger-bg: rgba(229, 50, 93, 0.2);
+  --sh-tone-danger-fg: rgb(232, 71, 109);
+  --sh-tone-utility-bg: rgba(143, 82, 204, 0.2);
+  --sh-tone-utility-fg: rgb(165, 117, 214);
+  /* Gravity text-* (nuqta va summa ranglari) */
+  --sh-text-positive: rgb(77, 176, 155);
+  --sh-text-danger: rgb(229, 50, 93);
+  --sh-text-warning: rgb(255, 190, 92);
+  --sh-text-utility: rgb(154, 99, 209);
+  --sh-text-pink: rgb(236, 72, 153);
+
   --sh-aside: rgba(9, 13, 25, 0.66);
   --sh-aside-line: rgba(255, 255, 255, 0.09);
   --sh-aside-decor: color-mix(in srgb, var(--sh-brand) 15%, transparent);
@@ -126,8 +160,8 @@
   --sh-toast-danger: rgb(189, 9, 53);
   --sh-toast-success-bg: rgba(50, 186, 118, 0.15);
   --sh-toast-success: rgb(45, 139, 93);
-  --sh-toast-warning-bg: rgba(255, 190, 92, 0.15);
-  --sh-toast-warning: rgb(201, 120, 0);
+  --sh-toast-warning-bg: rgba(255, 190, 92, 0.3);
+  --sh-toast-warning: rgb(189, 92, 10);
   --sh-toast-info-bg: rgba(54, 151, 241, 0.15);
   --sh-toast-info: rgb(48, 114, 179);
   --sh-modal-body: rgb(255, 255, 255);
@@ -138,6 +172,34 @@
   --sh-glass-hover: rgba(255, 255, 255, 0.88);
   --sh-icon-bg: rgba(30, 41, 99, 0.06);
   --sh-text-complementary: rgba(0, 0, 0, 0.7);
+
+  --sh-sticky: rgba(247, 249, 253, 0.86);
+  --sh-head-line: rgba(15, 23, 42, 0.12);
+  --sh-row-hover: rgba(255, 255, 255, 0.55);
+  --sh-inset: rgba(255, 255, 255, 0.55);
+  --sh-btn-line: rgba(255, 255, 255, 0.85);
+  --sh-inset-line: rgba(15, 23, 42, 0.06);
+  --sh-generic: rgba(0, 0, 0, 0.05);
+  --sh-generic-hover: rgba(0, 0, 0, 0.15);
+  --sh-simple-hover: rgba(0, 0, 0, 0.05);
+  --sh-line-focus: rgba(107, 132, 153, 0.8);
+  --sh-tone-misc-bg: rgba(107, 132, 153, 0.15);
+  --sh-tone-misc-fg: rgb(85, 101, 117);
+  --sh-tone-success-bg: rgba(50, 186, 118, 0.15);
+  --sh-tone-success-fg: rgb(45, 139, 93);
+  --sh-tone-info-bg: rgba(54, 151, 241, 0.15);
+  --sh-tone-info-fg: rgb(48, 114, 179);
+  --sh-tone-warning-bg: rgba(255, 190, 92, 0.3);
+  --sh-tone-warning-fg: rgb(189, 92, 10);
+  --sh-tone-danger-bg: rgba(255, 0, 61, 0.15);
+  --sh-tone-danger-fg: rgb(189, 9, 53);
+  --sh-tone-utility-bg: rgba(143, 82, 204, 0.15);
+  --sh-tone-utility-fg: rgb(110, 66, 153);
+  --sh-text-positive: rgb(48, 170, 110);
+  --sh-text-danger: rgb(233, 3, 58);
+  --sh-text-warning: rgb(189, 142, 75);
+  --sh-text-utility: rgb(132, 77, 187);
+  --sh-text-pink: rgb(219, 39, 119);
 
   --sh-aside: rgba(255, 255, 255, 0.6);
   --sh-aside-line: rgba(0, 0, 0, 0.08);
@@ -156,6 +218,22 @@
 
 :root {
   --sh-r-card: 24px;
+
+  /* O'quv: kohorta issiqlik shkalasi (prod RetentionPage) — ikkala mavzuda bir xil */
+  --sh-heat-90: #1c5cab;
+  --sh-heat-80: #2a78d6;
+  --sh-heat-70: #6da7ec;
+  --sh-heat-60: #9ec5f4;
+  --sh-heat-0: #cde2fb;
+  --sh-heat-ink-on-dark: #ffffff;
+  --sh-heat-ink-on-light: #0b0b0b;
+
+  /* O'quv: kurs bo'yicha natija ulushlari */
+  --sh-out-own: #2a78d6;
+  --sh-out-moved: #eb6834;
+  --sh-out-completed: #1baf7a;
+  --sh-out-frozen: #eda100;
+  --sh-out-left: #e87ba4;
   --sh-mesh:
     radial-gradient(900px 640px at 30% -14%, var(--sh-mesh-1), transparent 64%),
     radial-gradient(820px 680px at 104% 4%, var(--sh-mesh-2), transparent 62%),

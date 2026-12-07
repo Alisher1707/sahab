@@ -15,28 +15,33 @@ import { TextInput } from '@/components/ui/TextInput';
 import { Spinner } from '@/components/ui/Spinner';
 import { toast } from '@/components/ui/toast';
 import { useBranchId } from '@/hooks/useBranchId';
+import { useEditStudent } from '@/hooks/useStudentDetail';
 import { useCreateStudent, useTags } from '@/hooks/useStudents';
 import { useToday } from '@/hooks/useToday';
-import { getErrorKey } from '@/services/api';
+import { getErrorKey, getErrorMessage } from '@/services/api';
 
 import { AddFieldMenu, ExtraFieldsCard } from './ExtraFields';
 import { Field, FormCard } from './FormCard';
 import { GroupAssignCard } from './GroupAssignCard';
 import { LeadEntryPopover } from './LeadEntryPopover';
 import { PhotoCard } from './PhotoCard';
-import { addStudentSchema, defaultValues, toPayload } from './schema';
+import { addStudentSchema, defaultValues, filledExtras, fromStudent, toPayload } from './schema';
 
 const NAMESPACES = ['student', 'common', 'sales', 'group'];
 
 /** Oyna ichki qismi — prod tarjimalari yuklangandan keyin chiziladi. */
-function AddStudentForm({ onClose }) {
+function AddStudentForm({ onClose, student }) {
   const { t } = useTranslation(NAMESPACES);
   const branchId = useBranchId();
   const today = useToday();
+  const editing = Boolean(student);
   const { data: tags = [] } = useTags(branchId);
   const create = useCreateStudent();
+  const edit = useEditStudent(student?.id);
+  const mutation = editing ? edit : create;
+  const [initial] = useState(() => (editing ? fromStudent(student) : defaultValues(today)));
 
-  const [extras, setExtras] = useState([]);
+  const [extras, setExtras] = useState(() => (editing ? filledExtras(initial) : []));
   const [showGroups, setShowGroups] = useState(false);
   const [showAccount, setShowAccount] = useState(false);
 
@@ -48,32 +53,30 @@ function AddStudentForm({ onClose }) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(addStudentSchema),
-    defaultValues: defaultValues(today),
+    defaultValues: initial,
   });
 
   const message = (error) => error && t(error.message);
 
-  const onSubmit = handleSubmit((values) =>
-    create.mutate(
-      { ...toPayload(values), branch: branchId },
-      {
-        onSuccess: () => {
-          toast.success(t('common:success'));
-          onClose();
-        },
-        onError: (error) => toast.error(t(getErrorKey(error))),
+  const onSubmit = handleSubmit((values) => {
+    const { groups, password, ...fields } = toPayload(values);
+    mutation.mutate(editing ? fields : { ...fields, groups, password, branch: branchId }, {
+      onSuccess: () => {
+        toast.success(t('common:success'));
+        onClose();
       },
-    ),
-  );
+      onError: (error) => toast.error(getErrorMessage(error, t(getErrorKey(error)))),
+    });
+  });
 
   return (
     <>
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--sh-modal-line)] px-4 py-3 md:px-6 md:py-4">
         <div className="flex min-w-0 items-center gap-2">
           <h2 id="add-student-title" className="m-0 truncate text-[20px] leading-6 font-semibold">
-            {t('student:modify.createTitle')}
+            {t(editing ? 'student:modify.editTitle' : 'student:modify.createTitle')}
           </h2>
-          <LeadEntryPopover />
+          {!editing && <LeadEntryPopover />}
         </div>
         <button
           type="button"
@@ -246,8 +249,14 @@ function AddStudentForm({ onClose }) {
             </FormCard>
           )}
 
+          {editing && (
+            <p className="m-0 text-xs leading-4 text-secondary">
+              {t('student:modify.form.groupsOnPage')}
+            </p>
+          )}
+
           <div className="flex flex-nowrap gap-1.5">
-            {!showGroups && (
+            {!editing && !showGroups && (
               <Button
                 size="l"
                 className="flex-auto"
@@ -257,7 +266,7 @@ function AddStudentForm({ onClose }) {
                 {t('student:modify.form.addToGroups')}
               </Button>
             )}
-            {!showAccount && (
+            {!editing && !showAccount && (
               <Button
                 size="l"
                 className="flex-auto"
@@ -275,7 +284,7 @@ function AddStudentForm({ onClose }) {
           </div>
 
           <div className="sticky bottom-0">
-            <Button type="submit" variant="action" size="l" fullWidth loading={create.isPending}>
+            <Button type="submit" variant="action" size="l" fullWidth loading={mutation.isPending}>
               {t('student:modify.form.saveStudent')}
             </Button>
           </div>
@@ -286,7 +295,7 @@ function AddStudentForm({ onClose }) {
 }
 
 /** "Talaba qo'shish" oynasi (menyudagi tugmadan ochiladi). */
-export function AddStudentModal({ open, onClose }) {
+export function AddStudentModal({ open, onClose, student }) {
   return (
     <Modal
       open={open}
@@ -302,7 +311,7 @@ export function AddStudentModal({ open, onClose }) {
           </div>
         }
       >
-        <AddStudentForm onClose={onClose} />
+        <AddStudentForm onClose={onClose} student={student} />
       </Suspense>
     </Modal>
   );

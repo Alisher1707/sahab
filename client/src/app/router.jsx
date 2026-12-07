@@ -40,6 +40,10 @@ export const router = createBrowserRouter([
         lazy: lazyPage(() => import('@/pages/notifications/NotificationSettingsPage')),
       },
       { path: 'students', lazy: lazyPage(() => import('@/pages/students/StudentsPage')) },
+      {
+        path: 'students/:studentId',
+        lazy: lazyPage(() => import('@/pages/students/StudentDetailPage')),
+      },
       { path: 'groups', lazy: lazyPage(() => import('@/pages/groups/GroupsPage')) },
       {
         path: 'oquv',

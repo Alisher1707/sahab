@@ -342,5 +342,37 @@
     "students": {
       "heading": "Talabalar"
     }
+  },
+  "studentDetail": {
+    "freezeUntil": "Qaytish sanasi",
+    "callsEmpty": "Qo'ng'iroqlar telefoniya ulangandan keyin shu yerda ko'rinadi",
+    "activity": {
+      "created": "Talaba yaratildi",
+      "edited": "Ma'lumotlar tahrirlandi",
+      "archived": "Arxivlandi",
+      "restored": "Arxivdan tiklandi",
+      "group_added": "Guruhga qo'shildi",
+      "group_activated": "Guruhda faollashtirildi",
+      "group_unfrozen": "Muzlatishdan qaytdi",
+      "group_transferred": "Boshqa guruhga o'tkazildi",
+      "enrolled_date_changed": "Qo'shilgan sana o'zgartirildi",
+      "group_frozen": "Muzlatildi",
+      "group_left": "Guruhdan chiqarildi",
+      "note_added": "Izoh qo'shildi",
+      "note_deleted": "Izoh o'chirildi",
+      "payment_created": "To'lov qabul qilindi",
+      "payment_edited": "To'lov tahrirlandi",
+      "payment_deleted": "To'lov o'chirildi",
+      "refund_created": "To'lov qaytarildi",
+      "money_transferred_group": "To'lov guruhga o'tkazildi",
+      "money_transferred_student": "Boshqa talabaga o'tkazildi",
+      "money_received_student": "Boshqa talabadan o'tkazma",
+      "debt_created": "Qarz kiritildi",
+      "deduction_created": "Ayirib berildi",
+      "discount_created": "Chegirma berildi",
+      "discount_deleted": "Chegirma o'chirildi",
+      "sms_sent": "SMS yuborildi"
+    },
+    "until": "{{date}} gacha"
   }
 }

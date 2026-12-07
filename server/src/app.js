@@ -10,6 +10,9 @@ import { dashboardRouter } from '#src/modules/dashboard/dashboard.routes.js';
 import { filtersRouter } from '#src/modules/filters/filters.routes.js';
 import { groupsRouter } from '#src/modules/groups/groups.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
+import { studentFinanceRouter } from '#src/modules/finance/studentFinance.routes.js';
+import { referenceRouter } from '#src/modules/reference/reference.routes.js';
+import { studentDetailRouter } from '#src/modules/students/studentDetail.routes.js';
 import { studentsRouter } from '#src/modules/students/students.routes.js';
 import { tagsRouter } from '#src/modules/tags/tags.routes.js';
 
@@ -27,11 +30,14 @@ export function createApp() {
   api.use('/accounts', authRouter);
   api.use('/accounts', accountRouter);
   api.use('/management/students', studentsRouter);
+  api.use('/management/students', studentDetailRouter);
+  api.use('/finance/students/:studentId', studentFinanceRouter);
   api.use('/management/groups', groupsRouter);
   api.use('/management/tags', tagsRouter);
   api.use('/management/filters', filtersRouter);
   api.use('/management/dashboard', dashboardRouter);
   api.use('/sales', salesRouter);
+  api.use(referenceRouter);
   app.use('/api/v1', api);
 
   app.use(notFoundHandler);

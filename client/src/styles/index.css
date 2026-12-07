@@ -811,3 +811,49 @@
   background-color: color-mix(in srgb, var(--sh-line-brand) 22%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--sh-line-brand) 45%, transparent);
 }
+
+/* Ma'lumotlar ro'yxati (prod sh-info): chapda nom, o'ngda qiymat */
+.sh-info {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 13px;
+}
+
+.sh-info__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.sh-info__row dt {
+  color: var(--sh-text-secondary);
+  white-space: nowrap;
+}
+
+.sh-info__row dd {
+  margin: 0;
+  color: var(--sh-text-primary);
+  font-weight: 550;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* Qator ustiga kelganda amallar ko'rinadi (izoh, guruh kartasi) */
+.sh-hover-row .sh-row-actions {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.sh-hover-row:hover .sh-row-actions,
+.sh-hover-row .sh-row-actions:focus-within {
+  opacity: 1;
+}
+
+/* Talaba hech qaysi guruhda o'qimayapti (prod: sahifa foni qizg'ish) */
+.sh-student-ended {
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--sh-tone-danger-bg) 0, transparent 360px);
+}

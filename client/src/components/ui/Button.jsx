@@ -11,9 +11,11 @@ const VARIANTS = {
     'border border-ctl-line bg-ctl text-primary shadow-[var(--sh-btn-shadow)] hover:bg-ctl-hover',
     'disabled:text-hint',
   ),
+  danger: 'bg-danger text-white hover:opacity-90 disabled:bg-disabled disabled:text-hint',
   flat: 'bg-transparent text-secondary hover:bg-hover hover:text-primary disabled:text-hint',
   'flat-action': 'bg-transparent text-text-brand hover:bg-selection disabled:text-hint',
   'outlined-action': 'border border-brand bg-ctl text-text-brand hover:bg-selection',
+  'flat-danger': 'bg-transparent text-text-danger hover:bg-tone-danger-bg disabled:text-hint',
   'outlined-danger':
     'border border-[var(--sh-tone-danger-fg)] bg-ctl text-tone-danger-fg hover:bg-tone-danger-bg disabled:text-hint',
   'outlined-warning':

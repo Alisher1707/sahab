@@ -51,7 +51,25 @@ export async function loadStudents(
                   'exit_reason_key', m.exit_reason_key, 'exit_note', m.exit_note,
                   'exit_reason', r.name, 'custom_days', m.custom_days,
                   'course', CASE WHEN c.id IS NULL THEN NULL
-                            ELSE json_build_object('id', c.id, 'name', c.name) END,
+                            ELSE json_build_object('id', c.id, 'name', c.name, 'price', g.price) END,
+                  'discount', (SELECT json_build_object(
+                                 'id', d.id, 'discount_type',
+                                 CASE d.kind WHEN 'percent' THEN 'percentage' ELSE 'fixed' END,
+                                 'value', d.value, 'start_date', d.start_date,
+                                 'end_date', d.end_date, 'comment', d.comment,
+                                 'is_current', d.start_date IS NULL OR d.start_date <= CURRENT_DATE,
+                                 'discount_amount', CASE d.kind WHEN 'percent'
+                                   THEN round(g.price * d.value / 100.0)::bigint
+                                   ELSE GREATEST(0, g.price - d.value) END,
+                                 -- "fixed" — belgilangan oylik narx (prod: Belgilangan narx)
+                                 'discounted_price', CASE d.kind WHEN 'percent'
+                                   THEN g.price - round(g.price * d.value / 100.0)::bigint
+                                   ELSE d.value END)
+                                 FROM discounts d
+                                WHERE d.student_id = s.id AND d.group_id = g.id
+                                  AND d.deleted_at IS NULL
+                                  AND (d.end_date IS NULL OR d.end_date >= CURRENT_DATE)
+                                ORDER BY d.created_at DESC LIMIT 1),
                   'teacher', CASE WHEN te.id IS NULL THEN NULL
                              ELSE json_build_object('id', te.id, 'name', te.full_name) END,
                   'room', ro.name, 'days', g.days,
@@ -79,9 +97,11 @@ export async function loadStudents(
        ) dc ON true
        LEFT JOIN LATERAL (
          SELECT json_build_object('id', n.id, 'note', n.note, 'created_at', n.created_at,
-                                  'reminder_at', n.reminder_at,
-                                  'is_completed', n.is_completed) AS last_note
-           FROM student_notes n WHERE n.student_id = s.id AND NOT n.hide_preview
+                                  'reminder_at', n.reminder_at, 'is_completed', n.is_completed,
+                                  'author_name', concat_ws(' ', u.first_name, u.last_name))
+                  AS last_note
+           FROM student_notes n LEFT JOIN users u ON u.id = n.author_id
+          WHERE n.student_id = s.id AND NOT n.hide_preview
           ORDER BY n.created_at DESC LIMIT 1
        ) ln ON true
       WHERE s.organization_id = $1

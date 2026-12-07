@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { parseIsoDate, toIsoDate } from '@/utils/date';
 import { isPhoneComplete, isPhoneEmpty } from '@/utils/phone';
 
 /** Xabarlar — prod tarjima kalitlari ("ns:kalit"), ekranda t() orqali chiqadi. */
@@ -77,7 +78,7 @@ export const defaultValues = (today) => ({
 
 /** Forma qiymatlarini API ko'rinishiga keltiradi (snake_case, prod maydon nomlari). */
 export function toPayload(values) {
-  const iso = (date) => (date ? date.toISOString().slice(0, 10) : null);
+  const iso = (date) => (date ? toIsoDate(date) : null);
   const { extras } = values;
   return {
     full_name: values.fullName.trim(),
@@ -100,4 +101,45 @@ export function toPayload(values) {
     })),
     password: values.password || null,
   };
+}
+
+const contact = (student, type) =>
+  student.contacts?.find((c) => c.contact_type === type)?.contact_value ?? '';
+
+/** Mavjud talaba → forma qiymatlari (tahrirlash oynasi) */
+export function fromStudent(student) {
+  return {
+    photo: student.photo ?? null,
+    fullName: student.full_name ?? '',
+    phone: student.phone_number ?? '',
+    gender: student.gender ?? undefined,
+    joinedDate: parseIsoDate(student.joined_date || student.created_at),
+    extras: {
+      birthDate: parseIsoDate(student.birth_date),
+      extraContactName: contact(student, 'extra_contact_name'),
+      extraContactPhone: contact(student, 'parent_phone_number'),
+      telegram: contact(student, 'telegram_username'),
+      address: contact(student, 'address'),
+      education: contact(student, 'education'),
+      passport: contact(student, 'passport_number'),
+      mapPoint: student.location ?? null,
+    },
+    tags: (student.tags ?? []).map((tag) => tag.id),
+    groups: [],
+    password: '',
+  };
+}
+
+/** Tahrirlashda ochiq turadigan qo'shimcha maydonlar (qiymati borlari) */
+export function filledExtras(values) {
+  const { extras } = values;
+  return [
+    extras.birthDate && 'birthDate',
+    (extras.extraContactPhone || extras.extraContactName) && 'parentPhone',
+    extras.telegram && 'telegram',
+    extras.address && 'address',
+    extras.education && 'educationalInstitution',
+    extras.passport && 'passportSeries',
+    extras.mapPoint && 'mapPoint',
+  ].filter(Boolean);
 }

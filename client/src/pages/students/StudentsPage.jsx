@@ -38,6 +38,7 @@ import { useFilterPanel } from '@/hooks/useFilterPanel';
 import { useFilterFacets, useFilterSchema } from '@/hooks/useFilters';
 import { useFilterState } from '@/hooks/useFilterState';
 import { useDebouncedValue } from '@/hooks/useGlobalSearch';
+import { useStudent } from '@/hooks/useStudentDetail';
 import { useArchiveStudents, useStudentChipStats, useStudentsList } from '@/hooks/useStudents';
 import { studentsService } from '@/services/students.service';
 import { formatDateDot, parseIsoDate } from '@/utils/date';
@@ -112,6 +113,8 @@ export default function StudentsPage() {
   const [selected, setSelected] = useState([]);
   const [addOpen, setAddOpen] = useState(false);
   const [archiveIds, setArchiveIds] = useState(null);
+  const [editId, setEditId] = useState(null);
+  const { data: editing } = useStudent(editId);
   const [exporting, setExporting] = useState(false);
   const searchRef = useRef(null);
 
@@ -369,7 +372,7 @@ export default function StudentsPage() {
                 key: 'edit',
                 label: t('studentsList.actions.edit'),
                 icon: Pencil,
-                onSelect: notYet,
+                onSelect: () => setEditId(s.id),
               },
               {
                 key: 'delete',
@@ -593,6 +596,9 @@ export default function StudentsPage() {
       />
 
       {addOpen && <AddStudentModal open onClose={() => setAddOpen(false)} />}
+      {editId && editing?.id === editId && (
+        <AddStudentModal open student={editing} onClose={() => setEditId(null)} />
+      )}
     </div>
   );
 }

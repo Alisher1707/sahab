@@ -6,11 +6,12 @@ import { cn } from '@/utils/cn';
 /**
  * Sahifa sarlavhasi (prod `sh-page-head`): ikonka, sarlavha, izoh va o'ngda amallar.
  * `icon` — lucide komponenti (`iconTone` — prod sh-tone: brand, positive, info ...);
- * `onBack` berilsa, orqaga tugmasi chiqadi.
+ * `onBack` berilsa, orqaga tugmasi chiqadi; `avatar` — ikonka o'rnida (masalan, talaba rasmi).
  */
 export function PageHead({
   icon: Icon,
   iconTone = 'brand',
+  avatar,
   title,
   subtitle,
   tags,
@@ -30,7 +31,8 @@ export function PageHead({
               <ArrowLeft size={16} />
             </Button>
           )}
-          {Icon && (
+          {avatar}
+          {!avatar && Icon && (
             <span
               aria-hidden="true"
               className={cn(

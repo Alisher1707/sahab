@@ -25,10 +25,13 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ✅ Dashboard (kartalar, grafiklar, jadvallar, yordam rejimi)
 
 ## 3. Talabalar
-- ✅ `students` ro'yxati (filtrlar, ustunlar, saralash, eksport CSV)
-  (Import, SMS, tahrirlash, birlashtirish, faollashtirish — tugmalar bor, oynalari navbatda)
-- ⬜ `students/:studentId` (guruhlar, to'lovlar, izohlar, vazifalar, tarix, SMS) va undagi oynalar
-  (to'lov, chegirma, qaytarish, ayirish, ko'chirish, muzlatish, arxivlash)
+- ✅ `students` ro'yxati (filtrlar, ustunlar, saralash, eksport CSV, qo'shish, tahrirlash, arxivlash) — backend bilan
+  (Import, ommaviy SMS, birlashtirish, ommaviy faollashtirish — navbatda)
+- ✅ `students/:studentId` — backend bilan: guruh kartalari, to'lovlar tarixi, izohlar, eslatmalar, SMS,
+  tarix; oynalar: to'lov/tahrirlash, qaytarish, qarz, ayirish, guruhga/talabaga o'tkazish, chegirma,
+  guruhga qo'shish, faollashtirish, muzlatish, chiqarish, boshqa guruhga o'tkazish, sana, dars kunlari,
+  izoh, SMS, arxivlash
+  (Davomat, qo'ng'iroqlar, kvitansiya, to'lov cheki — tegishli bo'limlar bilan)
 
 ## 4. Guruhlar
 - ✅ `groups` ro'yxati (filtrlar, ustunlar, eksport CSV; qatorlarni sudrab tartiblash — navbatda)
@@ -75,7 +78,9 @@ Holat belgilari: ✅ tayyor · 🔄 jarayonda · ⬜ navbatda
 - ⬜ Davomat kiosk: `/tg/davomat`, `/davomat-ekran/:key`
 
 ## 14. Backend (Node.js + Express + PostgreSQL)
-- ⬜ Frontend tugagach: `services/` dagi har bir endpoint uchun API, mock'lar o'chiriladi
+- ✅ Asos: Express + PostgreSQL, migratsiya/seed, JWT auth, account, filtrlar
+- ✅ Talabalar: ro'yxat, detail, moliya (tranzaksiyalar daftari), chegirmalar, izohlar, faoliyat tarixi
+- ⬜ Qolgan bo'limlar — har bir bo'lim bilan birga (mock'lar `VITE_API_LIVE` orqali o'chiriladi)
 
 ## Cheklovlar
 - Prod'da ma'lumot yaratuvchi/o'chiruvchi tugmalar bosilmaydi (haqiqiy ma'lumot o'zgaradi);

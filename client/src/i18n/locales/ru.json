@@ -342,5 +342,37 @@
     "students": {
       "heading": "Студенты"
     }
+  },
+  "studentDetail": {
+    "freezeUntil": "Дата возвращения",
+    "callsEmpty": "Звонки появятся здесь после подключения телефонии",
+    "activity": {
+      "created": "Студент создан",
+      "edited": "Данные изменены",
+      "archived": "Архивирован",
+      "restored": "Восстановлен из архива",
+      "group_added": "Добавлен в группу",
+      "group_activated": "Активирован в группе",
+      "group_unfrozen": "Возвращён из заморозки",
+      "group_transferred": "Переведён в другую группу",
+      "enrolled_date_changed": "Изменена дата добавления",
+      "group_frozen": "Заморожен",
+      "group_left": "Исключён из группы",
+      "note_added": "Добавлен комментарий",
+      "note_deleted": "Комментарий удалён",
+      "payment_created": "Оплата принята",
+      "payment_edited": "Оплата изменена",
+      "payment_deleted": "Оплата удалена",
+      "refund_created": "Оплата возвращена",
+      "money_transferred_group": "Оплата переведена в группу",
+      "money_transferred_student": "Переведено другому студенту",
+      "money_received_student": "Перевод от другого студента",
+      "debt_created": "Добавлен долг",
+      "deduction_created": "Вычет",
+      "discount_created": "Скидка предоставлена",
+      "discount_deleted": "Скидка удалена",
+      "sms_sent": "SMS отправлено"
+    },
+    "until": "до {{date}}"
   }
 }

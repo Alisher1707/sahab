@@ -342,5 +342,37 @@
     "students": {
       "heading": "Students"
     }
+  },
+  "studentDetail": {
+    "freezeUntil": "Return date",
+    "callsEmpty": "Calls will appear here once telephony is connected",
+    "activity": {
+      "created": "Student created",
+      "edited": "Details edited",
+      "archived": "Archived",
+      "restored": "Restored from archive",
+      "group_added": "Added to group",
+      "group_activated": "Activated in group",
+      "group_unfrozen": "Returned from freeze",
+      "group_transferred": "Transferred to another group",
+      "enrolled_date_changed": "Enrollment date changed",
+      "group_frozen": "Frozen",
+      "group_left": "Removed from group",
+      "note_added": "Note added",
+      "note_deleted": "Note deleted",
+      "payment_created": "Payment received",
+      "payment_edited": "Payment edited",
+      "payment_deleted": "Payment deleted",
+      "refund_created": "Payment refunded",
+      "money_transferred_group": "Payment moved to group",
+      "money_transferred_student": "Transferred to another student",
+      "money_received_student": "Transfer from another student",
+      "debt_created": "Debt added",
+      "deduction_created": "Deduction",
+      "discount_created": "Discount given",
+      "discount_deleted": "Discount removed",
+      "sms_sent": "SMS sent"
+    },
+    "until": "until {{date}}"
   }
 }

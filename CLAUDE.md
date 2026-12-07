@@ -4,12 +4,15 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 
 ## Stack
 - Frontend: React 19 + Vite + JavaScript + Tailwind CSS v4 (`client/`)
-- Backend: Node.js + Express (`server/`, keyingi bosqich)
-- DB: PostgreSQL (docker-compose, keyingi bosqich)
+- Backend: Node.js 24 + Express 5 (ESM, `#src/*` alias), zod, JWT (`server/`)
+- DB: PostgreSQL 16 (docker-compose, `sahab-db`, port 5432), SQL migratsiyalar `server/src/db/migrations`
 
 ## Ishga tushirish
 - Frontend: `cd client && npm run dev` (port 5173)
-- Backend: `cd server && npm run dev` (port 5000) — hali yaratilmagan
+- DB: `docker compose up -d db`
+- Backend: `cd server && npm run db:migrate && npm run db:seed && npm run dev` (port 5000). Toza baza: `npm run db:reset`
+- Lokal kirish (seed admin): `992360631` / `992360631`
+- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students` (qolganlari mock)
 
 ## Tuzilma
 ```

@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 import { env } from '@/config/env';
+import { ROUTES } from '@/config/routes';
 import i18n from '@/i18n';
 import { tokenStorage } from '@/services/tokenStorage';
 
@@ -18,6 +19,47 @@ api.interceptors.request.use((config) => {
   }
   config.headers['Accept-Language'] = i18n.resolvedLanguage;
   return config;
+});
+
+/** Bir vaqtda kelgan 401'lar uchun bitta refresh so'rovi */
+let refreshing = null;
+
+function refreshAccess() {
+  const refresh = tokenStorage.get()?.refresh;
+  if (!refresh) return Promise.reject(new Error('no refresh token'));
+  refreshing ??= axios
+    .post(`${env.apiUrl}/accounts/token/refresh/`, { refresh })
+    .then(({ data }) => {
+      tokenStorage.set({ access: data.data.access, refresh });
+      return data.data.access;
+    })
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+}
+
+/**
+ * Access token muddati tugasa — refresh orqali yangilab, so'rov bir marta qaytariladi.
+ * Refresh ham yaroqsiz bo'lsa — tokenlar o'chiriladi va login sahifasiga qaytiladi.
+ */
+api.interceptors.response.use(undefined, async (error) => {
+  const { config, response } = error;
+  const isAuthCall = config?.url?.startsWith('/accounts/login') || config?.url?.includes('token');
+  if (response?.status !== 401 || !config || config._retried || isAuthCall) throw error;
+
+  try {
+    const access = await refreshAccess();
+    config._retried = true;
+    config.headers.Authorization = `Bearer ${access}`;
+    return api(config);
+  } catch {
+    tokenStorage.clear();
+    if (window.location.pathname === ROUTES.auth.login) throw error;
+    window.location.assign(ROUTES.auth.login);
+    // Sahifa qayta yuklanguncha xato oynasi ko'rinmasligi uchun so'rov tugamaydi
+    return new Promise(() => {});
+  }
 });
 
 /**

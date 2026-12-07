@@ -1,0 +1,249 @@
+import bcrypt from 'bcryptjs';
+import { Router } from 'express';
+import { z } from 'zod';
+
+import { query, queryOne, transaction } from '#src/db/pool.js';
+import { requireAuth } from '#src/middleware/auth.js';
+import { applyTree, parseTree } from '#src/utils/filterTree.js';
+import { badRequest } from '#src/utils/httpError.js';
+import { branchParam, isUuid, pagination, todayIso } from '#src/utils/request.js';
+
+import { matchesSearch, studentAccessors } from './accessors.js';
+import { logActivity } from './activity.js';
+import { loadStudents } from './students.repo.js';
+
+export const studentsRouter = Router();
+studentsRouter.use(requireAuth);
+
+/** Ichki hisob maydonlarisiz (prod javobidagi maydonlar) */
+export const serializeStudent = ({ paid_months: _paid, has_discount: _discount, ...s }) => s;
+
+/** GET /management/students/ — qidiruv, universal filtr (f), sahifalash */
+studentsRouter.get('/', async (req, res) => {
+  const { page, size, offset } = pagination(req.query);
+  const rows = (
+    await loadStudents(req.user.organizationId, {
+      branchId: branchParam(req.query.branch),
+      archived: req.query.is_archived === 'true',
+    })
+  ).filter((s) => matchesSearch(s, req.query.search));
+  const filtered = applyTree(rows, parseTree(req.query.f), studentAccessors);
+  const sum = (pickAmount) => filtered.reduce((total, s) => total + pickAmount(s), 0);
+
+  res.json({
+    count: filtered.length,
+    page,
+    page_size: size,
+    total_debt: sum((s) => (s.balance < 0 ? -s.balance : 0)),
+    total_old_debt: sum((s) => s.old_debt ?? 0),
+    results: { data: filtered.slice(offset, offset + size).map(serializeStudent) },
+  });
+});
+
+const optionalText = z
+  .string()
+  .trim()
+  .nullish()
+  .transform((v) => v || null);
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+const createSchema = z.object({
+  full_name: z.string().trim().min(1),
+  phone: z.string().trim().min(5),
+  gender: z.enum(['male', 'female']),
+  joined_date: isoDate.nullish(),
+  birth_date: isoDate.nullish(),
+  extra_contact_name: optionalText,
+  extra_contact_phone: optionalText,
+  telegram_username: optionalText,
+  address: optionalText,
+  education: optionalText,
+  passport_number: optionalText,
+  location: z.object({ lat: z.number(), lng: z.number() }).nullish(),
+  tags: z.array(z.string().uuid()).default([]),
+  groups: z
+    .array(
+      z.object({
+        group: z.string().uuid(),
+        enrolled_date: isoDate,
+        custom_days: z.array(z.number().int().min(1).max(7)).default([]),
+      }),
+    )
+    .default([]),
+  password: optionalText,
+  branch: z.string().nullish(),
+});
+
+/** Aloqa turlari: forma maydoni → contact_type (prod nomlari) */
+const CONTACT_FIELDS = {
+  extra_contact_name: 'extra_contact_name',
+  extra_contact_phone: 'parent_phone_number',
+  telegram_username: 'telegram_username',
+  address: 'address',
+  education: 'education',
+  passport_number: 'passport_number',
+};
+
+export async function saveContacts(client, studentId, values) {
+  for (const [field, type] of Object.entries(CONTACT_FIELDS)) {
+    if (!(field in values)) continue;
+    const value = values[field];
+    if (value) {
+      await client.query(
+        `INSERT INTO student_contacts (student_id, contact_type, contact_value) VALUES ($1, $2, $3)
+         ON CONFLICT (student_id, contact_type) DO UPDATE SET contact_value = EXCLUDED.contact_value`,
+        [studentId, type, value],
+      );
+    } else {
+      await client.query(
+        'DELETE FROM student_contacts WHERE student_id = $1 AND contact_type = $2',
+        [studentId, type],
+      );
+    }
+  }
+}
+
+/** POST /management/students/ — talaba qo'shish (guruhlarga sinov darsi holatida) */
+studentsRouter.post('/', async (req, res) => {
+  const body = createSchema.parse(req.body);
+  const orgId = req.user.organizationId;
+
+  const groups = body.groups.length
+    ? await query('SELECT id, branch_id FROM groups WHERE organization_id = $1 AND id = ANY($2)', [
+        orgId,
+        body.groups.map((g) => g.group),
+      ])
+    : [];
+  if (groups.length !== body.groups.length) throw badRequest();
+
+  let branchId = isUuid(body.branch) ? body.branch : (groups[0]?.branch_id ?? null);
+  if (!branchId) {
+    branchId = (
+      await queryOne(
+        'SELECT id FROM branches WHERE organization_id = $1 ORDER BY sort, created_at LIMIT 1',
+        [orgId],
+      )
+    )?.id;
+  }
+  const branch = await queryOne('SELECT id FROM branches WHERE id = $1 AND organization_id = $2', [
+    branchId,
+    orgId,
+  ]);
+  if (!branch) throw badRequest();
+
+  const id = await transaction(async (client) => {
+    const passwordHash = body.password ? await bcrypt.hash(body.password, 10) : null;
+    const {
+      rows: [student],
+    } = await client.query(
+      `INSERT INTO students (organization_id, branch_id, full_name, phone_number, gender,
+                             birth_date, joined_date, location, password_hash, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+      [
+        orgId,
+        branchId,
+        body.full_name,
+        body.phone,
+        body.gender,
+        body.birth_date ?? null,
+        body.joined_date ?? todayIso(),
+        body.location ?? null,
+        passwordHash,
+        req.user.id,
+      ],
+    );
+    await saveContacts(client, student.id, body);
+    if (body.tags.length) {
+      await client.query(
+        `INSERT INTO student_tags (student_id, tag_id)
+         SELECT $1, t.id FROM tags t WHERE t.organization_id = $2 AND t.id = ANY($3)`,
+        [student.id, orgId, body.tags],
+      );
+    }
+    for (const g of body.groups) {
+      await client.query(
+        `INSERT INTO group_students (group_id, student_id, status, enrolled_date, trial_date,
+                                     custom_days)
+         VALUES ($1, $2, 'trial', $3, $3, $4)`,
+        [g.group, student.id, g.enrolled_date, g.custom_days.length ? g.custom_days : null],
+      );
+    }
+    const log = { organizationId: orgId, studentId: student.id, actorId: req.user.id };
+    await logActivity(client, { ...log, action: 'created' });
+    for (const g of body.groups) {
+      await logActivity(client, {
+        ...log,
+        action: 'group_added',
+        payload: { group: g.group, status: 'trial', date: g.enrolled_date },
+      });
+    }
+    return student.id;
+  });
+
+  const [created] = await loadStudents(orgId, { ids: [id], archived: null });
+  res.status(201).json({ data: serializeStudent(created) });
+});
+
+/** POST /management/students/bulk-archive/ — { ids, reason?, note? } */
+studentsRouter.post('/bulk-archive/', async (req, res) => {
+  const { ids, reason, note } = z
+    .object({
+      ids: z.array(z.string().uuid()).min(1),
+      reason: z.string().uuid().nullish(),
+      note: z.string().trim().nullish(),
+    })
+    .parse(req.body);
+  const orgId = req.user.organizationId;
+
+  const archived = await transaction(async (client) => {
+    const { rows } = await client.query(
+      `UPDATE students SET is_archived = true, archived_at = now(), archive_reason_id = $3,
+              archive_note = $4, updated_at = now()
+        WHERE organization_id = $1 AND id = ANY($2) AND NOT is_archived RETURNING id`,
+      [orgId, ids, reason ?? null, note || null],
+    );
+    const archivedIds = rows.map((r) => r.id);
+    await client.query(
+      `UPDATE group_students SET status = 'left', left_date = CURRENT_DATE,
+              exit_reason_key = 'archived', updated_at = now()
+        WHERE student_id = ANY($1) AND status IN ('trial', 'studying', 'frozen')`,
+      [archivedIds],
+    );
+    for (const studentId of archivedIds) {
+      await logActivity(client, {
+        organizationId: orgId,
+        studentId,
+        actorId: req.user.id,
+        action: 'archived',
+        payload: { reason: reason ?? null, note: note || null },
+      });
+    }
+    return archivedIds.length;
+  });
+  res.json({ archived });
+});
+
+/** GET/PUT /management/students/lead-entry/ — yangi talaba qaysi lid ustunida yaratiladi */
+studentsRouter.get('/lead-entry/', async (req, res) => {
+  const org = await queryOne('SELECT settings FROM organizations WHERE id = $1', [
+    req.user.organizationId,
+  ]);
+  res.json({ stage: org.settings.student_lead_stage ?? null });
+});
+
+studentsRouter.put('/lead-entry/', async (req, res) => {
+  const { stage } = z.object({ stage: z.string().uuid().nullable() }).parse(req.body);
+  if (stage) {
+    const exists = await queryOne(
+      'SELECT 1 FROM lead_stages WHERE id = $1 AND organization_id = $2',
+      [stage, req.user.organizationId],
+    );
+    if (!exists) throw badRequest();
+  }
+  await query(
+    `UPDATE organizations SET settings = jsonb_set(settings, '{student_lead_stage}', $2::jsonb)
+      WHERE id = $1`,
+    [req.user.organizationId, JSON.stringify(stage)],
+  );
+  res.json({ stage });
+});

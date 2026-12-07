@@ -5,6 +5,9 @@ import { mockLists } from '@/services/mockLists';
 import { archiveItems } from '@/services/mockRoster';
 import { mockStudents } from '@/services/mockStudents';
 
+/** Talabalar bo'limi backend'ga ulanganmi (VITE_API_LIVE) */
+const mock = () => env.isMock('students');
+
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const branchParams = (branchId) =>
   branchId && branchId !== ALL_BRANCHES ? { branch: branchId } : {};
@@ -28,7 +31,7 @@ const toRow = (s) => ({
     status: m.status,
     course: m.course?.name ?? m.groupData?.course ?? '',
     teacher: m.teacher?.name ?? m.groupData?.teacher ?? '',
-    days: m.groupData?.days ?? null,
+    days: m.groupData?.days ?? m.days ?? null,
     lessonDays: m.lesson_days ?? null,
   })),
   balance: s.balance ?? 0,
@@ -47,11 +50,26 @@ const toRow = (s) => ({
   hasContract: Boolean(s.has_contract),
 });
 
+/** Guruh tanlash ro'yxati (filter-list) → talaba qo'shish oynasidagi ko'rinish */
+const toAssignGroup = (g) => ({
+  id: g.id,
+  name: g.name,
+  course: g.course_name ?? '',
+  teacher: g.teacher_name ?? '',
+  days: g.days ?? [],
+  time: g.start_time ?? '',
+  endTime: g.end_time ?? '',
+  room: g.room_name ?? '',
+  startDate: g.start_date,
+  price: g.price,
+  branchId: g.branch,
+});
+
 /** Talabalar va talaba qo'shish oynasi uchun so'rovlar. */
 export const studentsService = {
   /** Talabalar ro'yxati: qidiruv, universal filtr (f), sahifalash */
   async list(branchId, { search, f, page, pageSize }) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(250);
       const { items, count } = mockLists.list('students', branchId, { search, f, page, pageSize });
       const stats = mockLists.studentStats(branchId);
@@ -81,7 +99,7 @@ export const studentsService = {
 
   /** Tanlangan talabalarni arxivlash (prod: bulk archive, sabab bilan) */
   async archive(ids) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(300);
       archiveItems('students', ids);
       return { archived: ids.length };
@@ -92,7 +110,7 @@ export const studentsService = {
 
   /** Holat chiplari uchun sonlar (prod: dashboard statistikasi) */
   async chipStats(branchId) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(150);
       return mockLists.studentStats(branchId);
     }
@@ -111,28 +129,28 @@ export const studentsService = {
 
   /** Guruhlarga tayinlash ro'yxati (faol guruhlar) */
   async listGroupsForAssign(branchId, search) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(200);
       return mockStudents.listGroups(branchId, search);
     }
     const { data } = await api.get('/management/groups/filter-list/', {
       params: { ...branchParams(branchId), search, status: 'active' },
     });
-    return data;
+    return data.map(toAssignGroup);
   },
 
   async listTags(branchId) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(120);
       return mockStudents.listTags(branchId);
     }
     const { data } = await api.get('/management/tags/', { params: branchParams(branchId) });
-    return data;
+    return data.map((tag) => ({ ...tag, branchId: tag.branch }));
   },
 
   /** "Filial varonkasi"ning oddiy ustunlari (talaba qaysi ustunda yaratilishi uchun) */
   async listLeadStages() {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(120);
       return mockStudents.leadStages();
     }
@@ -141,26 +159,26 @@ export const studentsService = {
   },
 
   async getLeadEntry() {
-    if (env.useMocks) return mockStudents.getLeadEntry();
+    if (mock()) return mockStudents.getLeadEntry();
     const { data } = await api.get('/management/students/lead-entry/');
-    return data;
+    return { stageId: data.stage };
   },
 
   async setLeadEntry(stageId) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(200);
       return mockStudents.setLeadEntry(stageId);
     }
     const { data } = await api.put('/management/students/lead-entry/', { stage: stageId });
-    return data;
+    return { stageId: data.stage };
   },
 
   async create(payload) {
-    if (env.useMocks) {
+    if (mock()) {
       await delay(500);
       return mockStudents.create(payload);
     }
     const { data } = await api.post('/management/students/', payload);
-    return data;
+    return data.data;
   },
 };

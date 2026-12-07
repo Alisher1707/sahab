@@ -10,7 +10,7 @@ const branchParams = (branchId) =>
 /** Universal filtr: sxema va facet sonlari (prod `/management/filters/...`) */
 export const filtersService = {
   async schema(module) {
-    if (env.useMocks) {
+    if (env.isMock(module)) {
       await delay(150);
       return mockLists.schema(module);
     }
@@ -19,7 +19,7 @@ export const filtersService = {
   },
 
   async facets(module, branchId, { search, f }) {
-    if (env.useMocks) {
+    if (env.isMock(module)) {
       await delay(150);
       return mockLists.facets(module, branchId, { search, f });
     }

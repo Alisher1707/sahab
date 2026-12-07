@@ -1,0 +1,40 @@
+import cors from 'cors';
+import express from 'express';
+
+import { env } from '#src/config/env.js';
+import { errorHandler, notFoundHandler } from '#src/middleware/error.js';
+import { language } from '#src/middleware/language.js';
+import { accountRouter } from '#src/modules/account/account.routes.js';
+import { authRouter } from '#src/modules/auth/auth.routes.js';
+import { dashboardRouter } from '#src/modules/dashboard/dashboard.routes.js';
+import { filtersRouter } from '#src/modules/filters/filters.routes.js';
+import { groupsRouter } from '#src/modules/groups/groups.routes.js';
+import { salesRouter } from '#src/modules/sales/sales.routes.js';
+import { studentsRouter } from '#src/modules/students/students.routes.js';
+import { tagsRouter } from '#src/modules/tags/tags.routes.js';
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', true);
+  app.use(cors({ origin: env.clientOrigin, credentials: true }));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(language);
+
+  app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+
+  const api = express.Router();
+  api.use('/accounts', authRouter);
+  api.use('/accounts', accountRouter);
+  api.use('/management/students', studentsRouter);
+  api.use('/management/groups', groupsRouter);
+  api.use('/management/tags', tagsRouter);
+  api.use('/management/filters', filtersRouter);
+  api.use('/management/dashboard', dashboardRouter);
+  api.use('/sales', salesRouter);
+  app.use('/api/v1', api);
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}

@@ -1,0 +1,26 @@
+/** Barcha muhit o'zgaruvchilari bitta joyda — kodda process.env to'g'ridan-to'g'ri ishlatilmaydi. */
+const required = (name) => {
+  const value = process.env[name];
+  if (!value) throw new Error(`Muhit o'zgaruvchisi topilmadi: ${name} (server/.env)`);
+  return value;
+};
+
+// Markaz vaqt zonasi: "bugun", oy boshi va vaqt belgilari shu bo'yicha
+process.env.TZ ||= process.env.APP_TIMEZONE || 'Asia/Tashkent';
+
+export const env = {
+  timezone: process.env.TZ,
+  port: Number(process.env.PORT) || 5000,
+  databaseUrl: required('DATABASE_URL'),
+  jwt: {
+    accessSecret: required('JWT_ACCESS_SECRET'),
+    refreshSecret: required('JWT_REFRESH_SECRET'),
+    accessTtl: process.env.JWT_ACCESS_TTL || '1d',
+    refreshTtl: process.env.JWT_REFRESH_TTL || '30d',
+  },
+  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  seedAdmin: {
+    phone: process.env.SEED_ADMIN_PHONE || '',
+    password: process.env.SEED_ADMIN_PASSWORD || '',
+  },
+};

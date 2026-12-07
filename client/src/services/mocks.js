@@ -4,6 +4,7 @@
  */
 
 import { env } from '@/config/env';
+import i18n from '@/i18n';
 import { storage } from '@/utils/storage';
 
 import { ALL_BRANCHES, BRANCH_DATA, branchDataFor, MOCK_BRANCHES } from './mockData';
@@ -11,8 +12,12 @@ import { searchDirectory } from './mockDirectory';
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Backend'dagi kabi xato: { code } — getErrorKey uni tarjima kalitiga aylantiradi. */
-const apiError = (code) => Object.assign(new Error(code), { code });
+/**
+ * Backend'dagi kabi xato: axios ko'rinishida { response: { status, data: { code, message } } }.
+ * message — server tarjima qilib qaytaradigan matn (getErrorMessage), code — getErrorKey uchun.
+ */
+const apiError = (code, { status = 400, message } = {}) =>
+  Object.assign(new Error(code), { code, response: { status, data: { code, message } } });
 
 const CARD_PREFS_KEY = 'mock_dashboard_cards';
 const CURRENT_BRANCH_KEY = 'mock_current_branch';
@@ -36,15 +41,31 @@ export const mocks = {
     await delay(600);
 
     const { phone: mockPhone, password: mockPassword } = env.mockUser;
-    if (!mockPhone || phone !== mockPhone || password !== mockPassword) {
-      throw apiError('invalid_credentials');
+    // Prod kabi: avval raqam, keyin parol tekshiriladi (401 + server xabari)
+    if (!mockPhone || phone !== mockPhone) {
+      throw apiError('phone_not_registered', {
+        status: 401,
+        message: i18n.t('errors.phoneNotRegistered'),
+      });
+    }
+    if (password !== mockPassword) {
+      throw apiError('invalid_password', {
+        status: 401,
+        message: i18n.t('errors.invalidPassword'),
+      });
     }
 
     return { access: 'mock-access-token', refresh: 'mock-refresh-token' };
   },
 
-  async requestResetOtp() {
+  async requestResetOtp({ phone }) {
     await delay(600);
+    if (phone !== env.mockUser.phone) {
+      throw apiError('phone_not_registered', {
+        status: 404,
+        message: i18n.t('errors.phoneNotRegistered'),
+      });
+    }
     return { telegramUrl: 'https://t.me/markaz_bot' };
   },
 

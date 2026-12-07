@@ -22,7 +22,9 @@
     "hidePassword": "Parolni yashirish",
     "forgotPassword": "Parolni unutdingizmi?",
     "submit": "Kirish",
-    "help": "Kirishda muammo bo'lsa, markaz ma'muriga murojaat qiling."
+    "help": "Kirishda muammo bo'lsa, markaz ma'muriga murojaat qiling.",
+    "successToast": "Tizimga muvaffaqiyatli kirdingiz",
+    "errorToast": "Kirishda xatolik yuz berdi"
   },
   "resetOtp": {
     "back": "Orqaga",
@@ -31,7 +33,8 @@
     "phone": "Telefon raqamingiz",
     "otherNumber": "Telegramingiz boshqa raqamga ulangan bo'lsa",
     "contactSupport": "Qo'llab-quvvatlash bilan bog'lanish",
-    "continueWithTelegram": "Telegram orqali davom etish"
+    "continueWithTelegram": "Telegram orqali davom etish",
+    "telegramError": "Telegram xatosi"
   },
   "validation": {
     "phoneRequired": "Telefon raqamini kiriting",
@@ -41,7 +44,9 @@
   "errors": {
     "network": "Server bilan bog'lanib bo'lmadi. Internetni tekshiring.",
     "invalidCredentials": "Telefon raqami yoki parol noto'g'ri",
-    "unknown": "Nimadir xato ketdi. Qaytadan urinib ko'ring."
+    "unknown": "Nimadir xato ketdi. Qaytadan urinib ko'ring.",
+    "phoneNotRegistered": "Telefon raqam ro'yxatdan o'tmagan",
+    "invalidPassword": "Parol noto'g'ri"
   },
   "notFound": {
     "title": "Sahifa topilmadi",

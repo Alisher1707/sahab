@@ -22,7 +22,9 @@
     "hidePassword": "Hide password",
     "forgotPassword": "Forgot your password?",
     "submit": "Sign in",
-    "help": "Having trouble signing in? Contact your center's administrator."
+    "help": "Having trouble signing in? Contact your center's administrator.",
+    "successToast": "You have successfully logged in",
+    "errorToast": "Login error"
   },
   "resetOtp": {
     "back": "Back",
@@ -31,7 +33,8 @@
     "phone": "Your phone number",
     "otherNumber": "If your Telegram is linked to a different number",
     "contactSupport": "Contact support",
-    "continueWithTelegram": "Continue with Telegram"
+    "continueWithTelegram": "Continue with Telegram",
+    "telegramError": "Telegram error"
   },
   "validation": {
     "phoneRequired": "Enter your phone number",
@@ -41,7 +44,9 @@
   "errors": {
     "network": "Couldn't reach the server. Check your internet connection.",
     "invalidCredentials": "Incorrect phone number or password",
-    "unknown": "Something went wrong. Please try again."
+    "unknown": "Something went wrong. Please try again.",
+    "phoneNotRegistered": "Phone number is not registered",
+    "invalidPassword": "Incorrect password"
   },
   "notFound": {
     "title": "Page not found",

@@ -10,8 +10,9 @@ import { Button } from '@/components/ui/Button';
 import { FormField } from '@/components/ui/FormField';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { PhoneInput } from '@/components/ui/PhoneInput';
+import { toast } from '@/components/ui/toast';
 import { ROUTES } from '@/config/routes';
-import { getErrorKey } from '@/services/api';
+import { getErrorMessage } from '@/services/api';
 import { authService } from '@/services/auth.service';
 
 import { loginSchema } from './schemas';
@@ -32,7 +33,12 @@ export default function LoginPage() {
 
   const login = useMutation({
     mutationFn: authService.login,
-    onSuccess: () => navigate(ROUTES.home, { replace: true }),
+    // Prod kabi: natija o'ng pastdagi toast'da; xato matni serverdan (bo'lmasa umumiy)
+    onSuccess: () => {
+      toast.success(t('login.successToast'));
+      navigate(ROUTES.home, { replace: true });
+    },
+    onError: (error) => toast.error(getErrorMessage(error, t('login.errorToast'))),
   });
 
   const onSubmit = handleSubmit((values) => login.mutate(values));
@@ -88,12 +94,6 @@ export default function LoginPage() {
             {t('login.forgotPassword')}
           </Link>
         </div>
-
-        {login.isError && (
-          <span role="alert" className="text-center text-[13px] leading-[18px] text-danger">
-            {t(getErrorKey(login.error))}
-          </span>
-        )}
 
         <Button
           type="submit"

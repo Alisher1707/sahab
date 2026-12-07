@@ -46,6 +46,16 @@
   /* Gravity base-background (switch tugmachasi, sticky sarlavhalar) */
   --sh-base-bg: rgb(17, 23, 39);
   --sh-switch-off: rgba(255, 255, 255, 0.2);
+  /* Gravity toast: tema foni (base-*-light) va ikonka rangi (text-*-heavy) */
+  --sh-toast-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  --sh-toast-danger-bg: rgba(229, 50, 93, 0.2);
+  --sh-toast-danger: rgb(232, 71, 109);
+  --sh-toast-success-bg: rgba(77, 176, 155, 0.2);
+  --sh-toast-success: rgb(95, 184, 165);
+  --sh-toast-warning-bg: rgba(255, 190, 92, 0.2);
+  --sh-toast-warning: rgb(255, 197, 108);
+  --sh-toast-info-bg: rgba(54, 151, 241, 0.2);
+  --sh-toast-info: rgb(74, 161, 242);
   --sh-modal-body: rgb(14, 19, 33);
   --sh-card-bg: rgb(17, 23, 38);
   --sh-modal-line: rgba(255, 255, 255, 0.15);
@@ -111,6 +121,15 @@
   --sh-panel-bg: rgba(255, 255, 255, 0.92);
   --sh-base-bg: rgb(255, 255, 255);
   --sh-switch-off: rgba(30, 41, 99, 0.2);
+  --sh-toast-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  --sh-toast-danger-bg: rgba(255, 0, 61, 0.15);
+  --sh-toast-danger: rgb(189, 9, 53);
+  --sh-toast-success-bg: rgba(50, 186, 118, 0.15);
+  --sh-toast-success: rgb(45, 139, 93);
+  --sh-toast-warning-bg: rgba(255, 190, 92, 0.15);
+  --sh-toast-warning: rgb(201, 120, 0);
+  --sh-toast-info-bg: rgba(54, 151, 241, 0.15);
+  --sh-toast-info: rgb(48, 114, 179);
   --sh-modal-body: rgb(255, 255, 255);
   --sh-card-bg: rgb(244, 246, 251);
   --sh-modal-line: rgba(0, 0, 0, 0.1);

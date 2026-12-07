@@ -4,11 +4,11 @@ import { mocks } from '@/services/mocks';
 import { tokenStorage } from '@/services/tokenStorage';
 
 export const authService = {
-  /** Telefon + parol bilan kirish. Muvaffaqiyatli bo'lsa tokenlar saqlanadi. */
+  /** Telefon + parol bilan kirish (prod: POST /accounts/login/). Tokenlar saqlanadi. */
   async login({ phone, password }) {
     const data = env.useMocks
       ? await mocks.login({ phone, password })
-      : (await api.post('/auth/login/', { phone, password })).data;
+      : (await api.post('/accounts/login/', { phone_number: phone, password })).data.data;
 
     tokenStorage.set({ access: data.access, refresh: data.refresh });
     return data;
@@ -18,8 +18,8 @@ export const authService = {
   async requestResetOtp({ phone }) {
     if (env.useMocks) return mocks.requestResetOtp({ phone });
 
-    const { data } = await api.post('/auth/password-reset/telegram/', { phone });
-    return data;
+    const { data } = await api.post('/accounts/password-reset-telegram/', { phone_number: phone });
+    return { telegramUrl: data.data.link, token: data.data.token };
   },
 
   isAuthenticated() {

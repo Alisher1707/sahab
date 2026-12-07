@@ -25,13 +25,25 @@ api.interceptors.request.use((config) => {
  * Backend `{ code, message }` qaytarsa, `code` ustun turadi.
  */
 export function getErrorKey(error) {
-  if (error?.code === 'invalid_credentials') return 'errors.invalidCredentials';
-  if (!axios.isAxiosError(error)) return 'errors.unknown';
-  if (!error.response) return 'errors.network';
+  // Mock xatolari ham axios ko'rinishidagi `response` bilan keladi
+  if (!error?.response) {
+    if (error?.code === 'invalid_credentials') return 'errors.invalidCredentials';
+    return axios.isAxiosError(error) ? 'errors.network' : 'errors.unknown';
+  }
 
   const code = error.response.data?.code;
+  if (code === 'phone_not_registered') return 'errors.phoneNotRegistered';
+  if (code === 'invalid_password') return 'errors.invalidPassword';
   if (code === 'invalid_credentials' || error.response.status === 401) {
     return 'errors.invalidCredentials';
   }
   return 'errors.unknown';
+}
+
+/**
+ * Backend qaytargan matnli xabar (prod: `response.data.message`, Accept-Language bo'yicha
+ * tarjima qilingan). Bo'lmasa `fallback`.
+ */
+export function getErrorMessage(error, fallback) {
+  return error?.response?.data?.message || fallback;
 }

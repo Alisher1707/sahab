@@ -10,9 +10,10 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { FormField } from '@/components/ui/FormField';
 import { PhoneInput } from '@/components/ui/PhoneInput';
+import { toast } from '@/components/ui/toast';
 import { env } from '@/config/env';
 import { ROUTES } from '@/config/routes';
-import { getErrorKey } from '@/services/api';
+import { getErrorMessage } from '@/services/api';
 import { authService } from '@/services/auth.service';
 
 import { resetOtpSchema } from './schemas';
@@ -35,6 +36,8 @@ export default function ResetOtpPage() {
     onSuccess: ({ telegramUrl }) => {
       window.open(telegramUrl, '_blank', 'noopener,noreferrer');
     },
+    // Prod kabi: server xabari toast'da
+    onError: (error) => toast.error(getErrorMessage(error, t('resetOtp.telegramError'))),
   });
 
   const onSubmit = handleSubmit((values) => requestOtp.mutate(values));
@@ -83,12 +86,6 @@ export default function ResetOtpPage() {
             {t('resetOtp.contactSupport')}
           </a>
         </Alert>
-
-        {requestOtp.isError && (
-          <span role="alert" className="text-center text-[13px] leading-[18px] text-danger">
-            {t(getErrorKey(requestOtp.error))}
-          </span>
-        )}
 
         <Button
           type="submit"

@@ -14,6 +14,7 @@ function push(type, title, description) {
 export const toast = {
   success: (title, description) => push('success', title, description),
   error: (title, description) => push('danger', title, description),
+  warning: (title, description) => push('warning', title, description),
   info: (title, description) => push('info', title, description),
 };
 

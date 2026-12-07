@@ -341,7 +341,8 @@
     "notYet": "Bu amal keyingi bosqichda ulanadi",
     "students": {
       "heading": "Talabalar"
-    }
+    },
+    "selectFirst": "Avval o'quvchilarni tanlang"
   },
   "studentDetail": {
     "freezeUntil": "Qaytish sanasi",
@@ -373,6 +374,11 @@
       "discount_deleted": "Chegirma o'chirildi",
       "sms_sent": "SMS yuborildi"
     },
-    "until": "{{date}} gacha"
+    "until": "{{date}} gacha",
+    "recalcRefund": "{{lessons}} ta dars uchun {{amount}} UZS balansga qaytariladi",
+    "recalcNothing": "Bu oy uchun qaytariladigan summa yo'q"
+  },
+  "studentsImport": {
+    "skipped": "O'tkazib yuborildi (allaqachon bor)"
   }
 }

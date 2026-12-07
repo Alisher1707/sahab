@@ -2,6 +2,8 @@ import { Check, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ActivationChargeNote } from '@/components/students/ActivationChargeNote';
+import { Checkbox } from '@/components/ui/Checkbox';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { FormModal } from '@/components/ui/FormModal';
 import { Notice } from '@/components/ui/Notice';
@@ -13,9 +15,11 @@ import { useBranchId } from '@/hooks/useBranchId';
 import { useDebouncedValue } from '@/hooks/useGlobalSearch';
 import {
   useActivateInGroup,
+  useActivatePreview,
   useEditStudent,
   useEnroll,
   useFreezeInGroup,
+  useRecalcPreview,
   useSetEnrolledDate,
   useTransferStudent,
   useUnenroll,
@@ -26,7 +30,7 @@ import { cn } from '@/utils/cn';
 import { parseIsoDate, toIsoDate } from '@/utils/date';
 import { formatNumber } from '@/utils/number';
 
-import { isEnded } from '../helpers';
+import { fmtDate, isEnded } from '../helpers';
 import { useDayShort, useSubmit } from '../hooks';
 import { FormField, ModalFooter, ReasonSelect } from './shared';
 
@@ -321,6 +325,7 @@ export function ActivateModal({ student, member, onClose }) {
   const activate = useActivateInGroup(student.id);
   const [date, setDate] = useState(today);
   const done = useSubmit(activate, { onDone: onClose });
+  const preview = useActivatePreview(member.id, date ? toIsoDate(date) : undefined);
 
   return (
     <FormModal
@@ -349,8 +354,75 @@ export function ActivateModal({ student, member, onClose }) {
         <FormField label={t('group:detail.students.activate.activeFrom')}>
           <DatePicker value={date} onChange={setDate} />
         </FormField>
+        <ActivationChargeNote note={preview.data} loading={preview.isFetching} />
       </form>
     </FormModal>
+  );
+}
+
+/**
+ * Muzlatish / chiqarishdagi qo'shimcha qism (prod RemoveFromGroupModal): kelajak sana bo'lsa —
+ * rejalashtirilishi haqida, "balansni qayta hisoblash" belgisi va qaytadigan summa,
+ * o'chiriladigan davomatlar ogohlantirishi.
+ */
+function ExitPreview({ member, date, kind, recalculate, onRecalculate }) {
+  const { t } = useTranslation(NS);
+  const today = toIsoDate(useToday());
+  const iso = date ? toIsoDate(date) : today;
+  const canRecalculate = member.status !== 'trial';
+  const { data, isFetching } = useRecalcPreview(member.id, iso);
+  const scope = kind === 'freeze' ? 'freeze' : 'remove';
+  const count = data?.attendance_count ?? 0;
+
+  return (
+    <>
+      {iso > today && (
+        <Notice
+          theme="info"
+          message={t(`scheduledExit.futureHint.${kind === 'freeze' ? 'freeze' : 'leave'}`, {
+            date: fmtDate(iso),
+          })}
+        />
+      )}
+      {canRecalculate && (
+        <Checkbox
+          checked={recalculate}
+          onChange={onRecalculate}
+          className="items-start"
+          label={
+            <span className="flex flex-col gap-0.5">
+              <span className="text-[13px]">{t(`group:detail.students.${scope}.recalculate`)}</span>
+              <span className="text-xs text-secondary">
+                {t(`group:detail.students.${scope}.recalculateDescription`)}
+              </span>
+            </span>
+          }
+        />
+      )}
+      {canRecalculate && recalculate && data && !isFetching && (
+        <Notice
+          theme={data.refund > 0 ? 'success' : 'normal'}
+          message={
+            data.refund > 0
+              ? t('translation:studentDetail.recalcRefund', {
+                  lessons: data.lessons,
+                  amount: formatNumber(data.refund),
+                })
+              : t('translation:studentDetail.recalcNothing')
+          }
+        />
+      )}
+      {count > 0 && (
+        <Notice
+          theme="warning"
+          message={
+            kind === 'freeze'
+              ? t('group:detail.students.freeze.attendanceDeleteWarning', { count })
+              : t('group:detail.students.remove.attendanceDelete', { count, date: fmtDate(iso) })
+          }
+        />
+      )}
+    </>
   );
 }
 
@@ -364,6 +436,7 @@ export function FreezeModal({ student, member, onClose }) {
   const [until, setUntil] = useState(null);
   const [reason, setReason] = useState(null);
   const [note, setNote] = useState('');
+  const [recalculate, setRecalculate] = useState(true);
   const [error, setError] = useState(null);
   const done = useSubmit(freeze, { onDone: onClose });
 
@@ -379,6 +452,7 @@ export function FreezeModal({ student, member, onClose }) {
       until: until ? toIsoDate(until) : null,
       reason,
       note: note.trim() || null,
+      recalculate: member.status !== 'trial' && recalculate,
     });
   };
 
@@ -426,6 +500,13 @@ export function FreezeModal({ student, member, onClose }) {
           placeholder={t('group:detail.students.freeze.commentPlaceholder')}
           onChange={(event) => setNote(event.target.value)}
         />
+        <ExitPreview
+          member={member}
+          date={date}
+          kind="freeze"
+          recalculate={recalculate}
+          onRecalculate={setRecalculate}
+        />
       </form>
     </FormModal>
   );
@@ -440,6 +521,7 @@ export function RemoveModal({ student, member, onClose }) {
   const [date, setDate] = useState(today);
   const [reason, setReason] = useState(null);
   const [note, setNote] = useState('');
+  const [recalculate, setRecalculate] = useState(true);
   const [error, setError] = useState(null);
   const done = useSubmit(unenroll, { onDone: onClose });
 
@@ -455,6 +537,7 @@ export function RemoveModal({ student, member, onClose }) {
       date: toIsoDate(date ?? today),
       reason,
       note: note.trim() || null,
+      recalculate: member.status !== 'trial' && recalculate,
     });
   };
 
@@ -495,6 +578,13 @@ export function RemoveModal({ student, member, onClose }) {
           value={note}
           placeholder={t('group:detail.students.remove.reasonPlaceholder')}
           onChange={(event) => setNote(event.target.value)}
+        />
+        <ExitPreview
+          member={member}
+          date={date}
+          kind="leave"
+          recalculate={recalculate}
+          onRecalculate={setRecalculate}
         />
       </form>
     </FormModal>

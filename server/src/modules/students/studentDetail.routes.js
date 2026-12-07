@@ -10,7 +10,21 @@ import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { isUuid, pagination, todayIso } from '#src/utils/request.js';
 
+import { activationPreview, MEMBER_SQL, recalcPreview } from '#src/modules/billing/billing.js';
+import { scheduleExit } from '#src/modules/billing/scheduledExits.js';
+import { studentAttendance } from '#src/modules/attendance/attendance.routes.js';
+import { message } from '#src/utils/i18n.js';
+
 import { logActivity } from './activity.js';
+import {
+  activateMember,
+  archiveStudents,
+  enrollMember,
+  freezeMember,
+  leaveMember,
+  setTrial,
+  transferMember,
+} from './membership.service.js';
 import { saveContacts, serializeStudent } from './students.routes.js';
 import { loadStudents } from './students.repo.js';
 
@@ -183,83 +197,184 @@ studentDetailRouter.get('/activities/', async (req, res) => {
 
 /* ---------- Guruh amallari ---------- */
 
-const enrollSchema = z.object({
-  student: uuid,
-  group: uuid,
-  enrolled_date: isoDate,
-  status: z.enum(['trial', 'studying']).default('trial'),
-  custom_days: z.array(z.number().int().min(1).max(7)).default([]),
-});
+const activeGroup = (groupId, orgId) =>
+  queryOne("SELECT id FROM groups WHERE id = $1 AND organization_id = $2 AND status = 'active'", [
+    groupId,
+    orgId,
+  ]);
 
-/** POST /management/students/enroll/ — guruhga qo'shish (sinov yoki darhol faol) */
+const enrollSchema = z
+  .object({
+    student: uuid.optional(),
+    group: uuid.optional(),
+    student_ids: z.array(uuid).optional(),
+    group_ids: z.array(uuid).optional(),
+    enrolled_date: isoDate.optional(),
+    status: z.enum(['trial', 'studying']).default('trial'),
+    custom_days: z.array(z.number().int().min(1).max(7)).default([]),
+  })
+  .refine((b) => (b.student || b.student_ids?.length) && (b.group || b.group_ids?.length));
+
+/**
+ * POST /management/students/enroll/ — guruhga qo'shish (sinov yoki darhol faol).
+ * Bitta ({ student, group }) yoki ommaviy ({ student_ids, group_ids }).
+ */
 studentDetailRouter.post('/enroll/', async (req, res) => {
   const body = enrollSchema.parse(req.body);
   const orgId = req.user.organizationId;
-  const student = await findStudent(orgId, body.student);
-  const group = await queryOne(
-    "SELECT id FROM groups WHERE id = $1 AND organization_id = $2 AND status = 'active'",
-    [body.group, orgId],
-  );
-  if (!group) throw badRequest();
+  const studentIds = body.student_ids ?? [body.student];
+  const groupIds = body.group_ids ?? [body.group];
+  const date = body.enrolled_date ?? todayIso();
+  const students = await loadStudents(orgId, { ids: studentIds, archived: null });
+  if (students.length !== new Set(studentIds).size) throw notFound();
+  for (const groupId of groupIds) if (!(await activeGroup(groupId, orgId))) throw badRequest();
 
+  let added = 0;
   await transaction(async (client) => {
-    const custom = body.custom_days.length ? body.custom_days : null;
-    const studying = body.status === 'studying';
-    // Avval chiqib ketgan bo'lsa — a'zolik qayta ochiladi
-    await client.query(
-      `INSERT INTO group_students (group_id, student_id, status, enrolled_date, trial_date,
-                                   activated_date, custom_days)
-       VALUES ($1, $2, $3, $4, $4, $5, $6)
-       ON CONFLICT (group_id, student_id) DO UPDATE SET status = EXCLUDED.status,
-         enrolled_date = EXCLUDED.enrolled_date, trial_date = EXCLUDED.trial_date,
-         activated_date = EXCLUDED.activated_date, custom_days = EXCLUDED.custom_days,
-         frozen_date = NULL, frozen_until = NULL, left_date = NULL, exit_reason_id = NULL,
-         exit_reason_key = NULL, exit_note = NULL, updated_at = now()`,
-      [
-        group.id,
-        student.id,
-        body.status,
-        body.enrolled_date,
-        studying ? body.enrolled_date : null,
-        custom,
-      ],
-    );
-    await logActivity(client, {
-      ...actorOf(req, student.id),
-      action: 'group_added',
-      payload: { group: group.id, status: body.status, date: body.enrolled_date },
-    });
+    for (const student of students) {
+      for (const groupId of groupIds) {
+        const current = student.groups_data.find((m) => m.group === groupId);
+        if (current && ['trial', 'studying', 'frozen'].includes(current.status)) continue;
+        await enrollMember(
+          client,
+          {
+            organizationId: orgId,
+            studentId: student.id,
+            groupId,
+            date,
+            status: body.status,
+            customDays: body.custom_days,
+          },
+          req.user.id,
+        );
+        added += 1;
+      }
+    }
   });
-  res.status(201).json({ data: serializeStudent(await findStudent(orgId, student.id)) });
+  if (body.student) {
+    res.status(201).json({ data: serializeStudent(await findStudent(orgId, body.student)) });
+    return;
+  }
+  res
+    .status(201)
+    .json({ message: message(req.lang, 'enrolled', { count: added }), data: { added } });
 });
 
-const membershipAction = z.object({
+const activateSchema = z.object({
   student_group_id: uuid,
   date: isoDate.optional(),
+  active_from: isoDate.optional(),
+  preview: z.boolean().optional(),
 });
 
-/** POST /management/students/activate-in-group/ — sinovdan yoki muzlatishdan faollashtirish */
+/**
+ * POST /management/students/activate-in-group/ — sinovdan yoki muzlatishdan faollashtirish.
+ * preview: true — hech narsa o'zgartirmay, qancha yechilishini qaytaradi.
+ */
 studentDetailRouter.post('/activate-in-group/', async (req, res) => {
-  const body = membershipAction.parse(req.body);
+  const body = activateSchema.parse(req.body);
   const member = await findMembership(req.user.organizationId, body.student_group_id);
   const frozenExit = member.status === 'left' && member.exit_reason_key === 'frozen';
   if (!['trial', 'frozen'].includes(member.status) && !frozenExit) throw badRequest();
-  const date = body.date ?? todayIso();
-  await transaction(async (client) => {
-    await client.query(
-      `UPDATE group_students SET status = 'studying', activated_date = COALESCE(activated_date, $2),
-              frozen_date = NULL, frozen_until = NULL, left_date = NULL, exit_reason_id = NULL,
-              exit_reason_key = NULL, exit_note = NULL, updated_at = now()
-        WHERE id = $1`,
-      [member.id, date],
-    );
-    await logActivity(client, {
-      ...actorOf(req, member.student_id),
-      action: member.status === 'trial' ? 'group_activated' : 'group_unfrozen',
-      payload: { group: member.group_id, date },
-    });
-  });
+  const date = body.active_from ?? body.date ?? todayIso();
+  if (body.preview) {
+    const full = await queryOne(`${MEMBER_SQL} WHERE m.id = $1`, [member.id]);
+    const row = activationPreview(full, date);
+    res.json({ data: { ...row, has_charges: row.total > 0, amount: row.total } });
+    return;
+  }
+  await transaction((client) => activateMember(client, member.id, date, req.user.id));
   res.json({ ok: true });
+});
+
+/** POST /management/students/bulk-activate-in-group/ — { student_ids | student_group_ids, active_from, confirm } */
+studentDetailRouter.post('/bulk-activate-in-group/', async (req, res) => {
+  const body = z
+    .object({
+      student_ids: z.array(uuid).optional(),
+      student_group_ids: z.array(uuid).optional(),
+      active_from: isoDate.optional(),
+      confirm: z.boolean().default(false),
+    })
+    .parse(req.body);
+  const orgId = req.user.organizationId;
+  const date = body.active_from ?? todayIso();
+
+  if (!body.confirm) {
+    const students = await loadStudents(orgId, { ids: body.student_ids ?? [], archived: null });
+    const result = [];
+    const skipped = [];
+    for (const student of students) {
+      const trial = student.groups_data.filter((m) => m.status === 'trial');
+      if (!trial.length) {
+        skipped.push({
+          student_id: student.id,
+          student_name: student.full_name,
+          reason: 'no_trial_group',
+        });
+        continue;
+      }
+      const rows = [];
+      for (const m of trial) {
+        const full = await queryOne(`${MEMBER_SQL} WHERE m.id = $1`, [m.id]);
+        rows.push(activationPreview(full, date));
+      }
+      result.push({
+        student_id: student.id,
+        student_name: student.full_name,
+        current_balance: student.balance,
+        multi_group: rows.length > 1,
+        rows,
+      });
+    }
+    res.json({ data: { students: result, skipped, charge_on: date > todayIso() ? date : null } });
+    return;
+  }
+
+  const ids = body.student_group_ids ?? [];
+  const failed = [];
+  let activated = 0;
+  for (const id of ids) {
+    try {
+      const member = await findMembership(orgId, id);
+      if (member.status !== 'trial') throw badRequest();
+      await transaction((client) => activateMember(client, member.id, date, req.user.id));
+      activated += 1;
+    } catch (error) {
+      const row = await queryOne(
+        `SELECT s.full_name AS student_name, g.name AS group_name FROM group_students m
+           JOIN students s ON s.id = m.student_id JOIN groups g ON g.id = m.group_id WHERE m.id = $1`,
+        [id],
+      );
+      failed.push({ ...row, error: error.message });
+    }
+  }
+  res.json({
+    message: message(req.lang, 'activated', { count: activated }),
+    data: { activated, failed },
+  });
+});
+
+/** POST /management/students/set-trial-in-group/ — { student_group_id } */
+studentDetailRouter.post('/set-trial-in-group/', async (req, res) => {
+  const body = z.object({ student_group_id: uuid }).parse(req.body);
+  const member = await findMembership(req.user.organizationId, body.student_group_id);
+  if (member.status !== 'studying') throw badRequest();
+  await transaction((client) => setTrial(client, member.id, req.user.id));
+  res.json({ ok: true });
+});
+
+/** GET /management/students/recalc-preview/?student_group_id=&date= — chiqishda qaytadigan summa */
+studentDetailRouter.get('/recalc-preview/', async (req, res) => {
+  const member = await findMembership(req.user.organizationId, req.query.student_group_id);
+  const date = isoDate.safeParse(req.query.date).success ? req.query.date : todayIso();
+  const full = await queryOne(`${MEMBER_SQL} WHERE m.id = $1`, [member.id]);
+  const preview = await recalcPreview(full, date);
+  const { count } = await queryOne(
+    'SELECT count(*)::int AS count FROM attendance WHERE group_id = $1 AND student_id = $2 AND date >= $3',
+    [member.group_id, member.student_id, date],
+  );
+  res.json({ data: { ...preview, attendance_count: count } });
 });
 
 const freezeSchema = z.object({
@@ -268,27 +383,34 @@ const freezeSchema = z.object({
   until: isoDate.nullish(),
   reason: uuid.nullish(),
   note: optionalText,
+  recalculate: z.boolean().default(true),
 });
 
-/** POST /management/students/freeze-in-group/ */
+/** POST /management/students/freeze-in-group/ — kelajak sana bo'lsa rejalashtiriladi */
 studentDetailRouter.post('/freeze-in-group/', async (req, res) => {
   const body = freezeSchema.parse(req.body);
   const member = await findMembership(req.user.organizationId, body.student_group_id);
   if (!['studying', 'trial'].includes(member.status)) throw badRequest();
   await transaction(async (client) => {
-    await client.query(
-      `UPDATE group_students SET status = 'frozen', frozen_date = $2, frozen_until = $3,
-              exit_reason_id = $4, exit_note = $5, updated_at = now()
-        WHERE id = $1`,
-      [member.id, body.date, body.until ?? null, body.reason ?? null, body.note],
-    );
-    await logActivity(client, {
-      ...actorOf(req, member.student_id),
-      action: 'group_frozen',
-      payload: { group: member.group_id, date: body.date, until: body.until ?? null },
-    });
+    if (body.date > todayIso()) {
+      await scheduleExit(
+        client,
+        {
+          membershipId: member.id,
+          kind: 'freeze',
+          date: body.date,
+          reason: body.reason,
+          note: body.note,
+          comeBack: body.until,
+          recalculate: body.recalculate,
+        },
+        req.user.id,
+      );
+      return;
+    }
+    await freezeMember(client, member.id, body, req.user.id);
   });
-  res.json({ ok: true });
+  res.json({ ok: true, scheduled: body.date > todayIso() });
 });
 
 const unenrollSchema = z.object({
@@ -297,28 +419,72 @@ const unenrollSchema = z.object({
   date: isoDate,
   reason: uuid.nullish(),
   note: optionalText,
+  recalculate: z.boolean().default(true),
+  preset: z.enum(['left', 'frozen']).default('left'),
+  come_back_date: isoDate.nullish(),
 });
 
-/** POST /management/students/unenroll/ — guruhdan chiqarish */
+/** POST /management/students/unenroll/ — guruhdan chiqarish (kelajak sana — rejalashtiriladi) */
 studentDetailRouter.post('/unenroll/', async (req, res) => {
   const body = unenrollSchema.parse(req.body);
   const student = await findStudent(req.user.organizationId, body.student);
   const member = student.groups_data.find((m) => m.group === body.group);
   if (!member || ['left', 'transferred', 'completed'].includes(member.status)) throw badRequest();
+  const future = body.date > todayIso();
   await transaction(async (client) => {
-    await client.query(
-      `UPDATE group_students SET status = 'left', left_date = $2, exit_reason_id = $3,
-              exit_reason_key = 'left', exit_note = $4, updated_at = now()
-        WHERE id = $1`,
-      [member.id, body.date, body.reason ?? null, body.note],
+    if (future) {
+      await scheduleExit(
+        client,
+        {
+          membershipId: member.id,
+          kind: body.preset === 'frozen' ? 'freeze' : 'leave',
+          date: body.date,
+          reason: body.reason,
+          note: body.note,
+          comeBack: body.come_back_date,
+          recalculate: body.recalculate,
+        },
+        req.user.id,
+      );
+      return;
+    }
+    await leaveMember(
+      client,
+      member.id,
+      { ...body, key: body.preset, comeBack: body.come_back_date },
+      req.user.id,
     );
+  });
+  res.json({ ok: true, scheduled: future });
+});
+
+/** DELETE /management/students/scheduled-exits/:id/ — rejani bekor qilish */
+studentDetailRouter.delete('/scheduled-exits/:id/', async (req, res) => {
+  if (!isUuid(req.params.id)) throw notFound();
+  const plan = await queryOne(
+    `SELECT e.id, m.student_id, m.group_id FROM scheduled_exits e
+       JOIN group_students m ON m.id = e.membership_id JOIN groups g ON g.id = m.group_id
+      WHERE e.id = $1 AND g.organization_id = $2 AND e.applied_at IS NULL AND e.cancelled_at IS NULL`,
+    [req.params.id, req.user.organizationId],
+  );
+  if (!plan) throw notFound();
+  await transaction(async (client) => {
+    await client.query('UPDATE scheduled_exits SET cancelled_at = now() WHERE id = $1', [plan.id]);
     await logActivity(client, {
-      ...actorOf(req, student.id),
-      action: 'group_left',
-      payload: { group: body.group, date: body.date, note: body.note },
+      ...actorOf(req, plan.student_id),
+      action: 'scheduled_exit_cancelled',
+      payload: { group: plan.group_id },
     });
   });
-  res.json({ ok: true });
+  res.status(204).end();
+});
+
+/** GET /management/students/transfer/discounts/?student=&from_group= — ko'chirsa bo'ladigan chegirma */
+studentDetailRouter.get('/transfer/discounts/', async (req, res) => {
+  const student = await findStudent(req.user.organizationId, req.query.student);
+  const member = student.groups_data.find((m) => m.group === req.query.from_group);
+  const discount = member?.discount;
+  res.json({ data: { discounts: discount ? [{ ...discount, from_price: member.price }] : [] } });
 });
 
 const transferSchema = z.object({
@@ -327,6 +493,9 @@ const transferSchema = z.object({
   to_group: uuid,
   date: isoDate,
   status: z.enum(['trial', 'studying']).optional(),
+  recalculate: z.boolean().default(true),
+  carry_discount: z.boolean().default(false),
+  note: optionalText,
 });
 
 /** POST /management/students/transfer/ — boshqa guruhga o'tkazish */
@@ -336,35 +505,44 @@ studentDetailRouter.post('/transfer/', async (req, res) => {
   const student = await findStudent(orgId, body.student);
   const member = student.groups_data.find((m) => m.group === body.from_group);
   if (!member || !['trial', 'studying', 'frozen'].includes(member.status)) throw badRequest();
-  if (body.from_group === body.to_group) throw badRequest();
-  const target = await queryOne(
-    "SELECT id FROM groups WHERE id = $1 AND organization_id = $2 AND status = 'active'",
-    [body.to_group, orgId],
-  );
-  if (!target) throw badRequest();
-  const status = body.status ?? (member.status === 'trial' ? 'trial' : 'studying');
-
+  if (body.from_group === body.to_group || !(await activeGroup(body.to_group, orgId))) {
+    throw badRequest();
+  }
   await transaction(async (client) => {
-    await client.query(
-      `UPDATE group_students SET status = 'transferred', left_date = $2,
-              exit_reason_key = 'transferred', updated_at = now() WHERE id = $1`,
-      [member.id, body.date],
+    const discount = member.discount;
+    if (body.carry_discount && discount) {
+      const { rows } = await client.query('SELECT price FROM groups WHERE id = $1', [
+        body.to_group,
+      ]);
+      const samePrice = Number(rows[0]?.price) === Number(member.price);
+      if (discount.discount_type === 'percentage' || samePrice) {
+        await client.query(
+          `INSERT INTO discounts (student_id, group_id, kind, value, start_date, end_date, comment, created_by)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+          [
+            student.id,
+            body.to_group,
+            discount.discount_type === 'percentage' ? 'percent' : 'amount',
+            discount.value,
+            body.date,
+            discount.end_date,
+            discount.comment,
+            req.user.id,
+          ],
+        );
+      }
+    }
+    await transferMember(
+      client,
+      member.id,
+      {
+        toGroup: body.to_group,
+        date: body.date,
+        status: body.status,
+        recalculate: body.recalculate,
+      },
+      req.user.id,
     );
-    await client.query(
-      `INSERT INTO group_students (group_id, student_id, status, enrolled_date, trial_date,
-                                  activated_date)
-       VALUES ($1, $2, $3, $4, $4, $5)
-       ON CONFLICT (group_id, student_id) DO UPDATE SET status = EXCLUDED.status,
-         enrolled_date = EXCLUDED.enrolled_date, activated_date = EXCLUDED.activated_date,
-         frozen_date = NULL, frozen_until = NULL, left_date = NULL, exit_reason_id = NULL,
-         exit_reason_key = NULL, exit_note = NULL, updated_at = now()`,
-      [target.id, student.id, status, body.date, status === 'studying' ? body.date : null],
-    );
-    await logActivity(client, {
-      ...actorOf(req, student.id),
-      action: 'group_transferred',
-      payload: { group: target.id, from_group: body.from_group, date: body.date },
-    });
   });
   res.json({ ok: true });
 });
@@ -425,6 +603,14 @@ studentDetailRouter.post('/send-sms/', async (req, res) => {
 });
 
 /** GET /management/students/:id/sms/ — talabaga yuborilgan SMS'lar */
+studentDetailRouter.get('/:id/attendance/', studentAttendance);
+
+/** GET /management/students/:id/calls/ — qo'ng'iroqlar (telefoniya ulanmagan: bo'sh ro'yxat) */
+studentDetailRouter.get('/:id/calls/', async (req, res) => {
+  await findStudent(req.user.organizationId, req.params.id);
+  res.json({ data: [], count: 0 });
+});
+
 studentDetailRouter.get('/:id/sms/', async (req, res) => {
   const student = await findStudent(req.user.organizationId, req.params.id);
   res.json(
@@ -540,24 +726,18 @@ studentDetailRouter.delete('/:id/', async (req, res) => {
   const body = z
     .object({ archive_reason_id: uuid.nullish(), comment: optionalText })
     .parse(req.body ?? {});
-  await transaction(async (client) => {
-    await client.query(
-      `UPDATE students SET is_archived = true, archived_at = now(), archive_reason_id = $2,
-              archive_note = $3, updated_at = now() WHERE id = $1`,
-      [student.id, body.archive_reason_id ?? null, body.comment],
-    );
-    await client.query(
-      `UPDATE group_students SET status = 'left', left_date = CURRENT_DATE,
-              exit_reason_key = 'archived', updated_at = now()
-        WHERE student_id = $1 AND status IN ('trial', 'studying', 'frozen')`,
-      [student.id],
-    );
-    await logActivity(client, {
-      ...actorOf(req, student.id),
-      action: 'archived',
-      payload: { reason: body.archive_reason_id ?? null, note: body.comment },
-    });
-  });
+  await transaction((client) =>
+    archiveStudents(
+      client,
+      {
+        organizationId: req.user.organizationId,
+        ids: [student.id],
+        reason: body.archive_reason_id,
+        note: body.comment,
+      },
+      req.user.id,
+    ),
+  );
   res.status(204).end();
 });
 

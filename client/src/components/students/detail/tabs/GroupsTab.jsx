@@ -7,18 +7,24 @@ import {
   Plus,
   Snowflake,
   UsersRound,
+  X,
 } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Label } from '@/components/ui/Label';
 import { SectionCard } from '@/components/ui/SectionCard';
 import { cn } from '@/utils/cn';
 import { formatNumber } from '@/utils/number';
+import { useCancelScheduledExit } from '@/hooks/useStudentDetail';
 
-import { fmtDate, isEnded, isFrozenExit, MEMBER_THEME, signedMoney } from '../helpers';
-import { useDayShort } from '../hooks';
+import { fmtDate, fmtDateTime, isEnded, isFrozenExit, MEMBER_THEME, signedMoney } from '../helpers';
+import { useDayShort, useSubmit } from '../hooks';
+import { AttendanceStrip } from './AttendanceStrip';
 import { PaymentsHistory } from './PaymentsHistory';
+import { UngroupedPaymentsAlert } from './UngroupedPayments';
 
 const NS = ['student', 'common', 'group'];
 
@@ -31,8 +37,59 @@ function Row({ label, children }) {
   );
 }
 
+/**
+ * Rejalashtirilgan muzlatish / chiqish belgisi (prod bn): sana, sabab, muallif — ustida;
+ * x tugmasi rejani bekor qiladi.
+ */
+function ScheduledExitBadge({ studentId, plan }) {
+  const { t } = useTranslation(NS);
+  const [confirm, setConfirm] = useState(false);
+  const cancel = useCancelScheduledExit(studentId);
+  const submit = useSubmit(cancel, { onDone: () => setConfirm(false) });
+  if (!plan) return null;
+  const kind = plan.kind === 'freeze' ? 'freeze' : 'leave';
+  const date = fmtDate(plan.date);
+  const hint = [
+    t(`scheduledExit.hint.${kind}`, { date }),
+    plan.reason && t('scheduledExit.reason', { reason: plan.reason }),
+    plan.come_back_date && t('scheduledExit.comeBack', { date: fmtDate(plan.come_back_date) }),
+    plan.note,
+    plan.author_name &&
+      t('scheduledExit.author', { name: plan.author_name, at: fmtDateTime(plan.created_at) }),
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return (
+    <>
+      <Label theme={kind === 'freeze' ? 'info' : 'danger'} size="s" title={hint} className="gap-1">
+        {t(`scheduledExit.badge.${kind}`, { date })}
+        <button
+          type="button"
+          onClick={() => setConfirm(true)}
+          aria-label={t('scheduledExit.cancelTitle')}
+          title={t('scheduledExit.cancelTitle')}
+          className="-me-1 flex size-4 cursor-pointer items-center justify-center rounded-full opacity-70 hover:opacity-100"
+        >
+          <X size={11} />
+        </button>
+      </Label>
+      <ConfirmDialog
+        open={confirm}
+        title={t('scheduledExit.cancelTitle')}
+        message={t(`scheduledExit.cancelConfirm.${kind}`, { date })}
+        confirmText={t('scheduledExit.cancelYes')}
+        cancelText={t('scheduledExit.cancelNo')}
+        loading={cancel.isPending}
+        onConfirm={() => submit(plan.id)}
+        onClose={() => setConfirm(false)}
+      />
+    </>
+  );
+}
+
 /** Bitta guruh kartasi (prod sh-gc): ma'lumotlar va holatga qarab amallar */
-function GroupCard({ member, onAction }) {
+function GroupCard({ studentId, member, onAction }) {
   const { t } = useTranslation(NS);
   const dayShort = useDayShort();
   const status = isFrozenExit(member) ? 'frozen' : member.status;
@@ -91,6 +148,7 @@ function GroupCard({ member, onAction }) {
         <Label theme={balance < 0 ? 'danger' : balance > 0 ? 'success' : 'normal'} size="s">
           {signedMoney(balance)} UZS
         </Label>
+        <ScheduledExitBadge studentId={studentId} plan={member.scheduled_exit} />
       </header>
 
       <dl className="sh-info">
@@ -167,6 +225,8 @@ function GroupCard({ member, onAction }) {
         )}
       </dl>
 
+      {member.enrolled_date && <AttendanceStrip studentId={studentId} member={member} />}
+
       {actions.length > 0 && (
         <footer className="flex flex-wrap gap-2 border-t border-line pt-3">
           {actions.map((action) => (
@@ -194,6 +254,7 @@ export function GroupsTab({ student, onAction, onAddToGroup, onEditPayment }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <UngroupedPaymentsAlert student={student} />
       <SectionCard
         title={t('groupsTab.currentGroups')}
         count={groups.filter((m) => !isEnded(m)).length}
@@ -211,7 +272,12 @@ export function GroupsTab({ student, onAction, onAddToGroup, onEditPayment }) {
         ) : (
           <div className="grid gap-3 xl:grid-cols-2">
             {sorted.map((member) => (
-              <GroupCard key={member.id} member={member} onAction={onAction} />
+              <GroupCard
+                key={member.id}
+                studentId={student.id}
+                member={member}
+                onAction={onAction}
+              />
             ))}
           </div>
         )}

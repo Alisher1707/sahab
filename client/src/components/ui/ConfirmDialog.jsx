@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { Button } from './Button';
 import { Modal } from './Modal';
 
-/** Tasdiqlash oynasi: sarlavha, xabar, "Bekor qilish" va tasdiqlash tugmasi. */
+/** Tasdiqlash oynasi: sarlavha, xabar, "Bekor qilish" (cancelText) va tasdiqlash tugmasi. */
 export function ConfirmDialog({
   open,
   title,
   message,
   confirmText,
+  cancelText,
   danger = false,
   loading = false,
   onConfirm,
@@ -29,7 +30,7 @@ export function ConfirmDialog({
       {message && <p className="mt-2 mb-0 text-[13px] leading-[18px] text-secondary">{message}</p>}
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="flat" size="l" className="text-primary" onClick={onClose}>
-          {t('cancel')}
+          {cancelText ?? t('cancel')}
         </Button>
         <Button
           variant="selected"

@@ -24,10 +24,15 @@ import { DataTable } from '@/components/list/DataTable';
 import { RowMenu } from '@/components/list/RowMenu';
 import { SearchBar } from '@/components/list/SearchBar';
 import { AddStudentModal } from '@/components/students/addStudent/AddStudentModal';
+import { SendSmsModal } from '@/components/students/detail/modals/MiscModals';
+import { BulkActivateModal } from '@/components/students/list/BulkActivateModal';
+import { BulkArchiveModal } from '@/components/students/list/BulkArchiveModal';
+import { BulkEditModal } from '@/components/students/list/BulkEditModal';
+import { ImportStudentsModal } from '@/components/students/list/ImportStudentsModal';
+import { MergeStudentsModal } from '@/components/students/list/MergeStudentsModal';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Chips } from '@/components/ui/Chips';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Label } from '@/components/ui/Label';
 import { toast } from '@/components/ui/toast';
 import { ALL_BRANCHES, branchPath } from '@/config/routes';
@@ -39,10 +44,10 @@ import { useFilterFacets, useFilterSchema } from '@/hooks/useFilters';
 import { useFilterState } from '@/hooks/useFilterState';
 import { useDebouncedValue } from '@/hooks/useGlobalSearch';
 import { useStudent } from '@/hooks/useStudentDetail';
-import { useArchiveStudents, useStudentChipStats, useStudentsList } from '@/hooks/useStudents';
+import { useStudentChipStats, useStudentsList } from '@/hooks/useStudents';
 import { studentsService } from '@/services/students.service';
 import { formatDateDot, parseIsoDate } from '@/utils/date';
-import { downloadCsv } from '@/utils/exportCsv';
+import { downloadBlob } from '@/utils/exportCsv';
 import { formatNumber } from '@/utils/number';
 import { formatPhone } from '@/utils/phone';
 
@@ -112,7 +117,10 @@ export default function StudentsPage() {
   const [pageSize, setPageSize] = useState(50);
   const [selected, setSelected] = useState([]);
   const [addOpen, setAddOpen] = useState(false);
-  const [archiveIds, setArchiveIds] = useState(null);
+  /** Ochiq oyna: { type: 'archive' | 'edit' | 'activate' | 'merge' | 'import' | 'sms', ids } */
+  const [dialog, setDialog] = useState(null);
+  const closeDialog = () => setDialog(null);
+  const clearSelection = () => setSelected([]);
   const [editId, setEditId] = useState(null);
   const { data: editing } = useStudent(editId);
   const [exporting, setExporting] = useState(false);
@@ -133,11 +141,9 @@ export default function StudentsPage() {
     panel.open || filter.count > 0,
   );
   const { data: stats } = useStudentChipStats(branchId);
-  const archive = useArchiveStudents();
 
   const noun = (n) => t('filters:count.students', { count: n, n: formatNumber(n) });
   const total = data?.count ?? 0;
-  const notYet = () => toast.info(t('translation:lists.notYet'));
 
   const columnSettings = useColumnSettings({
     columns: STUDENT_COLUMNS.map((c) => ({ ...c, label: t(c.labelKey) })),
@@ -379,7 +385,7 @@ export default function StudentsPage() {
                 label: t('studentsList.actions.delete'),
                 icon: Trash2,
                 danger: true,
-                onSelect: () => setArchiveIds([s.id]),
+                onSelect: () => setDialog({ type: 'archive', ids: [s.id] }),
               },
             ]}
           />
@@ -387,7 +393,7 @@ export default function StudentsPage() {
       ),
     });
     return columnSettings.orderColumns(list);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- notYet/t barqaror
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t barqaror
   }, [visible, isAll, branchId, page, pageSize, columnSettings.orderColumns, t]);
 
   /* ---------- Amallar ---------- */
@@ -395,27 +401,8 @@ export default function StudentsPage() {
   const exportExcel = async () => {
     setExporting(true);
     try {
-      const all = await studentsService.list(branchId, {
-        search: query,
-        f: filter.raw,
-        page: 1,
-        pageSize: 100000,
-      });
-      downloadCsv(
-        `Oquvchilar_${new Date().toISOString().slice(0, 10)}.csv`,
-        [
-          { header: t('studentsList.columns.student'), value: (s) => s.name },
-          { header: t('studentsList.columns.phone'), value: (s) => formatPhone(s.phone) },
-          {
-            header: t('studentsList.columns.groups'),
-            value: (s) => s.groups.map((g) => g.name).join(', '),
-          },
-          { header: t('studentsList.columns.balance'), value: (s) => s.balance },
-          { header: t('studentsList.columns.branch'), value: (s) => s.branch },
-        ],
-        all.items,
-      );
-      toast.success(t('translation:lists.exportDone'));
+      const blob = await studentsService.exportExcel(branchId, { search: query, f: filter.raw });
+      downloadBlob(`students-${new Date().toISOString().slice(0, 10)}.xlsx`, blob);
     } catch {
       toast.error(t('excel.exportError'));
     } finally {
@@ -423,15 +410,16 @@ export default function StudentsPage() {
     }
   };
 
-  const confirmArchive = () =>
-    archive.mutate(archiveIds, {
-      onSuccess: () => {
-        toast.success(t('common:success'));
-        setSelected((ids) => ids.filter((id) => !archiveIds.includes(id)));
-        setArchiveIds(null);
-      },
-      onError: () => toast.error(t('common:error')),
-    });
+  const openSms = () => {
+    if (!selected.length) {
+      toast.info(t('translation:lists.selectFirst'));
+      return;
+    }
+    setDialog({ type: 'sms', ids: selected });
+  };
+
+  /** Birlashtirish uchun tanlanganlarning API obyektlari (joriy sahifadan) */
+  const selectedRaw = (data?.items ?? []).filter((s) => selected.includes(s.id)).map((s) => s.raw);
 
   return (
     <div className="flex h-full flex-col gap-4">
@@ -472,12 +460,18 @@ export default function StudentsPage() {
         actions={
           <>
             <ColumnSettings settings={columnSettings} size="head" />
-            {selected.length >= 2 && selected.length <= 3 && (
-              <Button variant="outlined-warning" size="head" onClick={notYet}>
-                <Merge size={16} aria-hidden="true" />
-                {t('merge.button')}
-              </Button>
-            )}
+            {selected.length >= 2 &&
+              selected.length <= 3 &&
+              selectedRaw.length === selected.length && (
+                <Button
+                  variant="outlined-warning"
+                  size="head"
+                  onClick={() => setDialog({ type: 'merge', ids: selected })}
+                >
+                  <Merge size={16} aria-hidden="true" />
+                  {t('merge.button')}
+                </Button>
+              )}
             <Button
               size="head"
               iconOnly
@@ -493,11 +487,11 @@ export default function StudentsPage() {
               iconOnly
               title={t('excel.import')}
               aria-label={t('excel.import')}
-              onClick={notYet}
+              onClick={() => setDialog({ type: 'import' })}
             >
               <Upload size={16} />
             </Button>
-            <Button size="head" onClick={notYet}>
+            <Button size="head" onClick={openSms}>
               <Mail size={16} aria-hidden="true" />
               <span className="max-sm:hidden">{t('detailHeader.sms')}</span>
             </Button>
@@ -565,35 +559,52 @@ export default function StudentsPage() {
             label: t('common:batchActions.edit'),
             icon: Pencil,
             variant: 'action',
-            onClick: notYet,
+            onClick: () => setDialog({ type: 'edit', ids: selected }),
           },
           {
             key: 'activate',
             label: t('studentsList.bulkActivate.action'),
             icon: CircleCheck,
             variant: 'action',
-            onClick: notYet,
+            onClick: () => setDialog({ type: 'activate', ids: selected }),
           },
           {
             key: 'archive',
             label: t('common:batchActions.archive'),
             icon: Archive,
             variant: 'outlined-danger',
-            onClick: () => setArchiveIds(selected),
+            onClick: () => setDialog({ type: 'archive', ids: selected }),
           },
         ]}
       />
 
-      <ConfirmDialog
-        open={Boolean(archiveIds)}
-        title={t('common:batchActions.archiveTitle')}
-        message={t('common:batchActions.archiveConfirm', { count: archiveIds?.length ?? 0 })}
-        confirmText={t('common:batchActions.archive')}
-        danger
-        loading={archive.isPending}
-        onConfirm={confirmArchive}
-        onClose={() => setArchiveIds(null)}
-      />
+      {dialog?.type === 'archive' && (
+        <BulkArchiveModal
+          ids={dialog.ids}
+          onClose={closeDialog}
+          onDone={() => setSelected((ids) => ids.filter((id) => !dialog.ids.includes(id)))}
+        />
+      )}
+      {dialog?.type === 'edit' && (
+        <BulkEditModal
+          ids={dialog.ids}
+          branchId={branchId}
+          onClose={closeDialog}
+          onDone={clearSelection}
+        />
+      )}
+      {dialog?.type === 'activate' && (
+        <BulkActivateModal ids={dialog.ids} onClose={closeDialog} onDone={clearSelection} />
+      )}
+      {dialog?.type === 'merge' && (
+        <MergeStudentsModal students={selectedRaw} onClose={closeDialog} onDone={clearSelection} />
+      )}
+      {dialog?.type === 'import' && (
+        <ImportStudentsModal branchId={branchId} onClose={closeDialog} />
+      )}
+      {dialog?.type === 'sms' && (
+        <SendSmsModal studentIds={dialog.ids} onClose={closeDialog} onDone={clearSelection} />
+      )}
 
       {addOpen && <AddStudentModal open onClose={() => setAddOpen(false)} />}
       {editId && editing?.id === editId && (

@@ -341,7 +341,8 @@
     "notYet": "This action will be connected in the next stage",
     "students": {
       "heading": "Students"
-    }
+    },
+    "selectFirst": "Select students first"
   },
   "studentDetail": {
     "freezeUntil": "Return date",
@@ -373,6 +374,11 @@
       "discount_deleted": "Discount removed",
       "sms_sent": "SMS sent"
     },
-    "until": "until {{date}}"
+    "until": "until {{date}}",
+    "recalcRefund": "{{amount}} UZS for {{lessons}} lessons will be returned to the balance",
+    "recalcNothing": "Nothing to return for this month"
+  },
+  "studentsImport": {
+    "skipped": "Skipped (already exists)"
   }
 }

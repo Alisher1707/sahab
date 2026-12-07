@@ -12,6 +12,7 @@ import {
   useSmsTemplates,
   useUpdateNote,
 } from '@/hooks/useStudentDetail';
+import { useSendStudentsSms } from '@/hooks/useStudents';
 import { parseIsoDate } from '@/utils/date';
 
 import { useSubmit } from '../hooks';
@@ -140,15 +141,23 @@ export function ArchiveModal({ student, onClose, onDone }) {
   );
 }
 
-/** SMS yuborish (prod common:sms) */
-export function SendSmsModal({ student, onClose }) {
+/** SMS yuborish (prod common:sms): bitta talabaga yoki ro'yxatda tanlanganlarga (studentIds) */
+export function SendSmsModal({ student, studentIds, onClose, onDone }) {
   const { t } = useTranslation(NS);
   const formId = useId();
   const { data: templates = [] } = useSmsTemplates();
-  const send = useSendSms(student.id);
+  const ids = studentIds ?? [student.id];
+  const sendOne = useSendSms(student?.id);
+  const sendMany = useSendStudentsSms();
+  const send = student ? sendOne : sendMany;
   const [templateId, setTemplateId] = useState(null);
   const [message, setMessage] = useState('');
-  const done = useSubmit(send, { onDone: onClose });
+  const done = useSubmit(send, {
+    onDone: () => {
+      onDone?.();
+      onClose();
+    },
+  });
   const parts = Math.max(1, Math.ceil(message.length / 160));
 
   return (
@@ -171,8 +180,7 @@ export function SendSmsModal({ student, onClose }) {
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          if (message.trim())
-            done({ studentIds: [student.id], message: message.trim(), templateId });
+          if (message.trim()) done({ studentIds: ids, message: message.trim(), templateId });
         }}
       >
         <FormField label={t('common:sms.template')}>
@@ -198,8 +206,8 @@ export function SendSmsModal({ student, onClose }) {
             onChange={(event) => setMessage(event.target.value)}
           />
           <span className="mt-1 text-end text-xs text-secondary">
-            {message.length} {t('common:sms.characters')} · {parts} {t('common:sms.parts')} · 1{' '}
-            {t('common:sms.recipients')}
+            {message.length} {t('common:sms.characters')} · {parts} {t('common:sms.parts')} ·{' '}
+            {ids.length} {t('common:sms.recipients')}
           </span>
         </FormField>
       </form>

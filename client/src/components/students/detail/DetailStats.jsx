@@ -2,7 +2,9 @@ import { CalendarCheck, Receipt, Users, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { StatCard, StatGrid } from '@/components/ui/StatCard';
-import { useStudentPayments } from '@/hooks/useStudentDetail';
+import { useStudentAttendance, useStudentPayments } from '@/hooks/useStudentDetail';
+import { useToday } from '@/hooks/useToday';
+import { monthName } from '@/utils/date';
 import { formatNumber } from '@/utils/number';
 
 import { fmtDate } from './helpers';
@@ -10,10 +12,11 @@ import { SplitButton } from './SplitButton';
 
 /**
  * Talaba sahifasidagi ko'rsatkichlar (prod So): joriy balans (+ "To'lash"), faol guruhlar,
- * qatnashish (davomat moduli ulanmagan — "hali belgilanmagan"), oxirgi to'lov.
+ * qatnashish (asosiy guruhning oxirgi oyi bo'yicha foiz), oxirgi to'lov.
  */
 export function DetailStats({ student, financeItems, onPayment }) {
-  const { t } = useTranslation('student');
+  const { t, i18n } = useTranslation('student');
+  const today = useToday();
   const { data: payments } = useStudentPayments(student.id, 'payment');
   const balance = student.balance ?? 0;
   const groups = student.groups_data ?? [];
@@ -21,6 +24,13 @@ export function DetailStats({ student, financeItems, onPayment }) {
   const main = active[0] ?? groups[0];
   // API sana va kiritilgan vaqt bo'yicha kamayish tartibida qaytaradi
   const lastPayment = payments?.[0];
+  const { data: attendance } = useStudentAttendance(student.id, main?.group, null);
+  const summary = attendance?.summary;
+  const attended = (summary?.present ?? 0) + (summary?.late ?? 0);
+  const marked = attended + (summary?.absent ?? 0) + (summary?.excused ?? 0);
+  const percent = marked > 0 ? Math.round((attended / marked) * 100) : null;
+  const month = attendance?.month;
+  const thisMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
 
   return (
     <StatGrid columns={4}>
@@ -68,9 +78,29 @@ export function DetailStats({ student, financeItems, onPayment }) {
         icon={CalendarCheck}
         tone="warning"
         label={t('detailSidebar.attendance')}
-        value="—"
-        meter={0}
-        footer={t('detailSidebar.attendanceNone')}
+        value={percent === null ? '—' : `${percent}%`}
+        unit={
+          percent === null || !month
+            ? undefined
+            : month === thisMonth
+              ? t('detailSidebar.thisMonth')
+              : monthName(Number(month.slice(5, 7)) - 1, i18n.language)
+        }
+        meter={percent ?? 0}
+        meterTone={
+          percent === null
+            ? undefined
+            : percent >= 80
+              ? 'positive'
+              : percent >= 50
+                ? 'warning'
+                : 'danger'
+        }
+        footer={
+          marked > 0
+            ? t('detailSidebar.attendanceFooter', { attended, total: marked })
+            : t('detailSidebar.attendanceNone')
+        }
       />
 
       <StatCard

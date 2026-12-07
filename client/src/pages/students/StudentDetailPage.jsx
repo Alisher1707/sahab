@@ -40,13 +40,14 @@ import {
   SendSmsModal,
 } from '@/components/students/detail/modals/MiscModals';
 import { GroupsTab } from '@/components/students/detail/tabs/GroupsTab';
+import { LtvTab } from '@/components/students/detail/tabs/LtvTab';
 import {
-  EmptyTab,
+  CallsTab,
   HistoryTab,
   NotesTab,
   SmsTab,
-  TasksTab,
 } from '@/components/students/detail/tabs/OtherTabs';
+import { SidebarTasks, TasksTab } from '@/components/students/detail/tabs/StudentTasks';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageLoader } from '@/components/ui/PageLoader';
@@ -56,8 +57,17 @@ import { useBranchId } from '@/hooks/useBranchId';
 import { useRestoreStudent, useStudent, useStudentNotes } from '@/hooks/useStudentDetail';
 import { cn } from '@/utils/cn';
 
-const NAMESPACES = ['student', 'common', 'group'];
-const TABS = ['groups', 'notes', 'tasks', 'smsHistory', 'activityHistory', 'calls'];
+const NAMESPACES = ['student', 'common', 'group', 'oquv'];
+/** Tab qiymati (URL ?tab=) → sarlavha kaliti; prod'dagi tartib va qiymatlar */
+const TABS = {
+  groups: 'detailContent.tabs.groups',
+  notes: 'detailContent.tabs.notes',
+  tasks: 'detailContent.tabs.tasks',
+  sms: 'detailContent.tabs.smsHistory',
+  history: 'detailContent.tabs.activityHistory',
+  calls: 'detailContent.tabs.calls',
+  ltv: 'oquv:student.tab',
+};
 
 /** Modal turi → komponent (hammasi { student, onClose, ...props } oladi) */
 const MODALS = {
@@ -91,7 +101,7 @@ export default function StudentDetailPage() {
   const restore = useRestoreStudent(studentId);
   const [modal, setModal] = useState(null);
 
-  const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'groups';
+  const tab = TABS[params.get('tab')] ? params.get('tab') : 'groups';
   const open = (type, props = {}) => setModal({ type, props });
   const close = () => setModal(null);
 
@@ -116,9 +126,8 @@ export default function StudentDetailPage() {
   ].map((item) => ({ ...item, onSelect: () => open(item.key) }));
 
   const counters = {
-    groups: (student.groups_data ?? []).length,
-    notes: notes.length,
-    tasks: notes.filter((n) => n.reminder_at && !n.is_completed).length,
+    groups: (student.groups_data ?? []).length || undefined,
+    notes: notes.length || undefined,
   };
 
   const ActiveModal = modal && MODALS[modal.type];
@@ -159,7 +168,10 @@ export default function StudentDetailPage() {
       />
 
       <div className="grid items-start gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <DetailSidebar student={student} onAddNote={() => open('note')} />
+        <div className="flex min-w-0 flex-col gap-4">
+          <DetailSidebar student={student} onAddNote={() => open('note')} />
+          <SidebarTasks student={student} />
+        </div>
 
         <div className="flex min-w-0 flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
@@ -176,9 +188,9 @@ export default function StudentDetailPage() {
                   { replace: true },
                 )
               }
-              items={TABS.map((value) => ({
+              items={Object.entries(TABS).map(([value, label]) => ({
                 value,
-                label: t(`detailContent.tabs.${value}`),
+                label: t(label),
                 counter: counters[value],
               }))}
               className="flex-1"
@@ -205,13 +217,13 @@ export default function StudentDetailPage() {
             />
           )}
           {tab === 'tasks' && <TasksTab student={student} />}
-          {tab === 'smsHistory' && <SmsTab student={student} onSend={() => open('sms')} />}
-          {tab === 'activityHistory' && <HistoryTab student={student} />}
-          {tab === 'calls' && (
-            <EmptyTab
-              title={t('detailContent.tabs.calls')}
-              text={t('translation:studentDetail.callsEmpty')}
-            />
+          {tab === 'sms' && <SmsTab student={student} onSend={() => open('sms')} />}
+          {tab === 'history' && <HistoryTab student={student} />}
+          {tab === 'calls' && <CallsTab student={student} />}
+          {tab === 'ltv' && (
+            <section className="sh-card p-4 md:p-6">
+              <LtvTab student={student} />
+            </section>
           )}
         </div>
       </div>

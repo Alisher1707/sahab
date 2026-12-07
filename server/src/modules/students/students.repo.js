@@ -50,6 +50,18 @@ export async function loadStudents(
                   'frozen_until', m.frozen_until, 'left_date', m.left_date,
                   'exit_reason_key', m.exit_reason_key, 'exit_note', m.exit_note,
                   'exit_reason', r.name, 'custom_days', m.custom_days,
+                  'come_back_date', m.come_back_date,
+                  'scheduled_exit', (SELECT json_build_object(
+                                       'id', e.id, 'kind', e.kind, 'date', e.date,
+                                       'reason', er.name, 'note', e.note,
+                                       'come_back_date', e.come_back_date,
+                                       'created_at', e.created_at,
+                                       'author_name', concat_ws(' ', eu.first_name, eu.last_name))
+                                       FROM scheduled_exits e
+                                       LEFT JOIN reasons er ON er.id = e.reason_id
+                                       LEFT JOIN users eu ON eu.id = e.created_by
+                                      WHERE e.membership_id = m.id AND e.applied_at IS NULL
+                                        AND e.cancelled_at IS NULL LIMIT 1),
                   'course', CASE WHEN c.id IS NULL THEN NULL
                             ELSE json_build_object('id', c.id, 'name', c.name, 'price', g.price) END,
                   'discount', (SELECT json_build_object(
@@ -77,6 +89,16 @@ export async function loadStudents(
                   'end_time', to_char(g.end_time, 'HH24:MI'),
                   'start_date', g.start_date, 'price', g.price, 'group_status', g.status,
                   'branch', g.branch_id,
+                  'attendance_base', (SELECT count(*) FROM attendance a WHERE a.group_id = g.id
+                                        AND a.student_id = s.id),
+                  'attendance_present', (SELECT count(*) FROM attendance a WHERE a.group_id = g.id
+                                           AND a.student_id = s.id AND a.status = '+'),
+                  'attendance_late', (SELECT count(*) FROM attendance a WHERE a.group_id = g.id
+                                        AND a.student_id = s.id AND a.status = '1'),
+                  'attendance_absent', (SELECT count(*) FROM attendance a WHERE a.group_id = g.id
+                                          AND a.student_id = s.id AND a.status = '-'),
+                  'attendance_excused', (SELECT count(*) FROM attendance a WHERE a.group_id = g.id
+                                           AND a.student_id = s.id AND a.status = '0'),
                   'balance', (SELECT ${BALANCE_SQL} FROM transactions tx
                                WHERE tx.student_id = s.id AND tx.group_id = g.id
                                  AND tx.deleted_at IS NULL)

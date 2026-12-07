@@ -5,15 +5,19 @@ import { z } from 'zod';
 import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { applyTree, parseTree } from '#src/utils/filterTree.js';
-import { badRequest } from '#src/utils/httpError.js';
+import { badRequest, conflict } from '#src/utils/httpError.js';
+import { message } from '#src/utils/i18n.js';
 import { branchParam, isUuid, pagination, todayIso } from '#src/utils/request.js';
 
 import { matchesSearch, studentAccessors } from './accessors.js';
 import { logActivity } from './activity.js';
+import { bulkRouter } from './bulk.routes.js';
+import { archiveStudents } from './membership.service.js';
 import { loadStudents } from './students.repo.js';
 
 export const studentsRouter = Router();
 studentsRouter.use(requireAuth);
+studentsRouter.use(bulkRouter);
 
 /** Ichki hisob maydonlarisiz (prod javobidagi maydonlar) */
 export const serializeStudent = ({ paid_months: _paid, has_discount: _discount, ...s }) => s;
@@ -108,6 +112,30 @@ studentsRouter.post('/', async (req, res) => {
   const body = createSchema.parse(req.body);
   const orgId = req.user.organizationId;
 
+  // Prod: shu raqamli faqat arxivdagi o'quvchi bo'lsa — yangi yozuv o'rniga tiklash taklif qilinadi
+  const archived = await queryOne(
+    `SELECT s.id, s.full_name, s.archived_at, s.archive_note, r.name AS reason_name
+       FROM students s LEFT JOIN reasons r ON r.id = s.archive_reason_id
+      WHERE s.organization_id = $1 AND s.phone_number = $2 AND s.is_archived
+        AND NOT EXISTS (SELECT 1 FROM students a WHERE a.organization_id = $1
+                          AND a.phone_number = $2 AND NOT a.is_archived)
+      ORDER BY s.archived_at DESC LIMIT 1`,
+    [orgId, body.phone],
+  );
+  if (archived) {
+    throw conflict('archived_student', {
+      data: {
+        archived_student: {
+          student_id: archived.id,
+          full_name: archived.full_name,
+          archived_at: archived.archived_at,
+          archive_reason_name: archived.reason_name,
+          comment: archived.archive_note,
+        },
+      },
+    });
+  }
+
   const groups = body.groups.length
     ? await query('SELECT id, branch_id FROM groups WHERE organization_id = $1 AND id = ANY($2)', [
         orgId,
@@ -184,44 +212,39 @@ studentsRouter.post('/', async (req, res) => {
   res.status(201).json({ data: serializeStudent(created) });
 });
 
-/** POST /management/students/bulk-archive/ — { ids, reason?, note? } */
-studentsRouter.post('/bulk-archive/', async (req, res) => {
-  const { ids, reason, note } = z
+/**
+ * POST /management/students/bulk-delete/ (prod) va /bulk-archive/ — { ids, archive_reason_id?, comment? }
+ * Prod'da "o'chirish" talabani arxivga o'tkazadi.
+ */
+async function bulkArchive(req, res) {
+  const body = z
     .object({
       ids: z.array(z.string().uuid()).min(1),
+      archive_reason_id: z.string().uuid().nullish(),
       reason: z.string().uuid().nullish(),
+      comment: z.string().trim().nullish(),
       note: z.string().trim().nullish(),
     })
     .parse(req.body);
-  const orgId = req.user.organizationId;
-
-  const archived = await transaction(async (client) => {
-    const { rows } = await client.query(
-      `UPDATE students SET is_archived = true, archived_at = now(), archive_reason_id = $3,
-              archive_note = $4, updated_at = now()
-        WHERE organization_id = $1 AND id = ANY($2) AND NOT is_archived RETURNING id`,
-      [orgId, ids, reason ?? null, note || null],
-    );
-    const archivedIds = rows.map((r) => r.id);
-    await client.query(
-      `UPDATE group_students SET status = 'left', left_date = CURRENT_DATE,
-              exit_reason_key = 'archived', updated_at = now()
-        WHERE student_id = ANY($1) AND status IN ('trial', 'studying', 'frozen')`,
-      [archivedIds],
-    );
-    for (const studentId of archivedIds) {
-      await logActivity(client, {
-        organizationId: orgId,
-        studentId,
-        actorId: req.user.id,
-        action: 'archived',
-        payload: { reason: reason ?? null, note: note || null },
-      });
-    }
-    return archivedIds.length;
+  const archived = await transaction((client) =>
+    archiveStudents(
+      client,
+      {
+        organizationId: req.user.organizationId,
+        ids: body.ids,
+        reason: body.archive_reason_id ?? body.reason,
+        note: body.comment ?? body.note,
+      },
+      req.user.id,
+    ),
+  );
+  res.json({
+    message: message(req.lang, 'archived_many', { count: archived.length }),
+    archived: archived.length,
   });
-  res.json({ archived });
-});
+}
+studentsRouter.post('/bulk-delete/', bulkArchive);
+studentsRouter.post('/bulk-archive/', bulkArchive);
 
 /** GET/PUT /management/students/lead-entry/ — yangi talaba qaysi lid ustunida yaratiladi */
 studentsRouter.get('/lead-entry/', async (req, res) => {

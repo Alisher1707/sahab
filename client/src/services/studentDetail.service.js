@@ -43,13 +43,14 @@ export const studentDetailService = {
     return data;
   },
 
-  async freezeInGroup({ studentGroupId, date, until, reason, note }) {
+  async freezeInGroup({ studentGroupId, date, until, reason, note, recalculate = true }) {
     const { data } = await api.post('/management/students/freeze-in-group/', {
       student_group_id: studentGroupId,
       date,
       until: until || null,
       reason: reason || null,
       note: note || null,
+      recalculate,
     });
     return data;
   },
@@ -70,6 +71,111 @@ export const studentDetailService = {
       enrolled_date: date,
     });
     return data;
+  },
+
+  /** preview: true — faollashtirishda qancha yechilishini ko'rsatadi (hech narsa o'zgarmaydi) */
+  async activatePreview({ studentGroupId, date }) {
+    const { data } = await api.post('/management/students/activate-in-group/', {
+      student_group_id: studentGroupId,
+      ...(date ? { active_from: date } : {}),
+      preview: true,
+    });
+    return data.data;
+  },
+
+  /** O'qiyotgan a'zolikni yana sinov holatiga qaytarish */
+  async setTrial(studentGroupId) {
+    const { data } = await api.post('/management/students/set-trial-in-group/', {
+      student_group_id: studentGroupId,
+    });
+    return data;
+  },
+
+  /** Chiqishda qaytadigan summa: { has_charge, charged, lessons, refund, attendance_count } */
+  async recalcPreview({ studentGroupId, date }) {
+    const { data } = await api.get('/management/students/recalc-preview/', {
+      params: { student_group_id: studentGroupId, date },
+    });
+    return data.data;
+  },
+
+  async cancelScheduledExit(id) {
+    await api.delete(`/management/students/scheduled-exits/${id}/`);
+  },
+
+  /* ---------- Davomat ---------- */
+
+  async attendance({ studentId, groupId, month }) {
+    const { data } = await api.get(`/management/students/${studentId}/attendance/`, {
+      params: { group_id: groupId, ...(month ? { month } : {}) },
+    });
+    return data.data;
+  },
+
+  async markAttendance({ studentId, groupId, date, status }) {
+    const { data } = await api.post('/management/attendance/', {
+      student_id: studentId,
+      group_id: groupId,
+      date,
+      status,
+    });
+    return data.data;
+  },
+
+  async updateAttendance({ id, status }) {
+    const { data } = await api.patch(`/management/attendance/${id}/`, { status });
+    return data.data;
+  },
+
+  async deleteAttendance(id) {
+    await api.delete(`/management/attendance/${id}/`);
+  },
+
+  /* ---------- Eslatmalar (tasks) ---------- */
+
+  async tasks(studentId) {
+    const { data } = await api.get('/management/students/tasks/', {
+      params: { student_id: studentId },
+    });
+    return data.data ?? [];
+  },
+
+  async taskAssignees() {
+    const { data } = await api.get('/management/students/tasks/assignees/');
+    return data.data ?? [];
+  },
+
+  /** { student, kind, text, due_at, responsible_id } */
+  async createTask(payload) {
+    const { data } = await api.post('/management/students/tasks/', payload);
+    return data;
+  },
+
+  /** { id, result, next? } */
+  async completeTask({ id, ...payload }) {
+    const { data } = await api.post(`/management/students/tasks/${id}/complete/`, payload);
+    return data;
+  },
+
+  async reopenTask(id) {
+    const { data } = await api.post(`/management/students/tasks/${id}/reopen/`);
+    return data;
+  },
+
+  async deleteTask(id) {
+    await api.delete(`/management/students/tasks/${id}/`);
+  },
+
+  /* ---------- Qo'ng'iroqlar, LTV ---------- */
+
+  async calls(studentId) {
+    const { data } = await api.get(`/management/students/${studentId}/calls/`);
+    return data;
+  },
+
+  async ltv(studentId) {
+    const { data } = await api.get(`/oquv/students/${studentId}/ltv/`);
+    return data.data;
   },
 
   /* ---------- Izohlar, tarix, SMS ---------- */
@@ -180,6 +286,44 @@ export const studentDetailService = {
 
   async deleteDiscount(studentId, discountId) {
     await api.delete(`/finance/students/${studentId}/discounts/${discountId}/`);
+  },
+
+  /* ---------- To'lov cheklari, guruhsiz to'lovlar ---------- */
+
+  async uploadProof(studentId, paymentId, file) {
+    const form = new FormData();
+    form.append('file', file);
+    const { data } = await api.post(
+      `/finance/students/${studentId}/payments/${paymentId}/proofs/`,
+      form,
+      { headers: { 'Content-Type': 'multipart/form-data' } },
+    );
+    return data.data;
+  },
+
+  async deleteProof(id) {
+    await api.delete(`/finance/payment-proofs/${id}/`);
+  },
+
+  /** Chek faylini blob ko'rinishida (token bilan) olish */
+  async proofFile(id) {
+    const { data } = await api.get(`/finance/payment-proofs/${id}/file/`, {
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async ungroupedPayments(studentId) {
+    const { data } = await api.get(`/finance/students/${studentId}/ungrouped-payments/`);
+    return data.data;
+  },
+
+  async attachPayments(studentId, { group, paymentIds }) {
+    const { data } = await api.post(`/finance/students/${studentId}/ungrouped-payments/attach/`, {
+      group,
+      payment_ids: paymentIds,
+    });
+    return data;
   },
 
   /* ---------- Ma'lumotnomalar ---------- */

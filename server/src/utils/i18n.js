@@ -76,6 +76,106 @@ const MESSAGES = {
     en: 'Insufficient balance',
   },
   bad_request: { uz: "Noto'g'ri so'rov", ru: 'Неверный запрос', en: 'Bad request' },
+  enrolled: {
+    uz: "{{count}} ta a'zolik guruhga qo'shildi",
+    ru: 'Добавлено в группы: {{count}}',
+    en: '{{count}} memberships added to groups',
+  },
+  activated: {
+    uz: "{{count}} ta a'zolik faollashtirildi",
+    ru: 'Активировано: {{count}}',
+    en: '{{count}} memberships activated',
+  },
+  archived_many: {
+    uz: "{{count}} ta o'quvchi arxivlandi",
+    ru: 'Архивировано учеников: {{count}}',
+    en: '{{count}} students archived',
+  },
+  updated_many: {
+    uz: "{{count}} ta o'quvchi yangilandi",
+    ru: 'Обновлено учеников: {{count}}',
+    en: '{{count}} students updated',
+  },
+  merged: {
+    uz: "O'quvchilar muvaffaqiyatli birlashtirildi",
+    ru: 'Ученики успешно объединены',
+    en: 'Students merged successfully',
+  },
+  sms_queued: {
+    uz: '{{count}} ta SMS yuborishga navbatga qo‘yildi',
+    ru: 'SMS поставлено в очередь: {{count}}',
+    en: '{{count}} SMS queued',
+  },
+  file_required: { uz: 'Fayl tanlanmagan', ru: 'Файл не выбран', en: 'No file selected' },
+  file_invalid: {
+    uz: "Fayl formati noto'g'ri",
+    ru: 'Неверный формат файла',
+    en: 'Invalid file format',
+  },
+  updated: { uz: "O'zgarishlar saqlandi", ru: 'Изменения сохранены', en: 'Changes saved' },
+  payments_attached: {
+    uz: "{{count}} ta to'lov guruhga biriktirildi",
+    ru: 'Платежей привязано к группе: {{count}}',
+    en: '{{count}} payments attached to the group',
+  },
+  import_done: {
+    uz: "{{created}} ta o'quvchi qo'shildi, {{skipped}} ta o'tkazib yuborildi",
+    ru: 'Добавлено: {{created}}, пропущено: {{skipped}}',
+    en: '{{created}} students added, {{skipped}} skipped',
+  },
+  import_empty: {
+    uz: "Faylda o'quvchilar topilmadi",
+    ru: 'В файле не найдены ученики',
+    en: 'No students found in the file',
+  },
+  merge_invalid: {
+    uz: "Birlashtirish uchun kamida 2 ta o'quvchi tanlang",
+    ru: 'Выберите минимум 2 учеников для объединения',
+    en: 'Select at least 2 students to merge',
+  },
+  attendance_not_member: {
+    uz: "O'quvchi bu sanada guruhda o'qimagan",
+    ru: 'Ученик не учился в группе в эту дату',
+    en: 'The student was not in the group on this date',
+  },
+  attendance_future: {
+    uz: "Kelajak sana uchun davomat qilib bo'lmaydi",
+    ru: 'Нельзя отметить посещаемость на будущую дату',
+    en: 'Attendance cannot be marked for a future date',
+  },
+  attendance_not_lesson: {
+    uz: "Bu kunda guruhning darsi yo'q",
+    ru: 'В этот день у группы нет занятия',
+    en: 'The group has no lesson on this day',
+  },
+  task_created: { uz: "Eslatma qo'shildi", ru: 'Задача добавлена', en: 'Task added' },
+  task_completed: { uz: 'Eslatma bajarildi', ru: 'Задача выполнена', en: 'Task completed' },
+  archived_student: {
+    uz: "Bu telefon raqami bilan arxivlangan o'quvchi bor",
+    ru: 'Ученик с этим номером телефона находится в архиве',
+    en: 'An archived student with this phone number exists',
+  },
+  import_row_name: {
+    uz: 'Ism-familya kiritilmagan',
+    ru: 'Не указано ФИО',
+    en: 'Full name is missing',
+  },
+  import_row_phone: {
+    uz: "Telefon raqami noto'g'ri",
+    ru: 'Неверный номер телефона',
+    en: 'Invalid phone number',
+  },
+  import_row_date: {
+    uz: "Tug'ilgan sana noto'g'ri",
+    ru: 'Неверная дата рождения',
+    en: 'Invalid birth date',
+  },
+  import_row_group: { uz: 'Guruh topilmadi', ru: 'Группа не найдена', en: 'Group not found' },
+  import_row_exists: {
+    uz: "Bunday o'quvchi allaqachon bor",
+    ru: 'Такой ученик уже существует',
+    en: 'This student already exists',
+  },
   server_error: {
     uz: 'Serverda xatolik yuz berdi',
     ru: 'Ошибка сервера',
@@ -83,4 +183,8 @@ const MESSAGES = {
   },
 };
 
-export const message = (lang, code) => (MESSAGES[code] ? pick(lang, MESSAGES[code]) : code);
+/** Xabar (Accept-Language bo'yicha) — {{param}} lar o'rniga qiymat qo'yiladi */
+export function message(lang, code, params = {}) {
+  const text = MESSAGES[code] ? pick(lang, MESSAGES[code]) : code;
+  return text.replace(/\{\{(\w+)\}\}/g, (_, key) => String(params[key] ?? ''));
+}

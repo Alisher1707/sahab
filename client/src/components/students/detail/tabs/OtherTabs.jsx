@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Pencil,
   Percent,
+  Phone,
   Plus,
   Receipt,
   Send,
@@ -28,6 +29,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import {
   useDeleteNote,
   useStudentActivities,
+  useStudentCalls,
   useStudentNotes,
   useStudentSms,
 } from '@/hooks/useStudentDetail';
@@ -132,43 +134,6 @@ export function NotesTab({ student, onAdd, onEdit }) {
         onConfirm={() => removed(deleting.id)}
       />
     </SectionCard>
-  );
-}
-
-/* ---------- Eslatmalar (izohlardagi eslatma sanasi borlari) ---------- */
-
-export function TasksTab({ student }) {
-  const { t } = useTranslation(NS);
-  const { data: notes = [], isLoading } = useStudentNotes(student.id);
-  const tasks = notes.filter((note) => note.reminder_at);
-  const open = tasks.filter((note) => !note.is_completed);
-  const done = tasks.filter((note) => note.is_completed);
-
-  const list = (items, empty) =>
-    items.length === 0 ? (
-      <Empty>{empty}</Empty>
-    ) : (
-      <ul className="m-0 flex flex-col gap-2 p-0">
-        {items.map((note) => (
-          <li key={note.id} className="sh-inset-box flex items-center gap-3 px-3.5 py-2.5">
-            <CalendarClock size={16} className="shrink-0 text-text-warning" aria-hidden="true" />
-            <span className="min-w-0 flex-1 truncate text-[13px]">{note.note}</span>
-            <span className="shrink-0 text-xs text-secondary">{fmtDate(note.reminder_at)}</span>
-          </li>
-        ))}
-      </ul>
-    );
-
-  if (isLoading) return <Loading />;
-  return (
-    <div className="flex flex-col gap-4">
-      <SectionCard title={t('tasksTab.open')} count={open.length}>
-        {list(open, t('tasksTab.noOpen'))}
-      </SectionCard>
-      <SectionCard title={t('tasksTab.done')} count={done.length}>
-        {list(done, t('tasksTab.noDone'))}
-      </SectionCard>
-    </div>
   );
 }
 
@@ -397,11 +362,40 @@ export function HistoryTab({ student }) {
   );
 }
 
-/** Hali ulanmagan bo'limlar (qo'ng'iroqlar) — bo'sh holat */
-export function EmptyTab({ title, text }) {
+/* ---------- Qo'ng'iroqlar ---------- */
+
+/** Qo'ng'iroqlar tarixi: telefoniya ulanmagan bo'lsa — bo'sh holat */
+export function CallsTab({ student }) {
+  const { t } = useTranslation(NS);
+  const { data, isLoading } = useStudentCalls(student.id);
+  const calls = data?.data ?? [];
   return (
-    <SectionCard title={title}>
-      <Empty>{text}</Empty>
+    <SectionCard title={t('detailContent.tabs.calls')} count={calls.length || undefined}>
+      {isLoading ? (
+        <Loading />
+      ) : calls.length === 0 ? (
+        <Empty>{t('translation:studentDetail.callsEmpty')}</Empty>
+      ) : (
+        <ul className="m-0 flex flex-col gap-2 p-0">
+          {calls.map((call) => (
+            <li key={call.id} className="sh-inset-box flex items-center gap-3 px-3.5 py-2.5">
+              <Phone size={15} className="shrink-0 text-secondary" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-[13px]">
+                {formatPhone(call.phone_number ?? '')}
+                {call.operator_name ? ` · ${call.operator_name}` : ''}
+              </span>
+              {call.duration ? (
+                <span className="text-xs text-secondary tabular-nums">
+                  {Math.floor(call.duration / 60)}:{String(call.duration % 60).padStart(2, '0')}
+                </span>
+              ) : null}
+              <span className="shrink-0 text-xs text-secondary">
+                {fmtDateTime(call.created_at)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </SectionCard>
   );
 }

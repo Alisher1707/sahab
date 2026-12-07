@@ -62,14 +62,35 @@ export const useStudentChipStats = (branchId) =>
     queryFn: () => studentsService.chipStats(branchId),
   });
 
-export function useArchiveStudents() {
+/** Ro'yxatdagi ommaviy amallardan keyin: ro'yxatlar, talaba sahifalari va dashboard yangilanadi */
+function useListMutation(mutationFn) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: studentsService.archive,
+    mutationFn,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
+      queryClient.invalidateQueries({ queryKey: ['student'] });
+      queryClient.invalidateQueries({ queryKey: ['student-payments'] });
+      queryClient.invalidateQueries({ queryKey: ['student-activities'] });
       queryClient.invalidateQueries({ queryKey: ['groups'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
   });
 }
+
+export const useArchiveStudents = () => useListMutation(studentsService.archive);
+export const useBulkUpdateStudents = () => useListMutation(studentsService.bulkUpdate);
+export const useEnrollStudents = () => useListMutation(studentsService.enrollMany);
+export const useBulkActivate = () => useListMutation(studentsService.bulkActivate);
+export const useMergeStudents = () => useListMutation(studentsService.merge);
+export const useImportStudents = () => useListMutation(studentsService.importStudents);
+export const useSendStudentsSms = () => useListMutation(studentsService.sendSms);
+
+export const useBulkActivatePreview = (studentIds, activeFrom, enabled) =>
+  useQuery({
+    queryKey: ['students', 'bulk-activate-preview', studentIds, activeFrom ?? 'today'],
+    queryFn: () => studentsService.bulkActivatePreview({ studentIds, activeFrom }),
+    enabled: enabled && studentIds.length > 0,
+    placeholderData: (previous) => previous,
+    staleTime: 0,
+  });

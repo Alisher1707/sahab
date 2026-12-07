@@ -11,7 +11,9 @@ import { requireAuth } from '#src/middleware/auth.js';
 import { logActivity } from '#src/modules/students/activity.js';
 import { findStudent } from '#src/modules/students/studentDetail.routes.js';
 import { badRequest, HttpError, notFound } from '#src/utils/httpError.js';
+import { message } from '#src/utils/i18n.js';
 import { isUuid, todayIso } from '#src/utils/request.js';
+import { saveUpload, singleFile, uploadPath } from '#src/utils/upload.js';
 
 export const studentFinanceRouter = Router({ mergeParams: true });
 studentFinanceRouter.use(requireAuth);
@@ -67,10 +69,43 @@ function serializePayment(row) {
     received_by: row.received_by,
     received_by_name: row.received_by_name || null,
     created_at: row.created_at,
-    proofs: [],
-    can_attach_proof: false,
+    proofs: row.proofs ?? [],
+    can_attach_proof: INCOME.has(row.ledger_kind) || row.ledger_kind === 'refund',
   };
 }
+
+/** To'lovlarga cheklarni biriktiradi (prod proofs[]) */
+async function withProofs(rows, userId) {
+  if (!rows.length) return rows;
+  const proofs = await query(
+    `SELECT p.id, p.transaction_id, p.file_name, p.mime_type, p.size, p.created_at, p.uploaded_by,
+            concat_ws(' ', u.first_name, u.last_name) AS uploaded_by_name
+       FROM payment_proofs p
+       LEFT JOIN users u ON u.id = p.uploaded_by
+      WHERE p.transaction_id = ANY($1) AND p.deleted_at IS NULL
+      ORDER BY p.created_at`,
+    [rows.map((r) => r.id)],
+  );
+  const byTx = Map.groupBy(proofs, (p) => p.transaction_id);
+  return rows.map((row) => ({
+    ...row,
+    proofs: (byTx.get(row.id) ?? []).map((p) => serializeProof(p, userId)),
+  }));
+}
+
+export const serializeProof = (p) => ({
+  id: p.id,
+  file_name: p.file_name,
+  is_pdf: p.mime_type === 'application/pdf',
+  size: p.size,
+  source: 'manual',
+  verdict: 'unchecked',
+  read: {},
+  shared_count: 1,
+  uploaded_by_name: p.uploaded_by_name || null,
+  created_at: p.created_at,
+  can_delete: true,
+});
 
 async function studentOf(req) {
   return findStudent(req.user.organizationId, req.params.studentId);
@@ -139,7 +174,7 @@ studentFinanceRouter.get('/payments/', async (req, res) => {
       ORDER BY tx.date DESC, tx.created_at DESC`,
     [student.id, kinds],
   );
-  res.json({ data: rows.map(serializePayment) });
+  res.json({ data: (await withProofs(rows, req.user.id)).map(serializePayment) });
 });
 
 const paymentSchema = z.object({
@@ -471,6 +506,132 @@ studentFinanceRouter.delete('/discounts/:discountId/', async (req, res) => {
   await transaction(async (client) => {
     await client.query('UPDATE discounts SET deleted_at = now() WHERE id = $1', [row.id]);
     await log(client, req, student.id, 'discount_deleted', { group: row.group_id });
+  });
+  res.status(204).end();
+});
+
+/* ------------------------------ To'lov cheklari ------------------------------ */
+
+const PROOF_TYPES = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+  'image/heic': '.heic',
+  'application/pdf': '.pdf',
+};
+
+/** POST /finance/students/:id/payments/:paymentId/proofs/ — multipart `file` (rasm yoki PDF, 10 MB) */
+studentFinanceRouter.post(
+  '/payments/:paymentId/proofs/',
+  singleFile(10 * 1024 * 1024),
+  async (req, res) => {
+    const student = await studentOf(req);
+    const tx = await findTx(req, student);
+    const extension = PROOF_TYPES[req.file.mimetype];
+    if (!extension) throw badRequest('file_invalid');
+    const filePath = await saveUpload('proofs', req.file, extension);
+    const proof = await transaction(async (client) => {
+      const {
+        rows: [row],
+      } = await client.query(
+        `INSERT INTO payment_proofs (transaction_id, file_path, file_name, mime_type, size, uploaded_by)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, file_name, mime_type, size, created_at`,
+        [tx.id, filePath, req.file.originalname, req.file.mimetype, req.file.size, req.user.id],
+      );
+      await log(client, req, student.id, 'payment_proof_added', { payment: tx.id });
+      return row;
+    });
+    res.status(201).json({ data: serializeProof({ ...proof, uploaded_by_name: req.user.name }) });
+  },
+);
+
+/** GET /finance/students/:id/ungrouped-payments/ — guruhsiz to'lov va qaytarimlar */
+studentFinanceRouter.get('/ungrouped-payments/', async (req, res) => {
+  const student = await studentOf(req);
+  const rows = await query(
+    `${PAYMENT_SQL}
+      WHERE tx.student_id = $1 AND tx.deleted_at IS NULL AND tx.group_id IS NULL
+        AND tx.kind IN ('payment', 'refund')
+      ORDER BY tx.date DESC, tx.created_at DESC`,
+    [student.id],
+  );
+  const payments = rows.map(serializePayment);
+  const groups = student.groups_data
+    .filter((m) => ['trial', 'studying', 'frozen'].includes(m.status))
+    .map((m) => ({ id: m.group, name: m.group_name }));
+  res.json({
+    data: {
+      count: payments.length,
+      total: payments.reduce((sum, p) => sum + p.signed_amount, 0),
+      payments,
+      groups,
+    },
+  });
+});
+
+/** POST /finance/students/:id/ungrouped-payments/attach/ — { group, payment_ids } */
+studentFinanceRouter.post('/ungrouped-payments/attach/', async (req, res) => {
+  const body = z.object({ group: uuid, payment_ids: z.array(uuid).min(1) }).parse(req.body);
+  const student = await studentOf(req);
+  const member = groupOf(student, body.group);
+  const updated = await transaction(async (client) => {
+    const { rows } = await client.query(
+      `UPDATE transactions SET group_id = $3
+        WHERE student_id = $1 AND id = ANY($2) AND group_id IS NULL AND deleted_at IS NULL
+          AND kind IN ('payment', 'refund')
+        RETURNING id`,
+      [student.id, body.payment_ids, body.group],
+    );
+    if (rows.length) {
+      await log(client, req, student.id, 'payments_attached', {
+        group: member.group,
+        count: rows.length,
+      });
+    }
+    return rows.length;
+  });
+  res.json({
+    message: message(req.lang, 'payments_attached', { count: updated }),
+    data: { attached: updated },
+  });
+});
+
+/** /finance/payment-proofs/:id/ — chek faylini ko'rish va o'chirish */
+export const paymentProofsRouter = Router();
+paymentProofsRouter.use(requireAuth);
+
+async function findProof(req) {
+  if (!isUuid(req.params.id)) throw notFound();
+  const proof = await queryOne(
+    `SELECT p.*, tx.student_id FROM payment_proofs p
+       JOIN transactions tx ON tx.id = p.transaction_id
+      WHERE p.id = $1 AND p.deleted_at IS NULL AND tx.organization_id = $2`,
+    [req.params.id, req.user.organizationId],
+  );
+  if (!proof) throw notFound();
+  return proof;
+}
+
+paymentProofsRouter.get('/:id/file/', async (req, res) => {
+  const proof = await findProof(req);
+  res.type(proof.mime_type);
+  res.setHeader('Cache-Control', 'private, max-age=3600');
+  res.sendFile(uploadPath(proof.file_path), (error) => {
+    if (error && !res.headersSent) res.status(404).json({ code: 'not_found' });
+  });
+});
+
+paymentProofsRouter.delete('/:id/', async (req, res) => {
+  const proof = await findProof(req);
+  await transaction(async (client) => {
+    await client.query('UPDATE payment_proofs SET deleted_at = now() WHERE id = $1', [proof.id]);
+    await logActivity(client, {
+      organizationId: req.user.organizationId,
+      studentId: proof.student_id,
+      actorId: req.user.id,
+      action: 'payment_proof_deleted',
+      payload: { payment: proof.transaction_id },
+    });
   });
   res.status(204).end();
 });

@@ -12,6 +12,7 @@ import { cn } from '@/utils/cn';
 
 import { fmtDate, KIND_THEME, signedMoney } from '../helpers';
 import { useSubmit } from '../hooks';
+import { ProofCell, ProofModal } from './PaymentProofs';
 
 const NS = ['student', 'common'];
 
@@ -25,12 +26,26 @@ export function PaymentsHistory({ student, onEdit }) {
   const { data: rows = [], isLoading } = useStudentPayments(student.id);
   const remove = useDeletePayment(student.id);
   const [deleting, setDeleting] = useState(null);
+  const [proofOf, setProofOf] = useState(null);
+  // Yangi chek yuklangach oyna yangi ma'lumot bilan ko'rinsin
+  const proofPayment = rows.find((row) => row.id === proofOf) ?? null;
   const removed = useSubmit(remove, {
     success: t('payment.toast.deleted'),
     onDone: () => setDeleting(null),
   });
 
-  const columns = ['date', 'method', 'amount', 'type', 'group', 'comment', 'createdBy', 'actions'];
+  const columns = [
+    ['index', '#'],
+    ['date', t('paymentsTab.columns.date')],
+    ['method', t('paymentsTab.columns.method')],
+    ['amount', t('paymentsTab.columns.amount')],
+    ['type', t('paymentsTab.columns.type')],
+    ['group', t('paymentsTab.columns.group')],
+    ['comment', t('paymentsTab.columns.comment')],
+    ['proof', t('paymentsTab.proof.column')],
+    ['createdBy', t('paymentsTab.columns.createdBy')],
+    ['actions', t('paymentsTab.columns.actions')],
+  ];
 
   return (
     <SectionCard title={t('paymentsTab.paymentHistory')} count={rows.length} flush>
@@ -44,24 +59,27 @@ export function PaymentsHistory({ student, onEdit }) {
         </p>
       ) : (
         <div className="thin-scrollbar overflow-x-auto">
-          <table className="sh-table min-w-[860px]">
+          <table className="sh-table min-w-[940px]">
             <thead>
               <tr>
-                {columns.map((key) => (
+                {columns.map(([key, label]) => (
                   <th
                     key={key}
                     className={cn((key === 'amount' || key === 'actions') && 'text-end')}
                   >
-                    {t(`paymentsTab.columns.${key}`)}
+                    {label}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
+              {rows.map((row, index) => {
                 const amount = row.signed_amount ?? (isIncome(row) ? row.amount : -row.amount);
+                const awaitingGroup =
+                  !row.group && (row.kind === 'payment' || row.kind === 'refund');
                 return (
                   <tr key={row.id}>
+                    <td className="text-secondary tabular-nums">{index + 1}</td>
                     <td className="whitespace-nowrap">{fmtDate(row.date)}</td>
                     <td>{row.payment_method_name || '—'}</td>
                     <td
@@ -77,13 +95,30 @@ export function PaymentsHistory({ student, onEdit }) {
                         {t(`paymentsTab.kind.${row.kind}`)}
                       </Label>
                     </td>
-                    <td>{row.group_name || '—'}</td>
+                    <td>
+                      {row.group_name ? (
+                        row.group_name
+                      ) : awaitingGroup ? (
+                        <Label theme="warning" size="xs">
+                          {t('ungrouped.badge')}
+                        </Label>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
                     <td className="max-w-[220px]">
                       <span className="line-clamp-2 text-secondary">
                         {[row.refund_reason_name, row.deduction_reason_name, row.note]
                           .filter(Boolean)
                           .join(' · ') || '—'}
                       </span>
+                    </td>
+                    <td>
+                      <ProofCell
+                        payment={row}
+                        studentId={student.id}
+                        onOpen={(payment) => setProofOf(payment.id)}
+                      />
                     </td>
                     <td className="whitespace-nowrap text-secondary">
                       {row.received_by_name || t('paymentsTab.history.system')}
@@ -122,6 +157,14 @@ export function PaymentsHistory({ student, onEdit }) {
             </tbody>
           </table>
         </div>
+      )}
+
+      {proofPayment && (
+        <ProofModal
+          payment={proofPayment}
+          studentId={student.id}
+          onClose={() => setProofOf(null)}
+        />
       )}
 
       <ConfirmDialog

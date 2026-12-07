@@ -24,6 +24,7 @@ export function errorHandler(error, req, res, next) {
       code: error.code,
       message: error.message !== error.code ? error.message : message(req.lang, error.code),
       ...(error.details ? { errors: error.details } : {}),
+      ...(error.data ? { data: error.data } : {}),
     });
   }
   if (error?.type === 'entity.parse.failed') {

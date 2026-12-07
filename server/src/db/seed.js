@@ -7,6 +7,8 @@ import bcrypt from 'bcryptjs';
 import { pathToFileURL } from 'node:url';
 
 import { env } from '#src/config/env.js';
+import { lessonDates } from '#src/modules/billing/billing.js';
+import { todayIso } from '#src/utils/request.js';
 
 import { pool, transaction } from './pool.js';
 
@@ -179,6 +181,7 @@ export async function seed() {
         }),
         price: courses[course].price,
         startDate,
+        days,
       };
     }
 
@@ -224,7 +227,7 @@ export async function seed() {
         updated_at: `${created}T10:00:00+05:00`,
       });
       const enrolled = created < group.startDate ? group.startDate : created;
-      await insert(client, 'group_students', {
+      const membership = await insert(client, 'group_students', {
         group_id: group.id,
         student_id: student,
         status,
@@ -257,16 +260,36 @@ export async function seed() {
       // Balans = to'lov − hisoblangan to'lov (oylik narx)
       const charge = balance > 0 ? group.price - balance : group.price;
       const paid = charge + balance;
+      const schedule = { days: group.days, group_start_date: group.startDate };
+      const chargeFrom = enrolled > '2026-12-01' ? enrolled : '2026-12-01';
       await insert(client, 'transactions', {
         organization_id: org,
         branch_id: SAYXUN,
         student_id: student,
         group_id: group.id,
+        membership_id: membership,
         kind: 'charge',
         amount: charge,
-        date: '2026-12-01',
+        period: '2026-12',
+        lessons: lessonDates(schedule, chargeFrom, '2026-12-31').length,
+        date: chargeFrom,
         comment: 'Dekabr oyi uchun',
       });
+
+      // Davomat: o'tgan darslar (asosan "keldi", ba'zan kechikkan / kelmagan / sababli)
+      const yesterday = todayIso(new Date(Date.now() - 86400000));
+      for (const [n, date] of lessonDates(schedule, enrolled, yesterday).entries()) {
+        const roll = (i * 7 + n * 3) % 10;
+        await insert(client, 'attendance', {
+          organization_id: org,
+          group_id: group.id,
+          student_id: student,
+          date,
+          status: roll === 0 ? '-' : roll === 1 ? '1' : roll === 2 && n % 2 ? '0' : '+',
+          marked_by: admin,
+          marked_at: `${date}T18:00:00+05:00`,
+        });
+      }
       if (paid > 0) {
         await insert(client, 'transactions', {
           organization_id: org,

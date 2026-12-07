@@ -11,6 +11,12 @@ export const detailKeys = {
   paymentMethods: ['payment-methods'],
   reasons: (kind) => ['reasons', kind],
   smsTemplates: ['sms-templates'],
+  attendance: (id, groupId, month) => ['student-attendance', id, groupId, month ?? 'current'],
+  tasks: (id) => ['student-tasks', id],
+  assignees: ['task-assignees'],
+  calls: (id) => ['student-calls', id],
+  ltv: (id) => ['student-ltv', id],
+  ungrouped: (id) => ['student-ungrouped', id],
 };
 
 export const useStudent = (id) =>
@@ -54,6 +60,54 @@ export const useReasons = (kind) =>
 export const useSmsTemplates = (enabled = true) =>
   useQuery({ queryKey: detailKeys.smsTemplates, queryFn: service.smsTemplates, enabled });
 
+export const useStudentAttendance = (studentId, groupId, month) =>
+  useQuery({
+    queryKey: detailKeys.attendance(studentId, groupId, month),
+    queryFn: () => service.attendance({ studentId, groupId, month }),
+    enabled: !!studentId && !!groupId,
+    placeholderData: (previous) => previous,
+  });
+
+export const useStudentTasks = (id) =>
+  useQuery({ queryKey: detailKeys.tasks(id), queryFn: () => service.tasks(id), enabled: !!id });
+
+export const useTaskAssignees = (enabled = true) =>
+  useQuery({
+    queryKey: detailKeys.assignees,
+    queryFn: service.taskAssignees,
+    enabled,
+    staleTime: 5 * 60_000,
+  });
+
+export const useStudentCalls = (id) =>
+  useQuery({ queryKey: detailKeys.calls(id), queryFn: () => service.calls(id), enabled: !!id });
+
+export const useStudentLtv = (id) =>
+  useQuery({ queryKey: detailKeys.ltv(id), queryFn: () => service.ltv(id), enabled: !!id });
+
+export const useUngroupedPayments = (id) =>
+  useQuery({
+    queryKey: detailKeys.ungrouped(id),
+    queryFn: () => service.ungroupedPayments(id),
+    enabled: !!id,
+  });
+
+export const useActivatePreview = (studentGroupId, date, enabled = true) =>
+  useQuery({
+    queryKey: ['activate-preview', studentGroupId, date],
+    queryFn: () => service.activatePreview({ studentGroupId, date }),
+    enabled: enabled && !!studentGroupId,
+    placeholderData: (previous) => previous,
+  });
+
+export const useRecalcPreview = (studentGroupId, date, enabled = true) =>
+  useQuery({
+    queryKey: ['recalc-preview', studentGroupId, date],
+    queryFn: () => service.recalcPreview({ studentGroupId, date }),
+    enabled: enabled && !!studentGroupId && !!date,
+    placeholderData: (previous) => previous,
+  });
+
 export const useStudentSearch = (search, enabled) =>
   useQuery({
     queryKey: ['students', 'search', search],
@@ -76,6 +130,12 @@ function useStudentMutation(mutationFn, studentId) {
       queryClient.invalidateQueries({ queryKey: ['student-notes', studentId] });
       queryClient.invalidateQueries({ queryKey: ['student-activities', studentId] });
       queryClient.invalidateQueries({ queryKey: ['student-sms', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['student-attendance', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['student-tasks', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['student-ltv', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['student-ungrouped', studentId] });
+      queryClient.invalidateQueries({ queryKey: ['activate-preview'] });
+      queryClient.invalidateQueries({ queryKey: ['recalc-preview'] });
       queryClient.invalidateQueries({ queryKey: ['students'] });
       queryClient.invalidateQueries({ queryKey: ['groups'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard'] });
@@ -94,6 +154,23 @@ export const useFreezeInGroup = (id) => useStudentMutation(service.freezeInGroup
 export const useUnenroll = (id) => useStudentMutation(service.unenroll, id);
 export const useTransferStudent = (id) => useStudentMutation(service.transfer, id);
 export const useSetEnrolledDate = (id) => useStudentMutation(service.setEnrolledDate, id);
+export const useSetTrial = (id) => useStudentMutation(service.setTrial, id);
+export const useCancelScheduledExit = (id) => useStudentMutation(service.cancelScheduledExit, id);
+
+export const useMarkAttendance = (id) => useStudentMutation(service.markAttendance, id);
+export const useUpdateAttendance = (id) => useStudentMutation(service.updateAttendance, id);
+export const useDeleteAttendance = (id) => useStudentMutation(service.deleteAttendance, id);
+
+export const useCreateTask = (id) => useStudentMutation(service.createTask, id);
+export const useCompleteTask = (id) => useStudentMutation(service.completeTask, id);
+export const useReopenTask = (id) => useStudentMutation(service.reopenTask, id);
+export const useDeleteTask = (id) => useStudentMutation(service.deleteTask, id);
+
+export const useUploadProof = (id) =>
+  useStudentMutation(({ paymentId, file }) => service.uploadProof(id, paymentId, file), id);
+export const useDeleteProof = (id) => useStudentMutation(service.deleteProof, id);
+export const useAttachPayments = (id) =>
+  useStudentMutation((payload) => service.attachPayments(id, payload), id);
 
 export const useCreateNote = (id) => useStudentMutation(service.createNote, id);
 export const useUpdateNote = (id) => useStudentMutation(service.updateNote, id);

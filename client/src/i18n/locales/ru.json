@@ -341,7 +341,8 @@
     "notYet": "Это действие будет подключено на следующем этапе",
     "students": {
       "heading": "Студенты"
-    }
+    },
+    "selectFirst": "Сначала выберите учеников"
   },
   "studentDetail": {
     "freezeUntil": "Дата возвращения",
@@ -373,6 +374,11 @@
       "discount_deleted": "Скидка удалена",
       "sms_sent": "SMS отправлено"
     },
-    "until": "до {{date}}"
+    "until": "до {{date}}",
+    "recalcRefund": "За {{lessons}} занятий на баланс вернётся {{amount}} UZS",
+    "recalcNothing": "За этот месяц возвращать нечего"
+  },
+  "studentsImport": {
+    "skipped": "Пропущено (уже существует)"
   }
 }

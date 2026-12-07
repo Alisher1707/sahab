@@ -48,6 +48,8 @@ const toRow = (s) => ({
   gender: s.gender,
   tags: s.tags ?? [],
   hasContract: Boolean(s.has_contract),
+  /** API'dagi asl obyekt (birlashtirish oynasi uchun) */
+  raw: s,
 });
 
 /** Guruh tanlash ro'yxati (filter-list) → talaba qo'shish oynasidagi ko'rinish */
@@ -97,14 +99,95 @@ export const studentsService = {
     };
   },
 
-  /** Tanlangan talabalarni arxivlash (prod: bulk archive, sabab bilan) */
-  async archive(ids) {
+  /** Tanlangan talabalarni arxivlash (prod bulk-delete: sabab va izoh bilan) */
+  async archive({ ids, reasonId, comment }) {
     if (mock()) {
       await delay(300);
       archiveItems('students', ids);
       return { archived: ids.length };
     }
-    const { data } = await api.post('/management/students/bulk-archive/', { ids });
+    const { data } = await api.post('/management/students/bulk-delete/', {
+      ids,
+      archive_reason_id: reasonId || undefined,
+      comment: comment || undefined,
+    });
+    return data;
+  },
+
+  /** Ommaviy tahrir: teg qo'shish/olib tashlash, yangi parol */
+  async bulkUpdate(payload) {
+    const { data } = await api.post('/management/students/bulk-update/', payload);
+    return data;
+  },
+
+  /** Tanlanganlarni guruhlarga qo'shish (sinov holatida) */
+  async enrollMany({ studentIds, groupIds }) {
+    const { data } = await api.post('/management/students/enroll/', {
+      student_ids: studentIds,
+      group_ids: groupIds,
+    });
+    return data;
+  },
+
+  /** Ommaviy faollashtirish — oldindan hisob (har talaba bo'yicha yechuvlar) */
+  async bulkActivatePreview({ studentIds, activeFrom }) {
+    const { data } = await api.post('/management/students/bulk-activate-in-group/', {
+      student_ids: studentIds,
+      ...(activeFrom ? { active_from: activeFrom } : {}),
+      confirm: false,
+    });
+    return data.data;
+  },
+
+  async bulkActivate({ studentGroupIds, activeFrom }) {
+    const { data } = await api.post('/management/students/bulk-activate-in-group/', {
+      student_group_ids: studentGroupIds,
+      ...(activeFrom ? { active_from: activeFrom } : {}),
+      confirm: true,
+    });
+    return data;
+  },
+
+  /** O'quvchilarni birlashtirish (prod merge) */
+  async merge(payload) {
+    const { data } = await api.post('/management/students/merge/', payload);
+    return data;
+  },
+
+  /** Ro'yxatni (joriy filtr bilan) Excel faylga eksport */
+  async exportExcel(branchId, { search, f }) {
+    const { data } = await api.get('/management/students/export-excel/', {
+      params: { ...branchParams(branchId), ...(search ? { search } : {}), ...(f ? { f } : {}) },
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async downloadImportTemplate() {
+    const { data } = await api.get('/management/students/import-template/', {
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  /** Exceldan import: { created, skipped, errors: [{ row, error }] } */
+  async importStudents({ file, branchId }) {
+    const form = new FormData();
+    form.append('file', file);
+    const { data } = await api.post('/management/students/import/', form, {
+      params: branchParams(branchId),
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return { message: data.message, ...data.data };
+  },
+
+  /** Tanlangan talabalarga SMS */
+  async sendSms({ studentIds, message, templateId }) {
+    const { data } = await api.post('/management/students/send-sms/', {
+      studentIds,
+      message,
+      ...(templateId ? { template_id: templateId } : {}),
+    });
     return data;
   },
 

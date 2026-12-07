@@ -48,6 +48,7 @@ const ICON_SIZES = {
  *  - action   — asosiy harakat (ko'k)
  *  - outlined — shaffof, chegarali (header tugmalari)
  *  - flat     — fonsiz (input ichidagi ikonka tugmalari)
+ * `href` berilsa — havola (<a>) sifatida chiziladi (yangi oynada ochish, yuklab olish).
  */
 export function Button({
   variant = 'outlined',
@@ -62,10 +63,11 @@ export function Button({
   type = 'button',
   ...props
 }) {
+  const Tag = props.href ? 'a' : 'button';
   return (
-    <button
-      type={type}
-      disabled={disabled || loading}
+    <Tag
+      type={Tag === 'button' ? type : undefined}
+      disabled={Tag === 'button' ? disabled || loading : undefined}
       aria-busy={loading || undefined}
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center font-[550] whitespace-nowrap select-none',
@@ -81,6 +83,6 @@ export function Button({
     >
       {loading ? <Spinner /> : startIcon}
       {children}
-    </button>
+    </Tag>
   );
 }

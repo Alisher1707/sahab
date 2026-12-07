@@ -18,6 +18,8 @@ export const env = {
     accessTtl: process.env.JWT_ACCESS_TTL || '1d',
     refreshTtl: process.env.JWT_REFRESH_TTL || '30d',
   },
+  // Yuklangan fayllar (to'lov cheklari) — server papkasiga nisbatan yoki mutlaq yo'l
+  uploadDir: process.env.UPLOAD_DIR || 'uploads',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   seedAdmin: {
     phone: process.env.SEED_ADMIN_PHONE || '',

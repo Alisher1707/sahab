@@ -33,6 +33,7 @@ import { AddStudentModal } from '@/components/students/addStudent/AddStudentModa
 import { BranchPicker } from './BranchPicker';
 import { MenuPanel } from './panels/MenuPanel';
 import { NotificationsPanel } from './panels/NotificationsPanel';
+import { ProfileMenu } from './ProfileMenu';
 import { SearchPanel } from './SearchPanel';
 import { SidePanel } from './SidePanel';
 import { SidebarItem } from './SidebarItem';
@@ -101,12 +102,6 @@ export function Sidebar() {
       return !value;
     });
   };
-
-  const initials = [profile?.firstName, profile?.lastName]
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase();
 
   return (
     <>
@@ -285,28 +280,7 @@ export function Sidebar() {
             active={panel === 'notifications'}
             onClick={() => togglePanel('notifications')}
           />
-          <SidebarItem
-            {...helpProps}
-            helpKey="profile"
-            height="h-11"
-            icon={
-              <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--sh-brand)_13%,transparent)] text-[13px] font-semibold text-text-brand">
-                {initials}
-              </span>
-            }
-            title={
-              <span className="flex flex-col">
-                <span className="truncate leading-4">
-                  {[profile?.firstName, profile?.lastName].filter(Boolean).join(' ')}
-                </span>
-                {profile?.role && (
-                  <span className="mt-0.5 self-start rounded-full bg-[rgba(96,128,156,0.2)] px-[5px] text-[9px] leading-[13px] font-semibold text-[rgb(128,153,176)]">
-                    {t(`roles.${profile.role}`)}
-                  </span>
-                )}
-              </span>
-            }
-          />
+          <ProfileMenu profile={profile} helpProps={helpProps} onNavigate={closePanel} />
 
           <button
             type="button"

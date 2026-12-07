@@ -36,6 +36,12 @@ export const BRANCH_PAGES = {
   qualityReport: 'reports/quality',
   attendanceReport: 'reports/attendance',
   debtorsBoard: 'finance/debtors',
+  /** Profil menyusi */
+  profile: 'settings/profile',
+  mySalary: 'my-salary',
+  proposals: 'proposals',
+  surveys: 'surveys',
+  suggestions: 'settings/suggestions',
 };
 
 export function branchPath(branchId, page = '', search = '') {

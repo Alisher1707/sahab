@@ -92,8 +92,8 @@ const DISTRICTS = ['Chilonzor', 'Yunusobod', 'Sergeli', 'Mirzo Ulugbek', 'Yakkas
 
 /** [kanal, ulushi] — lidlar shu taqsimotda yaratiladi */
 const CHANNEL_MIX = [
-  ['facebook_ads', 9],
-  ['instagram_ads', 12],
+  ['facebook_ads', 20],
+  ['instagram_ads', 26],
   ['instagram_organic', 10],
   ['telegram_organic', 7],
   ['telegram_ads', 5],
@@ -122,11 +122,13 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       sort: i + 1,
     });
   }
+  // Voronka bosqichlari: 0 — yangi, 1 — bog'lanildi, 2 — sinov, 3 — to'lov
   const { rows: stageRows } = await client.query(
-    'SELECT id FROM lead_stages WHERE organization_id = $1 ORDER BY sort LIMIT 1',
+    'SELECT id FROM lead_stages WHERE organization_id = $1 ORDER BY sort',
     [org],
   );
-  const stage = stageRows[0]?.id ?? null;
+  const stageAt = (index) =>
+    (stageRows[Math.min(index, stageRows.length - 1)] ?? stageRows[0])?.id ?? null;
 
   // Meta (demo): kabinet, kampaniyalar, e'lonlar va kunlik ko'rsatkichlar
   await insert(client, 'marketing_connections', {
@@ -245,14 +247,15 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
 
   // Lidlar: oxirgi 45 kun, kanallar taqsimoti bo'yicha
   const pool = CHANNEL_MIX.flatMap(([channel, weight]) => Array(weight).fill(channel));
-  for (let i = 0; i < 66; i += 1) {
+  for (let i = 0; i < 130; i += 1) {
     const channel = pool[Math.floor(rand() * pool.length)];
     const day = Math.floor(rand() * 45);
+    const first = FIRST[(i * 7) % FIRST.length];
     const lead = {
       organization_id: org,
-      full_name: `${LAST[i % LAST.length]}${FIRST[i % FIRST.length].endsWith('a') ? 'a' : ''} ${FIRST[(i * 7) % FIRST.length]}`,
+      full_name: `${LAST[(i + Math.floor(i / FIRST.length)) % LAST.length]}${first.endsWith('a') ? 'a' : ''} ${first}`,
       phone_number: `+99890${String(1200000 + i * 7919).slice(0, 7)}`,
-      stage_id: stage,
+      stage_id: stageAt(day > 2 ? 1 : 0),
       course_id: courses[i % courses.length].id,
       source_id:
         sources[channel] ?? sources[channel.replace('_ads', '_organic')] ?? sources.website ?? null,
@@ -264,10 +267,13 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       created_at: at(day, 9 + (i % 10)),
     };
     if (channel === 'facebook_ads' || channel === 'instagram_ads') {
-      const active = campaignAds.filter((c) => day <= c.started && c.status === 'ACTIVE');
-      const target = active.length ? active[i % active.length] : campaignAds[2];
+      const running = campaignAds.filter(
+        (c) => day <= c.started && (c.status === 'ACTIVE' || day >= c.started - 20),
+      );
+      if (!running.length) continue;
+      const target = running[i % running.length];
       lead.campaign_id = target.campaign;
-      lead.ad_id = target.ads[i % target.ads.length];
+      lead.ad_id = target.ads[Math.floor(rand() * target.ads.length)];
       lead.attribution_kind = 'meta';
       lead.attribution_confidence = 100;
     } else if (channel === 'link') {
@@ -279,11 +285,15 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       lead.attribution_kind = 'referral';
     }
     const roll = rand();
-    if (roll < 0.42 && day > 1) lead.trial_at = at(Math.max(0, day - 2), 15);
+    if (roll < 0.42 && day > 1) {
+      lead.trial_at = at(Math.max(0, day - 2), 15);
+      lead.stage_id = stageAt(2);
+    }
     if (roll < 0.2 && day > 3) {
       lead.paid_at = at(Math.max(0, day - 4), 16);
       lead.paid_amount = courses[i % courses.length].price;
       lead.status = 'won';
+      lead.stage_id = stageAt(3);
     } else if (roll > 0.9) {
       lead.status = 'lost';
       lead.lost_reason = 'Narx qimmat';

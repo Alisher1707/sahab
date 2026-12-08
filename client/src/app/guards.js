@@ -26,9 +26,17 @@ export function requireGuest() {
 /** "/" — foydalanuvchining joriy filiali dashboardiga yo'naltiradi (prod: /:branchId). */
 export async function redirectToBranch() {
   requireAuth();
-  const profile = await queryClient.ensureQueryData({
-    queryKey: accountKeys.profile,
-    queryFn: accountService.getProfile,
-  });
+  let profile;
+  try {
+    profile = await queryClient.ensureQueryData({
+      queryKey: accountKeys.profile,
+      queryFn: accountService.getProfile,
+    });
+  } catch (error) {
+    // Token yaroqsiz bo'lib, interceptor uni o'chirgan bo'lsa (masalan login sahifasidan
+    // yo'naltirilganda) — xato oynasi o'rniga qayta kirishga
+    if (!authService.isAuthenticated()) throw redirect(ROUTES.auth.login);
+    throw error;
+  }
   throw redirect(branchPath(profile.currentBranchId));
 }

@@ -25,6 +25,12 @@ export const env = {
   publicUrl: (process.env.PUBLIC_URL || `http://localhost:${Number(process.env.PORT) || 5000}`)
     .trim()
     .replace(/\/+$/, ''),
+  // Marketing integratsiyalari: kalitlar bo'lmasa Ulash sahifasida "platformada sozlanmagan"
+  meta: { appId: process.env.META_APP_ID || '', appSecret: process.env.META_APP_SECRET || '' },
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID || '',
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+  },
   seedAdmin: {
     phone: process.env.SEED_ADMIN_PHONE || '',
     password: process.env.SEED_ADMIN_PASSWORD || '',

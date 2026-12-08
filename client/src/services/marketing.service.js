@@ -33,3 +33,36 @@ export const linksService = {
   update: ({ id, ...body }) => api.patch(`${LINKS}${id}/`, body).then(unwrap),
   remove: (id) => api.delete(`${LINKS}${id}/`).then(unwrap),
 };
+
+/** Kampaniyalar, qo'lda xarajat, auditoriyalar va boostlar (prod `/marketing/...`) */
+export const campaignsService = {
+  list: (params) => api.get('/marketing/campaigns/', { params }).then(unwrap),
+  leads: (id, params) => api.get(`/marketing/campaigns/${id}/leads/`, { params }).then(unwrap),
+  createManualSpend: (body) => api.post('/marketing/manual-spend/', body).then(unwrap),
+  deleteManualSpend: (id) => api.delete(`/marketing/manual-spend/${id}/`).then(unwrap),
+  audiences: () => api.get('/marketing/audiences/').then(unwrap),
+  boosts: () => api.get('/marketing/boosts/').then(unwrap),
+};
+
+/** Ulash: Meta, Telegram kanal, YouTube holati va boshqaruvi (prod `/marketing/connect/...`) */
+export const connectService = {
+  overview: () => api.get('/marketing/connect/overview/').then(unwrap),
+  metaUrl: (redirect) => api.post('/marketing/connect/meta/url/', { redirect }).then(unwrap),
+  metaSync: () => api.post('/marketing/connect/meta/sync/').then(unwrap),
+  metaDisconnect: () => api.post('/marketing/connect/meta/disconnect/').then(unwrap),
+  toggleAdAccount: ({ id, is_active }) =>
+    api.patch(`/marketing/connect/meta/ad-accounts/${id}/`, { is_active }).then(unwrap),
+  connectChannel: (body) => api.post('/marketing/connect/telegram/channel/', body).then(unwrap),
+  disconnectChannel: () => api.delete('/marketing/connect/telegram/channel/').then(unwrap),
+  youtubeUrl: (redirect) => api.post('/marketing/connect/youtube/url/', { redirect }).then(unwrap),
+  youtubeSync: (id) => api.post(`/marketing/connect/youtube/${id}/sync/`).then(unwrap),
+  youtubeDisconnect: (id) => api.post(`/marketing/connect/youtube/${id}/disconnect/`).then(unwrap),
+  leadForms: () => api.get('/marketing/lead-forms/').then(unwrap),
+};
+
+/** Marketing sozlamalari va rahbar kalitlari (prod `/marketing/settings/`) */
+export const marketingSettingsService = {
+  get: () => api.get('/marketing/settings/').then(unwrap),
+  update: (body) => api.patch('/marketing/settings/', body).then(unwrap),
+  testWeekly: () => api.post('/marketing/settings/weekly-summary/test/').then(unwrap),
+};

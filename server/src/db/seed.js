@@ -16,6 +16,13 @@ import { seedMarketing } from './seedMarketing.js';
 const SAYXUN = 'c7d2e9a1-5b4f-4e6d-8a1c-3f9b2e7d4a60';
 const XALQLAR = 'b1f6a0d2-4c3e-4f5a-9b8c-2d7e6f1a3c90';
 
+const LEAD_STAGES = [
+  ['Yangi lid', '#9ca3af'],
+  ["Bog'lanildi", '#3b82f6'],
+  ['Sinov darsida', '#f59e0b'],
+  ["To'lov qildi", '#22c55e'],
+];
+
 const COURSES = [
   ['Frontend dasturlash', 600000],
   ['Foundation dasturlash (12-18 yosh)', 500000],
@@ -200,11 +207,10 @@ export async function seed() {
     for (const [name, color] of TAGS) {
       await insert(client, 'tags', { organization_id: org, branch_id: SAYXUN, name, color });
     }
-    await insert(client, 'lead_stages', {
-      organization_id: org,
-      name: 'Yangi lid',
-      color: '#9ca3af',
-    });
+    // Sotuv voronkasi bosqichlari (lidlar doskasi ustunlari)
+    for (const [i, [name, color]] of LEAD_STAGES.entries()) {
+      await insert(client, 'lead_stages', { organization_id: org, name, color, sort: i });
+    }
     for (const [name, text] of SMS_TEMPLATES) {
       await insert(client, 'sms_templates', { organization_id: org, name, text });
     }

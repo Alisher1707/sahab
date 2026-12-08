@@ -20,6 +20,11 @@ export const ALL_BRANCHES = 'all';
 export const BRANCH_PAGES = {
   dashboard: '',
   marketing: 'marketing',
+  marketingConnect: 'marketing/connect',
+  marketingCampaigns: 'marketing/campaigns',
+  marketingLinks: 'marketing/links',
+  marketingPosts: 'marketing/posts',
+  marketingReports: 'marketing/reports',
   sales: 'sales',
   students: 'students',
   groups: 'groups',

@@ -99,6 +99,7 @@ export function DataTable({
   pagination,
   onPageSizeChange,
   onReorder,
+  toolbar,
   className,
 }) {
   const [sort, setSort] = useState(null);
@@ -293,6 +294,11 @@ export function DataTable({
         className,
       )}
     >
+      {toolbar && (
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
+          {toolbar}
+        </div>
+      )}
       <div className="flex min-h-0 grow flex-col overflow-hidden">{renderBody()}</div>
       {showFooter && (
         <div className="flex items-center justify-end gap-2 border-t border-line px-4 py-3">

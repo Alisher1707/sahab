@@ -15,6 +15,8 @@ import { authRouter } from '#src/modules/auth/auth.routes.js';
 import { dashboardRouter } from '#src/modules/dashboard/dashboard.routes.js';
 import { filtersRouter } from '#src/modules/filters/filters.routes.js';
 import { groupsRouter } from '#src/modules/groups/groups.routes.js';
+import { linksRouter } from '#src/modules/marketing/links.routes.js';
+import { shortLinkRouter } from '#src/modules/marketing/shortLink.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import {
   paymentProofsRouter,
@@ -40,6 +42,7 @@ export function createApp() {
   app.use(language);
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+  app.use(shortLinkRouter);
 
   const api = express.Router();
   api.use('/accounts', authRouter);
@@ -62,6 +65,7 @@ export function createApp() {
   api.use('/management/receipt-settings', receiptSettingsRouter);
   api.use('/management/global-search', searchRouter);
   api.use('/sales', salesRouter);
+  api.use('/marketing/links', linksRouter);
   api.use('/oquv/students', studentLtvRouter);
   api.use(referenceRouter);
   app.use('/api/v1', api);

@@ -21,6 +21,10 @@ export const env = {
   // Yuklangan fayllar (to'lov cheklari) — server papkasiga nisbatan yoki mutlaq yo'l
   uploadDir: process.env.UPLOAD_DIR || 'uploads',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  // Serverning tashqi manzili: qisqa havolalar (`/l/:code`) va QR kodlar shu bilan yasaladi
+  publicUrl: (process.env.PUBLIC_URL || `http://localhost:${Number(process.env.PORT) || 5000}`)
+    .trim()
+    .replace(/\/+$/, ''),
   seedAdmin: {
     phone: process.env.SEED_ADMIN_PHONE || '',
     password: process.env.SEED_ADMIN_PASSWORD || '',

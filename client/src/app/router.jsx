@@ -58,6 +58,13 @@ export const router = createBrowserRouter([
           { path: 'qolish', lazy: lazyPage(() => import('@/pages/oquv/RetentionPage')) },
         ],
       },
+      {
+        path: 'marketing',
+        children: [
+          { index: true, element: <Navigate to="connect" replace /> },
+          { path: 'links', lazy: lazyPage(() => import('@/pages/marketing/LinksPage')) },
+        ],
+      },
       // Hali qurilmagan bo'limlar — menyu ishlashda davom etadi
       { path: '*', lazy: lazyPage(() => import('@/pages/ComingSoonPage')) },
     ],

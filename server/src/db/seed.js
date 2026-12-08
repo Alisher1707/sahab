@@ -11,6 +11,7 @@ import { lessonDates } from '#src/modules/billing/billing.js';
 import { todayIso } from '#src/utils/request.js';
 
 import { pool, transaction } from './pool.js';
+import { seedMarketing } from './seedMarketing.js';
 
 const SAYXUN = 'c7d2e9a1-5b4f-4e6d-8a1c-3f9b2e7d4a60';
 const XALQLAR = 'b1f6a0d2-4c3e-4f5a-9b8c-2d7e6f1a3c90';
@@ -208,6 +209,7 @@ export async function seed() {
       await insert(client, 'sms_templates', { organization_id: org, name, text });
     }
 
+    const studentIds = [];
     for (const [
       i,
       [fullName, phone, groupKey, balance, status = 'studying'],
@@ -226,6 +228,7 @@ export async function seed() {
         created_at: `${created}T10:00:00+05:00`,
         updated_at: `${created}T10:00:00+05:00`,
       });
+      studentIds.push(student);
       const enrolled = created < group.startDate ? group.startDate : created;
       const membership = await insert(client, 'group_students', {
         group_id: group.id,
@@ -308,6 +311,7 @@ export async function seed() {
         });
       }
     }
+    await seedMarketing(client, { org, admin, insert, courses, students: studentIds });
   });
   console.log("✓ seed: IT Live academy (2 filial, 5 guruh, 26 o'quvchi)");
 }

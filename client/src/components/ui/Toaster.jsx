@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 
 import { cn } from '@/utils/cn';
 
+import { Button } from './Button';
 import { subscribeToasts } from './toast';
 
 /** Gravity Toaster: standart vaqt 5 soniya */
@@ -64,7 +65,7 @@ export function Toaster() {
         setItems((current) => [...current, item]);
         setTimeout(() => {
           setItems((current) => current.filter((t) => t.id !== item.id));
-        }, DURATION_MS);
+        }, item.duration ?? DURATION_MS);
       }),
     [],
   );
@@ -91,6 +92,13 @@ export function Toaster() {
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="pe-8 text-[17px] leading-6 font-semibold">{item.title}</div>
               {item.description && <div className="mt-1 text-secondary">{item.description}</div>}
+              {item.action && (
+                <div className="mt-3 flex">
+                  <Button size="m" onClick={item.action.onClick}>
+                    {item.action.label}
+                  </Button>
+                </div>
+              )}
             </div>
             <button
               type="button"

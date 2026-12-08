@@ -5,17 +5,18 @@
 const listeners = new Set();
 let nextId = 1;
 
-function push(type, title, description) {
-  const item = { id: nextId++, type, title, description };
+/** options: { action?: { label, onClick }, duration?: ms } — prod toast amallari va autoHiding */
+function push(type, title, description, options = {}) {
+  const item = { id: nextId++, type, title, description, ...options };
   listeners.forEach((listener) => listener(item));
   return item.id;
 }
 
 export const toast = {
-  success: (title, description) => push('success', title, description),
-  error: (title, description) => push('danger', title, description),
-  warning: (title, description) => push('warning', title, description),
-  info: (title, description) => push('info', title, description),
+  success: (title, description, options) => push('success', title, description, options),
+  error: (title, description, options) => push('danger', title, description, options),
+  warning: (title, description, options) => push('warning', title, description, options),
+  info: (title, description, options) => push('info', title, description, options),
 };
 
 export function subscribeToasts(listener) {

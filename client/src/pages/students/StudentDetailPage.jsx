@@ -32,6 +32,7 @@ import {
   EnrolledDateModal,
   FreezeModal,
   RemoveModal,
+  ReturnModal,
   TransferGroupModal,
 } from '@/components/students/detail/modals/MemberModals';
 import {
@@ -81,6 +82,7 @@ const MODALS = {
   addToGroup: AddToGroupModal,
   activate: ActivateModal,
   freeze: FreezeModal,
+  return: ReturnModal,
   remove: RemoveModal,
   transfer: TransferGroupModal,
   enrolledDate: EnrolledDateModal,

@@ -15,6 +15,8 @@ import { message } from '#src/utils/i18n.js';
 import { isUuid, todayIso } from '#src/utils/request.js';
 import { saveUpload, singleFile, uploadPath } from '#src/utils/upload.js';
 
+import { loadHistory, recordVersion, rememberOriginal } from './history.js';
+
 export const studentFinanceRouter = Router({ mergeParams: true });
 studentFinanceRouter.use(requireAuth);
 
@@ -41,12 +43,14 @@ const PAYMENT_SQL = `
          tx.group_id AS "group", g.name AS group_name, tx.payment_method_id AS payment_method,
          pm.name AS payment_method_name, tx.reason_id, r.name AS reason_name, tx.related_id,
          tx.created_by AS received_by, concat_ws(' ', u.first_name, u.last_name) AS received_by_name,
-         tx.created_at
+         tx.created_at, tx.updated_at,
+         NULLIF(concat_ws(' ', uu.first_name, uu.last_name), '') AS updated_by_name
     FROM transactions tx
     LEFT JOIN groups g ON g.id = tx.group_id
     LEFT JOIN payment_methods pm ON pm.id = tx.payment_method_id
     LEFT JOIN reasons r ON r.id = tx.reason_id
-    LEFT JOIN users u ON u.id = tx.created_by`;
+    LEFT JOIN users u ON u.id = tx.created_by
+    LEFT JOIN users uu ON uu.id = tx.updated_by`;
 
 function serializePayment(row) {
   const kind = PUBLIC_KIND[row.ledger_kind] ?? row.ledger_kind;
@@ -63,12 +67,30 @@ function serializePayment(row) {
     group_name: row.group_name,
     payment_method: row.payment_method,
     payment_method_name: row.payment_method_name,
+    refund_reason_id: row.ledger_kind === 'refund' ? row.reason_id : null,
     refund_reason_name: row.ledger_kind === 'refund' ? row.reason_name : null,
+    deduction_reason_id: row.ledger_kind === 'deduction' ? row.reason_id : null,
     deduction_reason_name: row.ledger_kind === 'deduction' ? row.reason_name : null,
     related_id: row.related_id,
     received_by: row.received_by,
     received_by_name: row.received_by_name || null,
     created_at: row.created_at,
+    updated_by_name: row.updated_by_name ?? null,
+    updated_at: row.updated_at ?? null,
+    history: (row.history ?? []).map((version) => ({
+      reason: version.reason,
+      at: version.at,
+      actor_name: version.actor_name,
+      kind: PUBLIC_KIND[version.kind] ?? version.kind,
+      amount: Number(version.amount),
+      signed_amount: INCOME.has(version.kind) ? Number(version.amount) : -Number(version.amount),
+      group: version.group,
+      group_name: version.group_name,
+      date: version.date,
+      payment_method_name: version.payment_method_name,
+      received_by_name: row.received_by_name || null,
+      note: version.note,
+    })),
     proofs: row.proofs ?? [],
     can_attach_proof: INCOME.has(row.ledger_kind) || row.ledger_kind === 'refund',
   };
@@ -87,8 +109,10 @@ async function withProofs(rows, userId) {
     [rows.map((r) => r.id)],
   );
   const byTx = Map.groupBy(proofs, (p) => p.transaction_id);
+  const history = await loadHistory(rows.map((r) => r.id));
   return rows.map((row) => ({
     ...row,
+    history: history.get(row.id) ?? [],
     proofs: (byTx.get(row.id) ?? []).map((p) => serializeProof(p, userId)),
   }));
 }
@@ -234,6 +258,8 @@ const paymentUpdate = z.object({
   payment_method: optionalUuid.optional(),
   group: optionalUuid.optional(),
   note: optionalText.optional(),
+  refund_reason: optionalUuid.optional(),
+  deduction_reason: optionalUuid.optional(),
 });
 
 /** PATCH /finance/students/:id/payments/:paymentId/ */
@@ -245,12 +271,21 @@ studentFinanceRouter.patch('/payments/:paymentId/', async (req, res) => {
   if (body.payment_method) {
     await ensureRef('payment_methods', body.payment_method, req.user.organizationId);
   }
+  // Qaytarish / ushlab qolish sababi (faqat o'sha turdagi yozuvda)
+  const reasonKind =
+    tx.ledger_kind === 'refund' ? 'refund' : tx.ledger_kind === 'deduction' ? 'deduction' : null;
+  const reasonValue = reasonKind ? body[`${reasonKind}_reason`] : undefined;
+  if (reasonValue) {
+    await ensureRef('reasons', reasonValue, req.user.organizationId, `AND kind = '${reasonKind}'`);
+  }
   await transaction(async (client) => {
+    await rememberOriginal(client, tx.id);
     await client.query(
       `UPDATE transactions SET amount = COALESCE($2, amount), date = COALESCE($3, date),
               payment_method_id = CASE WHEN $4 THEN $5::uuid ELSE payment_method_id END,
               group_id = CASE WHEN $6 THEN $7::uuid ELSE group_id END,
-              comment = CASE WHEN $8 THEN $9 ELSE comment END
+              comment = CASE WHEN $8 THEN $9 ELSE comment END,
+              reason_id = CASE WHEN $10 THEN $11::uuid ELSE reason_id END
         WHERE id = $1`,
       [
         tx.id,
@@ -262,15 +297,28 @@ studentFinanceRouter.patch('/payments/:paymentId/', async (req, res) => {
         body.group ?? null,
         'note' in body,
         body.note ?? null,
+        reasonValue !== undefined,
+        reasonValue ?? null,
       ],
     );
+    await recordVersion(client, tx.id, 'edit', req.user.id);
+    // O'tkazmaning ikkinchi tomoni ham shu summaga o'zgaradi
+    if (tx.related_id && body.amount && body.amount !== Number(tx.amount)) {
+      await rememberOriginal(client, tx.related_id);
+      await client.query('UPDATE transactions SET amount = $2 WHERE id = $1', [
+        tx.related_id,
+        body.amount,
+      ]);
+      await recordVersion(client, tx.related_id, 'edit', req.user.id);
+    }
     await log(client, req, student.id, 'payment_edited', {
       kind: tx.ledger_kind,
       from: tx.amount,
       amount: body.amount ?? tx.amount,
     });
   });
-  res.json({ data: serializePayment(await queryOne(`${PAYMENT_SQL} WHERE tx.id = $1`, [tx.id])) });
+  const [row] = await withProofs(await query(`${PAYMENT_SQL} WHERE tx.id = $1`, [tx.id]));
+  res.json({ data: serializePayment(row) });
 });
 
 /** DELETE /finance/students/:id/payments/:paymentId/ (o'tkazmaning juftligi ham o'chadi) */

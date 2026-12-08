@@ -83,6 +83,16 @@ export const studentDetailService = {
     return data.data;
   },
 
+  /** "Muzlatildi" bilan chiqqan o'quvchini guruhga qaytarish (preview — faqat hisob) */
+  async returnToGroup({ studentGroupId, date, preview = false }) {
+    const { data } = await api.post('/management/students/return-to-group/', {
+      student_group_id: studentGroupId,
+      ...(date ? { active_from: date } : {}),
+      ...(preview ? { preview: true } : { confirm: true }),
+    });
+    return preview ? data.data : data;
+  },
+
   /** O'qiyotgan a'zolikni yana sinov holatiga qaytarish */
   async setTrial(studentGroupId) {
     const { data } = await api.post('/management/students/set-trial-in-group/', {

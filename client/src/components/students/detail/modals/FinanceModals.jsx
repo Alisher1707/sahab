@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { Paperclip, X } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
@@ -8,6 +9,7 @@ import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
 import { TextArea } from '@/components/ui/TextArea';
 import { TextInput } from '@/components/ui/TextInput';
+import { toast } from '@/components/ui/toast';
 import {
   useCreateDebt,
   useCreateDeduction,
@@ -18,8 +20,10 @@ import {
   useTransferToGroup,
   useTransferToStudent,
   useUpdatePayment,
+  useUploadProof,
 } from '@/hooks/useStudentDetail';
 import { useToday } from '@/hooks/useToday';
+import { getErrorMessage } from '@/services/api';
 import { cn } from '@/utils/cn';
 import { parseIsoDate, toIsoDate } from '@/utils/date';
 import { formatNumber } from '@/utils/number';
@@ -27,9 +31,11 @@ import { formatPhone } from '@/utils/phone';
 
 import { fmtDate, groupOptions, signedMoney } from '../helpers';
 import { useSubmit } from '../hooks';
+import { ReceiptModal } from '../PaymentReceipt';
+import { useReceipt } from '../useReceipt';
 import { AmountInput, FormField, ModalFooter, ReasonSelect } from './shared';
 
-const NS = ['student', 'common'];
+const NS = ['student', 'common', 'group'];
 
 /** Bitta faol guruh bo'lsa — u oldindan tanlanadi */
 const defaultGroup = (student) => {
@@ -54,96 +60,192 @@ function GroupBalanceHint({ student, group }) {
   );
 }
 
-/** To'lov qabul qilish yoki mavjud to'lovni tahrirlash (prod Ac / editPayment) */
+/** To'lov turi tugmalari (prod ya) */
+function MethodPicker({ value, onChange, invalid }) {
+  const { data: methods = [] } = usePaymentMethods();
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {methods.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => onChange(item.id)}
+          aria-pressed={value === item.id}
+          className={cn(
+            'h-9 truncate rounded-xl border px-3 text-[13px] transition-colors',
+            value === item.id
+              ? 'border-brand bg-selection font-[550] text-text-brand'
+              : 'border-ctl-line bg-ctl text-primary hover:border-line-hover',
+            invalid && value !== item.id && 'border-danger',
+          )}
+        >
+          {item.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const PROOF_MAX_FILES = 5;
+const PROOF_MAX_BYTES = 10 * 1024 * 1024;
+const PROOF_ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,application/pdf';
+
+/** To'lov cheki (ixtiyoriy): to'lov saqlangach biriktiriladi (prod ke) */
+function ProofPicker({ files, onChange }) {
+  const { t } = useTranslation(NS);
+  const inputRef = useRef(null);
+  const add = (list) => {
+    const accepted = [];
+    for (const file of Array.from(list ?? [])) {
+      if (file.size > PROOF_MAX_BYTES) toast.warning(t('paymentsTab.proof.formHint'));
+      else accepted.push(file);
+    }
+    if (accepted.length) onChange([...files, ...accepted].slice(0, PROOF_MAX_FILES));
+  };
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="text-[13px]">{t('paymentsTab.proof.formLabel')}</span>
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        accept={PROOF_ACCEPT}
+        className="hidden"
+        onChange={(event) => {
+          add(event.target.files);
+          event.target.value = '';
+        }}
+      />
+      {files.map((file, index) => (
+        <div
+          key={`${file.name}-${index}`}
+          className="flex items-center justify-between gap-2 rounded-lg bg-generic px-2 py-1"
+        >
+          <span className="truncate text-xs">{file.name}</span>
+          <Button
+            variant="flat"
+            size="s"
+            iconOnly
+            title={t('paymentsTab.proof.formRemove')}
+            aria-label={t('paymentsTab.proof.formRemove')}
+            onClick={() => onChange(files.filter((_, i) => i !== index))}
+          >
+            <X size={12} />
+          </Button>
+        </div>
+      ))}
+      {files.length < PROOF_MAX_FILES && (
+        <Button size="m" className="w-fit" onClick={() => inputRef.current?.click()}>
+          <Paperclip size={14} />
+          {t('paymentsTab.proof.formPick')}
+        </Button>
+      )}
+      <span className="text-xs text-secondary">{t('paymentsTab.proof.formHint')}</span>
+    </div>
+  );
+}
+
+/**
+ * To'lov qabul qilish (prod tt): saqlangach cheklar biriktiriladi, kvitansiya oynasi ochiladi va
+ * sozlamada yoqilgan bo'lsa avtomatik chop etiladi.
+ */
 export function PaymentModal({ student, payment, onClose }) {
+  if (payment)
+    return <EditTransactionModal student={student} payment={payment} onClose={onClose} />;
+  return <CreatePaymentModal student={student} onClose={onClose} />;
+}
+
+function CreatePaymentModal({ student, onClose }) {
   const { t } = useTranslation(NS);
   const formId = useId();
   const today = useToday();
-  const { data: methods = [] } = usePaymentMethods();
   const create = useCreatePayment(student.id);
-  const update = useUpdatePayment(student.id);
-  const editing = Boolean(payment);
+  const upload = useUploadProof(student.id);
+  const { settings, print } = useReceipt(student);
   const groups = groupOptions(student.groups_data ?? [], t);
+  const noGroups = groups.length === 0;
 
-  const [group, setGroup] = useState(editing ? payment.group : defaultGroup(student));
-  const [method, setMethod] = useState(editing ? payment.payment_method : null);
-  const [amount, setAmount] = useState(editing ? payment.amount : '');
-  const [date, setDate] = useState(editing ? parseIsoDate(payment.date) : today);
-  const [note, setNote] = useState(editing ? (payment.note ?? '') : '');
+  const [group, setGroup] = useState(defaultGroup(student));
+  const [method, setMethod] = useState(null);
+  const [amount, setAmount] = useState('');
+  const [date, setDate] = useState(today);
+  const [note, setNote] = useState('');
+  const [files, setFiles] = useState([]);
   const [errors, setErrors] = useState({});
-
-  const done = useSubmit(editing ? update : create, {
-    success: t(editing ? 'payment.toast.updated' : 'payment.toast.created'),
-    onDone: onClose,
-  });
+  const [created, setCreated] = useState(null);
 
   const debt = groupBalance(student, group) ?? student.balance ?? 0;
 
   const submit = (event) => {
     event.preventDefault();
     const next = {
-      group: groups.length && !group ? 'payment.validation.groupRequired' : null,
+      group: !noGroups && !group ? 'payment.validation.groupRequired' : null,
       method: !method ? 'payment.validation.methodRequired' : null,
       amount: !amount ? 'payment.validation.amountRequired' : null,
     };
     setErrors(next);
     if (Object.values(next).some(Boolean)) return;
-    const payload = {
-      amount,
-      group: group || null,
-      payment_method: method,
-      date: date ? toIsoDate(date) : undefined,
-      note: note.trim() || null,
-    };
-    done(editing ? { paymentId: payment.id, ...payload } : { kind: 'payment', ...payload });
+    create.mutate(
+      {
+        kind: 'payment',
+        amount,
+        group: group || null,
+        payment_method: method,
+        date: date ? toIsoDate(date) : undefined,
+        note: note.trim() || null,
+      },
+      {
+        onSuccess: async (saved) => {
+          toast.success(t('payment.toast.created'));
+          let failed = null;
+          for (const file of files) {
+            try {
+              await upload.mutateAsync({ paymentId: saved.id, file });
+            } catch (error) {
+              failed = getErrorMessage(error, t('paymentsTab.proof.uploadFailed'));
+            }
+          }
+          if (failed) toast.error(failed);
+          if (settings.auto_print) print(saved);
+          setCreated(saved);
+        },
+        onError: (error) => toast.error(getErrorMessage(error, t('common:error'))),
+      },
+    );
   };
+
+  if (created) return <ReceiptModal student={student} payment={created} onClose={onClose} />;
 
   return (
     <FormModal
       onClose={onClose}
-      title={t(editing ? 'paymentsTab.editPayment' : 'payment.title')}
+      title={t('payment.title')}
       footer={
         <ModalFooter
           form={formId}
           onCancel={onClose}
-          loading={create.isPending || update.isPending}
-          submitText={t(editing ? 'paymentsTab.savePayment' : 'payment.process')}
+          loading={create.isPending || upload.isPending}
+          submitText={t('payment.process')}
         />
       }
     >
       <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-4">
-        {groups.length > 0 && (
-          <FormField label={t('payment.selectGroup')} error={errors.group && t(errors.group)}>
-            <Select
-              value={group}
-              onChange={setGroup}
-              options={groups}
-              placeholder={t('payment.chooseGroup')}
-              invalid={Boolean(errors.group)}
-            />
+        <FormField label={t('payment.selectGroup')} error={errors.group && t(errors.group)}>
+          <Select
+            value={group}
+            onChange={setGroup}
+            options={groups}
+            placeholder={t(noGroups ? 'ungrouped.noGroupOption' : 'payment.chooseGroup')}
+            invalid={Boolean(errors.group)}
+          />
+          {noGroups ? (
+            <span className="mt-1 text-xs text-secondary">{t('ungrouped.paymentHint')}</span>
+          ) : (
             <GroupBalanceHint student={student} group={group} />
-          </FormField>
-        )}
+          )}
+        </FormField>
         <FormField label={t('payment.paymentMethod')} error={errors.method && t(errors.method)}>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {methods.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setMethod(item.id)}
-                aria-pressed={method === item.id}
-                className={cn(
-                  'h-9 truncate rounded-xl border px-3 text-[13px] transition-colors',
-                  method === item.id
-                    ? 'border-brand bg-selection font-[550] text-text-brand'
-                    : 'border-ctl-line bg-ctl text-primary hover:border-line-hover',
-                  errors.method && method !== item.id && 'border-danger',
-                )}
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
+          <MethodPicker value={method} onChange={setMethod} invalid={Boolean(errors.method)} />
         </FormField>
         <FormField label={t('payment.amount')} error={errors.amount && t(errors.amount)}>
           <div className="flex gap-2">
@@ -153,7 +255,7 @@ export function PaymentModal({ student, payment, onClose }) {
               placeholder={t('payment.enterAmount')}
               invalid={Boolean(errors.amount)}
             />
-            {!editing && debt < 0 && (
+            {debt < 0 && (
               <Button
                 size="l"
                 onClick={() => setAmount(Math.abs(debt))}
@@ -167,6 +269,118 @@ export function PaymentModal({ student, payment, onClose }) {
         <FormField label={t('payment.paymentDate')}>
           <DatePicker value={date} onChange={setDate} />
         </FormField>
+        <FormField label={t('payment.note')}>
+          <TextArea
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder={t('payment.addNote')}
+          />
+        </FormField>
+        <ProofPicker files={files} onChange={setFiles} />
+      </form>
+    </FormModal>
+  );
+}
+
+/**
+ * Har qanday yozuvni tahrirlash (prod br): guruh, to'lov turi (bo'lsa), summa, sana, izoh va
+ * qaytarish / ushlab qolish sababi. Tahrir to'lov tarixiga yoziladi.
+ */
+export function EditTransactionModal({ student, payment, onClose }) {
+  const { t } = useTranslation(NS);
+  const formId = useId();
+  const update = useUpdatePayment(student.id);
+  const isRefund = payment.kind === 'refund';
+  const isDeduction = payment.kind === 'deduction';
+  const hasMethod = payment.payment_method !== null && payment.payment_method !== undefined;
+  const ungrouped = !payment.group;
+  const groups = (student.groups_data ?? [])
+    .filter((m) => m.is_active || (m.balance ?? 0) !== 0 || m.group === payment.group)
+    .map((m) => ({ value: m.group, label: m.group_name }));
+
+  const [group, setGroup] = useState(payment.group ?? null);
+  const [method, setMethod] = useState(payment.payment_method ?? null);
+  const [amount, setAmount] = useState(payment.amount);
+  const [date, setDate] = useState(parseIsoDate(payment.date));
+  const [note, setNote] = useState(payment.note ?? '');
+  const [reason, setReason] = useState(
+    (isRefund ? payment.refund_reason_id : payment.deduction_reason_id) ?? null,
+  );
+  const [errors, setErrors] = useState({});
+  const done = useSubmit(update, { success: t('payment.toast.updated'), onDone: onClose });
+
+  const submit = (event) => {
+    event.preventDefault();
+    const next = {
+      group: !ungrouped && !group ? 'payment.validation.groupRequired' : null,
+      method: hasMethod && !method ? 'payment.validation.methodRequired' : null,
+      amount: !amount ? 'payment.validation.amountRequired' : null,
+    };
+    setErrors(next);
+    if (Object.values(next).some(Boolean)) return;
+    done({
+      paymentId: payment.id,
+      amount,
+      date: date ? toIsoDate(date) : undefined,
+      ...(hasMethod ? { payment_method: method } : {}),
+      ...(payment.kind === 'transfer' ? {} : { group: group || null }),
+      note: note.trim() || null,
+      ...(isRefund ? { refund_reason: reason } : {}),
+      ...(isDeduction && reason ? { deduction_reason: reason } : {}),
+    });
+  };
+
+  return (
+    <FormModal
+      onClose={onClose}
+      title={t('paymentsTab.editPayment')}
+      footer={
+        <ModalFooter
+          form={formId}
+          onCancel={onClose}
+          loading={update.isPending}
+          submitText={t('paymentsTab.savePayment')}
+        />
+      }
+    >
+      <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-4">
+        {payment.kind !== 'transfer' && (
+          <FormField label={t('payment.selectGroup')} error={errors.group && t(errors.group)}>
+            <Select
+              value={group}
+              onChange={setGroup}
+              options={groups}
+              placeholder={t(ungrouped ? 'ungrouped.noGroupOption' : 'payment.chooseGroup')}
+              invalid={Boolean(errors.group)}
+            />
+            {ungrouped && !group ? (
+              <span className="mt-1 text-xs text-secondary">{t('ungrouped.editHint')}</span>
+            ) : (
+              <GroupBalanceHint student={student} group={group} />
+            )}
+          </FormField>
+        )}
+        {hasMethod && (
+          <FormField label={t('payment.paymentMethod')} error={errors.method && t(errors.method)}>
+            <MethodPicker value={method} onChange={setMethod} invalid={Boolean(errors.method)} />
+          </FormField>
+        )}
+        <FormField label={t('payment.amount')} error={errors.amount && t(errors.amount)}>
+          <AmountInput value={amount} onChange={setAmount} invalid={Boolean(errors.amount)} />
+        </FormField>
+        <FormField label={t('payment.paymentDate')}>
+          <DatePicker value={date} onChange={setDate} />
+        </FormField>
+        {(isRefund || isDeduction) && (
+          <FormField label={t('groupsHistoryTab.columns.reason')}>
+            <ReasonSelect
+              kind={isRefund ? 'refund' : 'deduction'}
+              value={reason}
+              onChange={setReason}
+              placeholder={t('group:detail.students.freeze.freezeReasonPlaceholder')}
+            />
+          </FormField>
+        )}
         <FormField label={t('payment.note')}>
           <TextArea
             value={note}

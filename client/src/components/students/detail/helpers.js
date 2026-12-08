@@ -1,8 +1,21 @@
-import { formatDateDot, parseIsoDate } from '@/utils/date';
+import { formatDateDash, formatDateDot, parseIsoDate } from '@/utils/date';
 import { formatNumber } from '@/utils/number';
 
 /** Prod sana ko'rinishi: "07.12.2026" */
 export const fmtDate = (value) => (value ? formatDateDot(parseIsoDate(value)) : '—');
+
+/** To'lovlar jadvali va kvitansiyadagi ko'rinish (prod DD-MM-YYYY): "07-12-2026" */
+export const fmtDateDash = (value) =>
+  value ? formatDateDash(parseIsoDate(value.slice(0, 10))) : '';
+
+/** "07-12-2026 14:40" (prod DD-MM-YYYY HH:mm) */
+export function fmtDateTimeDash(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${formatDateDash(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 
 /** "07.12.2026 14:40" */
 export function fmtDateTime(value) {

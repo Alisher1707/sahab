@@ -100,6 +100,14 @@ export const useActivatePreview = (studentGroupId, date, enabled = true) =>
     placeholderData: (previous) => previous,
   });
 
+export const useReturnPreview = (studentGroupId, date) =>
+  useQuery({
+    queryKey: ['return-to-group-preview', studentGroupId, date],
+    queryFn: () => service.returnToGroup({ studentGroupId, date, preview: true }),
+    enabled: !!studentGroupId,
+    retry: false,
+  });
+
 export const useRecalcPreview = (studentGroupId, date, enabled = true) =>
   useQuery({
     queryKey: ['recalc-preview', studentGroupId, date],
@@ -155,6 +163,7 @@ export const useUnenroll = (id) => useStudentMutation(service.unenroll, id);
 export const useTransferStudent = (id) => useStudentMutation(service.transfer, id);
 export const useSetEnrolledDate = (id) => useStudentMutation(service.setEnrolledDate, id);
 export const useSetTrial = (id) => useStudentMutation(service.setTrial, id);
+export const useReturnToGroup = (id) => useStudentMutation(service.returnToGroup, id);
 export const useCancelScheduledExit = (id) => useStudentMutation(service.cancelScheduledExit, id);
 
 export const useMarkAttendance = (id) => useStudentMutation(service.markAttendance, id);

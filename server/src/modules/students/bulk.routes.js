@@ -10,7 +10,7 @@ import { z } from 'zod';
 import { query, queryOne, transaction } from '#src/db/pool.js';
 import { applyTree, parseTree } from '#src/utils/filterTree.js';
 import { badRequest } from '#src/utils/httpError.js';
-import { message } from '#src/utils/i18n.js';
+import { message, toUzAlphabet } from '#src/utils/i18n.js';
 import { branchParam, isUuid, todayIso } from '#src/utils/request.js';
 import { singleFile } from '#src/utils/upload.js';
 
@@ -253,7 +253,11 @@ const HEADERS = {
     female: 'Female',
   },
 };
-const headersOf = (lang) => HEADERS[lang] ?? HEADERS.uz;
+/** O'zbekcha sarlavhalar prod kabi yangi alifboda (Qo'shimcha → Qöşimça) */
+const UZ_PROD = Object.fromEntries(
+  Object.entries(HEADERS.uz).map(([key, value]) => [key, toUzAlphabet(value)]),
+);
+const headersOf = (lang) => (lang === 'uz' ? UZ_PROD : (HEADERS[lang] ?? UZ_PROD));
 
 const dmy = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '');
 const contactOf = (s, type) => s.contacts.find((c) => c.contact_type === type)?.contact_value ?? '';
@@ -418,7 +422,7 @@ function parseDate(raw) {
 
 /** Sarlavha bo'yicha ustunlarni aniqlash (tartib o'zgargan bo'lsa ham) */
 function columnMap(headerRow) {
-  const all = Object.values(HEADERS);
+  const all = [...Object.values(HEADERS), UZ_PROD];
   const map = {};
   headerRow.eachCell((cell, col) => {
     const text = String(cellText(cell)).replace('*', '').trim().toLowerCase();

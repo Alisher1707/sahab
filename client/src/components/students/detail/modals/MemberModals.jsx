@@ -20,6 +20,8 @@ import {
   useEnroll,
   useFreezeInGroup,
   useRecalcPreview,
+  useReturnPreview,
+  useReturnToGroup,
   useSetEnrolledDate,
   useTransferStudent,
   useUnenroll,
@@ -423,6 +425,63 @@ function ExitPreview({ member, date, kind, recalculate, onRecalculate }) {
         />
       )}
     </>
+  );
+}
+
+/** Muzlatilib chiqqan o'quvchini guruhga qaytarish (prod ReturnToGroupModal) */
+export function ReturnModal({ student, member, onClose }) {
+  const { t } = useTranslation(['oquv', 'common']);
+  const formId = useId();
+  const today = useToday();
+  const [date, setDate] = useState(today);
+  const iso = toIsoDate(date ?? today);
+  const preview = useReturnPreview(member.id, iso);
+  const back = useReturnToGroup(student.id);
+  const done = useSubmit(back, { success: t('returnModal.done'), onDone: onClose });
+
+  return (
+    <FormModal
+      onClose={onClose}
+      title={t('returnModal.title')}
+      footer={
+        <ModalFooter
+          form={formId}
+          onCancel={onClose}
+          disabled={preview.isError}
+          loading={back.isPending}
+          submitText={t('returnModal.submit')}
+        />
+      }
+    >
+      <form
+        id={formId}
+        noValidate
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          done({ studentGroupId: member.id, date: iso });
+        }}
+      >
+        <p className="m-0 text-[13px] leading-[18px]">
+          {t('returnModal.text', { name: student.full_name, group: member.group_name })}
+        </p>
+        <FormField label={t('returnModal.date')}>
+          <DatePicker value={date} onChange={setDate} />
+        </FormField>
+        {preview.isError && (
+          <Notice
+            theme="danger"
+            message={preview.error?.response?.data?.message ?? t('common:error')}
+          />
+        )}
+        {preview.data?.has_charges && preview.data.preview_message && (
+          <Notice
+            theme="info"
+            message={<span className="whitespace-pre-line">{preview.data.preview_message}</span>}
+          />
+        )}
+      </form>
+    </FormModal>
   );
 }
 

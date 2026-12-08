@@ -1,39 +1,63 @@
 import {
   ArrowRightLeft,
+  BookOpen,
   CalendarDays,
+  CalendarPlus,
+  CircleCheck,
+  Clock,
+  DoorOpen,
   LogOut,
   Pencil,
-  Play,
   Plus,
+  RotateCcw,
   Snowflake,
-  UsersRound,
+  UserRound,
+  Wallet,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Label } from '@/components/ui/Label';
-import { SectionCard } from '@/components/ui/SectionCard';
+import { BRANCH_PAGES, branchPath } from '@/config/routes';
+import { useBranchId } from '@/hooks/useBranchId';
+import { useCancelScheduledExit } from '@/hooks/useStudentDetail';
 import { cn } from '@/utils/cn';
 import { formatNumber } from '@/utils/number';
-import { useCancelScheduledExit } from '@/hooks/useStudentDetail';
 
-import { fmtDate, fmtDateTime, isEnded, isFrozenExit, MEMBER_THEME, signedMoney } from '../helpers';
+import { fmtDate, fmtDateTime, isEnded, isFrozenExit, MEMBER_THEME } from '../helpers';
 import { useDayShort, useSubmit } from '../hooks';
 import { AttendanceStrip } from './AttendanceStrip';
 import { PaymentsHistory } from './PaymentsHistory';
 import { UngroupedPaymentsAlert } from './UngroupedPayments';
 
-const NS = ['student', 'common', 'group'];
+const NS = ['student', 'common', 'group', 'oquv'];
 
-function Row({ label, children }) {
+/** Karta ichidagi tugma bosilganda karta (guruhga o'tish) ishlamasin */
+const stop = (handler) => (event) => {
+  event.stopPropagation();
+  event.preventDefault();
+  handler?.();
+};
+
+/** Ikonkali ma'lumot (prod xe): ixtiyoriy havola, rang va izoh */
+function Fact({ icon: Icon, tone, hint, onClick, children }) {
   return (
-    <div className="sh-info__row">
-      <dt>{label}</dt>
-      <dd>{children}</dd>
-    </div>
+    <span
+      title={hint || undefined}
+      onClick={onClick ? stop(onClick) : undefined}
+      className={cn(
+        'inline-flex items-center gap-1.5 whitespace-nowrap',
+        tone && `text-text-${tone}`,
+        onClick && 'cursor-pointer hover:underline',
+      )}
+    >
+      <Icon size={14} className={cn('shrink-0', !tone && 'text-secondary')} aria-hidden="true" />
+      {children}
+    </span>
   );
 }
 
@@ -62,14 +86,14 @@ function ScheduledExitBadge({ studentId, plan }) {
 
   return (
     <>
-      <Label theme={kind === 'freeze' ? 'info' : 'danger'} size="s" title={hint} className="gap-1">
+      <Label theme={kind === 'freeze' ? 'info' : 'danger'} size="xs" title={hint} className="gap-1">
         {t(`scheduledExit.badge.${kind}`, { date })}
         <button
           type="button"
-          onClick={() => setConfirm(true)}
+          onClick={stop(() => setConfirm(true))}
           aria-label={t('scheduledExit.cancelTitle')}
           title={t('scheduledExit.cancelTitle')}
-          className="-me-1 flex size-4 cursor-pointer items-center justify-center rounded-full opacity-70 hover:opacity-100"
+          className="-me-0.5 flex size-4 cursor-pointer items-center justify-center rounded-full opacity-70 hover:opacity-100"
         >
           <X size={11} />
         </button>
@@ -88,112 +112,148 @@ function ScheduledExitBadge({ studentId, plan }) {
   );
 }
 
-/** Bitta guruh kartasi (prod sh-gc): ma'lumotlar va holatga qarab amallar */
+/** Narx: chegirma bo'lsa — yorliq + chizilgan narx, ustida tafsilot (prod) */
+function PriceFact({ member }) {
+  const { t } = useTranslation(NS);
+  const discount = member.discount;
+  const price = member.course?.price ?? member.price ?? 0;
+  if (!discount) {
+    return <Fact icon={Wallet}>{t('groupsTab.perMonth', { amount: formatNumber(price) })}</Fact>;
+  }
+  const value =
+    discount.discount_type === 'percentage'
+      ? `${discount.value}%`
+      : `${formatNumber(Number(discount.value))} UZS`;
+  const hint = [
+    `${t('groupsTab.discountInfo.title')}: ${value}`,
+    discount.discount_amount != null &&
+      `${t('groupsTab.discountInfo.amount')}: −${formatNumber(discount.discount_amount)} UZS`,
+    discount.discounted_price != null &&
+      `${t('groupsTab.discountInfo.newPrice')}: ${formatNumber(discount.discounted_price)} UZS`,
+    `${t('groupsTab.discountInfo.period')}: ${fmtDate(discount.start_date)} — ${fmtDate(discount.end_date)}`,
+    discount.is_current === false && `⏳ ${t('groupsTab.discountInfo.notStarted')}`,
+    discount.comment,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  return (
+    <Fact icon={Wallet}>
+      <span className="inline-flex cursor-help items-center gap-1.5" title={hint}>
+        <Label theme={discount.is_current === false ? 'info' : 'warning'} size="xs">
+          {value}
+        </Label>
+        <span className={discount.is_current === false ? undefined : 'line-through'}>
+          {formatNumber(price)} UZS
+        </span>
+      </span>
+    </Fact>
+  );
+}
+
+/** Bitta guruh kartasi (prod sh-gc): bosilsa guruh sahifasi ochiladi */
 function GroupCard({ studentId, member, onAction }) {
   const { t } = useTranslation(NS);
+  const navigate = useNavigate();
+  const branchId = useBranchId();
   const dayShort = useDayShort();
-  const status = isFrozenExit(member) ? 'frozen' : member.status;
-  const ended = isEnded(member) && !isFrozenExit(member);
-  const balance = member.balance ?? 0;
-  const discount = member.discount;
+  const frozenExit = isFrozenExit(member);
+  const ended = isEnded(member);
+  const balance = member.balance;
   const days = member.custom_days?.length ? member.custom_days : (member.days ?? []);
-  const time =
-    member.start_time && `${member.start_time.slice(0, 5)}–${member.end_time?.slice(0, 5) ?? ''}`;
+  const open = (page, id) => navigate(branchPath(branchId, `${page}/${id}`));
 
-  const actions = [];
-  if (member.status === 'trial') {
-    actions.push({
+  const actions = [
+    frozenExit && {
+      key: 'return',
+      icon: RotateCcw,
+      label: t('oquv:frozen.return'),
+      variant: 'outlined-action',
+    },
+    ['trial', 'frozen'].includes(member.status) && {
       key: 'activate',
-      icon: Play,
-      label: t('group:detail.students.actions.activate'),
-    });
-  }
-  if (member.status === 'frozen' || isFrozenExit(member)) {
-    actions.push({
-      key: 'activate',
-      icon: Play,
-      label: t('group:detail.students.actions.activate'),
-    });
-  }
-  if (member.status === 'studying') {
-    actions.push({ key: 'freeze', icon: Snowflake, label: t('groupsTab.freeze') });
-  }
-  if (['trial', 'studying'].includes(member.status)) {
-    actions.push({ key: 'transfer', icon: ArrowRightLeft, label: t('groupsTab.transfer') });
-    if (member.days?.length > 1) {
-      actions.push({ key: 'customDays', icon: CalendarDays, label: t('customDays.edit') });
-    }
-  }
-  if (!isEnded(member)) {
-    actions.push({ key: 'remove', icon: LogOut, label: t('groupsTab.remove'), danger: true });
-  }
+      icon: CircleCheck,
+      label: t('groupsTab.activate'),
+    },
+    member.status === 'studying' && {
+      key: 'freeze',
+      icon: Snowflake,
+      label: t('groupsTab.freeze'),
+    },
+    !ended && { key: 'transfer', icon: ArrowRightLeft, label: t('groupsTab.transfer') },
+    !ended &&
+      (member.days?.length ?? 0) > 1 && {
+        key: 'customDays',
+        icon: CalendarDays,
+        label: t('customDays.edit'),
+      },
+    !ended && { key: 'remove', icon: LogOut, label: t('groupsTab.remove') },
+  ].filter(Boolean);
 
   return (
-    <article
-      className={cn(
-        'sh-inset-box sh-hover-row flex flex-col gap-3 rounded-[16px] p-4',
-        ended && 'opacity-70',
-      )}
+    <div
+      role="link"
+      tabIndex={0}
+      onClick={(event) => {
+        // Portal orqali chiqqan oynalar (popover, tasdiqlash) bosilganda o'tmaymiz
+        if (!event.currentTarget.contains(event.target)) return;
+        open(BRANCH_PAGES.groups, member.group);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' && event.target === event.currentTarget) {
+          open(BRANCH_PAGES.groups, member.group);
+        }
+      }}
+      className="sh-gc sh-gc_click sh-hover-row cursor-pointer"
     >
-      <header className="flex flex-wrap items-center gap-2">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-selection text-text-brand">
-          <UsersRound size={16} aria-hidden="true" />
-        </span>
-        <h3 className="m-0 min-w-0 flex-1 truncate text-[15px] leading-5 font-semibold">
-          {member.group_name}
-        </h3>
-        <Label theme={MEMBER_THEME[status] ?? 'normal'} size="s" dot>
-          {t(`groupsTab.statuses.${status}`)}
-        </Label>
-        <Label theme={balance < 0 ? 'danger' : balance > 0 ? 'success' : 'normal'} size="s">
-          {signedMoney(balance)} UZS
-        </Label>
-        <ScheduledExitBadge studentId={studentId} plan={member.scheduled_exit} />
-      </header>
-
-      <dl className="sh-info">
-        {member.course?.name && <Row label={t('groupsTab.course')}>{member.course.name}</Row>}
-        {member.teacher?.name && <Row label={t('groupsTab.teacher')}>{member.teacher.name}</Row>}
-        {(days.length > 0 || time) && (
-          <Row label={t('groupsTab.schedule')}>
-            {[days.map(dayShort).join(', '), time].filter(Boolean).join(' · ')}
-          </Row>
-        )}
-        {member.room && <Row label={t('groupsTab.room')}>{member.room}</Row>}
-        <Row label={t('groupsTab.price')}>
-          {discount?.is_current ? (
-            <span className="inline-flex flex-wrap items-baseline justify-end gap-1.5">
-              <s className="font-normal text-hint">{formatNumber(member.price ?? 0)}</s>
-              <span className="text-text-positive">
-                {t('groupsTab.perMonth', { amount: formatNumber(discount.discounted_price ?? 0) })}
-              </span>
-            </span>
-          ) : (
-            t('groupsTab.perMonth', { amount: formatNumber(member.price ?? 0) })
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="truncate text-[15px] leading-5 font-semibold">{member.group_name}</span>
+          <Label theme={frozenExit ? 'info' : (MEMBER_THEME[member.status] ?? 'normal')} dot>
+            {t(`groupsTab.statuses.${frozenExit ? 'frozen' : member.status}`, {
+              defaultValue: member.status,
+            })}
+          </Label>
+          {balance != null && (
+            <Label theme={balance > 0 ? 'success' : balance < 0 ? 'danger' : 'normal'} dot>
+              {balance > 0 ? '+' : balance < 0 ? '−' : ''}
+              {formatNumber(Math.abs(balance))}
+            </Label>
           )}
-        </Row>
-        {discount && (
-          <Row label={t('groupsTab.discountInfo.title')}>
-            {discount.discount_type === 'percentage'
-              ? t('discount.discountValuePercent', { value: discount.value })
-              : t('discount.discountValueFixed', { value: formatNumber(discount.value) })}
-            <span className="font-normal text-secondary">
-              {' · '}
-              {discount.is_current
-                ? discount.end_date
-                  ? t('translation:studentDetail.until', { date: fmtDate(discount.end_date) })
-                  : t('discount.unlimited')
-                : t('groupsTab.discountInfo.notStarted')}
-            </span>
-          </Row>
-        )}
-        <Row label={t('groupsTab.enrolledDate')}>
-          <span className="inline-flex items-center gap-1">
-            {fmtDate(member.enrolled_date)}
+          <ScheduledExitBadge studentId={studentId} plan={member.scheduled_exit} />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[12.5px] text-text-complementary">
+          {member.course?.name && (
+            <Fact
+              icon={BookOpen}
+              onClick={member.course.id ? () => open(BRANCH_PAGES.course, member.course.id) : null}
+            >
+              {member.course.name}
+            </Fact>
+          )}
+          {member.teacher?.name && (
+            <Fact
+              icon={UserRound}
+              onClick={
+                member.teacher.id ? () => open(BRANCH_PAGES.teacher, member.teacher.id) : null
+              }
+            >
+              {member.teacher.name}
+            </Fact>
+          )}
+          <Fact icon={Clock}>
+            {member.start_time?.slice(0, 5)}
+            {member.end_time ? `–${member.end_time.slice(0, 5)}` : ''}
+            {days.length ? ` · ${days.map(dayShort).join(', ')}` : ''}
+          </Fact>
+          {member.room && <Fact icon={DoorOpen}>{member.room}</Fact>}
+          <PriceFact member={member} />
+          <Fact icon={CalendarPlus}>
+            {t('groupsTab.enrolledShort')} {fmtDate(member.enrolled_date)}
             {!ended && (
               <button
                 type="button"
-                onClick={() => onAction('enrolledDate', member)}
+                onClick={stop(() => onAction('enrolledDate', member))}
                 title={t('groupsTab.editEnrolledDateTitle')}
                 aria-label={t('groupsTab.editEnrolledDateTitle')}
                 className="sh-row-actions rounded p-0.5 text-secondary hover:text-primary"
@@ -201,77 +261,86 @@ function GroupCard({ studentId, member, onAction }) {
                 <Pencil size={12} />
               </button>
             )}
-          </span>
-        </Row>
-        {member.activated_date && (
-          <Row label={t('groupsTab.activeFrom')}>{fmtDate(member.activated_date)}</Row>
-        )}
-        {status === 'frozen' && member.frozen_date && (
-          <Row label={t('groupsTab.freezeFrom')}>
-            {fmtDate(member.frozen_date)}
-            {member.frozen_until ? ` — ${fmtDate(member.frozen_until)}` : ''}
-          </Row>
-        )}
-        {member.status === 'left' && !isFrozenExit(member) && (
-          <Row label={t('groupsTab.leftDate')}>{fmtDate(member.left_date)}</Row>
-        )}
-        {member.status === 'transferred' && (
-          <Row label={t('groupsTab.transferredDate')}>{fmtDate(member.left_date)}</Row>
-        )}
-        {(member.exit_reason || member.exit_note) && (
-          <Row label={t('groupsHistoryTab.columns.reason')}>
-            {[member.exit_reason, member.exit_note].filter(Boolean).join(' · ')}
-          </Row>
-        )}
-      </dl>
-
-      {member.enrolled_date && <AttendanceStrip studentId={studentId} member={member} />}
-
-      {actions.length > 0 && (
-        <footer className="flex flex-wrap gap-2 border-t border-line pt-3">
-          {actions.map((action) => (
-            <Button
-              key={action.key}
-              size="m"
-              variant={action.danger ? 'outlined-danger' : 'outlined'}
-              onClick={() => onAction(action.key, member)}
+          </Fact>
+          {member.activated_date && (
+            <Fact icon={CircleCheck}>
+              {t('groupsTab.activeFromShort')} {fmtDate(member.activated_date)}
+            </Fact>
+          )}
+          {member.status === 'frozen' && member.frozen_date && (
+            <Fact icon={Snowflake} tone="info" hint={member.exit_reason}>
+              {t('groupsTab.freezeFrom')}: {fmtDate(member.frozen_date)}
+            </Fact>
+          )}
+          {frozenExit && member.left_date && (
+            <Fact icon={Snowflake} tone="info" hint={member.exit_reason}>
+              {t('groupsTab.freezeFrom')}: {fmtDate(member.left_date)}
+              {member.come_back_date ? ` → ${fmtDate(member.come_back_date)}` : ''}
+            </Fact>
+          )}
+          {member.status === 'left' && !frozenExit && member.left_date && (
+            <Fact
+              icon={LogOut}
+              tone="danger"
+              hint={[member.exit_reason, member.exit_note].filter(Boolean).join(' · ')}
             >
-              <action.icon size={14} aria-hidden="true" />
-              {action.label}
-            </Button>
-          ))}
-        </footer>
-      )}
-    </article>
+              {t('groupsTab.leftDate')}: {fmtDate(member.left_date)}
+            </Fact>
+          )}
+          {member.status === 'transferred' && member.left_date && (
+            <Fact icon={ArrowRightLeft}>
+              {t('groupsTab.transferredDate')}: {fmtDate(member.left_date)}
+            </Fact>
+          )}
+        </div>
+
+        {member.enrolled_date && <AttendanceStrip studentId={studentId} member={member} />}
+
+        {actions.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {actions.map((action) => (
+              <Button
+                key={action.key}
+                size="s"
+                variant={action.variant ?? 'outlined'}
+                onClick={stop(() => onAction(action.key, member))}
+              >
+                <action.icon size={14} aria-hidden="true" />
+                {action.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
-/** "Guruhlar" tabi: joriy guruhlar kartalari va to'lovlar tarixi (prod groupsTab) */
+/** "Guruhlar" tabi (prod Xr): joriy guruhlar kartalari va to'lovlar tarixi bitta kartada */
 export function GroupsTab({ student, onAction, onAddToGroup, onEditPayment }) {
   const { t } = useTranslation(NS);
   const groups = student.groups_data ?? [];
-  const sorted = [...groups].sort((a, b) => Number(isEnded(a)) - Number(isEnded(b)));
 
   return (
     <div className="flex flex-col gap-4">
       <UngroupedPaymentsAlert student={student} />
-      <SectionCard
-        title={t('groupsTab.currentGroups')}
-        count={groups.filter((m) => !isEnded(m)).length}
-        actions={
+      <section className="sh-card p-4 md:p-6">
+        <div className="mb-3 flex flex-row items-center justify-between gap-3">
+          <h2 className="m-0 text-[15px] leading-5 font-semibold">
+            {t('groupsTab.currentGroups')}
+          </h2>
           <Button size="m" onClick={onAddToGroup}>
             <Plus size={14} aria-hidden="true" />
-            {t('groupsTab.addToGroup')}
+            {t('detailHeader.addToGroup')}
           </Button>
-        }
-      >
-        {sorted.length === 0 ? (
-          <p className="m-0 py-6 text-center text-[13px] text-secondary">
+        </div>
+        {groups.length === 0 ? (
+          <div className="py-8 text-center text-[13px] text-secondary md:py-12 md:text-base">
             {t('groupsTab.noGroups')}
-          </p>
+          </div>
         ) : (
-          <div className="grid gap-3 xl:grid-cols-2">
-            {sorted.map((member) => (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fit,minmax(400px,1fr))] md:gap-4">
+            {groups.map((member) => (
               <GroupCard
                 key={member.id}
                 studentId={student.id}
@@ -281,8 +350,10 @@ export function GroupsTab({ student, onAction, onAddToGroup, onEditPayment }) {
             ))}
           </div>
         )}
-      </SectionCard>
-      <PaymentsHistory student={student} onEdit={onEditPayment} />
+        <div className="mt-4 md:mt-6">
+          <PaymentsHistory student={student} onEdit={onEditPayment} />
+        </div>
+      </section>
     </div>
   );
 }

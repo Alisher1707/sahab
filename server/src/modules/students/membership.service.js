@@ -57,7 +57,7 @@ export async function activateMember(client, membershipId, date, actorId) {
 /** Sinov holatiga qaytarish: joriy oy yechuvi bekor qilinadi */
 export async function setTrial(client, membershipId, actorId) {
   const member = await loadMember(client, membershipId);
-  if (member.activated_date) await recalcOnExit(client, member, member.activated_date);
+  if (member.activated_date) await recalcOnExit(client, member, member.activated_date, actorId);
   await client.query(
     `UPDATE group_students SET status = 'trial', activated_date = NULL, charge_from = NULL, updated_at = now()
       WHERE id = $1`,
@@ -71,7 +71,7 @@ export async function freezeMember(client, membershipId, opts, actorId) {
   const member = await loadMember(client, membershipId);
   const refund =
     opts.recalculate !== false && member.status === 'studying'
-      ? await recalcOnExit(client, member, opts.date)
+      ? await recalcOnExit(client, member, opts.date, actorId)
       : 0;
   await dropAttendanceFrom(client, member, opts.date);
   await client.query(
@@ -94,7 +94,7 @@ export async function leaveMember(client, membershipId, opts, actorId) {
   const member = await loadMember(client, membershipId);
   const refund =
     opts.recalculate !== false && member.status === 'studying'
-      ? await recalcOnExit(client, member, opts.date)
+      ? await recalcOnExit(client, member, opts.date, actorId)
       : 0;
   await dropAttendanceFrom(client, member, opts.date);
   const key = opts.key ?? 'left';
@@ -161,7 +161,7 @@ export async function transferMember(
 ) {
   const member = await loadMember(client, membershipId);
   if (recalculate !== false && member.status === 'studying')
-    await recalcOnExit(client, member, date);
+    await recalcOnExit(client, member, date, actorId);
   await dropAttendanceFrom(client, member, date);
   await client.query(
     `UPDATE group_students SET status = 'transferred', charge_from = NULL, left_date = $2,

@@ -176,6 +176,11 @@ const MESSAGES = {
     ru: 'Такой ученик уже существует',
     en: 'This student already exists',
   },
+  return_preview: {
+    uz: "Qaytish sanasidan oy oxirigacha {{lessons}} ta dars uchun {{amount}} so'm yechiladi",
+    ru: 'С даты возвращения до конца месяца спишется {{amount}} сум за {{lessons}} занятий',
+    en: '{{amount}} UZS for {{lessons}} lessons until the end of the month will be charged',
+  },
   server_error: {
     uz: 'Serverda xatolik yuz berdi',
     ru: 'Ошибка сервера',

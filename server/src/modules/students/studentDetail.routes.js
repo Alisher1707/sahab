@@ -287,6 +287,45 @@ studentDetailRouter.post('/activate-in-group/', async (req, res) => {
   res.json({ ok: true });
 });
 
+/**
+ * POST /management/students/return-to-group/ — "Muzlatildi" bilan chiqqan o'quvchini guruhga
+ * qaytarish (sinovsiz, darhol faol). preview: true — qancha yechilishini qaytaradi.
+ */
+studentDetailRouter.post('/return-to-group/', async (req, res) => {
+  const body = z
+    .object({
+      student_group_id: uuid,
+      active_from: isoDate.optional(),
+      preview: z.boolean().optional(),
+      confirm: z.boolean().optional(),
+    })
+    .parse(req.body);
+  const member = await findMembership(req.user.organizationId, body.student_group_id);
+  if (member.status !== 'left' || member.exit_reason_key !== 'frozen') throw badRequest();
+  const date = body.active_from ?? todayIso();
+  if (!body.confirm) {
+    const full = await queryOne(`${MEMBER_SQL} WHERE m.id = $1`, [member.id]);
+    const row = activationPreview(full, date);
+    res.json({
+      data: {
+        ...row,
+        has_charges: row.total > 0,
+        amount: row.total,
+        preview_message:
+          row.total > 0
+            ? message(req.lang, 'return_preview', {
+                lessons: row.lessons,
+                amount: row.total.toLocaleString('ru-RU').replace(/ /g, ' '),
+              })
+            : null,
+      },
+    });
+    return;
+  }
+  await transaction((client) => activateMember(client, member.id, date, req.user.id));
+  res.json({ ok: true });
+});
+
 /** POST /management/students/bulk-activate-in-group/ — { student_ids | student_group_ids, active_from, confirm } */
 studentDetailRouter.post('/bulk-activate-in-group/', async (req, res) => {
   const body = z

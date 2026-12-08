@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { Modal } from '@/components/ui/Modal';
 import { PasswordInput } from '@/components/ui/PasswordInput';
@@ -15,7 +16,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import { Spinner } from '@/components/ui/Spinner';
 import { toast } from '@/components/ui/toast';
 import { useBranchId } from '@/hooks/useBranchId';
-import { useEditStudent } from '@/hooks/useStudentDetail';
+import { useEditStudent, useRestoreStudent } from '@/hooks/useStudentDetail';
 import { useCreateStudent, useTags } from '@/hooks/useStudents';
 import { useToday } from '@/hooks/useToday';
 import { getErrorKey, getErrorMessage } from '@/services/api';
@@ -26,6 +27,7 @@ import { GroupAssignCard } from './GroupAssignCard';
 import { LeadEntryPopover } from './LeadEntryPopover';
 import { PhotoCard } from './PhotoCard';
 import { addStudentSchema, defaultValues, filledExtras, fromStudent, toPayload } from './schema';
+import { fmtDate } from '../detail/helpers';
 
 const NAMESPACES = ['student', 'common', 'sales', 'group'];
 
@@ -39,6 +41,9 @@ function AddStudentForm({ onClose, student }) {
   const create = useCreateStudent();
   const edit = useEditStudent(student?.id);
   const mutation = editing ? edit : create;
+  // Shu telefon bilan arxivdagi o'quvchi bor (409) — yangisini ochish o'rniga tiklash taklif qilinadi
+  const [archived, setArchived] = useState(null);
+  const restore = useRestoreStudent(archived?.student_id);
   const [initial] = useState(() => (editing ? fromStudent(student) : defaultValues(today)));
 
   const [extras, setExtras] = useState(() => (editing ? filledExtras(initial) : []));
@@ -65,9 +70,34 @@ function AddStudentForm({ onClose, student }) {
         toast.success(t('common:success'));
         onClose();
       },
-      onError: (error) => toast.error(getErrorMessage(error, t(getErrorKey(error)))),
+      onError: (error) => {
+        const found =
+          error?.response?.status === 409 ? error.response.data?.data?.archived_student : null;
+        if (found) setArchived(found);
+        else toast.error(getErrorMessage(error, t(getErrorKey(error))));
+      },
     });
   });
+
+  const archivedDetails = archived
+    ? [
+        archived.archived_at &&
+          `${t('modify.archivedConfirm.archivedAt')}: ${fmtDate(archived.archived_at.slice(0, 10))}`,
+        archived.archive_reason_name &&
+          `${t('modify.archivedConfirm.reason')}: ${archived.archive_reason_name}`,
+        archived.comment && `${t('modify.archivedConfirm.comment')}: ${archived.comment}`,
+      ].filter(Boolean)
+    : [];
+
+  const restoreArchived = () =>
+    restore.mutate(undefined, {
+      onSuccess: () => {
+        toast.success(t('common:success'));
+        setArchived(null);
+        onClose();
+      },
+      onError: (error) => toast.error(getErrorMessage(error, t('common:error'))),
+    });
 
   return (
     <>
@@ -290,6 +320,24 @@ function AddStudentForm({ onClose, student }) {
           </div>
         </form>
       </div>
+      <ConfirmDialog
+        open={Boolean(archived)}
+        title={t('modify.archivedConfirm.title')}
+        message={
+          <span className="whitespace-pre-line">
+            {[
+              t('modify.archivedConfirm.message', { name: archived?.full_name }),
+              archivedDetails.join('\n'),
+            ]
+              .filter(Boolean)
+              .join('\n\n')}
+          </span>
+        }
+        confirmText={t('modify.archivedConfirm.confirm')}
+        loading={restore.isPending}
+        onConfirm={restoreArchived}
+        onClose={() => setArchived(null)}
+      />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { pool, query } from '#src/db/pool.js';
 import { todayIso } from '#src/utils/request.js';
+import { recordVersion, rememberOriginal } from '#src/modules/finance/history.js';
 
 /**
  * Oylik yechuvlar (prod "Hisobdan yechish"):
@@ -132,10 +133,12 @@ export async function chargeFrom(client, member, from, actorId = null) {
   if (!part.lessons) return 0;
   const existing = await existingCharge(client, member.id, period);
   if (existing) {
+    await rememberOriginal(client, existing.id);
     await client.query(
       'UPDATE transactions SET amount = amount + $2, lessons = COALESCE(lessons, 0) + $3 WHERE id = $1',
       [existing.id, part.amount, part.lessons],
     );
+    await recordVersion(client, existing.id, 'recalc', actorId);
     return part.amount;
   }
   await client.query(
@@ -163,7 +166,7 @@ export async function chargeFrom(client, member, from, actorId = null) {
  * Chiqish (muzlatish / guruhdan chiqish) sanasidan boshlab joriy oy yechuvini kamaytiradi:
  * `date` va undan keyingi darslar uchun yechilgan summa balansga qaytadi.
  */
-export async function recalcOnExit(client, member, date) {
+export async function recalcOnExit(client, member, date, actorId = null) {
   const period = periodOf(date);
   const existing = await existingCharge(client, member.id, period);
   if (!existing) return 0;
@@ -171,10 +174,12 @@ export async function recalcOnExit(client, member, date) {
   const amount = Math.min(refund.amount, existing.amount);
   const lessons = Math.min(refund.lessons, existing.lessons ?? refund.lessons);
   if (!amount) return 0;
+  await rememberOriginal(client, existing.id);
   await client.query(
     'UPDATE transactions SET amount = amount - $2, lessons = GREATEST(COALESCE(lessons, 0) - $3, 0) WHERE id = $1',
     [existing.id, amount, lessons],
   );
+  await recordVersion(client, existing.id, 'recalc', actorId);
   return amount;
 }
 

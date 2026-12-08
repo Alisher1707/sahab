@@ -23,6 +23,9 @@ export const BRANCH_PAGES = {
   sales: 'sales',
   students: 'students',
   groups: 'groups',
+  /** Kurs va ustoz sahifalari: `${BRANCH_PAGES.course}/:id` */
+  course: 'course',
+  teacher: 'teacher',
   oquv: 'oquv',
   oquvLtv: 'oquv/ltv',
   oquvRetention: 'oquv/qolish',

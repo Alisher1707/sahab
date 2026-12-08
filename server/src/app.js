@@ -29,6 +29,7 @@ import { pipelinesRouter } from '#src/modules/sales/pipelines.routes.js';
 import { salesReportRouter } from '#src/modules/sales/salesReport.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import { settingsHistoryRouter } from '#src/modules/sales/settingsHistory.routes.js';
+import { withdrawnRouter } from '#src/modules/sales/withdrawn.routes.js';
 import {
   publicFormsRouter,
   publicSubmitRouter,
@@ -94,6 +95,7 @@ export function createApp() {
   api.use('/sales', webFormsRouter);
   api.use('/sales', settingsHistoryRouter);
   api.use('/sales', salesReportRouter);
+  api.use('/management/withdrawn-students', withdrawnRouter);
   api.use('/marketing/links', linksRouter);
   // OAuth qaytishi avtorizatsiyasiz — boshqa marketing routerlaridan oldin
   api.use('/marketing', metaCallbackRouter);

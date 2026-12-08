@@ -468,5 +468,26 @@
     "eventError": "Xato: majburiy maydon to'ldirilmagan",
     "openLead": "Lidni ochish",
     "page": "Sahifa"
+  },
+  "jadval": {
+    "rename": "Ikki marta bosib nomini o'zgartiring",
+    "addRow": "Satr qo'shish",
+    "addColumn": "Ustun qo'shish",
+    "export": "CSV yuklab olish",
+    "delete": "Daftarni o'chirish",
+    "deleteTitle": "Daftarni o'chirish",
+    "deleteMessage": "«{{name}}» daftari va undagi barcha ma'lumot o'chiriladi.",
+    "formulaHint": "Formulalar: =SUM(B2:B7), =AVERAGE, =MIN, =MAX, =COUNT, =B2-C2",
+    "notFound": "Daftar topilmadi",
+    "savedLocally": "Ma'lumot shu brauzerda saqlanadi",
+    "error": "#XATO",
+    "cycle": "#SIKL",
+    "sample": {
+      "month": "Oy",
+      "income": "Tushum",
+      "expense": "Xarajat",
+      "profit": "Sof foyda",
+      "total": "Jami"
+    }
   }
 }

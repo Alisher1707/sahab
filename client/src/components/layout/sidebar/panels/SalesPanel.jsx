@@ -17,6 +17,7 @@ import {
   Plug,
   Plus,
   Trash2,
+  UserMinus,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -212,6 +213,14 @@ export function SalesPanel({ onNavigate }) {
             />
           )}
 
+          {can(permissions, 'withdrawn_students_view') && (
+            <PanelItem
+              icon={UserMinus}
+              label={t('common:sidebar.settings.items.withdrawnStudents')}
+              active={isActive('sales/withdrawn')}
+              onClick={() => onNavigate('sales/withdrawn')}
+            />
+          )}
           {can(permissions, 'marketing_social_view') && (
             <PanelItem
               icon={MessagesSquare}

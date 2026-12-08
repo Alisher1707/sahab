@@ -150,7 +150,12 @@ export function useDaftarlar() {
 
   const remove = useCallback((id) => writeDaftarlar(snapshot.filter((d) => d.id !== id)), []);
 
-  return { daftarlar, add, remove };
+  const rename = useCallback(
+    (id, nom) => writeDaftarlar(snapshot.map((d) => (d.id === id ? { ...d, nom } : d))),
+    [],
+  );
+
+  return { daftarlar, add, remove, rename };
 }
 
 /* --- Lid manbalari: manbalar, teglar, sayt formalari --- */
@@ -215,3 +220,16 @@ export const useBulkMove = () => useSalesMutation(salesService.bulkMove);
 export const useBulkAssign = () => useSalesMutation(salesService.bulkAssign);
 export const useBulkTags = () => useSalesMutation(salesService.bulkTags);
 export const useBulkDelete = () => useSalesMutation(salesService.bulkDelete);
+
+/* --- Chiqib ketganlar --- */
+export const useWithdrawn = (params) =>
+  useQuery({
+    queryKey: ['sales', 'withdrawn', params],
+    queryFn: () => salesService.withdrawn(params),
+    placeholderData: (previous) => previous,
+  });
+export const useUpdateWithdrawn = () =>
+  useSalesMutation(salesService.updateWithdrawn, [['sales', 'withdrawn']]);
+
+export const useChats = (params) =>
+  useQuery({ queryKey: ['sales', 'chats', params], queryFn: () => salesService.chats(params) });

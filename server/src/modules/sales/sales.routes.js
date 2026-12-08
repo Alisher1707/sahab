@@ -14,3 +14,26 @@ salesRouter.get('/leads/entry-plan/preview/', async (req, res) => {
   );
   res.json(rows);
 });
+
+/**
+ * GET /sales/chats/ — mijozlar bilan yozishmalar (Telegram bot, Instagram Direct, Messenger).
+ * Kanallar ulanmaguncha ro'yxat bo'sh; ulanish Lid manbalari / Marketing → Ulash'da.
+ */
+salesRouter.get('/chats/', async (req, res) => {
+  const connections = await query(
+    `SELECT provider FROM marketing_connections WHERE organization_id = $1`,
+    [req.user.organizationId],
+  );
+  res.json({
+    data: {
+      results: [],
+      count: 0,
+      summary: { unread: 0, awaiting: 0 },
+      channels: {
+        telegram: false,
+        instagram: connections.some((row) => row.provider === 'meta'),
+        messenger: connections.some((row) => row.provider === 'meta'),
+      },
+    },
+  });
+});

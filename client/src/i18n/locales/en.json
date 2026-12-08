@@ -468,5 +468,26 @@
     "eventError": "Error: a required field is empty",
     "openLead": "Open lead",
     "page": "Page"
+  },
+  "jadval": {
+    "rename": "Double-click to rename",
+    "addRow": "Add row",
+    "addColumn": "Add column",
+    "export": "Download CSV",
+    "delete": "Delete notebook",
+    "deleteTitle": "Delete notebook",
+    "deleteMessage": "Notebook «{{name}}» and all its data will be deleted.",
+    "formulaHint": "Formulas: =SUM(B2:B7), =AVERAGE, =MIN, =MAX, =COUNT, =B2-C2",
+    "notFound": "Notebook not found",
+    "savedLocally": "Data is stored in this browser",
+    "error": "#ERROR",
+    "cycle": "#CYCLE",
+    "sample": {
+      "month": "Month",
+      "income": "Income",
+      "expense": "Expense",
+      "profit": "Net profit",
+      "total": "Total"
+    }
   }
 }

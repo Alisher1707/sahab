@@ -79,6 +79,9 @@ export const router = createBrowserRouter([
             path: 'pipelines/:pipelineId/leads/:leadId',
             lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
           },
+          { path: 'chats', lazy: lazyPage(() => import('@/pages/sales/ChatsPage')) },
+          { path: 'withdrawn', lazy: lazyPage(() => import('@/pages/sales/WithdrawnPage')) },
+          { path: 'jadval/:daftarId', lazy: lazyPage(() => import('@/pages/sales/JadvalPage')) },
           {
             path: 'settings-history',
             lazy: lazyPage(() => import('@/pages/sales/SettingsHistoryPage')),

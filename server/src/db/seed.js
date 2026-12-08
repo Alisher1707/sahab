@@ -356,6 +356,50 @@ export async function seed() {
         });
       }
     }
+    // Guruhdan chiqib ketganlar (Sotuv → Chiqib ketganlar sahifasi uchun)
+    const { rows: leaveReasons } = await client.query(
+      "SELECT id FROM reasons WHERE organization_id = $1 AND kind = 'leave' ORDER BY sort",
+      [org],
+    );
+    const daysAgoIso = (n) => {
+      const date = new Date();
+      date.setDate(date.getDate() - n);
+      return date.toISOString().slice(0, 10);
+    };
+    const groupList = Object.values(groups);
+    for (const [i, [fullName, phone, from, leftDays, note]] of [
+      ['Ergashev Doniyor', '901112201', 'trial', 3, 'Sinov darsidan keyin qaytmadi'],
+      ['Yusupova Malika', '901112202', 'active', 9, "Ish vaqti o'zgardi"],
+      ['Qodirov Bekzod', '901112203', 'active', 16, 'Boshqa markazga ketdi'],
+      ['Rahimova Sevinch', '901112204', 'frozen', 24, 'Muzlatishdan qaytmadi'],
+      ['Toshmatov Islom', '901112205', 'active', 37, ''],
+    ].entries()) {
+      const group = groupList[i % groupList.length];
+      const student = await insert(client, 'students', {
+        organization_id: org,
+        branch_id: SAYXUN,
+        full_name: fullName,
+        phone_number: `+998${phone}`,
+        gender: isFemale(fullName) ? 'female' : 'male',
+        joined_date: daysAgoIso(leftDays + 45),
+        created_by: admin,
+      });
+      const enrolled = daysAgoIso(leftDays + 40);
+      await insert(client, 'group_students', {
+        group_id: group.id,
+        student_id: student,
+        status: 'left',
+        enrolled_date: enrolled,
+        trial_date: enrolled,
+        activated_date: from === 'trial' ? null : daysAgoIso(leftDays + 35),
+        frozen_date: from === 'frozen' ? daysAgoIso(leftDays + 10) : null,
+        left_date: daysAgoIso(leftDays),
+        exit_reason_id: leaveReasons[i % Math.max(leaveReasons.length, 1)]?.id ?? null,
+        exit_reason_key: from === 'frozen' ? 'frozen' : null,
+        exit_note: note,
+      });
+    }
+
     await seedMarketing(client, { org, admin, insert, courses, students: studentIds });
   });
   console.log("✓ seed: IT Live academy (2 filial, 5 guruh, 26 o'quvchi)");

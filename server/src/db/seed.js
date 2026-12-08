@@ -257,11 +257,15 @@ export async function seed() {
         `${enrolled}T12:00:00+05:00`,
       );
 
-      // Balans = to'lov − hisoblangan to'lov (oylik narx)
-      const charge = balance > 0 ? group.price - balance : group.price;
-      const paid = charge + balance;
+      // Yechuv — oy darslariga mutanosib (oy o'rtasida qo'shilsa qisman), balans = to'lov − yechuv
       const schedule = { days: group.days, group_start_date: group.startDate };
       const chargeFrom = enrolled > '2026-12-01' ? enrolled : '2026-12-01';
+      const monthLessons = lessonDates(schedule, '2026-12-01', '2026-12-31').length;
+      const chargedLessons = lessonDates(schedule, chargeFrom, '2026-12-31').length;
+      const charge = monthLessons
+        ? Math.round((group.price * chargedLessons) / monthLessons)
+        : group.price;
+      const paid = Math.max(charge + balance, 0);
       await insert(client, 'transactions', {
         organization_id: org,
         branch_id: SAYXUN,

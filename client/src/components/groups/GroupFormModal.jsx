@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FormCard } from '@/components/students/addStudent/FormCard';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { FormField } from '@/components/ui/FormField';
 import { FormModal } from '@/components/ui/FormModal';
@@ -27,6 +28,7 @@ import {
   useUpdateGroup,
 } from '@/hooks/useGroupDetail';
 import { getErrorMessage } from '@/services/api';
+import { groupDetailService } from '@/services/groupDetail.service';
 import { parseIsoDate, toIsoDate } from '@/utils/date';
 import { formatNumber } from '@/utils/number';
 
@@ -208,6 +210,7 @@ export function GroupFormModal({ group, onClose, onSaved }) {
   );
   const [customRoom, setCustomRoom] = useState(Boolean(group?.custom_capacity));
   const [perDay, setPerDay] = useState((group?.day_schedules?.length ?? 0) > 0);
+  const [impact, setImpact] = useState(null);
   const set = (key) => (value) => {
     setValues((state) => ({ ...state, [key]: value }));
     setErrors((state) => ({ ...state, [key]: null }));
@@ -289,6 +292,21 @@ export function GroupFormModal({ group, onClose, onSaved }) {
         : [],
       ...(editing ? {} : { branch: branchId }),
     };
+    const removed = editing && group.days.some((day) => !values.days.includes(day));
+    if (removed) {
+      groupDetailService
+        .customDaysImpact(group.id, values.days)
+        .then((impact) => {
+          if (impact?.count) setImpact({ ...impact, payload });
+          else save(payload);
+        })
+        .catch(() => save(payload));
+      return;
+    }
+    save(payload);
+  };
+
+  const save = (payload) =>
     mutation.mutate(payload, {
       onSuccess: (saved) => {
         toast.success(t('common:success'));
@@ -297,7 +315,6 @@ export function GroupFormModal({ group, onClose, onSaved }) {
       },
       onError: (error) => toast.error(getErrorMessage(error, t('common:error'))),
     });
-  };
 
   const message = (key) => errors[key] && t(errors[key]);
 
@@ -608,6 +625,36 @@ export function GroupFormModal({ group, onClose, onSaved }) {
           )}
         </FormCard>
       </form>
+      <ConfirmDialog
+        open={Boolean(impact)}
+        title={t('modify.customDaysImpact.title', { count: impact?.count ?? 0 })}
+        message={
+          <span className="flex flex-col gap-2">
+            <span>{t('modify.customDaysImpact.message')}</span>
+            <span className="flex max-h-[40vh] flex-col gap-1.5 overflow-y-auto">
+              {impact?.students.map((student) => (
+                <span key={student.student_id} className="flex flex-wrap items-baseline gap-x-2">
+                  <b className="text-primary">{student.student_name}</b>
+                  <span>
+                    {student.old_days.map(dayName).join(', ')} →{' '}
+                    {student.cleared
+                      ? t('modify.customDaysImpact.allDays')
+                      : student.new_days.map(dayName).join(', ')}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>
+        }
+        confirmText={t('modify.customDaysImpact.confirm')}
+        loading={mutation.isPending}
+        onClose={() => setImpact(null)}
+        onConfirm={() => {
+          const payload = impact.payload;
+          setImpact(null);
+          save(payload);
+        }}
+      />
     </FormModal>
   );
 }

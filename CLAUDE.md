@@ -28,7 +28,8 @@ client/
       layout/        AuthLayout, CloudScene, AppLayout, helpMode (context), sidebar/
       auth/          AuthHeading, OrganizationBadge
       students/      list/ (ommaviy amallar oynalari), detail/ (talaba sahifasi: tabs/, modals/), addStudent/
-      groups/        GroupFormModal (yaratish/tahrirlash), detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali, izohlar, tarix)
+      groups/        GroupFormModal, GroupListModals, detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali
+                     va sana amallari, chegirmalar, imtihonlar, izohlar, tarix)
     pages/           auth/, dashboard/ (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
     hooks/           useTheme, useAccount, useDashboard, useBranchId, useToday, useElementWidth, ...
     services/        api (axios), *.service.js, tokenStorage, mocks (vaqtinchalik)

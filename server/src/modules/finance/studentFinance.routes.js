@@ -15,6 +15,8 @@ import { message } from '#src/utils/i18n.js';
 import { isUuid, todayIso } from '#src/utils/request.js';
 import { saveUpload, singleFile, uploadPath } from '#src/utils/upload.js';
 
+import { recalcCurrentCharge } from '#src/modules/billing/billing.js';
+
 import { loadHistory, recordVersion, rememberOriginal } from './history.js';
 
 export const studentFinanceRouter = Router({ mergeParams: true });
@@ -478,7 +480,7 @@ studentFinanceRouter.post('/transfer-to-student/', async (req, res) => {
 const DISCOUNT_SQL = `
   SELECT d.id, d.group_id AS "group", g.name AS group_name,
          CASE d.kind WHEN 'percent' THEN 'percentage' ELSE 'fixed' END AS discount_type,
-         d.value, d.start_date, d.end_date, d.comment, d.created_at,
+         d.value, d.start_date, d.end_date, d.comment, d.created_at, d.is_active,
          concat_ws(' ', u.first_name, u.last_name) AS created_by_name
     FROM discounts d
     LEFT JOIN groups g ON g.id = d.group_id
@@ -511,7 +513,7 @@ const discountSchema = z
 studentFinanceRouter.post('/discounts/', async (req, res) => {
   const body = discountSchema.parse(req.body);
   const student = await studentOf(req);
-  groupOf(student, body.group);
+  const member = groupOf(student, body.group);
   await transaction(async (client) => {
     await client.query(
       `UPDATE discounts SET deleted_at = now()
@@ -533,6 +535,7 @@ studentFinanceRouter.post('/discounts/', async (req, res) => {
         req.user.id,
       ],
     );
+    await recalcCurrentCharge(client, member.id, req.user.id);
     await log(client, req, student.id, 'discount_created', {
       group: body.group,
       discount_type: body.discount_type,
@@ -553,6 +556,10 @@ studentFinanceRouter.delete('/discounts/:discountId/', async (req, res) => {
   if (!row) throw notFound();
   await transaction(async (client) => {
     await client.query('UPDATE discounts SET deleted_at = now() WHERE id = $1', [row.id]);
+    const member = student.groups_data.find((m) => m.group === row.group_id);
+    if (member && req.query.recalculate !== 'false') {
+      await recalcCurrentCharge(client, member.id, req.user.id);
+    }
     await log(client, req, student.id, 'discount_deleted', { group: row.group_id });
   });
   res.status(204).end();

@@ -14,6 +14,10 @@ export const groupKeys = {
     !!showAll,
   ],
   notes: (id) => ['group-notes', id],
+  topics: (id, month) => ['group-topics', id, month ?? 'all'],
+  discounts: (id) => ['group-discounts', id],
+  exams: (id) => ['group-exams', id],
+  examResults: (id) => ['exam-results', id],
   activities: (id) => ['group-activities', id],
   courses: ['courses'],
   rooms: (branchId) => ['rooms', branchId ?? 'all'],
@@ -35,6 +39,38 @@ export const useGroupAttendance = (id, { month, ordering, showAll } = {}) =>
   useQuery({
     queryKey: groupKeys.attendance(id, month, ordering, showAll),
     queryFn: () => service.attendance(id, { month, ordering, showAll }),
+    enabled: !!id,
+    placeholderData: (previous) => previous,
+  });
+
+export const useLessonTopics = (id, month) =>
+  useQuery({
+    queryKey: groupKeys.topics(id, month),
+    queryFn: () => service.topics(id, month),
+    enabled: !!id,
+  });
+
+export const useGroupDiscounts = (id) =>
+  useQuery({
+    queryKey: groupKeys.discounts(id),
+    queryFn: () => service.discounts(id),
+    enabled: !!id,
+  });
+
+export const useGroupExams = (id) =>
+  useQuery({ queryKey: groupKeys.exams(id), queryFn: () => service.exams(id), enabled: !!id });
+
+export const useExamResults = (id) =>
+  useQuery({
+    queryKey: groupKeys.examResults(id),
+    queryFn: () => service.examResults(id),
+    enabled: !!id,
+  });
+
+export const useAttendanceHistory = (id, page) =>
+  useQuery({
+    queryKey: ['group-attendance-history', id, page],
+    queryFn: () => service.attendanceHistory(id, page),
     enabled: !!id,
     placeholderData: (previous) => previous,
   });
@@ -84,6 +120,12 @@ function useGroupMutation(mutationFn) {
         'group-attendance',
         'group-notes',
         'group-activities',
+        'group-topics',
+        'group-discounts',
+        'group-exams',
+        'group-attendance-history',
+        'exam-results',
+        'student-payments',
         'student',
         'students',
         'student-attendance',
@@ -105,6 +147,21 @@ export const useUpdateGroupAttendance = () =>
   useGroupMutation(({ id, ...payload }) => service.updateAttendance(id, payload));
 export const useDeleteGroupAttendance = () => useGroupMutation(service.deleteAttendance);
 export const useCreateGroupNote = () => useGroupMutation(service.createNote);
+export const useRescheduleLesson = () => useGroupMutation(service.reschedule);
+export const useCreateGroupDiscount = () => useGroupMutation(service.createDiscount);
+export const useSaveExam = () => useGroupMutation(service.saveExam);
+export const useImportGroupStudents = () => useGroupMutation(service.importStudents);
+export const useDeleteExam = () => useGroupMutation(service.deleteExam);
+export const useSubmitExamResults = () => useGroupMutation(service.submitExamResults);
+export const useUpdateGroupDiscount = () => useGroupMutation(service.updateDiscount);
+export const useDeleteGroupDiscount = () => useGroupMutation(service.deleteDiscount);
+export const useCancelLesson = () => useGroupMutation(service.cancelLesson);
+export const useUncancelLesson = () => useGroupMutation(service.uncancelLesson);
+export const useSaveTopic = () => useGroupMutation(service.saveTopic);
+export const useDeleteTopic = () => useGroupMutation(service.deleteTopic);
+export const useAssignSubstitute = () => useGroupMutation(service.assignSubstitute);
+export const useRemoveSubstitute = () => useGroupMutation(service.removeSubstitute);
+export const useDecideOverlap = () => useGroupMutation(service.decideOverlap);
 /** Guruhga o'quvchilar qo'shish: { studentIds, groupIds, enrolledDate, status } */
 export const useEnrollToGroup = () => useGroupMutation(studentsService.enrollMany);
 export const useUpdateGroupNote = () => useGroupMutation(service.updateNote);

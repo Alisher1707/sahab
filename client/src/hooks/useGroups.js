@@ -24,3 +24,15 @@ export function useCompleteGroup() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['groups'] }),
   });
 }
+
+function useGroupsMutation(mutationFn) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['groups'] }),
+  });
+}
+
+export const useBulkUpdateGroups = () => useGroupsMutation(groupsService.bulkUpdate);
+export const useReorderGroups = () => useGroupsMutation(groupsService.reorder);
+export const useImportGroups = () => useGroupsMutation(groupsService.importGroups);

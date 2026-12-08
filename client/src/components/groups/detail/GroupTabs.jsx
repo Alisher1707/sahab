@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { PlainDialog } from '@/components/ui/PlainDialog';
 import { Spinner } from '@/components/ui/Spinner';
@@ -10,6 +11,7 @@ import { TextArea } from '@/components/ui/TextArea';
 import { toast } from '@/components/ui/toast';
 import { useProfile } from '@/hooks/useAccount';
 import {
+  useAttendanceHistory,
   useCreateGroupNote,
   useDeleteGroupNote,
   useGroupActivities,
@@ -167,11 +169,74 @@ export function GroupNotesTab({ groupId }) {
 }
 
 const PAGE_SIZE = 20;
+const MARK_KEY = { '+': 'present', 1: 'late', '-': 'absent', 0: 'excused' };
+
+/** Davomat tarixi (prod Fn): kim, qachon, qaysi o'quvchiga qanday belgi qo'ydi */
+function AttendanceHistoryList({ groupId }) {
+  const { t } = useTranslation(['attendance-history', 'group']);
+  const [page, setPage] = useState(1);
+  const { data, isLoading } = useAttendanceHistory(groupId, page);
+  const rows = data?.results?.data ?? [];
+  const pages = Math.ceil((data?.count ?? 0) / 30);
+  const mark = (code) => (code ? t(`marks.${MARK_KEY[code]}`) : '');
+  const day = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-12">
+        <Spinner />
+      </div>
+    );
+  }
+  if (!rows.length) {
+    return <div className="py-12 text-center text-[13px] text-secondary">{t('empty')}</div>;
+  }
+  return (
+    <>
+      <ol className="m-0 flex list-none flex-col p-0">
+        {rows.map((row) => (
+          <li key={row.id} className="flex gap-3 border-b border-line py-2.5 last:border-b-0">
+            <span className="w-32 shrink-0 text-xs text-secondary tabular-nums">
+              {fmtDateTime(row.created_at)}
+            </span>
+            <span className="min-w-0 flex-1 text-[13px]">
+              <b>{row.actor_name ?? t('unknownAuthor')}</b>{' '}
+              {t(`actions.${row.action}`, { defaultValue: row.action })}
+              {row.student_name ? `: ${row.student_name}` : ` · ${t('wholeGroup')}`}
+              <span className="block text-xs text-secondary">
+                {day(row.date)}
+                {row.from_status && ` · ${mark(row.from_status)}`}
+                {row.to_status && ` → ${mark(row.to_status)}`}
+                {row.payload?.to && ` → ${day(row.payload.to)}`}
+                {row.payload?.name && ` · ${row.payload.name}`}
+                {row.payload?.reason && ` · ${row.payload.reason}`}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      {pages > 1 && (
+        <div className="mt-2 flex items-center justify-end gap-2 border-t border-line pt-4">
+          <Button size="s" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            ‹
+          </Button>
+          <span className="text-xs text-secondary">
+            {page} / {pages}
+          </span>
+          <Button size="s" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+            ›
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
 
 /** "Tarix" tabi (prod ho): guruh bo'yicha amallar */
 export function GroupHistoryTab({ groupId }) {
-  const { t } = useTranslation(['group', 'translation']);
+  const { t } = useTranslation(['group', 'translation', 'attendance-history']);
   const [page, setPage] = useState(1);
+  const [segment, setSegment] = useState('group');
   const { data, isLoading } = useGroupActivities(groupId, page);
   const rows = data?.results?.data ?? [];
   const total = data?.count ?? 0;
@@ -187,8 +252,19 @@ export function GroupHistoryTab({ groupId }) {
     <div className="flex flex-col">
       <div className="mb-4 flex flex-wrap items-center gap-3 sm:mb-6">
         <span className="text-[15px] font-semibold">{t('detail.tabs.history')}</span>
+        <SegmentedControl
+          size="s"
+          value={segment}
+          onChange={setSegment}
+          options={[
+            { value: 'group', label: t('attendance-history:segment.group') },
+            { value: 'attendance', label: t('attendance-history:segment.attendance') },
+          ]}
+        />
       </div>
-      {isLoading ? (
+      {segment === 'attendance' ? (
+        <AttendanceHistoryList groupId={groupId} />
+      ) : isLoading ? (
         <div className="flex justify-center py-12">
           <Spinner />
         </div>

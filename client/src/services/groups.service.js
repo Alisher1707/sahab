@@ -60,6 +60,43 @@ export const groupsService = {
     return data;
   },
 
+  /** { ids, teacher_id?, course_id?, room_id?, tag_ids_add?, tag_ids_remove? } */
+  async bulkUpdate(payload) {
+    const { data } = await api.post('/management/groups/bulk-update/', payload);
+    return data;
+  },
+
+  /** Sudrab tartiblash: orders = [{ id, order }] */
+  async reorder(orders) {
+    const { data } = await api.post('/management/groups/reorder/', { orders });
+    return data;
+  },
+
+  async exportExcel(branchId, { search, f } = {}) {
+    const { data } = await api.get('/management/groups/export-groups-excel/', {
+      params: { ...branchParams(branchId), ...(search ? { search } : {}), ...(f ? { f } : {}) },
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async downloadImportTemplate() {
+    const { data } = await api.get('/management/groups/import-groups-template/', {
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async importGroups({ file, branchId }) {
+    const form = new FormData();
+    form.append('file', file);
+    const { data } = await api.post('/management/groups/import-groups/', form, {
+      params: branchParams(branchId),
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return { message: data.message, ...data.data };
+  },
+
   /** Guruhni yakunlash (qaytarib bo'lmaydi) */
   async complete(id) {
     if (env.isMock('groups')) {

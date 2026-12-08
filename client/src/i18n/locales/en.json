@@ -389,8 +389,18 @@
       "group_finished": "Group finished",
       "group_restored": "Group reactivated",
       "note_created": "Note added",
-      "note_deleted": "Note deleted"
+      "note_deleted": "Note deleted",
+      "lesson_rescheduled": "Lesson day changed: {{from}} → {{to}}",
+      "lesson_canceled": "Lesson canceled: {{date}}",
+      "lesson_uncanceled": "Lesson restored: {{date}}",
+      "substitute_assigned": "Substitute teacher assigned: {{name}}",
+      "substitute_removed": "Substitute teacher removed: {{name}}",
+      "exam_created": "Exam created: {{name}}",
+      "exam_deleted": "Exam deleted: {{name}}"
     },
-    "system": "System"
+    "system": "System",
+    "editExam": "Edit exam",
+    "deleteExam": "Delete exam",
+    "deleteExamConfirm": "Delete this exam?"
   }
 }

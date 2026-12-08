@@ -3,14 +3,17 @@ import {
   CalendarClock,
   CircleCheck,
   Clock,
+  Download,
   LogOut,
   RotateCcw,
   Snowflake,
   StickyNote,
   Trash2,
+  Upload,
   UserRound,
   Wallet,
 } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -20,7 +23,12 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { Select } from '@/components/ui/Select';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useBranchId } from '@/hooks/useBranchId';
-import { useHideGroupNotePreview } from '@/hooks/useGroupDetail';
+import { ImportStudentsModal } from '@/components/students/list/ImportStudentsModal';
+import { Button } from '@/components/ui/Button';
+import { toast } from '@/components/ui/toast';
+import { useHideGroupNotePreview, useImportGroupStudents } from '@/hooks/useGroupDetail';
+import { groupDetailService } from '@/services/groupDetail.service';
+import { downloadBlob } from '@/utils/exportCsv';
 import { cn } from '@/utils/cn';
 import { formatNumber } from '@/utils/number';
 import { formatPhone } from '@/utils/phone';
@@ -219,6 +227,19 @@ export function GroupSidebar({
 }) {
   const { t } = useTranslation('group');
   const hideNote = useHideGroupNotePreview();
+  const importMutation = useImportGroupStudents();
+  const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const exportExcel = async () => {
+    setExporting(true);
+    try {
+      downloadBlob(`${group.name}.xlsx`, await groupDetailService.exportExcel(group.id, showAll));
+    } catch {
+      toast.error(t('detail.exportExcelError'));
+    } finally {
+      setExporting(false);
+    }
+  };
   const schedules = [...(group.day_schedules ?? [])].sort((a, b) => a.day - b.day);
   const perDay =
     schedules.length > 0 &&
@@ -266,19 +287,42 @@ export function GroupSidebar({
             {t('detail.tabs.students')}
             <span className="sh-card__count">{students.length}</span>
           </span>
-          <div className="w-36">
-            <Select
+          <div className="flex items-center gap-1">
+            <div className="w-32">
+              <Select
+                size="s"
+                value={ordering || null}
+                onChange={(value) => onOrderingChange(value ?? '')}
+                placeholder={t('detail.sidebar.filters.ordering')}
+                options={[
+                  { value: 'a_z', label: 'A → Z' },
+                  { value: 'z_a', label: 'Z → A' },
+                  { value: 'newest', label: t('detail.sidebar.filters.newest') },
+                  { value: 'oldest', label: t('detail.sidebar.filters.oldest') },
+                ]}
+              />
+            </div>
+            <Button
+              variant="flat"
               size="s"
-              value={ordering || null}
-              onChange={(value) => onOrderingChange(value ?? '')}
-              placeholder={t('detail.sidebar.filters.ordering')}
-              options={[
-                { value: 'a_z', label: 'A → Z' },
-                { value: 'z_a', label: 'Z → A' },
-                { value: 'newest', label: t('detail.sidebar.filters.newest') },
-                { value: 'oldest', label: t('detail.sidebar.filters.oldest') },
-              ]}
-            />
+              iconOnly
+              loading={exporting}
+              title={t('detail.header.exportExcel')}
+              aria-label={t('detail.header.exportExcel')}
+              onClick={exportExcel}
+            >
+              {!exporting && <Download size={14} />}
+            </Button>
+            <Button
+              variant="flat"
+              size="s"
+              iconOnly
+              title={t('detail.header.importExcel')}
+              aria-label={t('detail.header.importExcel')}
+              onClick={() => setImporting(true)}
+            >
+              <Upload size={14} />
+            </Button>
           </div>
         </div>
         <div className="flex flex-col gap-0.5">
@@ -370,6 +414,17 @@ export function GroupSidebar({
             </div>
           </div>
         </div>
+      )}
+      {importing && (
+        <ImportStudentsModal
+          onClose={() => setImporting(false)}
+          fetchTemplate={groupDetailService.downloadImportTemplate}
+          mutation={{
+            ...importMutation,
+            mutate: (vars, options) =>
+              importMutation.mutate({ groupId: group.id, file: vars.file }, options),
+          }}
+        />
       )}
     </section>
   );

@@ -11,11 +11,15 @@ import { studentsService } from '@/services/students.service';
 import { cn } from '@/utils/cn';
 import { downloadBlob } from '@/utils/exportCsv';
 
-/** Exceldan o'quvchilarni import qilish (prod ExcelImportModal): fayl, shablon, natija */
-export function ImportStudentsModal({ branchId, onClose }) {
+/**
+ * Exceldan o'quvchilarni import qilish (prod ExcelImportModal): fayl, shablon, natija.
+ * Guruh sahifasidan: `mutation` (guruhga import) va `fetchTemplate` (guruh shabloni) beriladi.
+ */
+export function ImportStudentsModal({ branchId, onClose, mutation, fetchTemplate, title }) {
   const { t } = useTranslation(['group', 'student', 'common']);
   const inputRef = useRef(null);
-  const importer = useImportStudents();
+  const studentsImporter = useImportStudents();
+  const importer = mutation ?? studentsImporter;
   const [file, setFile] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [result, setResult] = useState(null);
@@ -33,7 +37,10 @@ export function ImportStudentsModal({ branchId, onClose }) {
   const downloadTemplate = async () => {
     setDownloading(true);
     try {
-      downloadBlob('students_import_template.xlsx', await studentsService.downloadImportTemplate());
+      downloadBlob(
+        'students_import_template.xlsx',
+        await (fetchTemplate ?? studentsService.downloadImportTemplate)(),
+      );
     } catch {
       toast.error(t('student:excel.downloadTemplateError'));
     } finally {
@@ -84,7 +91,7 @@ export function ImportStudentsModal({ branchId, onClose }) {
       onClose={close}
       dismissible={!busy}
       width="w-[520px]"
-      title={t('student:excel.import')}
+      title={title ?? t('student:excel.import')}
       headerEnd={
         !busy && (
           <Button variant="flat" size="s" iconOnly aria-label={t('common:close')} onClick={close}>

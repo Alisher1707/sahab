@@ -79,7 +79,7 @@ export async function loadStudents(
                                    ELSE d.value END)
                                  FROM discounts d
                                 WHERE d.student_id = s.id AND d.group_id = g.id
-                                  AND d.deleted_at IS NULL
+                                  AND d.deleted_at IS NULL AND d.is_active
                                   AND (d.end_date IS NULL OR d.end_date >= CURRENT_DATE)
                                 ORDER BY d.created_at DESC LIMIT 1),
                   'teacher', CASE WHEN te.id IS NULL THEN NULL
@@ -114,7 +114,7 @@ export async function loadStudents(
        ) gs ON true
        LEFT JOIN LATERAL (
          SELECT true AS has_discount FROM discounts d
-          WHERE d.student_id = s.id AND d.deleted_at IS NULL
+          WHERE d.student_id = s.id AND d.deleted_at IS NULL AND d.is_active
             AND (d.end_date IS NULL OR d.end_date >= CURRENT_DATE) LIMIT 1
        ) dc ON true
        LEFT JOIN LATERAL (

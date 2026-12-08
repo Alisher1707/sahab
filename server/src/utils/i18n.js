@@ -181,6 +181,65 @@ const MESSAGES = {
     ru: 'С даты возвращения до конца месяца спишется {{amount}} сум за {{lessons}} занятий',
     en: '{{amount}} UZS for {{lessons}} lessons until the end of the month will be charged',
   },
+  attendance_canceled: {
+    uz: 'Bu kungi dars bekor qilingan',
+    ru: 'Занятие в этот день отменено',
+    en: 'The lesson on this day is canceled',
+  },
+  lesson_exists: {
+    uz: 'Bu kunda guruhning darsi allaqachon bor',
+    ru: 'В этот день у группы уже есть занятие',
+    en: 'The group already has a lesson on this day',
+  },
+  lesson_rescheduled: {
+    uz: "Dars kuni o'zgartirildi",
+    ru: 'День занятия изменён',
+    en: 'Lesson day changed',
+  },
+  lesson_canceled: { uz: 'Dars bekor qilindi', ru: 'Занятие отменено', en: 'Lesson canceled' },
+  lesson_uncanceled: {
+    uz: 'Dars qayta tiklandi',
+    ru: 'Занятие восстановлено',
+    en: 'Lesson restored',
+  },
+  substitute_assigned: {
+    uz: 'Vaqtinchalik ustoz biriktirildi.',
+    ru: 'Временный учитель назначен.',
+    en: 'Substitute teacher assigned.',
+  },
+  substitute_removed: {
+    uz: 'Vaqtinchalik ustoz bekor qilindi.',
+    ru: 'Временный учитель отменён.',
+    en: 'Substitute teacher removed.',
+  },
+  teacher_overlap: {
+    uz: 'Bir ustoz ikki guruhda dars bera olmaydi',
+    ru: 'Один учитель не может вести две группы одновременно',
+    en: 'One teacher cannot teach two groups at the same time',
+  },
+  import_groups_done: {
+    uz: "{{created}} ta guruh qo'shildi, {{skipped}} ta o'tkazib yuborildi",
+    ru: 'Добавлено групп: {{created}}, пропущено: {{skipped}}',
+    en: '{{created}} groups added, {{skipped}} skipped',
+  },
+  import_row_group_name: {
+    uz: 'Guruh nomi kiritilmagan',
+    ru: 'Не указано название группы',
+    en: 'Group name is missing',
+  },
+  import_row_course: { uz: 'Kurs topilmadi', ru: 'Курс не найден', en: 'Course not found' },
+  import_row_days: {
+    uz: "Dars kunlari noto'g'ri",
+    ru: 'Неверные дни занятий',
+    en: 'Invalid lesson days',
+  },
+  import_row_time: {
+    uz: "Boshlanish vaqti noto'g'ri",
+    ru: 'Неверное время начала',
+    en: 'Invalid start time',
+  },
+  import_row_teacher: { uz: 'Ustoz topilmadi', ru: 'Учитель не найден', en: 'Teacher not found' },
+  import_row_room: { uz: 'Xona topilmadi', ru: 'Кабинет не найден', en: 'Room not found' },
   server_error: {
     uz: 'Serverda xatolik yuz berdi',
     ru: 'Ошибка сервера',

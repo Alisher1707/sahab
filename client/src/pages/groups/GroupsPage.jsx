@@ -15,6 +15,8 @@ import { Link, useNavigate } from 'react-router';
 
 import { FilterBar } from '@/components/filters/FilterBar';
 import { EditGroupModal, GroupFormModal } from '@/components/groups/GroupFormModal';
+import { BulkEditGroupsModal, GroupSmsModal } from '@/components/groups/GroupListModals';
+import { ImportStudentsModal } from '@/components/students/list/ImportStudentsModal';
 import { FilterPanel } from '@/components/filters/FilterPanel';
 import { PageHead } from '@/components/layout/PageHead';
 import { BatchActionsBar } from '@/components/list/BatchActionsBar';
@@ -35,10 +37,16 @@ import { useFilterPanel } from '@/hooks/useFilterPanel';
 import { useFilterFacets, useFilterSchema } from '@/hooks/useFilters';
 import { useFilterState } from '@/hooks/useFilterState';
 import { useDebouncedValue } from '@/hooks/useGlobalSearch';
-import { useArchiveGroups, useCompleteGroup, useGroupsList } from '@/hooks/useGroups';
+import {
+  useArchiveGroups,
+  useCompleteGroup,
+  useGroupsList,
+  useImportGroups,
+  useReorderGroups,
+} from '@/hooks/useGroups';
 import { groupsService } from '@/services/groups.service';
 import { formatDateDot, parseIsoDate } from '@/utils/date';
-import { downloadCsv } from '@/utils/exportCsv';
+import { downloadBlob } from '@/utils/exportCsv';
 import { formatNumber } from '@/utils/number';
 
 const NAMESPACES = ['group', 'common', 'filters'];
@@ -118,8 +126,12 @@ export default function GroupsPage() {
   const total = data?.count ?? 0;
   const rows = data?.items ?? [];
   const hasTags = rows.some((g) => g.tags.length > 0);
-  const notYet = () => toast.info(t('translation:lists.notYet'));
   const [formFor, setFormFor] = useState(null);
+  const [smsGroup, setSmsGroup] = useState(null);
+  const [bulkEdit, setBulkEdit] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const importGroups = useImportGroups();
+  const reorder = useReorderGroups();
   const navigate = useNavigate();
   const days = (g) => g.daysDisplay ?? g.days.map((d) => t(`translation:weekdaysShort.${d}`));
 
@@ -318,7 +330,12 @@ export default function GroupsPage() {
               icon: Pencil,
               onSelect: () => setFormFor({ id: g.id }),
             },
-            { key: 'sms', label: t('detail.header.sms'), icon: Mail, onSelect: notYet },
+            {
+              key: 'sms',
+              label: t('detail.header.sms'),
+              icon: Mail,
+              onSelect: () => setSmsGroup(g.id),
+            },
             ...(g.status === 'active'
               ? [
                   {
@@ -351,33 +368,8 @@ export default function GroupsPage() {
   const exportExcel = async () => {
     setExporting(true);
     try {
-      const all = await groupsService.list(branchId, {
-        search: query,
-        f: filter.raw,
-        page: 1,
-        pageSize: 100000,
-      });
-      const name = [
-        'Guruhlar',
-        query && query.slice(0, 20),
-        filter.count && `filtr-${filter.count}`,
-      ]
-        .filter(Boolean)
-        .concat(new Date().toISOString().slice(0, 10))
-        .join('_');
-      downloadCsv(
-        `${name}.csv`,
-        [
-          { header: t('list.columns.name'), value: (g) => g.name },
-          { header: t('list.columns.course'), value: (g) => g.course },
-          { header: t('list.columns.teacher'), value: (g) => g.teacher },
-          { header: t('list.columns.schedule'), value: (g) => days(g).join(', ') },
-          { header: t('list.columns.room'), value: (g) => g.room },
-          { header: t('list.columns.activeStudentsCount'), value: (g) => g.activeCount },
-          { header: t('list.columns.branch'), value: (g) => g.branch },
-        ],
-        all.items,
-      );
+      const blob = await groupsService.exportExcel(branchId, { search: query, f: filter.raw });
+      downloadBlob(`groups-${new Date().toISOString().slice(0, 10)}.xlsx`, blob);
       toast.success(t('translation:lists.exportDone'));
     } catch {
       toast.error(t('list.excel.exportError'));
@@ -443,7 +435,7 @@ export default function GroupsPage() {
               iconOnly
               title={t('list.excel.import')}
               aria-label={t('list.excel.import')}
-              onClick={notYet}
+              onClick={() => setImporting(true)}
             >
               <Upload size={16} />
             </Button>
@@ -474,6 +466,12 @@ export default function GroupsPage() {
         selectedIds={selected}
         onSelectionChange={setSelected}
         getRowProps={(g) => ({ danger: g.status === 'archived' })}
+        onReorder={(ordered) =>
+          reorder.mutate(
+            ordered.map((g, index) => ({ id: g.id, order: (page - 1) * pageSize + index })),
+            { onError: () => toast.error(t('common:error')) },
+          )
+        }
         pagination={{ page, pageSize, total, onUpdate: setPage }}
         onPageSizeChange={(size) => {
           setPageSize(size);
@@ -490,7 +488,7 @@ export default function GroupsPage() {
             label: t('common:batchActions.edit'),
             icon: Pencil,
             variant: 'action',
-            onClick: notYet,
+            onClick: () => setBulkEdit(true),
           },
           {
             key: 'delete',
@@ -517,6 +515,24 @@ export default function GroupsPage() {
         onClose={() => setArchiveIds(null)}
       />
 
+      {smsGroup && <GroupSmsModal groupId={smsGroup} onClose={() => setSmsGroup(null)} />}
+      {bulkEdit && (
+        <BulkEditGroupsModal
+          ids={selected}
+          branchId={branchId}
+          onClose={() => setBulkEdit(false)}
+          onDone={() => setSelected([])}
+        />
+      )}
+      {importing && (
+        <ImportStudentsModal
+          branchId={branchId}
+          title={t('list.excel.import')}
+          onClose={() => setImporting(false)}
+          fetchTemplate={groupsService.downloadImportTemplate}
+          mutation={importGroups}
+        />
+      )}
       {formFor &&
         (formFor.id ? (
           <EditGroupModal groupId={formFor.id} onClose={() => setFormFor(null)} />

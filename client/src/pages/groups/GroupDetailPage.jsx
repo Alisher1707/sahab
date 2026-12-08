@@ -4,6 +4,8 @@ import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { EditGroupModal } from '@/components/groups/GroupFormModal';
 import { AttendanceJournal } from '@/components/groups/detail/AttendanceJournal';
+import { GroupDiscountsTab } from '@/components/groups/detail/GroupDiscountsTab';
+import { GroupExamsTab } from '@/components/groups/detail/GroupExamsTab';
 import { GroupHeader } from '@/components/groups/detail/GroupHeader';
 import { GroupSidebar } from '@/components/groups/detail/GroupSidebar';
 import {
@@ -26,6 +28,8 @@ import { getErrorMessage } from '@/services/api';
 /** Tab qiymati (URL ?tab=) → sarlavha kaliti (prod tartibi) */
 const TABS = {
   attendance: 'detail.tabs.attendance',
+  discounts: 'detail.tabs.discounts',
+  exams: 'detail.tabs.exams',
   notes: 'detail.tabs.notes',
   history: 'detail.tabs.history',
 };
@@ -119,8 +123,10 @@ export default function GroupDetailPage() {
           </div>
           <div className="sh-card__body pt-3">
             {tab === 'attendance' && (
-              <AttendanceJournal groupId={group.id} ordering={ordering} showAll={showAll} />
+              <AttendanceJournal group={group} ordering={ordering} showAll={showAll} />
             )}
+            {tab === 'discounts' && <GroupDiscountsTab group={group} />}
+            {tab === 'exams' && <GroupExamsTab groupId={group.id} />}
             {tab === 'notes' && <GroupNotesTab groupId={group.id} />}
             {tab === 'history' && <GroupHistoryTab groupId={group.id} />}
           </div>

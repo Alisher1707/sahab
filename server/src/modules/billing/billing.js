@@ -87,6 +87,7 @@ export const MEMBER_SQL = `
                                    'end_date', d.end_date)
             FROM discounts d
            WHERE d.student_id = m.student_id AND d.group_id = m.group_id AND d.deleted_at IS NULL
+             AND d.is_active
            ORDER BY d.created_at DESC LIMIT 1) AS discount
     FROM group_students m
     JOIN groups g ON g.id = m.group_id
@@ -288,4 +289,25 @@ export function startBillingScheduler() {
   const run = () => runDailyBilling().catch((error) => console.error('[billing]', error.message));
   run();
   return setInterval(run, 60 * 60 * 1000);
+}
+
+/**
+ * Chegirma qo'shilgan / o'zgargan / o'chirilganda joriy oy yechuvini yangi narx bo'yicha
+ * qayta hisoblaydi (yechilgan darslar soni o'zgarmaydi). Farqni qaytaradi.
+ */
+export async function recalcCurrentCharge(client, membershipId, actorId = null) {
+  const member = await loadMember(client, membershipId);
+  if (!member) return 0;
+  const period = periodOf(todayIso());
+  const existing = await existingCharge(client, member.id, period);
+  if (!existing?.lessons) return 0;
+  const all = lessonDates(member, monthStart(period), monthEnd(period)).length;
+  if (!all) return 0;
+  const amount = Math.round((monthlyPrice(member, period) * existing.lessons) / all);
+  const diff = amount - Number(existing.amount);
+  if (!diff) return 0;
+  await rememberOriginal(client, existing.id);
+  await client.query('UPDATE transactions SET amount = $2 WHERE id = $1', [existing.id, amount]);
+  await recordVersion(client, existing.id, 'recalc', actorId);
+  return diff;
 }

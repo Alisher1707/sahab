@@ -1,4 +1,21 @@
-import { ArrowDown, ArrowUp, Inbox } from 'lucide-react';
+import {
+  closestCenter,
+  DndContext,
+  PointerSensor,
+  KeyboardSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { ArrowDown, ArrowUp, GripVertical, Inbox } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +41,37 @@ export function EmptyState({ text, className }) {
   );
 }
 
+/** Sudraladigan qator (prod he: chap chetdagi tutqich) */
+function SortableRow({ id, children, ...props }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id,
+  });
+  return (
+    <tr
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Translate.toString(transform),
+        transition,
+        opacity: isDragging ? 0.6 : 1,
+      }}
+      {...props}
+    >
+      <td className="w-[1%] pe-0">
+        <button
+          type="button"
+          {...attributes}
+          {...listeners}
+          onClick={(event) => event.stopPropagation()}
+          className="sh-row-actions flex cursor-grab touch-none items-center justify-center p-1 text-secondary hover:text-primary active:cursor-grabbing"
+        >
+          <GripVertical size={14} aria-hidden="true" />
+        </button>
+      </td>
+      {children}
+    </tr>
+  );
+}
+
 const compare = (a, b) => {
   if (a === b) return 0;
   if (a === null || a === undefined || a === '') return 1;
@@ -38,6 +86,7 @@ const compare = (a, b) => {
  *
  * columns: [{ id, name, align?, width?, className?, template(row, index), sortValue?(row) }]
  * pagination: { page, pageSize, total, onUpdate }
+ * onReorder(rows): berilsa — qatorlarni sudrab tartiblash (saralash yoqilmaganda)
  */
 export function DataTable({
   data,
@@ -49,9 +98,15 @@ export function DataTable({
   getRowProps,
   pagination,
   onPageSizeChange,
+  onReorder,
   className,
 }) {
   const [sort, setSort] = useState(null);
+  const [dragged, setDragged] = useState(null);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
   const pageSize = pagination?.pageSize ?? 50;
   const [pageSizeText, setPageSizeText] = useState(String(pageSize));
   const [syncedSize, setSyncedSize] = useState(pageSize);
@@ -61,12 +116,24 @@ export function DataTable({
     setPageSizeText(String(pageSize));
   }
 
-  const rows = useMemo(() => {
+  const sortedRows = useMemo(() => {
     const column = sort && columns.find((c) => c.id === sort.id);
     if (!column?.sortValue) return data;
     const sorted = [...data].sort((a, b) => compare(column.sortValue(a), column.sortValue(b)));
     return sort.order === 'desc' ? sorted.reverse() : sorted;
   }, [data, columns, sort]);
+  // Sudrab qo'yilgandan keyin server javobi kelguncha yangi tartib ko'rinadi
+  const rows = dragged && dragged.source === data ? dragged.rows : sortedRows;
+  const draggable = Boolean(onReorder) && !sort;
+
+  const onDragEnd = ({ active, over }) => {
+    if (!over || active.id === over.id) return;
+    const from = rows.findIndex((row) => row.id === active.id);
+    const to = rows.findIndex((row) => row.id === over.id);
+    const next = arrayMove(rows, from, to);
+    setDragged({ source: data, rows: next });
+    onReorder(next);
+  };
 
   const selectable = Boolean(onSelectionChange);
   const selected = new Set(selectedIds ?? []);
@@ -108,11 +175,12 @@ export function DataTable({
     }
     if (!rows.length) return <EmptyState />;
 
-    return (
+    const table = (
       <div className="min-h-0 w-full flex-1 thin-scrollbar overflow-auto">
         <table className="sh-table">
           <thead>
             <tr>
+              {draggable && <th className="w-[1%]" />}
               {selectable && (
                 <th className="w-[1%]">
                   <Checkbox
@@ -166,9 +234,11 @@ export function DataTable({
           <tbody>
             {rows.map((row, index) => {
               const extra = getRowProps?.(row) ?? {};
+              const Row = draggable ? SortableRow : 'tr';
               return (
-                <tr
+                <Row
                   key={row.id}
+                  {...(draggable ? { id: row.id } : {})}
                   data-interactive={onRowClick ? '' : undefined}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={cn(onRowClick && 'cursor-pointer', extra.className)}
@@ -192,12 +262,25 @@ export function DataTable({
                       {column.template(row, index)}
                     </td>
                   ))}
-                </tr>
+                </Row>
               );
             })}
           </tbody>
         </table>
       </div>
+    );
+    if (!draggable) return table;
+    return (
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        modifiers={[restrictToVerticalAxis]}
+        onDragEnd={onDragEnd}
+      >
+        <SortableContext items={rows.map((row) => row.id)} strategy={verticalListSortingStrategy}>
+          {table}
+        </SortableContext>
+      </DndContext>
     );
   };
 

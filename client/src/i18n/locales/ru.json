@@ -389,8 +389,18 @@
       "group_finished": "Группа завершена",
       "group_restored": "Группа снова активна",
       "note_created": "Добавлена заметка",
-      "note_deleted": "Заметка удалена"
+      "note_deleted": "Заметка удалена",
+      "lesson_rescheduled": "День занятия изменён: {{from}} → {{to}}",
+      "lesson_canceled": "Занятие отменено: {{date}}",
+      "lesson_uncanceled": "Занятие восстановлено: {{date}}",
+      "substitute_assigned": "Назначен временный учитель: {{name}}",
+      "substitute_removed": "Временный учитель отменён: {{name}}",
+      "exam_created": "Создан экзамен: {{name}}",
+      "exam_deleted": "Удалён экзамен: {{name}}"
     },
-    "system": "Система"
+    "system": "Система",
+    "editExam": "Редактировать экзамен",
+    "deleteExam": "Удалить экзамен",
+    "deleteExamConfirm": "Удалить этот экзамен?"
   }
 }

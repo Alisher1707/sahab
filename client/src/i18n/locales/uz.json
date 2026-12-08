@@ -389,8 +389,18 @@
       "group_finished": "Guruh yakunlandi",
       "group_restored": "Guruh qayta faollashtirildi",
       "note_created": "Izoh qo'shildi",
-      "note_deleted": "Izoh o'chirildi"
+      "note_deleted": "Izoh o'chirildi",
+      "lesson_rescheduled": "Dars kuni o'zgartirildi: {{from}} → {{to}}",
+      "lesson_canceled": "Dars bekor qilindi: {{date}}",
+      "lesson_uncanceled": "Dars qayta tiklandi: {{date}}",
+      "substitute_assigned": "Vaqtinchalik ustoz biriktirildi: {{name}}",
+      "substitute_removed": "Vaqtinchalik ustoz bekor qilindi: {{name}}",
+      "exam_created": "Imtihon yaratildi: {{name}}",
+      "exam_deleted": "Imtihon o'chirildi: {{name}}"
     },
-    "system": "Tizim"
+    "system": "Tizim",
+    "editExam": "Imtihonni tahrirlash",
+    "deleteExam": "Imtihonni o'chirish",
+    "deleteExamConfirm": "Bu imtihonni o'chirishni xohlaysizmi?"
   }
 }

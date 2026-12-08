@@ -215,6 +215,16 @@ const HEADERS = {
     group: 'Guruh',
     male: 'Erkak',
     female: 'Ayol',
+    status: 'Holati',
+    enrolled_date: "Qo'shilgan sana",
+    activated_date: 'Faollashgan sana',
+    group_balance: 'Guruh balansi',
+    st_trial: 'Sinov',
+    st_studying: 'Faol',
+    st_frozen: 'Muzlatilgan',
+    st_left: 'Ketgan',
+    st_transferred: "O'tkazilgan",
+    st_completed: 'Tugatgan',
   },
   ru: {
     index: '№',
@@ -233,6 +243,16 @@ const HEADERS = {
     group: 'Группа',
     male: 'Мужской',
     female: 'Женский',
+    status: 'Статус',
+    enrolled_date: 'Дата добавления',
+    activated_date: 'Дата активации',
+    group_balance: 'Баланс в группе',
+    st_trial: 'Пробный',
+    st_studying: 'Активный',
+    st_frozen: 'Заморожен',
+    st_left: 'Ушёл',
+    st_transferred: 'Переведён',
+    st_completed: 'Окончил',
   },
   en: {
     index: '#',
@@ -251,18 +271,29 @@ const HEADERS = {
     group: 'Group',
     male: 'Male',
     female: 'Female',
+    status: 'Status',
+    enrolled_date: 'Joined',
+    activated_date: 'Activated',
+    group_balance: 'Group balance',
+    st_trial: 'Trial',
+    st_studying: 'Active',
+    st_frozen: 'Frozen',
+    st_left: 'Left',
+    st_transferred: 'Transferred',
+    st_completed: 'Completed',
   },
 };
 /** O'zbekcha sarlavhalar prod kabi yangi alifboda (Qo'shimcha → Qöşimça) */
 const UZ_PROD = Object.fromEntries(
   Object.entries(HEADERS.uz).map(([key, value]) => [key, toUzAlphabet(value)]),
 );
-const headersOf = (lang) => (lang === 'uz' ? UZ_PROD : (HEADERS[lang] ?? UZ_PROD));
+export const headersOf = (lang) => (lang === 'uz' ? UZ_PROD : (HEADERS[lang] ?? UZ_PROD));
 
-const dmy = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '');
+export const dmy = (iso) =>
+  iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : '';
 const contactOf = (s, type) => s.contacts.find((c) => c.contact_type === type)?.contact_value ?? '';
 
-function styleHeader(sheet) {
+export function styleHeader(sheet) {
   const row = sheet.getRow(1);
   row.font = { bold: true };
   row.alignment = { vertical: 'middle' };
@@ -270,12 +301,17 @@ function styleHeader(sheet) {
   sheet.views = [{ state: 'frozen', ySplit: 1 }];
 }
 
-async function sendWorkbook(res, workbook, fileName) {
+export async function sendWorkbook(res, workbook, fileName) {
   res.setHeader(
     'Content-Type',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   );
-  res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+  // Lotin bo'lmagan nomlar (kirill) uchun RFC 5987 filename*
+  const ascii = fileName.replace(/[^\w.-]+/g, '_');
+  res.setHeader(
+    'Content-Disposition',
+    `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
+  );
   await workbook.xlsx.write(res);
   res.end();
 }
@@ -347,11 +383,13 @@ const TEMPLATE_KEYS = [
 ];
 
 /** GET /management/students/import-template/ */
-bulkRouter.get('/import-template/', async (req, res) => {
+/** Import shabloni; guruh sahifasi uchun "Guruh" ustunisiz */
+export async function sendImportTemplate(req, res, { withGroup = true } = {}) {
   const h = headersOf(req.lang);
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet('Students');
-  sheet.columns = TEMPLATE_KEYS.map((key) => ({
+  const keys = withGroup ? TEMPLATE_KEYS : TEMPLATE_KEYS.filter((key) => key !== 'group');
+  sheet.columns = keys.map((key) => ({
     header: ['full_name', 'phone'].includes(key) ? `${h[key]} *` : h[key],
     key,
     width: key === 'full_name' || key === 'address' ? 30 : 18,
@@ -363,12 +401,14 @@ bulkRouter.get('/import-template/', async (req, res) => {
     birth_date: '01.09.2010',
     parent_phone: '+998931234567',
     address: '',
-    group: '',
+    ...(withGroup ? { group: '' } : {}),
   });
   sheet.getColumn('birth_date').numFmt = '@';
   styleHeader(sheet);
   await sendWorkbook(res, workbook, 'students_import_template.xlsx');
-});
+}
+
+bulkRouter.get('/import-template/', (req, res) => sendImportTemplate(req, res));
 
 /* --------------------------------- Import --------------------------------- */
 
@@ -436,8 +476,12 @@ function columnMap(headerRow) {
   return map;
 }
 
-/** POST /management/students/import/ — multipart `file` (.xlsx). Natija: { created, skipped, errors } */
-bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
+/**
+ * Excel'dan o'quvchilar importi. `forceGroup` berilsa (guruh sahifasidan) — hamma qatorlar shu
+ * guruhga sinov holatida qo'shiladi, bazada bor o'quvchi (ism + telefon) ham guruhga qo'shiladi.
+ * Natija: { created, enrolled, skipped, errors }
+ */
+export async function importStudentsFile(req, { forceGroup = null } = {}) {
   const orgId = req.user.organizationId;
   const workbook = new ExcelJS.Workbook();
   try {
@@ -465,10 +509,14 @@ bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
     [orgId, branchId],
   );
   const existing = await query(
-    'SELECT lower(full_name) AS name, phone_number FROM students WHERE organization_id = $1 AND NOT is_archived',
-    [orgId],
+    `SELECT s.id, lower(s.full_name) AS name, s.phone_number,
+            EXISTS (SELECT 1 FROM group_students m WHERE m.student_id = s.id AND m.group_id = $2
+                     AND m.status IN ('trial', 'studying', 'frozen')) AS in_group
+       FROM students s WHERE s.organization_id = $1 AND NOT s.is_archived`,
+    [orgId, forceGroup?.id ?? null],
   );
-  const known = new Set(existing.map((s) => `${s.name}|${s.phone_number}`));
+  const known = new Map(existing.map((s) => [`${s.name}|${s.phone_number}`, s]));
+  const toEnroll = [];
 
   const parsed = [];
   const errors = [];
@@ -485,15 +533,19 @@ bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
     if (!phone) return error('import_row_phone');
     const birthDate = parseDate(get('birth_date'));
     if (birthDate === undefined) return error('import_row_date');
-    const groupName = String(get('group')).trim().toLowerCase();
-    const group = groupName ? groups.find((g) => g.name === groupName) : null;
+    const groupName = forceGroup ? '' : String(get('group')).trim().toLowerCase();
+    const group = forceGroup ?? (groupName ? groups.find((g) => g.name === groupName) : null);
     if (groupName && !group) return error('import_row_group');
     const key = `${fullName.toLowerCase()}|${phone}`;
-    if (known.has(key)) {
-      skipped += 1;
+    const found = known.get(key);
+    if (found) {
+      if (forceGroup && found.id && !found.in_group) {
+        toEnroll.push(found.id);
+        found.in_group = true;
+      } else skipped += 1;
       return undefined;
     }
-    known.add(key);
+    known.set(key, { in_group: Boolean(forceGroup) });
     const parentPhone = get('parent_phone') ? normalizePhone(get('parent_phone')) : null;
     parsed.push({
       fullName,
@@ -507,7 +559,9 @@ bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
     });
     return undefined;
   });
-  if (!parsed.length && !errors.length && !skipped) throw badRequest('import_empty');
+  if (!parsed.length && !errors.length && !skipped && !toEnroll.length) {
+    throw badRequest('import_empty');
+  }
 
   const today = todayIso();
   await transaction(async (client) => {
@@ -545,10 +599,32 @@ bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
         });
       }
     }
+    for (const studentId of toEnroll) {
+      await client.query(
+        `INSERT INTO group_students (group_id, student_id, status, enrolled_date, trial_date)
+         VALUES ($1, $2, 'trial', $3, $3)`,
+        [forceGroup.id, studentId, today],
+      );
+      await logActivity(client, {
+        organizationId: orgId,
+        studentId,
+        actorId: req.user.id,
+        action: 'group_added',
+        payload: { group: forceGroup.id, status: 'trial', date: today },
+      });
+    }
   });
 
-  res.json({
-    message: message(req.lang, 'import_done', { created: parsed.length, skipped }),
-    data: { created: parsed.length, skipped, errors },
-  });
+  return {
+    message: message(req.lang, 'import_done', {
+      created: parsed.length + toEnroll.length,
+      skipped,
+    }),
+    data: { created: parsed.length, enrolled: toEnroll.length, skipped, errors },
+  };
+}
+
+/** POST /management/students/import/ — multipart `file` (.xlsx) */
+bulkRouter.post('/import/', singleFile(5 * 1024 * 1024), async (req, res) => {
+  res.json(await importStudentsFile(req));
 });

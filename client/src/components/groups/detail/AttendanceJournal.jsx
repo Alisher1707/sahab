@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  GraduationCap,
   Lock,
   Maximize2,
   Minimize2,
@@ -24,13 +25,25 @@ import { useBranchId } from '@/hooks/useBranchId';
 import {
   useDeleteGroupAttendance,
   useGroupAttendance,
+  useLessonTopics,
   useMarkGroupAttendance,
+  useRemoveSubstitute,
+  useUncancelLesson,
   useUpdateGroupAttendance,
 } from '@/hooks/useGroupDetail';
+import { groupDetailService } from '@/services/groupDetail.service';
 import { useToday } from '@/hooks/useToday';
 import { getErrorMessage } from '@/services/api';
 import { cn } from '@/utils/cn';
 import { monthName } from '@/utils/date';
+
+import {
+  CancelLessonDialog,
+  OverlapDecisionDialog,
+  RescheduleDialog,
+  SubstituteDialog,
+  TopicDialog,
+} from './JournalDateActions';
 
 /** Prod kodlari: "+" keldi, "-" kelmadi, "0" sababli, "1" kechikdi */
 const OPTIONS = [
@@ -104,13 +117,39 @@ function StudentCell({ student }) {
   );
 }
 
+/** O'rinbosar uchun ustma-ust tushish ma'lumotini yuklab, qaror oynasini ochadi */
+function OverlapLoader({ substitution, onClose }) {
+  const [info, setInfo] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    groupDetailService.substitutionOverlap(substitution.id).then((data) => alive && setInfo(data));
+    return () => {
+      alive = false;
+    };
+  }, [substitution.id]);
+  if (!info) return null;
+  return <OverlapDecisionDialog substitution={substitution} info={info} onClose={onClose} />;
+}
+
 /** Davomat jurnali (prod uo): oy tanlash, sanalar ustunlari, katakni bosib belgilash */
-export function AttendanceJournal({ groupId, ordering, showAll }) {
+export function AttendanceJournal({ group, ordering, showAll }) {
+  const groupId = group.id;
   const { t, i18n } = useTranslation(['group', 'common', 'attendance-history']);
   const now = useToday();
   const [month, setMonth] = useState(() => yearMonth(now));
   const [cell, setCell] = useState(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const [dateMenu, setDateMenu] = useState(null);
+  const [dialog, setDialog] = useState(null);
+  const { data: topics = [] } = useLessonTopics(groupId, month);
+  const topicOf = new Map(topics.map((topic) => [topic.date, topic]));
+  const uncancel = useUncancelLesson();
+  const removeSubstitute = useRemoveSubstitute();
+  const openDialog = (type, day) => {
+    setDateMenu(null);
+    setDialog({ type, day });
+  };
+  const closeDialog = () => setDialog(null);
   const scrollRef = useRef(null);
   const todayRef = useRef(null);
   const { data, isLoading, isFetching } = useGroupAttendance(groupId, { month, ordering, showAll });
@@ -122,6 +161,9 @@ export function AttendanceJournal({ groupId, ordering, showAll }) {
   const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const dates = data?.dates ?? [];
   const students = data?.students ?? [];
+  const examDates = new Set(
+    students.flatMap((st) => st.attendances.filter((a) => a.is_exam).map((a) => a.date)),
+  );
   const nearest = dates.reduce(
     (best, d, index) =>
       best === -1 ||
@@ -239,34 +281,171 @@ export function AttendanceJournal({ groupId, ordering, showAll }) {
                 {dates.map((d, index) => {
                   const isToday = d.date === todayIso;
                   const isPast = d.date < todayIso;
+                  const topic = topicOf.get(d.date);
+                  const substitute = d.substitute_teacher;
+                  const menuItem =
+                    'w-full cursor-pointer px-3 py-1.5 text-start text-[13px] whitespace-nowrap hover:bg-generic';
                   return (
                     <th
                       key={d.date}
                       ref={index === nearest ? todayRef : undefined}
-                      className="border-b border-line p-1 text-center sm:px-2 sm:py-2.5"
+                      className={cn(
+                        'border-b border-line p-0 text-center',
+                        d.is_canceled && 'bg-generic',
+                      )}
                     >
-                      <div className="flex flex-col items-center">
-                        <span
-                          className={cn(
-                            'text-xs font-semibold tabular-nums',
-                            isToday
-                              ? 'text-text-brand'
-                              : isPast
-                                ? 'text-primary'
-                                : 'text-secondary',
-                          )}
+                      <Popover
+                        open={dateMenu === d.date}
+                        onOpenChange={(value) => setDateMenu(value ? d.date : null)}
+                        placement="bottom-start"
+                        wrapperClassName="h-full"
+                        className="min-w-[200px] py-1"
+                        trigger={
+                          <button
+                            type="button"
+                            onClick={() => setDateMenu(dateMenu === d.date ? null : d.date)}
+                            className="flex w-full cursor-pointer flex-col items-center p-1 transition-colors select-none hover:bg-generic sm:px-2 sm:py-2.5"
+                          >
+                            <span
+                              className={cn(
+                                'text-xs font-semibold tabular-nums',
+                                d.is_canceled
+                                  ? 'text-secondary line-through'
+                                  : isToday
+                                    ? 'text-text-brand'
+                                    : isPast
+                                      ? 'text-primary'
+                                      : 'text-secondary',
+                              )}
+                            >
+                              {d.date.slice(8, 10)}.{d.date.slice(5, 7)}
+                            </span>
+                            <span
+                              className={cn(
+                                'text-[11px] leading-4',
+                                isToday ? 'text-text-brand' : 'text-secondary',
+                              )}
+                            >
+                              {t(`attendance.weekdayShort.${d.weekday}`, {
+                                defaultValue: d.weekday,
+                              })}
+                            </span>
+                            {examDates.has(d.date) && (
+                              <span className="mt-1 flex items-center gap-1 text-[11px] text-text-warning">
+                                <GraduationCap size={10} />
+                                {t('attendance.exam')}
+                              </span>
+                            )}
+                            {d.is_canceled && (
+                              <span
+                                className="mt-1 text-[11px] text-secondary"
+                                title={d.cancel_reason ?? undefined}
+                              >
+                                {t('attendance.canceledLesson')}
+                              </span>
+                            )}
+                            {topic && (
+                              <span
+                                className="mt-0.5 block max-w-[70px] truncate text-[11px] text-text-info"
+                                title={topic.title}
+                              >
+                                {topic.title}
+                              </span>
+                            )}
+                            {substitute && (
+                              <span
+                                className={cn(
+                                  'mt-0.5 block max-w-[70px] truncate text-[11px]',
+                                  substitute.has_overlap && !substitute.overlap_decision
+                                    ? 'text-text-warning'
+                                    : 'text-text-utility',
+                                )}
+                                title={`${t('attendance.substituteTeacher')}: ${substitute.name}`}
+                              >
+                                {substitute.name}
+                              </span>
+                            )}
+                          </button>
+                        }
+                      >
+                        <button
+                          type="button"
+                          className={menuItem}
+                          onClick={() => openDialog('topic', d)}
                         >
-                          {d.date.slice(8, 10)}.{d.date.slice(5, 7)}
-                        </span>
-                        <span
-                          className={cn(
-                            'text-[11px] leading-4',
-                            isToday ? 'text-text-brand' : 'text-secondary',
-                          )}
-                        >
-                          {t(`attendance.weekdayShort.${d.weekday}`, { defaultValue: d.weekday })}
-                        </span>
-                      </div>
+                          {t('attendance.lessonTopic')}
+                        </button>
+                        {!isPast && !d.is_canceled && (
+                          <button
+                            type="button"
+                            className={menuItem}
+                            onClick={() => openDialog('reschedule', d)}
+                          >
+                            {t('attendance.changeDay')}
+                          </button>
+                        )}
+                        {d.is_canceled ? (
+                          <button
+                            type="button"
+                            className={menuItem}
+                            onClick={() => {
+                              setDateMenu(null);
+                              uncancel.mutate(
+                                { groupId, date: d.date },
+                                {
+                                  onSuccess: (res) => res?.message && toast.success(res.message),
+                                  onError,
+                                },
+                              );
+                            }}
+                          >
+                            {t('attendance.uncancelLesson')}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className={cn(menuItem, 'text-text-danger')}
+                            onClick={() => openDialog('cancel', d)}
+                          >
+                            {t('attendance.cancelLesson')}
+                          </button>
+                        )}
+                        {!d.is_canceled &&
+                          (substitute ? (
+                            <>
+                              {substitute.has_overlap && (
+                                <button
+                                  type="button"
+                                  className={menuItem}
+                                  onClick={() => openDialog('overlap', d)}
+                                >
+                                  {t('attendance.overlap.menuItem')}
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                className={cn(menuItem, 'text-text-danger')}
+                                onClick={() => {
+                                  setDateMenu(null);
+                                  removeSubstitute.mutate(substitute.id, {
+                                    onSuccess: (res) => res?.message && toast.success(res.message),
+                                    onError,
+                                  });
+                                }}
+                              >
+                                {t('attendance.removeSubstitute', { name: substitute.name })}
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              className={menuItem}
+                              onClick={() => openDialog('substitute', d)}
+                            >
+                              {t('attendance.assignSubstitute')}
+                            </button>
+                          ))}
+                      </Popover>
                     </th>
                   );
                 })}
@@ -294,6 +473,20 @@ export function AttendanceJournal({ groupId, ordering, showAll }) {
                           <Lock size={12} className="text-secondary" />
                         )}
                         {option && <option.icon size={18} className={option.color} />}
+                        {day.exam_score != null && (
+                          <span
+                            className={cn(
+                              'ms-1 inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs leading-none font-semibold',
+                              day.is_passed === true
+                                ? 'bg-tone-success-bg text-tone-success-fg'
+                                : day.is_passed === false
+                                  ? 'bg-tone-danger-bg text-tone-danger-fg'
+                                  : 'bg-generic text-secondary',
+                            )}
+                          >
+                            {day.exam_score}
+                          </span>
+                        )}
                       </>
                     );
                     return (
@@ -365,6 +558,26 @@ export function AttendanceJournal({ groupId, ordering, showAll }) {
             </tbody>
           </table>
         </div>
+      )}
+      {dialog?.type === 'topic' && (
+        <TopicDialog
+          groupId={groupId}
+          date={dialog.day.date}
+          topic={topicOf.get(dialog.day.date)}
+          onClose={closeDialog}
+        />
+      )}
+      {dialog?.type === 'reschedule' && (
+        <RescheduleDialog groupId={groupId} date={dialog.day.date} onClose={closeDialog} />
+      )}
+      {dialog?.type === 'cancel' && (
+        <CancelLessonDialog groupId={groupId} date={dialog.day.date} onClose={closeDialog} />
+      )}
+      {dialog?.type === 'substitute' && (
+        <SubstituteDialog group={group} date={dialog.day.date} onClose={closeDialog} />
+      )}
+      {dialog?.type === 'overlap' && (
+        <OverlapLoader substitution={dialog.day.substitute_teacher} onClose={closeDialog} />
       )}
     </div>
   );

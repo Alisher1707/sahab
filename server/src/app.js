@@ -6,6 +6,11 @@ import { errorHandler, notFoundHandler } from '#src/middleware/error.js';
 import { language } from '#src/middleware/language.js';
 import { accountRouter } from '#src/modules/account/account.routes.js';
 import { attendanceRouter } from '#src/modules/attendance/attendance.routes.js';
+import {
+  lessonActionsRouter,
+  lessonTopicsRouter,
+  substitutionsRouter,
+} from '#src/modules/attendance/lessonActions.routes.js';
 import { authRouter } from '#src/modules/auth/auth.routes.js';
 import { dashboardRouter } from '#src/modules/dashboard/dashboard.routes.js';
 import { filtersRouter } from '#src/modules/filters/filters.routes.js';
@@ -17,6 +22,8 @@ import {
 } from '#src/modules/finance/studentFinance.routes.js';
 import { studentLtvRouter } from '#src/modules/oquv/studentLtv.routes.js';
 import { referenceRouter } from '#src/modules/reference/reference.routes.js';
+import { discountsRouter } from '#src/modules/finance/discounts.routes.js';
+import { examsRouter } from '#src/modules/exams/exams.routes.js';
 import { searchRouter } from '#src/modules/search/search.routes.js';
 import { receiptSettingsRouter } from '#src/modules/settings/receiptSettings.routes.js';
 import { studentDetailRouter } from '#src/modules/students/studentDetail.routes.js';
@@ -42,8 +49,13 @@ export function createApp() {
   api.use('/management/students', studentDetailRouter);
   api.use('/finance/students/:studentId', studentFinanceRouter);
   api.use('/finance/payment-proofs', paymentProofsRouter);
+  api.use('/finance/discounts', discountsRouter);
   api.use('/management/groups', groupsRouter);
+  api.use('/management/attendance', lessonActionsRouter);
   api.use('/management/attendance', attendanceRouter);
+  api.use('/management/lesson-topics', lessonTopicsRouter);
+  api.use('/management/substitutions', substitutionsRouter);
+  api.use('/management/exams', examsRouter);
   api.use('/management/tags', tagsRouter);
   api.use('/management/filters', filtersRouter);
   api.use('/management/dashboard', dashboardRouter);

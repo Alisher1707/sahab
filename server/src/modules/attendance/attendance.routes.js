@@ -17,6 +17,8 @@ import {
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { isUuid, todayIso } from '#src/utils/request.js';
 
+import { applyChanges, isLessonDay, loadChanges } from './lessonChanges.js';
+
 export const STATUSES = ['+', '1', '-', '0'];
 const EXITED = new Set(['left', 'transferred', 'completed']);
 
@@ -55,12 +57,17 @@ function inWindow(window, date) {
   return date >= window.from && (!window.to || date <= window.to);
 }
 
-/** Sanani tekshiradi: kelajak emas, a'zolik davrida va guruhning dars kuni */
-function assertMarkable(member, date) {
+/**
+ * Sanani tekshiradi: kelajak emas, a'zolik davrida, dars bekor qilinmagan va dars kuni
+ * (jadval bo'yicha yoki boshqa kundan ko'chirilgan).
+ */
+async function assertMarkable(member, date) {
   if (date > todayIso()) throw badRequest('attendance_future');
   if (!inWindow(memberWindow(member), date)) throw badRequest('attendance_not_member');
-  if (!lessonDates(scheduleOf(member), date, date).length)
-    throw badRequest('attendance_not_lesson');
+  const changes = await loadChanges(member.group_id, date, date);
+  if (changes.canceled.has(date)) throw badRequest('attendance_canceled');
+  const scheduled = lessonDates(scheduleOf(member), date, date).length > 0;
+  if (!isLessonDay(scheduled, date, changes)) throw badRequest('attendance_not_lesson');
 }
 
 const RECORD_SQL = `
@@ -93,7 +100,8 @@ export async function studentAttendance(req, res) {
 
   const from = window.from > monthStart(month) ? window.from : monthStart(month);
   const to = window.to && window.to < monthEnd(month) ? window.to : monthEnd(month);
-  const dates = new Set(lessonDates(scheduleOf(member), from, to));
+  const changes = await loadChanges(member.group_id, from, to);
+  const dates = applyChanges(lessonDates(scheduleOf(member), from, to), changes, from, to);
   for (const r of records) if (periodOf(r.date) === month) dates.add(r.date);
 
   const summary = { total: 0, present: 0, late: 0, absent: 0, excused: 0, unmarked: 0 };
@@ -113,8 +121,14 @@ export async function studentAttendance(req, res) {
       excuse_reason: null,
       note_template: null,
       exam_score: null,
-      can_edit: !future && inWindow(window, date),
-      lock_reason: future ? 'future' : inWindow(window, date) ? null : 'not_enrolled',
+      can_edit: !future && inWindow(window, date) && !changes.canceled.has(date),
+      lock_reason: future
+        ? 'future'
+        : !inWindow(window, date)
+          ? 'not_enrolled'
+          : changes.canceled.has(date)
+            ? 'canceled'
+            : null,
       history: record
         ? {
             marked_by: record.marked_by,
@@ -188,8 +202,27 @@ attendanceRouter.get('/', async (req, res) => {
     group_start_date: group.start_date,
     group_end_date: group.end_date,
   };
-  const dates = new Set(lessonDates(groupSchedule, from, to));
+  const changes = await loadChanges(group.id, from, to);
+  const dates = applyChanges(lessonDates(groupSchedule, from, to), changes, from, to);
   for (const r of records) dates.add(r.date);
+  const substitutes = await query(
+    `SELECT s.id, s.date, s.teacher_id, s.overlap_decision, t.full_name AS name
+       FROM substitutions s JOIN teachers t ON t.id = s.teacher_id
+      WHERE s.group_id = $1 AND s.date BETWEEN $2 AND $3`,
+    [group.id, from, to],
+  );
+  const substituteOf = new Map(substitutes.map((s) => [s.date, s]));
+  const exams = await query(
+    `SELECT e.id, e.date, e.passing_score, r.student_id, r.score, r.attended
+       FROM exams e LEFT JOIN exam_results r ON r.exam_id = e.id
+      WHERE e.group_id = $1 AND e.date BETWEEN $2 AND $3 AND e.status IS DISTINCT FROM 'canceled'`,
+    [group.id, from, to],
+  );
+  const examDates = new Set(exams.map((e) => e.date));
+  for (const date of examDates) dates.add(date);
+  const examResult = new Map(
+    exams.filter((e) => e.student_id).map((e) => [`${e.student_id}:${e.date}`, e]),
+  );
   const sortedDates = [...dates].sort();
 
   const students = [];
@@ -207,22 +240,34 @@ attendanceRouter.get('/', async (req, res) => {
       const record = byKey.get(`${member.student_id}:${date}`);
       const future = date > today;
       const enrolled = inWindow(window, date);
-      const lessonDay = lessonDates({ ...groupSchedule, days: ownDays.days }, date, date).length;
-      const lockReason = future
-        ? 'future'
-        : !enrolled
-          ? 'not_enrolled'
-          : !lessonDay
-            ? 'not_student_day'
-            : null;
+      const scheduled =
+        lessonDates({ ...groupSchedule, days: ownDays.days }, date, date).length > 0;
+      const lessonDay = isLessonDay(scheduled, date, changes);
+      const lockReason = changes.canceled.has(date)
+        ? 'canceled'
+        : future
+          ? 'future'
+          : !enrolled
+            ? 'not_enrolled'
+            : !lessonDay
+              ? 'not_student_day'
+              : null;
       return {
         id: record?.id ?? null,
         date,
         status: record?.status ?? null,
         note: record?.note ?? null,
         note_template: null,
-        exam_score: null,
-        is_passed: null,
+        exam_score:
+          examResult.get(`${member.student_id}:${date}`)?.score == null
+            ? null
+            : Number(examResult.get(`${member.student_id}:${date}`).score),
+        is_exam: examDates.has(date),
+        is_passed: (() => {
+          const result = examResult.get(`${member.student_id}:${date}`);
+          if (!result?.attended || result.score === null) return null;
+          return Number(result.score) >= Number(result.passing_score);
+        })(),
         can_edit: !lockReason,
         lock_reason: lockReason,
         late_marked: false,
@@ -275,10 +320,19 @@ attendanceRouter.get('/', async (req, res) => {
       dates: sortedDates.map((date) => ({
         date,
         weekday: weekdayOf(date),
-        substitute_teacher: null,
+        substitute_teacher: substituteOf.has(date)
+          ? {
+              id: substituteOf.get(date).id,
+              teacher_id: substituteOf.get(date).teacher_id,
+              name: substituteOf.get(date).name,
+              has_overlap: Boolean(substituteOf.get(date).overlap_decision),
+              overlap_decision: substituteOf.get(date).overlap_decision,
+            }
+          : null,
         module_start: null,
-        is_canceled: false,
-        cancel_reason: null,
+        is_canceled: changes.canceled.has(date),
+        cancel_reason: changes.canceled.get(date) ?? null,
+        moved_from: changes.movedTo.get(date) ?? null,
         attendance_deadline: null,
       })),
       students,
@@ -303,12 +357,30 @@ const serialize = (row) => ({
   student_id: row.student_id,
 });
 
+/** Davomat tarixiga yozuv (prod attendance-history) */
+export function logAttendance(
+  runner,
+  { groupId, studentId = null, date, action, from = null, to = null, payload = {}, actorId },
+) {
+  return runner.query(
+    `INSERT INTO attendance_events (group_id, student_id, date, action, from_status, to_status, payload, actor_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+    [groupId, studentId, date, action, from, to, payload, actorId],
+  );
+}
+
+const pool = { query };
+
 /** POST /management/attendance/ — belgilash (shu kun uchun bor bo'lsa yangilanadi) */
 attendanceRouter.post('/', async (req, res) => {
   const body = markSchema.parse(req.body);
   const member = await findMember(req.user.organizationId, body.student_id, body.group_id);
   if (!member) throw notFound();
-  assertMarkable(member, body.date);
+  await assertMarkable(member, body.date);
+  const previous = await queryOne(
+    'SELECT status FROM attendance WHERE group_id = $1 AND student_id = $2 AND date = $3',
+    [body.group_id, body.student_id, body.date],
+  );
   const row = await queryOne(
     `INSERT INTO attendance (organization_id, group_id, student_id, date, status, note, marked_by)
      VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -326,6 +398,15 @@ attendanceRouter.post('/', async (req, res) => {
       req.user.id,
     ],
   );
+  await logAttendance(pool, {
+    groupId: body.group_id,
+    studentId: body.student_id,
+    date: body.date,
+    action: previous ? 'changed' : 'created',
+    from: previous?.status ?? null,
+    to: body.status,
+    actorId: req.user.id,
+  });
   res.status(201).json({ data: serialize(row) });
 });
 
@@ -344,13 +425,24 @@ attendanceRouter.patch('/:id/', async (req, res) => {
   const record = await findRecord(req);
   const body = markSchema.partial().parse(req.body);
   const member = await findMember(req.user.organizationId, record.student_id, record.group_id);
-  if (member) assertMarkable(member, record.date);
+  if (member) await assertMarkable(member, record.date);
   const row = await queryOne(
     `UPDATE attendance SET status = COALESCE($2, status), note = COALESCE($3, note),
             edited_by = $4, edited_at = now()
       WHERE id = $1 RETURNING *`,
     [record.id, body.status ?? null, body.note ?? null, req.user.id],
   );
+  if (body.status && body.status !== record.status) {
+    await logAttendance(pool, {
+      groupId: record.group_id,
+      studentId: record.student_id,
+      date: record.date,
+      action: 'changed',
+      from: record.status,
+      to: body.status,
+      actorId: req.user.id,
+    });
+  }
   res.json({ data: serialize(row) });
 });
 
@@ -358,5 +450,40 @@ attendanceRouter.patch('/:id/', async (req, res) => {
 attendanceRouter.delete('/:id/', async (req, res) => {
   const record = await findRecord(req);
   await query('DELETE FROM attendance WHERE id = $1', [record.id]);
+  await logAttendance(pool, {
+    groupId: record.group_id,
+    studentId: record.student_id,
+    date: record.date,
+    action: 'removed',
+    from: record.status,
+    actorId: req.user.id,
+  });
   res.status(204).end();
+});
+
+/** GET /management/attendance/history/?group&page — davomat o'zgarishlari */
+attendanceRouter.get('/history/', async (req, res) => {
+  if (!isUuid(req.query.group)) throw notFound();
+  const group = await queryOne('SELECT id FROM groups WHERE id = $1 AND organization_id = $2', [
+    req.query.group,
+    req.user.organizationId,
+  ]);
+  if (!group) throw notFound();
+  const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+  const size = 30;
+  const { count } = await queryOne(
+    'SELECT count(*)::int AS count FROM attendance_events WHERE group_id = $1',
+    [group.id],
+  );
+  const rows = await query(
+    `SELECT e.id, e.date, e.action, e.from_status, e.to_status, e.payload, e.created_at,
+            s.full_name AS student_name,
+            NULLIF(concat_ws(' ', u.first_name, u.last_name), '') AS actor_name
+       FROM attendance_events e
+       LEFT JOIN students s ON s.id = e.student_id
+       LEFT JOIN users u ON u.id = e.actor_id
+      WHERE e.group_id = $1 ORDER BY e.created_at DESC LIMIT $2 OFFSET $3`,
+    [group.id, size, (page - 1) * size],
+  );
+  res.json({ count, page, page_size: size, results: { data: rows } });
 });

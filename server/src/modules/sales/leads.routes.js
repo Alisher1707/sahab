@@ -453,7 +453,9 @@ leadsRouter.patch('/leads/:id/', async (req, res) => {
 });
 
 /** POST /sales/leads/:id/move/ { stage, section, reason } — bosqichga ko'chirish */
-leadsRouter.post('/leads/:id/move/', async (req, res) => {
+leadsRouter.post('/leads/:id/move/', async (req, res, next) => {
+  // "/leads/bulk/move/" — pastdagi ommaviy marshrut
+  if (!isUuid(req.params.id)) return next();
   const lead = await loadLead(req);
   const body = z
     .object({
@@ -629,4 +631,169 @@ leadsRouter.delete('/tasks/:id/', async (req, res) => {
   const task = await loadOwned(req, 'lead_tasks');
   await query(`DELETE FROM lead_tasks WHERE id = $1`, [task.id]);
   res.json({ message: pick(req.lang, MSG.deleted) });
+});
+
+/* ---------- Nusxa va ommaviy amallar ---------- */
+
+/** POST /sales/leads/:id/duplicate/ { stage } — shu mijoz uchun boshqa ustunda yangi lid */
+leadsRouter.post('/leads/:id/duplicate/', async (req, res) => {
+  const lead = await loadLead(req);
+  const { stage: stageId } = z.object({ stage: z.string().uuid() }).parse(req.body);
+  const stage = await stageOf(req, stageId);
+  const id = await transaction(async (client) => {
+    const {
+      rows: [copy],
+    } = await client.query(
+      `INSERT INTO leads (organization_id, full_name, phone_number, pipeline_id, stage_id, status, source_id, course_id,
+         branch_id, responsible_id, budget, comment, channel, attribution_kind, created_by)
+       SELECT organization_id, full_name, phone_number, $2, $3, $4, source_id, course_id, branch_id, responsible_id,
+              budget, comment, channel, attribution_kind, $5 FROM leads WHERE id = $1 RETURNING id`,
+      [lead.id, stage.pipeline_id, stage.id, stage.kind, req.user.id],
+    );
+    await client.query(
+      `INSERT INTO lead_tag_links (lead_id, tag_id) SELECT $2, tag_id FROM lead_tag_links WHERE lead_id = $1`,
+      [lead.id, copy.id],
+    );
+    await event(
+      client,
+      copy.id,
+      'created',
+      { stage: stage.name, duplicate_of: lead.full_name },
+      req.user.id,
+    );
+    return copy.id;
+  });
+  res.status(201).json({ data: (await leadCards([id]))[0], message: pick(req.lang, MSG.created) });
+});
+
+const bulkIds = z.array(z.string().uuid()).min(1).max(500);
+
+/** Ommaviy amal uchun faqat shu markazdagi o'chirilmagan lidlar */
+async function ownedLeads(req, ids) {
+  return query(
+    `SELECT id, stage_id, status, responsible_id FROM leads
+      WHERE organization_id = $1 AND deleted_at IS NULL AND id = ANY($2::uuid[])`,
+    [req.user.organizationId, ids],
+  );
+}
+
+/** POST /sales/leads/bulk/move/ { ids, stage, reason } */
+leadsRouter.post('/leads/bulk/move/', async (req, res) => {
+  const body = z
+    .object({
+      ids: bulkIds,
+      stage: z.string().uuid(),
+      reason: z.string().trim().max(500).optional(),
+    })
+    .parse(req.body);
+  const stage = await stageOf(req, body.stage);
+  if (stage.kind === 'lost' && !body.reason) {
+    throw badRequest('reason_required', { message: pick(req.lang, MSG.reasonRequired) });
+  }
+  const leads = await ownedLeads(req, body.ids);
+  const moving = leads.filter((lead) => lead.stage_id !== stage.id);
+  await transaction(async (client) => {
+    for (const lead of moving) {
+      await client.query(
+        `UPDATE leads SET stage_id = $2, section_id = NULL, pipeline_id = $3, status = $4, moved_at = now(), updated_at = now(),
+                lost_reason = CASE WHEN $4 = 'lost' THEN coalesce($5, lost_reason) ELSE lost_reason END
+          WHERE id = $1`,
+        [lead.id, stage.id, stage.pipeline_id, stage.kind, body.reason ?? null],
+      );
+      await event(
+        client,
+        lead.id,
+        'stage_changed',
+        { to: stage.name, kind: stage.kind, reason: body.reason ?? null, bulk: true },
+        req.user.id,
+      );
+    }
+  });
+  res.json({
+    data: { done: moving.length, skipped: { same_stage: leads.length - moving.length } },
+  });
+});
+
+/** POST /sales/leads/bulk/assign/ { ids, responsible, cascade } */
+leadsRouter.post('/leads/bulk/assign/', async (req, res) => {
+  const body = z
+    .object({
+      ids: bulkIds,
+      responsible: z.string().uuid().nullable(),
+      cascade: z.boolean().optional(),
+    })
+    .parse(req.body);
+  if (body.responsible) {
+    const user = await queryOne(`SELECT 1 FROM users WHERE id = $1 AND organization_id = $2`, [
+      body.responsible,
+      req.user.organizationId,
+    ]);
+    if (!user) throw badRequest();
+  }
+  const leads = await ownedLeads(req, body.ids);
+  const changing = leads.filter((lead) => lead.responsible_id !== body.responsible);
+  await transaction(async (client) => {
+    for (const lead of changing) {
+      await client.query(`UPDATE leads SET responsible_id = $2, updated_at = now() WHERE id = $1`, [
+        lead.id,
+        body.responsible,
+      ]);
+      if (body.cascade) {
+        await client.query(
+          `UPDATE lead_tasks SET responsible_id = $2 WHERE lead_id = $1 AND done_at IS NULL`,
+          [lead.id, body.responsible],
+        );
+      }
+      await event(
+        client,
+        lead.id,
+        'responsible_changed',
+        { from: lead.responsible_id, to: body.responsible },
+        req.user.id,
+      );
+    }
+  });
+  res.json({
+    data: { done: changing.length, skipped: { unchanged: leads.length - changing.length } },
+  });
+});
+
+/** POST /sales/leads/bulk/tags/ { ids, add, remove } */
+leadsRouter.post('/leads/bulk/tags/', async (req, res) => {
+  const body = z
+    .object({
+      ids: bulkIds,
+      add: z.array(z.string().uuid()).default([]),
+      remove: z.array(z.string().uuid()).default([]),
+    })
+    .parse(req.body);
+  const leads = await ownedLeads(req, body.ids);
+  const ids = leads.map((lead) => lead.id);
+  await transaction(async (client) => {
+    if (body.remove.length) {
+      await client.query(
+        `DELETE FROM lead_tag_links WHERE lead_id = ANY($1::uuid[]) AND tag_id = ANY($2::uuid[])`,
+        [ids, body.remove],
+      );
+    }
+    if (body.add.length) {
+      await client.query(
+        `INSERT INTO lead_tag_links (lead_id, tag_id)
+         SELECT l, t.id FROM unnest($1::uuid[]) AS l, sales_tags t WHERE t.organization_id = $2 AND t.id = ANY($3::uuid[])
+         ON CONFLICT DO NOTHING`,
+        [ids, req.user.organizationId, body.add],
+      );
+    }
+  });
+  res.json({ data: { done: ids.length } });
+});
+
+/** POST /sales/leads/bulk/delete/ { ids } */
+leadsRouter.post('/leads/bulk/delete/', async (req, res) => {
+  const { ids } = z.object({ ids: bulkIds }).parse(req.body);
+  const rows = await query(
+    `UPDATE leads SET deleted_at = now() WHERE organization_id = $1 AND deleted_at IS NULL AND id = ANY($2::uuid[]) RETURNING id`,
+    [req.user.organizationId, ids],
+  );
+  res.json({ data: { done: rows.length }, message: pick(req.lang, MSG.deleted) });
 });

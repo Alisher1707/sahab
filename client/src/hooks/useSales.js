@@ -208,3 +208,10 @@ export const useSalesReportLeads = (params) =>
     queryFn: () => salesService.reportLeads(params),
     enabled: Boolean(params),
   });
+
+/* --- Nusxa va ommaviy amallar --- */
+export const useDuplicateLead = () => useSalesMutation(salesService.duplicateLead);
+export const useBulkMove = () => useSalesMutation(salesService.bulkMove);
+export const useBulkAssign = () => useSalesMutation(salesService.bulkAssign);
+export const useBulkTags = () => useSalesMutation(salesService.bulkTags);
+export const useBulkDelete = () => useSalesMutation(salesService.bulkDelete);

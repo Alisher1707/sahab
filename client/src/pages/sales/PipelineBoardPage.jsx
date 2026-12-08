@@ -8,6 +8,7 @@ import { useMatch, useNavigate, useParams } from 'react-router';
 import { PageHead } from '@/components/layout/PageHead';
 import { PipelineFormModal } from '@/components/sales/PipelineFormModal';
 import { BoardColumn } from '@/components/sales/board/BoardColumn';
+import { BulkBar } from '@/components/sales/board/BulkBar';
 import {
   AddLeadModal,
   LostReasonModal,
@@ -106,6 +107,18 @@ export default function PipelineBoardPage() {
   const [dragging, setDragging] = useState(null);
   const [modal, setModal] = useState(null);
   const [now] = useState(() => new Date());
+  // Belgilangan lidlar (ommaviy amallar)
+  const [selected, setSelected] = useState(() => new Set());
+  const selection = {
+    ids: selected,
+    toggle: (lead) =>
+      setSelected((current) => {
+        const next = new Set(current);
+        if (next.has(lead.id)) next.delete(lead.id);
+        else next.add(lead.id);
+        return next;
+      }),
+  };
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
   // Filtr yoki varonka almashsa "Yana yuklash" bilan olingan lidlar tozalanadi
@@ -113,6 +126,7 @@ export default function PipelineBoardPage() {
   if (key !== extraKey) {
     setExtraKey(key);
     setExtra({});
+    setSelected(new Set());
   }
 
   const board = data?.data;
@@ -228,6 +242,7 @@ export default function PipelineBoardPage() {
               onAddSection={(stage) => setModal({ type: 'section', stage })}
               onEditSection={(stage, section) => setModal({ type: 'section', stage, section })}
               onDeleteSection={(section) => setModal({ type: 'deleteSection', section })}
+              selection={selection}
             />
           ))}
           <button
@@ -314,6 +329,17 @@ export default function PipelineBoardPage() {
       />
       {body}
 
+      {selected.size > 0 && board && (
+        <BulkBar
+          ids={[...selected]}
+          stages={board.columns.map((column) => column.stage)}
+          onDone={() => {
+            setSelected(new Set());
+            setExtra({});
+          }}
+          onClear={() => setSelected(new Set())}
+        />
+      )}
       {modal?.type === 'lead' && (
         <AddLeadModal pipelineId={pipelineId} stage={modal.stage} onClose={closeModal} />
       )}

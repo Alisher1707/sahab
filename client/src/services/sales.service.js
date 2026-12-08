@@ -35,6 +35,12 @@ export const salesService = {
   updateLead: ({ id, ...body }) => api.patch(`/sales/leads/${id}/`, body).then(unwrap),
   moveLead: ({ id, ...body }) => api.post(`/sales/leads/${id}/move/`, body).then(unwrap),
   deleteLead: (id) => api.delete(`/sales/leads/${id}/`).then(unwrap),
+  duplicateLead: ({ id, stage }) =>
+    api.post(`/sales/leads/${id}/duplicate/`, { stage }).then(unwrap),
+  bulkMove: (body) => api.post('/sales/leads/bulk/move/', body).then(unwrap),
+  bulkAssign: (body) => api.post('/sales/leads/bulk/assign/', body).then(unwrap),
+  bulkTags: (body) => api.post('/sales/leads/bulk/tags/', body).then(unwrap),
+  bulkDelete: (body) => api.post('/sales/leads/bulk/delete/', body).then(unwrap),
   searchLeads: (q) => api.get('/sales/leads/search/', { params: { q } }).then(unwrap),
   activity: (id) => api.get(`/sales/leads/${id}/activity/`).then(unwrap),
   addNote: ({ lead, text }) => api.post(`/sales/leads/${lead}/notes/`, { text }).then(unwrap),

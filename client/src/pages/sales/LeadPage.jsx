@@ -1,4 +1,4 @@
-import { ArrowLeft, Phone, Trash2 } from 'lucide-react';
+import { ArrowLeft, Copy, Phone, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
@@ -9,11 +9,22 @@ import { LeadFields } from '@/components/sales/lead/LeadFields';
 import { errorText } from '@/components/sales/salesUtils';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { FormField } from '@/components/ui/FormField';
+import { FormModal } from '@/components/ui/FormModal';
+import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import { toast } from '@/components/ui/toast';
 import { BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useBranchId } from '@/hooks/useBranchId';
-import { useDeleteLead, useLead, useMoveLead, useUpdateLead } from '@/hooks/useSales';
+import {
+  useDeleteLead,
+  useDuplicateLead,
+  useLead,
+  useMoveLead,
+  usePipeline,
+  usePipelines,
+  useUpdateLead,
+} from '@/hooks/useSales';
 import { cn } from '@/utils/cn';
 import { formatPhone } from '@/utils/phone';
 
@@ -53,6 +64,72 @@ function EditableName({ lead }) {
       onBlur={commit}
       onKeyDown={(event) => event.key === 'Enter' && commit()}
     />
+  );
+}
+
+/** Nusxa olish: shu mijoz uchun boshqa varonka / ustunda yangi lid */
+function DuplicateModal({ lead, onClose, onDone }) {
+  const { t } = useTranslation('sales');
+  const duplicate = useDuplicateLead();
+  const { data: pipelines } = usePipelines();
+  const [pipelineId, setPipelineId] = useState(lead.pipeline?.id ?? '');
+  const [stage, setStage] = useState('');
+  const { data: pipeline } = usePipeline(pipelineId);
+  return (
+    <FormModal
+      size="s"
+      title={t('detail.duplicateTitle')}
+      onClose={onClose}
+      footer={
+        <div className="flex justify-end gap-2">
+          <Button variant="flat" size="l" onClick={onClose}>
+            {t('actions.cancel')}
+          </Button>
+          <Button
+            variant="action"
+            size="l"
+            disabled={!stage}
+            loading={duplicate.isPending}
+            onClick={() =>
+              duplicate
+                .mutateAsync({ id: lead.id, stage })
+                .then((response) => onDone(response.data))
+                .catch((error) => toast.error(errorText(error)))
+            }
+          >
+            {t('detail.duplicateConfirm')}
+          </Button>
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-3">
+        <span className="text-[13px] text-secondary">
+          {t('detail.duplicateMessage', { name: lead.full_name })}
+        </span>
+        <FormField label={t('fields.pipeline')}>
+          <Select
+            size="l"
+            value={pipelineId}
+            onChange={(value) => {
+              setPipelineId(value);
+              setStage('');
+            }}
+            options={(pipelines?.data ?? []).map((item) => ({ value: item.id, label: item.name }))}
+          />
+        </FormField>
+        <FormField label={t('detail.duplicateTarget')}>
+          <Select
+            size="l"
+            value={stage}
+            placeholder={t('detail.duplicateNoTarget')}
+            onChange={setStage}
+            options={(pipeline?.data?.stages ?? [])
+              .filter((item) => item.kind === 'open')
+              .map((item) => ({ value: item.id, label: item.name }))}
+          />
+        </FormField>
+      </div>
+    </FormModal>
   );
 }
 
@@ -105,6 +182,7 @@ export default function LeadPage() {
   const remove = useDeleteLead();
   const [lost, setLost] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [duplicating, setDuplicating] = useState(false);
   const lead = data?.data;
   const back = () =>
     navigate(
@@ -164,6 +242,10 @@ export default function LeadPage() {
               )}
             </span>
           </div>
+          <Button size="l" onClick={() => setDuplicating(true)}>
+            <Copy size={14} />
+            {t('detail.duplicate')}
+          </Button>
           <Button variant="flat-danger" size="l" onClick={() => setDeleting(true)}>
             <Trash2 size={14} />
             {t('detail.delete')}
@@ -185,6 +267,22 @@ export default function LeadPage() {
           loading={move.isPending}
           onClose={() => setLost(null)}
           onConfirm={(reason) => moveTo(lost, reason).then(() => setLost(null))}
+        />
+      )}
+      {duplicating && (
+        <DuplicateModal
+          lead={lead}
+          onClose={() => setDuplicating(false)}
+          onDone={(copy) => {
+            setDuplicating(false);
+            toast.success(t('translation:salesBoard.leadCreated'));
+            navigate(
+              branchPath(
+                branchId,
+                `${BRANCH_PAGES.salesPipelines}/${copy.pipeline}/leads/${copy.id}`,
+              ),
+            );
+          }}
         />
       )}
       <ConfirmDialog

@@ -1,5 +1,5 @@
 import { useDraggable } from '@dnd-kit/core';
-import { AlarmClock, MessageSquareText } from 'lucide-react';
+import { AlarmClock, Check, MessageSquareText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/ui/Avatar';
@@ -106,7 +106,8 @@ export function LeadCardBody({ lead, now }) {
 }
 
 /** Doskadagi lid kartochkasi: bosilsa lid sahifasi, sudralsa boshqa ustunga */
-export function LeadCard({ lead, now, onOpen }) {
+export function LeadCard({ lead, now, onOpen, selected = false, selecting = false, onSelect }) {
+  const { t } = useTranslation('sales');
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: lead.id,
     data: { lead },
@@ -118,13 +119,36 @@ export function LeadCard({ lead, now, onOpen }) {
       {...listeners}
       role="button"
       tabIndex={0}
-      onClick={() => onOpen(lead)}
+      onClick={() => (selecting ? onSelect?.(lead) : onOpen(lead))}
       onKeyDown={(event) => event.key === 'Enter' && onOpen(lead)}
       className={cn(
-        'flex cursor-pointer flex-col gap-1.5 rounded-xl bg-[var(--sh-float)] p-2.5 shadow-[0_0_0_1px_var(--sh-line)] transition-shadow select-none hover:shadow-[0_0_0_1px_var(--sh-line-hover)]',
+        'group relative flex cursor-pointer flex-col gap-1.5 rounded-xl bg-[var(--sh-float)] p-2.5 shadow-[0_0_0_1px_var(--sh-line)] transition-shadow select-none hover:shadow-[0_0_0_1px_var(--sh-line-hover)]',
+        selected && 'shadow-[0_0_0_2px_var(--sh-brand)] hover:shadow-[0_0_0_2px_var(--sh-brand)]',
         isDragging && 'opacity-40',
       )}
     >
+      {onSelect && (
+        <button
+          type="button"
+          aria-pressed={selected}
+          aria-label={t('bulk.selectLead')}
+          title={t('bulk.selectLead')}
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect(lead);
+          }}
+          className={cn(
+            'absolute -start-1.5 -top-1.5 z-10 flex size-5 items-center justify-center rounded-md border transition-opacity',
+            selected
+              ? 'border-brand bg-brand text-white'
+              : 'border-line-hover bg-[var(--sh-float)] text-transparent',
+            selected || selecting ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+          )}
+        >
+          <Check size={12} />
+        </button>
+      )}
       <LeadCardBody lead={lead} now={now} />
     </div>
   );

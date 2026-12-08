@@ -10,7 +10,7 @@ import { dropId, money } from '../salesUtils';
 import { LeadCard } from './LeadCard';
 
 /** Lidlar tushadigan joy: ustunning o'zi yoki undagi bo'lim */
-function DropArea({ id, leads, nextCursor, loading, onMore, onOpen, now, empty }) {
+function DropArea({ id, leads, nextCursor, loading, onMore, onOpen, now, empty, selection }) {
   const { t } = useTranslation(['sales', 'translation']);
   const { setNodeRef, isOver } = useDroppable({ id });
   return (
@@ -22,7 +22,15 @@ function DropArea({ id, leads, nextCursor, loading, onMore, onOpen, now, empty }
       )}
     >
       {leads.map((lead) => (
-        <LeadCard key={lead.id} lead={lead} now={now} onOpen={onOpen} />
+        <LeadCard
+          key={lead.id}
+          lead={lead}
+          now={now}
+          onOpen={onOpen}
+          selected={selection.ids.has(lead.id)}
+          selecting={selection.ids.size > 0}
+          onSelect={selection.toggle}
+        />
       ))}
       {leads.length === 0 && empty && (
         <span className="py-3 text-center text-[12px] text-hint">{t('board.emptyColumn')}</span>
@@ -51,6 +59,7 @@ export function BoardColumn({
   onAddSection,
   onEditSection,
   onDeleteSection,
+  selection,
 }) {
   const { t } = useTranslation('sales');
   const { stage, sections } = column;
@@ -135,6 +144,7 @@ export function BoardColumn({
           onMore={() => onMore(stage, null, areaCursor(baseKey, column.next_cursor))}
           onOpen={onOpen}
           now={now}
+          selection={selection}
           empty={sections.length === 0}
         />
         {sections.map((section) => {
@@ -188,6 +198,7 @@ export function BoardColumn({
                 onMore={() => onMore(stage, section.id, areaCursor(key, section.next_cursor))}
                 onOpen={onOpen}
                 now={now}
+                selection={selection}
                 empty
               />
             </div>

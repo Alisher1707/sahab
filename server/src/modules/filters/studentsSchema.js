@@ -80,7 +80,8 @@ export async function studentsSchema(organizationId, lang) {
         org,
       ),
       query(
-        `SELECT id AS value, name AS label FROM tags WHERE organization_id = $1 ORDER BY name`,
+        `SELECT id AS value, name AS label FROM tags
+          WHERE organization_id = $1 AND module_type = 'students' ORDER BY name`,
         org,
       ),
       query(

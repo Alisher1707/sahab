@@ -380,5 +380,17 @@
   },
   "studentsImport": {
     "skipped": "O'tkazib yuborildi (allaqachon bor)"
+  },
+  "groupDetail": {
+    "activity": {
+      "group_created": "Guruh yaratildi: {{name}}",
+      "group_updated": "Guruh ma'lumotlari o'zgartirildi",
+      "group_archived": "Guruh arxivlandi",
+      "group_finished": "Guruh yakunlandi",
+      "group_restored": "Guruh qayta faollashtirildi",
+      "note_created": "Izoh qo'shildi",
+      "note_deleted": "Izoh o'chirildi"
+    },
+    "system": "Tizim"
   }
 }

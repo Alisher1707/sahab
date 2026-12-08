@@ -11,9 +11,10 @@ import {
 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import { FilterBar } from '@/components/filters/FilterBar';
+import { EditGroupModal, GroupFormModal } from '@/components/groups/GroupFormModal';
 import { FilterPanel } from '@/components/filters/FilterPanel';
 import { PageHead } from '@/components/layout/PageHead';
 import { BatchActionsBar } from '@/components/list/BatchActionsBar';
@@ -26,7 +27,7 @@ import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Label } from '@/components/ui/Label';
 import { toast } from '@/components/ui/toast';
-import { ALL_BRANCHES, branchPath } from '@/config/routes';
+import { ALL_BRANCHES, BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useBranchId } from '@/hooks/useBranchId';
 import { useBranchLabel } from '@/hooks/useBranchLabel';
 import { useColumnSettings } from '@/hooks/useColumnSettings';
@@ -118,6 +119,8 @@ export default function GroupsPage() {
   const rows = data?.items ?? [];
   const hasTags = rows.some((g) => g.tags.length > 0);
   const notYet = () => toast.info(t('translation:lists.notYet'));
+  const [formFor, setFormFor] = useState(null);
+  const navigate = useNavigate();
   const days = (g) => g.daysDisplay ?? g.days.map((d) => t(`translation:weekdaysShort.${d}`));
 
   const columnSettings = useColumnSettings({
@@ -147,7 +150,7 @@ export default function GroupsPage() {
         template: (g) => (
           <div className="flex min-w-0 flex-col leading-tight">
             <Link
-              to={branchPath(branchId, `groups/${g.id}`)}
+              to={branchPath(branchId, `${BRANCH_PAGES.groups}/${g.id}`)}
               className="w-fit text-[13px] leading-[16.25px] font-semibold text-primary decoration-text-brand hover:underline"
             >
               {g.name}
@@ -309,7 +312,12 @@ export default function GroupsPage() {
       template: (g) => (
         <RowMenu
           items={[
-            { key: 'edit', label: t('list.actions.edit'), icon: Pencil, onSelect: notYet },
+            {
+              key: 'edit',
+              label: t('list.actions.edit'),
+              icon: Pencil,
+              onSelect: () => setFormFor({ id: g.id }),
+            },
             { key: 'sms', label: t('detail.header.sms'), icon: Mail, onSelect: notYet },
             ...(g.status === 'active'
               ? [
@@ -439,7 +447,7 @@ export default function GroupsPage() {
             >
               <Upload size={16} />
             </Button>
-            <Button variant="action" size="head" onClick={notYet}>
+            <Button variant="action" size="head" onClick={() => setFormFor({ id: null })}>
               <Plus size={16} aria-hidden="true" />
               {t('common:create')}
             </Button>
@@ -508,6 +516,18 @@ export default function GroupsPage() {
         onConfirm={confirmArchive}
         onClose={() => setArchiveIds(null)}
       />
+
+      {formFor &&
+        (formFor.id ? (
+          <EditGroupModal groupId={formFor.id} onClose={() => setFormFor(null)} />
+        ) : (
+          <GroupFormModal
+            onClose={() => setFormFor(null)}
+            onSaved={(group) =>
+              navigate(branchPath(branchId, `${BRANCH_PAGES.groups}/${group.id}`))
+            }
+          />
+        ))}
 
       <ConfirmDialog
         open={Boolean(completeTarget)}

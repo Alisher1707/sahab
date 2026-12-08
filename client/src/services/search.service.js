@@ -9,7 +9,7 @@ export const searchService = {
    * branchId === 'all' — barcha filiallar bo'yicha.
    */
   async global(query, branchId) {
-    if (env.useMocks) return mocks.globalSearch(query, branchId);
+    if (env.isMock('search')) return mocks.globalSearch(query, branchId);
     const { data } = await api.get('/management/global-search/', {
       params: { q: query, ...(branchId && branchId !== ALL_BRANCHES ? { branch: branchId } : {}) },
     });

@@ -380,5 +380,17 @@
   },
   "studentsImport": {
     "skipped": "Пропущено (уже существует)"
+  },
+  "groupDetail": {
+    "activity": {
+      "group_created": "Группа создана: {{name}}",
+      "group_updated": "Данные группы изменены",
+      "group_archived": "Группа отправлена в архив",
+      "group_finished": "Группа завершена",
+      "group_restored": "Группа снова активна",
+      "note_created": "Добавлена заметка",
+      "note_deleted": "Заметка удалена"
+    },
+    "system": "Система"
   }
 }

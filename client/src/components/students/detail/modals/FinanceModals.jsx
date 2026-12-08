@@ -149,13 +149,13 @@ function ProofPicker({ files, onChange }) {
  * To'lov qabul qilish (prod tt): saqlangach cheklar biriktiriladi, kvitansiya oynasi ochiladi va
  * sozlamada yoqilgan bo'lsa avtomatik chop etiladi.
  */
-export function PaymentModal({ student, payment, onClose }) {
+export function PaymentModal({ student, payment, defaultGroupId, onClose }) {
   if (payment)
     return <EditTransactionModal student={student} payment={payment} onClose={onClose} />;
-  return <CreatePaymentModal student={student} onClose={onClose} />;
+  return <CreatePaymentModal student={student} defaultGroupId={defaultGroupId} onClose={onClose} />;
 }
 
-function CreatePaymentModal({ student, onClose }) {
+function CreatePaymentModal({ student, defaultGroupId, onClose }) {
   const { t } = useTranslation(NS);
   const formId = useId();
   const today = useToday();
@@ -165,7 +165,7 @@ function CreatePaymentModal({ student, onClose }) {
   const groups = groupOptions(student.groups_data ?? [], t);
   const noGroups = groups.length === 0;
 
-  const [group, setGroup] = useState(defaultGroup(student));
+  const [group, setGroup] = useState(defaultGroupId ?? defaultGroup(student));
   const [method, setMethod] = useState(null);
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(today);

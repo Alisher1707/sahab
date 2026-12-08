@@ -121,10 +121,12 @@ export const studentsService = {
   },
 
   /** Tanlanganlarni guruhlarga qo'shish (sinov holatida) */
-  async enrollMany({ studentIds, groupIds }) {
+  async enrollMany({ studentIds, groupIds, enrolledDate, status }) {
     const { data } = await api.post('/management/students/enroll/', {
       student_ids: studentIds,
       group_ids: groupIds,
+      ...(enrolledDate ? { enrolled_date: enrolledDate } : {}),
+      ...(status ? { status } : {}),
     });
     return data;
   },

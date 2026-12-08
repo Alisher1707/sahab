@@ -17,6 +17,7 @@ import {
 } from '#src/modules/finance/studentFinance.routes.js';
 import { studentLtvRouter } from '#src/modules/oquv/studentLtv.routes.js';
 import { referenceRouter } from '#src/modules/reference/reference.routes.js';
+import { searchRouter } from '#src/modules/search/search.routes.js';
 import { receiptSettingsRouter } from '#src/modules/settings/receiptSettings.routes.js';
 import { studentDetailRouter } from '#src/modules/students/studentDetail.routes.js';
 import { studentTasksRouter } from '#src/modules/students/tasks.routes.js';
@@ -47,6 +48,7 @@ export function createApp() {
   api.use('/management/filters', filtersRouter);
   api.use('/management/dashboard', dashboardRouter);
   api.use('/management/receipt-settings', receiptSettingsRouter);
+  api.use('/management/global-search', searchRouter);
   api.use('/sales', salesRouter);
   api.use('/oquv/students', studentLtvRouter);
   api.use(referenceRouter);

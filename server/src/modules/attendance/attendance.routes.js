@@ -64,7 +64,7 @@ function assertMarkable(member, date) {
 }
 
 const RECORD_SQL = `
-  SELECT a.id, a.date, a.status, a.note, a.marked_at, a.edited_at,
+  SELECT a.id, a.student_id, a.date, a.status, a.note, a.marked_at, a.edited_at,
          NULLIF(concat_ws(' ', mu.first_name, mu.last_name), '') AS marked_by,
          NULLIF(concat_ws(' ', eu.first_name, eu.last_name), '') AS edited_by
     FROM attendance a
@@ -131,6 +131,160 @@ export async function studentAttendance(req, res) {
 
 export const attendanceRouter = Router();
 attendanceRouter.use(requireAuth);
+
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const weekdayOf = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return WEEKDAY[new Date(y, m - 1, d).getDay()];
+};
+
+/**
+ * GET /management/attendance/?group_id&month=YYYY-MM&ordering&show_all — guruh davomat jadvali
+ * (prod getGroupAttendance): oy dars sanalari va har bir o'quvchi belgilari.
+ */
+attendanceRouter.get('/', async (req, res) => {
+  const groupId = req.query.group_id;
+  if (!isUuid(groupId)) throw notFound();
+  const group = await queryOne(
+    'SELECT id, days, start_date, end_date FROM groups WHERE id = $1 AND organization_id = $2',
+    [groupId, req.user.organizationId],
+  );
+  if (!group) throw notFound();
+  const today = todayIso();
+  const month = /^\d{4}-\d{2}$/.test(req.query.month ?? '') ? req.query.month : periodOf(today);
+  const from = monthStart(month);
+  const to = monthEnd(month);
+  const showAll = req.query.show_all === 'true';
+  const order =
+    {
+      newest: 'm.enrolled_date DESC, s.full_name',
+      oldest: 'm.enrolled_date, s.full_name',
+      z_a: 's.full_name DESC',
+    }[req.query.ordering] ?? 's.full_name';
+
+  const members = await query(
+    `SELECT m.id, m.student_id, m.status, m.enrolled_date, m.activated_date, m.frozen_date,
+            m.left_date, m.exit_reason_key, m.custom_days, s.full_name, s.photo, s.is_archived,
+            r.name AS exit_reason,
+            (SELECT json_build_object('id', e.id, 'kind', e.kind, 'date', e.date)
+               FROM scheduled_exits e
+              WHERE e.membership_id = m.id AND e.applied_at IS NULL AND e.cancelled_at IS NULL
+              LIMIT 1) AS scheduled_exit
+       FROM group_students m
+       JOIN students s ON s.id = m.student_id
+       LEFT JOIN reasons r ON r.id = m.exit_reason_id
+      WHERE m.group_id = $1
+      ORDER BY ${order}`,
+    [group.id],
+  );
+  const records = await query(
+    `${RECORD_SQL} WHERE a.group_id = $1 AND a.date BETWEEN $2 AND $3 ORDER BY a.date`,
+    [group.id, from, to],
+  );
+  const byKey = new Map(records.map((r) => [`${r.student_id}:${r.date}`, r]));
+
+  const groupSchedule = {
+    days: group.days,
+    group_start_date: group.start_date,
+    group_end_date: group.end_date,
+  };
+  const dates = new Set(lessonDates(groupSchedule, from, to));
+  for (const r of records) dates.add(r.date);
+  const sortedDates = [...dates].sort();
+
+  const students = [];
+  for (const member of members) {
+    const window = memberWindow(member);
+    const overlaps = window.from <= to && (!window.to || window.to >= from);
+    const current =
+      !member.is_archived &&
+      (['trial', 'studying', 'frozen'].includes(member.status) ||
+        (member.status === 'left' && member.exit_reason_key === 'frozen'));
+    if (!showAll && !current && !overlaps) continue;
+    if (!showAll && member.is_archived) continue;
+    const ownDays = scheduleOf({ ...member, days: group.days });
+    const attendances = sortedDates.map((date) => {
+      const record = byKey.get(`${member.student_id}:${date}`);
+      const future = date > today;
+      const enrolled = inWindow(window, date);
+      const lessonDay = lessonDates({ ...groupSchedule, days: ownDays.days }, date, date).length;
+      const lockReason = future
+        ? 'future'
+        : !enrolled
+          ? 'not_enrolled'
+          : !lessonDay
+            ? 'not_student_day'
+            : null;
+      return {
+        id: record?.id ?? null,
+        date,
+        status: record?.status ?? null,
+        note: record?.note ?? null,
+        note_template: null,
+        exam_score: null,
+        is_passed: null,
+        can_edit: !lockReason,
+        lock_reason: lockReason,
+        late_marked: false,
+        history: record
+          ? {
+              marked_by: record.marked_by,
+              marked_at: record.marked_at,
+              edited_by: record.edited_by,
+              edited_at: record.edited_at,
+              edited: Boolean(record.edited_at),
+            }
+          : null,
+      };
+    });
+    students.push({
+      student_id: member.student_id,
+      name: member.full_name,
+      photo: member.photo,
+      student_group_status:
+        member.status === 'left' && member.exit_reason_key === 'frozen' ? 'frozen' : member.status,
+      is_removed_from_group: ['left', 'transferred', 'completed'].includes(member.status),
+      is_archived: member.is_archived,
+      enrolled_date: member.enrolled_date,
+      active_from: member.activated_date,
+      freeze_from:
+        member.status === 'frozen'
+          ? member.frozen_date
+          : member.exit_reason_key === 'frozen'
+            ? member.left_date
+            : null,
+      freeze_reason_name:
+        member.exit_reason_key === 'frozen' || member.status === 'frozen'
+          ? member.exit_reason
+          : null,
+      left_date:
+        member.status === 'left' && member.exit_reason_key !== 'frozen' ? member.left_date : null,
+      left_reason_name: member.status === 'left' ? member.exit_reason : null,
+      transferred_date: member.status === 'transferred' ? member.left_date : null,
+      scheduled_exit: member.scheduled_exit,
+      attendances,
+    });
+  }
+
+  res.json({
+    data: {
+      period: month,
+      days: group.days,
+      modules: [],
+      selected_module_id: null,
+      dates: sortedDates.map((date) => ({
+        date,
+        weekday: weekdayOf(date),
+        substitute_teacher: null,
+        module_start: null,
+        is_canceled: false,
+        cancel_reason: null,
+        attendance_deadline: null,
+      })),
+      students,
+    },
+  });
+});
 
 const markSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

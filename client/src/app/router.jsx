@@ -46,6 +46,10 @@ export const router = createBrowserRouter([
       },
       { path: 'groups', lazy: lazyPage(() => import('@/pages/groups/GroupsPage')) },
       {
+        path: 'groups/:groupId',
+        lazy: lazyPage(() => import('@/pages/groups/GroupDetailPage')),
+      },
+      {
         path: 'oquv',
         lazy: lazyPage(() => import('@/pages/oquv/OquvLayout')),
         children: [

@@ -33,7 +33,7 @@ const toRow = (g) => ({
 
 export const groupsService = {
   async list(branchId, { search, f, page, pageSize }) {
-    if (env.useMocks) {
+    if (env.isMock('groups')) {
       await delay(250);
       const { items, count } = mockLists.list('groups', branchId, { search, f, page, pageSize });
       return { items: items.map(toRow), count };
@@ -51,7 +51,7 @@ export const groupsService = {
   },
 
   async archive(ids) {
-    if (env.useMocks) {
+    if (env.isMock('groups')) {
       await delay(300);
       archiveItems('groups', ids);
       return { archived: ids.length };
@@ -62,7 +62,7 @@ export const groupsService = {
 
   /** Guruhni yakunlash (qaytarib bo'lmaydi) */
   async complete(id) {
-    if (env.useMocks) {
+    if (env.isMock('groups')) {
       await delay(300);
       setGroupStatus(id, 'completed');
       return { id };

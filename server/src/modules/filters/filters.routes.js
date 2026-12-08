@@ -8,6 +8,9 @@ import { applyTree, facetCounts, isRuleEmpty, parseTree } from '#src/utils/filte
 import { badRequest } from '#src/utils/httpError.js';
 import { branchParam } from '#src/utils/request.js';
 
+import { loadGroups } from '#src/modules/groups/groups.repo.js';
+
+import { groupAccessors, groupsSchema, matchesGroupSearch } from './groupsSchema.js';
 import { studentsSchema } from './studentsSchema.js';
 
 /** Modul → sxema, qatorlar va maydon qiymatlari. Keyingi bo'limlar shu yerga qo'shiladi. */
@@ -18,6 +21,14 @@ const MODULES = {
     rows: (orgId, { branch, search }) =>
       loadStudents(orgId, { branchId: branch, archived: false }).then((rows) =>
         rows.filter((s) => matchesSearch(s, search)),
+      ),
+  },
+  groups: {
+    schema: groupsSchema,
+    accessors: groupAccessors,
+    rows: (orgId, { branch, search }) =>
+      loadGroups(orgId, { branchId: branch }).then((rows) =>
+        rows.filter((g) => matchesGroupSearch(g, search)),
       ),
   },
 };

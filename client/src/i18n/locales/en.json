@@ -380,5 +380,17 @@
   },
   "studentsImport": {
     "skipped": "Skipped (already exists)"
+  },
+  "groupDetail": {
+    "activity": {
+      "group_created": "Group created: {{name}}",
+      "group_updated": "Group details changed",
+      "group_archived": "Group archived",
+      "group_finished": "Group finished",
+      "group_restored": "Group reactivated",
+      "note_created": "Note added",
+      "note_deleted": "Note deleted"
+    },
+    "system": "System"
   }
 }

@@ -12,7 +12,7 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - DB: `docker compose up -d db`
 - Backend: `cd server && npm run db:migrate && npm run db:seed && npm run dev` (port 5000). Toza baza: `npm run db:reset`
 - Lokal kirish (seed admin): `992360631` / `992360631`
-- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students` (qolganlari mock)
+- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search` (qolganlari mock)
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
 
 ## Tuzilma
@@ -28,6 +28,7 @@ client/
       layout/        AuthLayout, CloudScene, AppLayout, helpMode (context), sidebar/
       auth/          AuthHeading, OrganizationBadge
       students/      list/ (ommaviy amallar oynalari), detail/ (talaba sahifasi: tabs/, modals/), addStudent/
+      groups/        GroupFormModal (yaratish/tahrirlash), detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali, izohlar, tarix)
     pages/           auth/, dashboard/ (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
     hooks/           useTheme, useAccount, useDashboard, useBranchId, useToday, useElementWidth, ...
     services/        api (axios), *.service.js, tokenStorage, mocks (vaqtinchalik)

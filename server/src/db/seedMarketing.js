@@ -190,6 +190,10 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
     [org],
   );
   const mainPipeline = stageRows[0]?.pipeline_id ?? null;
+  const { rows: branchRows } = await client.query(
+    'SELECT id FROM branches WHERE organization_id = $1 ORDER BY sort, name',
+    [org],
+  );
   const { rows: tagRows } = await client.query(
     'SELECT id FROM sales_tags WHERE organization_id = $1 ORDER BY name',
     [org],
@@ -324,6 +328,7 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       phone_number: `+99890${String(1200000 + i * 7919).slice(0, 7)}`,
       stage_id: stageAt(day > 2 ? 1 : 0),
       pipeline_id: mainPipeline,
+      branch_id: branchRows.length ? branchRows[i % branchRows.length].id : null,
       responsible_id: admin,
       budget: courses[i % courses.length].price,
       moved_at: at(Math.max(0, day - 1), 12),

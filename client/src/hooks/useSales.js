@@ -194,3 +194,17 @@ export const useSettingsHistory = (params) =>
     placeholderData: (previous) => previous,
   });
 export const useRevertSettings = () => useSalesMutation(salesService.revertSettings);
+
+/* --- Sotuv hisoboti --- */
+export const useSalesReport = (params) =>
+  useQuery({
+    queryKey: ['sales', 'report', params],
+    queryFn: () => salesService.report(params),
+    placeholderData: (previous) => previous,
+  });
+export const useSalesReportLeads = (params) =>
+  useQuery({
+    queryKey: ['sales', 'report', 'leads', params],
+    queryFn: () => salesService.reportLeads(params),
+    enabled: Boolean(params),
+  });

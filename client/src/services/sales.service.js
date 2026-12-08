@@ -64,6 +64,10 @@ export const salesService = {
   deleteWebForm: (id) => api.delete(`/sales/website/forms/${id}/`).then(unwrap),
   webFormEvents: (id) => api.get(`/sales/website/forms/${id}/events/`).then(unwrap),
 
+  /* Sotuv hisoboti */
+  report: (params) => api.get('/sales/report/', { params }).then(unwrap),
+  reportLeads: (params) => api.get('/sales/report/leads/', { params }).then(unwrap),
+
   /* O'zgarishlar tarixi */
   settingsHistory: (params) => api.get('/sales/settings-history/', { params }).then(unwrap),
   revertSettings: (body) => api.post('/sales/settings-history/revert/', body).then(unwrap),

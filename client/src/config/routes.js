@@ -46,6 +46,7 @@ export const BRANCH_PAGES = {
   notificationSettings: 'notifications/settings',
   tariffs: 'settings/organization',
   qualityReport: 'reports/quality',
+  salesReport: 'reports/sales',
   attendanceReport: 'reports/attendance',
   debtorsBoard: 'finance/debtors',
   scheduleSettings: 'settings/schedule',

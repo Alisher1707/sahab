@@ -58,6 +58,7 @@ export const router = createBrowserRouter([
           { path: 'qolish', lazy: lazyPage(() => import('@/pages/oquv/RetentionPage')) },
         ],
       },
+      { path: 'reports/sales', lazy: lazyPage(() => import('@/pages/sales/SalesReportPage')) },
       {
         path: 'sales',
         children: [

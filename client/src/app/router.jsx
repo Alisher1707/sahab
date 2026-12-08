@@ -59,6 +59,28 @@ export const router = createBrowserRouter([
         ],
       },
       {
+        path: 'sales',
+        children: [
+          { index: true, lazy: lazyPage(() => import('@/pages/sales/SalesIndexPage')) },
+          {
+            path: 'pipelines/create',
+            lazy: lazyPage(() => import('@/pages/sales/SalesIndexPage')),
+          },
+          {
+            path: 'pipelines/:pipelineId',
+            lazy: lazyPage(() => import('@/pages/sales/PipelineBoardPage')),
+          },
+          {
+            path: 'pipelines/:pipelineId/edit',
+            lazy: lazyPage(() => import('@/pages/sales/PipelineBoardPage')),
+          },
+          {
+            path: 'pipelines/:pipelineId/leads/:leadId',
+            lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
+          },
+        ],
+      },
+      {
         path: 'marketing',
         children: [
           { index: true, element: <Navigate to="connect" replace /> },

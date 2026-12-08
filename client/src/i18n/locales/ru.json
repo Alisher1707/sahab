@@ -402,5 +402,49 @@
     "editExam": "Редактировать экзамен",
     "deleteExam": "Удалить экзамен",
     "deleteExamConfirm": "Удалить этот экзамен?"
+  },
+  "salesBoard": {
+    "lostTitle": "Лид потерян",
+    "lostHint": "Почему потерян? Причина видна в отчётах.",
+    "lostPlaceholder": "Например: дорого",
+    "lostConfirm": "Отметить потерянным",
+    "budget": "Бюджет",
+    "comment": "Комментарий",
+    "stageKind": "Тип колонки",
+    "loadMore": "Загрузить ещё",
+    "openTasks": "Открытые напоминания",
+    "taskDone": "Выполнено",
+    "taskResult": "Результат: {{text}}",
+    "noDue": "Без срока",
+    "attribution": "Откуда пришёл",
+    "channel": "Канал",
+    "campaign": "Кампания",
+    "link": "Ссылка",
+    "lostReason": "Причина потери",
+    "createdBy": "Кто добавил",
+    "stage": "Этап",
+    "section": "Раздел",
+    "noSection": "Без раздела",
+    "duplicatesFound": "С этим телефоном есть ещё {{count}} лид(ов)",
+    "leadCreated": "Лид добавлен",
+    "events": {
+      "created": "Лид создан",
+      "stage_changed": "{{from}} → {{to}}",
+      "field_changed": "{{field}}: {{from}} → {{to}}",
+      "responsible_changed": "Сменился ответственный"
+    },
+    "fieldNames": {
+      "full_name": "Имя",
+      "phone_number": "Телефон",
+      "source": "Источник",
+      "course": "Курс",
+      "branch": "Филиал",
+      "responsible": "Ответственный",
+      "budget": "Бюджет",
+      "comment": "Комментарий",
+      "city": "Город / район",
+      "region": "Область"
+    },
+    "empty": "—"
   }
 }

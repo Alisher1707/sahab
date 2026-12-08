@@ -402,5 +402,49 @@
     "editExam": "Edit exam",
     "deleteExam": "Delete exam",
     "deleteExamConfirm": "Delete this exam?"
+  },
+  "salesBoard": {
+    "lostTitle": "Lead lost",
+    "lostHint": "Why was it lost? The reason shows up in reports.",
+    "lostPlaceholder": "For example: too expensive",
+    "lostConfirm": "Mark as lost",
+    "budget": "Budget",
+    "comment": "Comment",
+    "stageKind": "Column type",
+    "loadMore": "Load more",
+    "openTasks": "Open reminders",
+    "taskDone": "Done",
+    "taskResult": "Result: {{text}}",
+    "noDue": "No due date",
+    "attribution": "Where it came from",
+    "channel": "Channel",
+    "campaign": "Campaign",
+    "link": "Link",
+    "lostReason": "Lost reason",
+    "createdBy": "Added by",
+    "stage": "Stage",
+    "section": "Section",
+    "noSection": "No section",
+    "duplicatesFound": "{{count}} more lead(s) with this phone",
+    "leadCreated": "Lead added",
+    "events": {
+      "created": "Lead created",
+      "stage_changed": "{{from}} → {{to}}",
+      "field_changed": "{{field}}: {{from}} → {{to}}",
+      "responsible_changed": "Responsible changed"
+    },
+    "fieldNames": {
+      "full_name": "Name",
+      "phone_number": "Phone",
+      "source": "Source",
+      "course": "Course",
+      "branch": "Branch",
+      "responsible": "Responsible",
+      "budget": "Budget",
+      "comment": "Comment",
+      "city": "City / district",
+      "region": "Region"
+    },
+    "empty": "—"
   }
 }

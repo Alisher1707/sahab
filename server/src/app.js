@@ -24,6 +24,8 @@ import { rulesRouter } from '#src/modules/marketing/rules.routes.js';
 import { linksRouter } from '#src/modules/marketing/links.routes.js';
 import { shortLinkRouter } from '#src/modules/marketing/shortLink.routes.js';
 import { integrationsRouter } from '#src/modules/sales/integrations.routes.js';
+import { leadsRouter } from '#src/modules/sales/leads.routes.js';
+import { pipelinesRouter } from '#src/modules/sales/pipelines.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import {
   paymentProofsRouter,
@@ -77,6 +79,8 @@ export function createApp() {
   api.use('/management/global-search', searchRouter);
   api.use('/sales', salesRouter);
   api.use('/sales', integrationsRouter);
+  api.use('/sales', pipelinesRouter);
+  api.use('/sales', leadsRouter);
   api.use('/marketing/links', linksRouter);
   // OAuth qaytishi avtorizatsiyasiz — boshqa marketing routerlaridan oldin
   api.use('/marketing', metaCallbackRouter);

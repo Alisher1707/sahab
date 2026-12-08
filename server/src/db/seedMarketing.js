@@ -97,6 +97,45 @@ const LAST = [
   'Nazarov',
   'Qodirov',
 ];
+/** Lid tarixi, vazifa, izoh va teglar — doska va lid sahifasi bo'sh ko'rinmasin */
+async function seedLeadActivity(client, { leadId, lead, admin, day, i, tagRows }) {
+  await client.query(
+    'INSERT INTO lead_events (lead_id, kind, data, user_id, created_at) VALUES ($1, $2, $3, $4, $5)',
+    [leadId, 'created', JSON.stringify({ channel: lead.channel }), admin, lead.created_at],
+  );
+  if (lead.status !== 'open') return;
+  if (i % 3 === 0) {
+    // Ertaga, bugun yoki o'tib ketgan vazifa
+    const due = new Date();
+    due.setDate(due.getDate() + ((i % 9) / 3 - 1));
+    due.setHours(11 + (i % 6), 0, 0, 0);
+    await client.query(
+      'INSERT INTO lead_tasks (lead_id, text, due_at, responsible_id, created_by) VALUES ($1, $2, $3, $4, $4)',
+      [leadId, i % 2 ? "Qayta qo'ng'iroq qilish" : 'Sinov darsiga taklif qilish', due, admin],
+    );
+  }
+  if (i % 4 === 0) {
+    await client.query(
+      'INSERT INTO lead_notes (lead_id, text, author_id, created_at) VALUES ($1, $2, $3, $4)',
+      [
+        leadId,
+        i % 8
+          ? 'Kechqurun 18:00 dan keyin qo‘ng‘iroq qilishni so‘radi'
+          : 'Narx bo‘yicha o‘ylab ko‘radi',
+        admin,
+        lead.created_at,
+      ],
+    );
+  }
+  if (i % 5 === 0 && tagRows.length) {
+    await client.query('INSERT INTO lead_tag_links (lead_id, tag_id) VALUES ($1, $2)', [
+      leadId,
+      tagRows[i % tagRows.length].id,
+    ]);
+  }
+  void day;
+}
+
 const LOST_REASONS = [
   'Narx qimmat',
   'Vaqti to‘g‘ri kelmadi',
@@ -145,8 +184,15 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
     );
   }
   // Voronka bosqichlari: 0 — yangi, 1 — bog'lanildi, 2 — sinov, 3 — to'lov
+  // Asosiy varonka bosqichlari (4 — "Yo'qotildi")
   const { rows: stageRows } = await client.query(
-    'SELECT id FROM lead_stages WHERE organization_id = $1 ORDER BY sort',
+    `SELECT s.id, s.pipeline_id FROM lead_stages s JOIN pipelines p ON p.id = s.pipeline_id
+      WHERE s.organization_id = $1 AND p.sort = 0 ORDER BY s.sort`,
+    [org],
+  );
+  const mainPipeline = stageRows[0]?.pipeline_id ?? null;
+  const { rows: tagRows } = await client.query(
+    'SELECT id FROM sales_tags WHERE organization_id = $1 ORDER BY name',
     [org],
   );
   const stageAt = (index) =>
@@ -278,6 +324,10 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       full_name: `${LAST[(i + Math.floor(i / FIRST.length)) % LAST.length]}${first.endsWith('a') ? 'a' : ''} ${first}`,
       phone_number: `+99890${String(1200000 + i * 7919).slice(0, 7)}`,
       stage_id: stageAt(day > 2 ? 1 : 0),
+      pipeline_id: mainPipeline,
+      responsible_id: admin,
+      budget: courses[i % courses.length].price,
+      moved_at: at(Math.max(0, day - 1), 12),
       course_id: courses[i % courses.length].id,
       source_id:
         sources[channel] ?? sources[channel.replace('_ads', '_organic')] ?? sources.website ?? null,
@@ -319,8 +369,10 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
     } else if (roll > 0.9) {
       lead.status = 'lost';
       lead.lost_reason = LOST_REASONS[i % LOST_REASONS.length];
+      lead.stage_id = stageAt(4);
     }
-    await insert(client, 'leads', lead);
+    const leadId = await insert(client, 'leads', lead);
+    await seedLeadActivity(client, { leadId, lead, admin, day, i, tagRows });
   }
 
   // Hisobotlar: valyuta kursi (reklama xarajati so'mga), oylik lid rejasi va tayyor qoidalar

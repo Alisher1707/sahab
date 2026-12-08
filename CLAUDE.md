@@ -12,7 +12,7 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - DB: `docker compose up -d db`
 - Backend: `cd server && npm run db:migrate && npm run db:seed && npm run dev` (port 5000). Toza baza: `npm run db:reset`
 - Lokal kirish (seed admin): `992360631` / `992360631`
-- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing` (qolganlari mock)
+- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing,sales` (qolganlari mock)
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
 - Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
 

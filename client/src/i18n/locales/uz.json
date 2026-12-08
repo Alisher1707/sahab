@@ -402,5 +402,49 @@
     "editExam": "Imtihonni tahrirlash",
     "deleteExam": "Imtihonni o'chirish",
     "deleteExamConfirm": "Bu imtihonni o'chirishni xohlaysizmi?"
+  },
+  "salesBoard": {
+    "lostTitle": "Lid yo'qotildi",
+    "lostHint": "Nima uchun yo'qotildi? Sabab hisobotlarda ko'rinadi.",
+    "lostPlaceholder": "Masalan: narx qimmat",
+    "lostConfirm": "Yo'qotilgan deb belgilash",
+    "budget": "Byudjet",
+    "comment": "Izoh",
+    "stageKind": "Ustun turi",
+    "loadMore": "Yana yuklash",
+    "openTasks": "Ochiq eslatmalar",
+    "taskDone": "Bajarildi",
+    "taskResult": "Natija: {{text}}",
+    "noDue": "Muddatsiz",
+    "attribution": "Qayerdan kelgan",
+    "channel": "Kanal",
+    "campaign": "Kampaniya",
+    "link": "Havola",
+    "lostReason": "Yo'qotish sababi",
+    "createdBy": "Kim qo'shdi",
+    "stage": "Bosqich",
+    "section": "Bo'lim",
+    "noSection": "Bo'limsiz",
+    "duplicatesFound": "Shu telefon bilan yana {{count}} ta lid bor",
+    "leadCreated": "Lid qo'shildi",
+    "events": {
+      "created": "Lid yaratildi",
+      "stage_changed": "{{from}} → {{to}}",
+      "field_changed": "{{field}}: {{from}} → {{to}}",
+      "responsible_changed": "Mas'ul almashdi"
+    },
+    "fieldNames": {
+      "full_name": "Ism",
+      "phone_number": "Telefon",
+      "source": "Manba",
+      "course": "Kurs",
+      "branch": "Filial",
+      "responsible": "Mas'ul",
+      "budget": "Byudjet",
+      "comment": "Izoh",
+      "city": "Shahar / tuman",
+      "region": "Viloyat"
+    },
+    "empty": "—"
   }
 }

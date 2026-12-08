@@ -5,11 +5,88 @@ import { salesService } from '@/services/sales.service';
 import { storage } from '@/utils/storage';
 
 export const salesKeys = {
+  all: ['sales'],
   pipelines: ['sales', 'pipelines'],
+  pipeline: (id) => ['sales', 'pipeline', id],
+  board: (id) => ['sales', 'board', id],
+  lead: (id) => ['sales', 'lead', id],
+  activity: (id) => ['sales', 'activity', id],
 };
 
 export const usePipelines = (enabled = true) =>
   useQuery({ queryKey: salesKeys.pipelines, queryFn: salesService.listPipelines, enabled });
+
+/** Mutatsiya: muvaffaqiyatda berilgan kalitlar (standart — butun Sotuv keshi) yangilanadi */
+function useSalesMutation(mutationFn, invalidate = [salesKeys.all]) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () =>
+      Promise.all(invalidate.map((queryKey) => queryClient.invalidateQueries({ queryKey }))),
+  });
+}
+
+export const usePipeline = (id) =>
+  useQuery({
+    queryKey: salesKeys.pipeline(id),
+    queryFn: () => salesService.pipeline(id),
+    enabled: Boolean(id),
+  });
+export const useCreatePipeline = () => useSalesMutation(salesService.createPipeline);
+export const useUpdatePipeline = () => useSalesMutation(salesService.updatePipeline);
+
+/** Doska: filtr o'zgarsa eski ma'lumot ko'rinib turadi */
+export const useBoard = (id, params) =>
+  useQuery({
+    queryKey: [...salesKeys.board(id), params],
+    queryFn: () => salesService.board(id, params),
+    enabled: Boolean(id),
+    placeholderData: (previous) => previous,
+  });
+
+export const useCreateStage = () => useSalesMutation(salesService.createStage);
+export const useUpdateStage = () => useSalesMutation(salesService.updateStage);
+export const useDeleteStage = () => useSalesMutation(salesService.deleteStage);
+export const useReorderStage = () => useSalesMutation(salesService.reorderStage);
+export const useCreateSection = () => useSalesMutation(salesService.createSection);
+export const useUpdateSection = () => useSalesMutation(salesService.updateSection);
+export const useDeleteSection = () => useSalesMutation(salesService.deleteSection);
+
+export const useLead = (id) =>
+  useQuery({
+    queryKey: salesKeys.lead(id),
+    queryFn: () => salesService.lead(id),
+    enabled: Boolean(id),
+    retry: false,
+  });
+export const useLeadActivity = (id) =>
+  useQuery({
+    queryKey: salesKeys.activity(id),
+    queryFn: () => salesService.activity(id),
+    enabled: Boolean(id),
+  });
+export const useCreateLead = () => useSalesMutation(salesService.createLead);
+export const useUpdateLead = () => useSalesMutation(salesService.updateLead);
+export const useMoveLead = () => useSalesMutation(salesService.moveLead);
+export const useDeleteLead = () => useSalesMutation(salesService.deleteLead);
+export const useAddNote = () => useSalesMutation(salesService.addNote);
+export const useUpdateNote = () => useSalesMutation(salesService.updateNote);
+export const useDeleteNote = () => useSalesMutation(salesService.deleteNote);
+export const useAddTask = () => useSalesMutation(salesService.addTask);
+export const useCompleteTask = () => useSalesMutation(salesService.completeTask);
+export const useDeleteTask = () => useSalesMutation(salesService.deleteTask);
+
+const LONG = 5 * 60 * 1000;
+export const useResponsibleOptions = () =>
+  useQuery({
+    queryKey: ['sales', 'responsible-options'],
+    queryFn: salesService.responsibleOptions,
+    staleTime: LONG,
+  });
+export const useLeadSources = () =>
+  useQuery({ queryKey: ['sales', 'sources'], queryFn: salesService.sources, staleTime: LONG });
+export const useSalesTags = () =>
+  useQuery({ queryKey: ['sales', 'tags'], queryFn: salesService.tags, staleTime: LONG });
 
 /** Optimistik tartiblash: ro'yxat darhol o'zgaradi, xato bo'lsa qaytadi. */
 export function useReorderPipeline() {

@@ -1,54 +1,53 @@
-import { env } from '@/config/env';
 import { api } from '@/services/api';
-import { storage } from '@/utils/storage';
 
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const PIPELINES_KEY = 'mock_pipelines';
+const unwrap = (response) => response.data;
 
-/** Mock: "Filial varonkasi" (prod namunasidagidek 26 ta lid) */
-const DEFAULT_PIPELINES = [
-  { id: 'p-branch', name: 'Filial varonkasi', color: '#3b82f6', lead_count: 26, is_locked: false },
-];
-
-const readPipelines = () => storage.getJSON(PIPELINES_KEY) ?? DEFAULT_PIPELINES;
-
+/** Sotuv: varonkalar, bosqichlar, bo'limlar, doska, lidlar, izohlar va vazifalar (prod `/sales/...`) */
 export const salesService = {
-  async listPipelines() {
-    if (env.useMocks) {
-      await delay(150);
-      return { data: readPipelines() };
-    }
-    const { data } = await api.get('/sales/pipelines/', { params: { is_archived: false } });
-    return data;
-  },
-
+  /* Varonkalar */
+  listPipelines: () =>
+    api.get('/sales/pipelines/', { params: { is_archived: false } }).then(unwrap),
+  pipeline: (id) => api.get(`/sales/pipelines/${id}/`).then(unwrap),
+  createPipeline: (body) => api.post('/sales/pipelines/', body).then(unwrap),
+  updatePipeline: ({ id, ...body }) => api.patch(`/sales/pipelines/${id}/`, body).then(unwrap),
+  deletePipeline: (id) => api.delete(`/sales/pipelines/${id}/`).then(unwrap),
   /** Tartibni o'zgartirish: before_id / after_id — qo'shni varonkalar */
-  async reorderPipeline({ id, before_id, after_id }) {
-    if (env.useMocks) {
-      const list = readPipelines();
-      const moved = list.find((p) => p.id === id);
-      const rest = list.filter((p) => p.id !== id);
-      const anchor = before_id ?? after_id;
-      const index = rest.findIndex((p) => p.id === anchor);
-      const at = index === -1 ? rest.length : before_id ? index + 1 : index;
-      rest.splice(at, 0, moved);
-      storage.setJSON(PIPELINES_KEY, rest);
-      return { data: rest };
-    }
-    const { data } = await api.post(`/sales/pipelines/${id}/reorder/`, { before_id, after_id });
-    return data;
-  },
+  reorderPipeline: ({ id, before_id, after_id }) =>
+    api.post(`/sales/pipelines/${id}/reorder/`, { before_id, after_id }).then(unwrap),
 
-  async deletePipeline(id) {
-    if (env.useMocks) {
-      await delay(200);
-      storage.setJSON(
-        PIPELINES_KEY,
-        readPipelines().filter((p) => p.id !== id),
-      );
-      return null;
-    }
-    await api.delete(`/sales/pipelines/${id}/`);
-    return null;
-  },
+  /* Doska */
+  board: (id, params) => api.get(`/sales/pipelines/${id}/board/`, { params }).then(unwrap),
+  stageLeads: (id, params) => api.get(`/sales/stages/${id}/leads/`, { params }).then(unwrap),
+
+  /* Bosqichlar va bo'limlar */
+  createStage: (body) => api.post('/sales/stages/', body).then(unwrap),
+  updateStage: ({ id, ...body }) => api.patch(`/sales/stages/${id}/`, body).then(unwrap),
+  deleteStage: (id) => api.delete(`/sales/stages/${id}/`).then(unwrap),
+  reorderStage: ({ id, before_id, after_id }) =>
+    api.post(`/sales/stages/${id}/reorder/`, { before_id, after_id }).then(unwrap),
+  createSection: (body) => api.post('/sales/sections/', body).then(unwrap),
+  updateSection: ({ id, ...body }) => api.patch(`/sales/sections/${id}/`, body).then(unwrap),
+  deleteSection: (id) => api.delete(`/sales/sections/${id}/`).then(unwrap),
+
+  /* Lidlar */
+  lead: (id) => api.get(`/sales/leads/${id}/`).then(unwrap),
+  createLead: (body) => api.post('/sales/leads/', body).then(unwrap),
+  updateLead: ({ id, ...body }) => api.patch(`/sales/leads/${id}/`, body).then(unwrap),
+  moveLead: ({ id, ...body }) => api.post(`/sales/leads/${id}/move/`, body).then(unwrap),
+  deleteLead: (id) => api.delete(`/sales/leads/${id}/`).then(unwrap),
+  searchLeads: (q) => api.get('/sales/leads/search/', { params: { q } }).then(unwrap),
+  activity: (id) => api.get(`/sales/leads/${id}/activity/`).then(unwrap),
+  addNote: ({ lead, text }) => api.post(`/sales/leads/${lead}/notes/`, { text }).then(unwrap),
+  updateNote: ({ id, text }) => api.patch(`/sales/notes/${id}/`, { text }).then(unwrap),
+  deleteNote: (id) => api.delete(`/sales/notes/${id}/`).then(unwrap),
+  addTask: ({ lead, ...body }) => api.post(`/sales/leads/${lead}/tasks/`, body).then(unwrap),
+  updateTask: ({ id, ...body }) => api.patch(`/sales/tasks/${id}/`, body).then(unwrap),
+  completeTask: ({ id, ...body }) => api.post(`/sales/tasks/${id}/complete/`, body).then(unwrap),
+  deleteTask: (id) => api.delete(`/sales/tasks/${id}/`).then(unwrap),
+
+  /* Ro'yxatlar */
+  responsibleOptions: () => api.get('/sales/leads/responsible-options/').then(unwrap),
+  sources: () => api.get('/sales/sources/').then(unwrap),
+  tags: () => api.get('/sales/tags/').then(unwrap),
+  createTag: (body) => api.post('/sales/tags/', body).then(unwrap),
 };

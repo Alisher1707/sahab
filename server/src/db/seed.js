@@ -16,11 +16,28 @@ import { seedMarketing } from './seedMarketing.js';
 const SAYXUN = 'c7d2e9a1-5b4f-4e6d-8a1c-3f9b2e7d4a60';
 const XALQLAR = 'b1f6a0d2-4c3e-4f5a-9b8c-2d7e6f1a3c90';
 
+/** Asosiy varonka bosqichlari: [nom, rang, tur] */
 const LEAD_STAGES = [
-  ['Yangi lid', '#9ca3af'],
-  ["Bog'lanildi", '#3b82f6'],
-  ['Sinov darsida', '#f59e0b'],
-  ["To'lov qildi", '#22c55e'],
+  ['Yangi lid', '#9ca3af', 'open'],
+  ["Bog'lanildi", '#3b82f6', 'open'],
+  ['Sinov darsida', '#f59e0b', 'open'],
+  ["To'lov qildi", '#22c55e', 'won'],
+  ["Yo'qotildi", '#ef4444', 'lost'],
+];
+
+/** Ikkinchi varonka: qayta aloqa (sovigan lidlar bilan ishlash) */
+const RECALL_STAGES = [
+  ["Qayta qo'ng'iroq", '#8b5cf6', 'open'],
+  ['Qiziqdi', '#0ea5e9', 'open'],
+  ['Qaytdi', '#22c55e', 'won'],
+  ['Rad etdi', '#ef4444', 'lost'],
+];
+
+const SALES_TAGS = [
+  ['Issiq', '#ef4444'],
+  ['Sovuq', '#3b82f6'],
+  ['VIP', '#f59e0b'],
+  ["Ota-ona qo'ng'iroq qildi", '#8b5cf6'],
 ];
 
 const COURSES = [
@@ -207,9 +224,31 @@ export async function seed() {
     for (const [name, color] of TAGS) {
       await insert(client, 'tags', { organization_id: org, branch_id: SAYXUN, name, color });
     }
-    // Sotuv voronkasi bosqichlari (lidlar doskasi ustunlari)
-    for (const [i, [name, color]] of LEAD_STAGES.entries()) {
-      await insert(client, 'lead_stages', { organization_id: org, name, color, sort: i });
+    // Sotuv varonkalari va bosqichlari (lidlar doskasi ustunlari)
+    for (const [p, [pipelineName, color, stages]] of [
+      ['Asosiy varonka', '#0068ff', LEAD_STAGES],
+      ['Qayta aloqa', '#8b5cf6', RECALL_STAGES],
+    ].entries()) {
+      const pipeline = await insert(client, 'pipelines', {
+        organization_id: org,
+        name: pipelineName,
+        color,
+        sort: p,
+        created_by: admin,
+      });
+      for (const [i, [name, stageColor, kind]] of stages.entries()) {
+        await insert(client, 'lead_stages', {
+          organization_id: org,
+          pipeline_id: pipeline,
+          name,
+          color: stageColor,
+          kind,
+          sort: p * 100 + i,
+        });
+      }
+    }
+    for (const [name, color] of SALES_TAGS) {
+      await insert(client, 'sales_tags', { organization_id: org, name, color });
     }
     for (const [name, text] of SMS_TEMPLATES) {
       await insert(client, 'sms_templates', { organization_id: org, name, text });

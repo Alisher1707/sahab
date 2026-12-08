@@ -446,5 +446,27 @@
       "region": "Region"
     },
     "empty": "—"
+  },
+  "salesSources": {
+    "notAvailableTitle": "Integration is not enabled yet",
+    "notAvailable": "Connection keys for this channel are not configured on the platform. Contact Sahab support — once enabled, settings will appear here.",
+    "openConnect": "Go to Connect page",
+    "formStage": "Which column the request lands in",
+    "target": "Lead field",
+    "targetNone": "Written to the comment",
+    "targets": {
+      "full_name": "Name",
+      "phone_number": "Phone",
+      "comment": "Comment",
+      "city": "City / district"
+    },
+    "fieldKey": "Key",
+    "removeField": "Remove field",
+    "active": "Active",
+    "inactive": "Off",
+    "events": "Incoming requests",
+    "eventError": "Error: a required field is empty",
+    "openLead": "Open lead",
+    "page": "Page"
   }
 }

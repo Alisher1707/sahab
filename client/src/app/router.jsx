@@ -78,6 +78,10 @@ export const router = createBrowserRouter([
             path: 'pipelines/:pipelineId/leads/:leadId',
             lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
           },
+          {
+            path: 'lead-sources/:provider?',
+            lazy: lazyPage(() => import('@/pages/sales/LeadSourcesPage')),
+          },
         ],
       },
       {

@@ -152,3 +152,36 @@ export function useDaftarlar() {
 
   return { daftarlar, add, remove };
 }
+
+/* --- Lid manbalari: manbalar, teglar, sayt formalari --- */
+const TAXONOMY = [
+  ['sales', 'sources'],
+  ['sales', 'tags'],
+  ['sales', 'integrations'],
+];
+export const useCreateTag = () => useSalesMutation(salesService.createTag, TAXONOMY);
+export const useUpdateTag = () => useSalesMutation(salesService.updateTag, TAXONOMY);
+export const useDeleteTag = () => useSalesMutation(salesService.deleteTag, TAXONOMY);
+export const useCreateSource = () => useSalesMutation(salesService.createSource, TAXONOMY);
+export const useUpdateSource = () => useSalesMutation(salesService.updateSource, TAXONOMY);
+export const useDeleteSource = () => useSalesMutation(salesService.deleteSource, TAXONOMY);
+
+export const useIntegrations = () =>
+  useQuery({
+    queryKey: ['sales', 'integrations'],
+    queryFn: salesService.integrations,
+    staleTime: 30 * 1000,
+  });
+
+const FORMS = ['sales', 'web-forms'];
+export const useWebForms = () => useQuery({ queryKey: FORMS, queryFn: salesService.webForms });
+export const useWebFormEvents = (id) =>
+  useQuery({
+    queryKey: [...FORMS, id, 'events'],
+    queryFn: () => salesService.webFormEvents(id),
+    enabled: Boolean(id),
+  });
+const FORM_KEYS = [FORMS, ['sales', 'integrations'], ['marketing', 'connect']];
+export const useCreateWebForm = () => useSalesMutation(salesService.createWebForm, FORM_KEYS);
+export const useUpdateWebForm = () => useSalesMutation(salesService.updateWebForm, FORM_KEYS);
+export const useDeleteWebForm = () => useSalesMutation(salesService.deleteWebForm, FORM_KEYS);

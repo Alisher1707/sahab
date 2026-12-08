@@ -28,6 +28,11 @@ import { leadsRouter } from '#src/modules/sales/leads.routes.js';
 import { pipelinesRouter } from '#src/modules/sales/pipelines.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import {
+  publicFormsRouter,
+  publicSubmitRouter,
+  webFormsRouter,
+} from '#src/modules/sales/webForms.routes.js';
+import {
   paymentProofsRouter,
   studentFinanceRouter,
 } from '#src/modules/finance/studentFinance.routes.js';
@@ -46,9 +51,12 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true);
+  app.use(language);
+  // Sayt formalari: istalgan saytdan ochiladi va yuboriladi — umumiy CORS'dan oldin
+  app.use('/api/v1/public/forms', publicSubmitRouter);
+  app.use(publicFormsRouter);
   app.use(cors({ origin: env.clientOrigin, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
-  app.use(language);
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use(shortLinkRouter);
@@ -81,6 +89,7 @@ export function createApp() {
   api.use('/sales', integrationsRouter);
   api.use('/sales', pipelinesRouter);
   api.use('/sales', leadsRouter);
+  api.use('/sales', webFormsRouter);
   api.use('/marketing/links', linksRouter);
   // OAuth qaytishi avtorizatsiyasiz — boshqa marketing routerlaridan oldin
   api.use('/marketing', metaCallbackRouter);

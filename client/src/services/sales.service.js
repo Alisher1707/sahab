@@ -50,4 +50,17 @@ export const salesService = {
   sources: () => api.get('/sales/sources/').then(unwrap),
   tags: () => api.get('/sales/tags/').then(unwrap),
   createTag: (body) => api.post('/sales/tags/', body).then(unwrap),
+  updateTag: ({ id, ...body }) => api.patch(`/sales/tags/${id}/`, body).then(unwrap),
+  deleteTag: (id) => api.delete(`/sales/tags/${id}/`).then(unwrap),
+  createSource: (body) => api.post('/sales/sources/', body).then(unwrap),
+  updateSource: ({ id, ...body }) => api.patch(`/sales/sources/${id}/`, body).then(unwrap),
+  deleteSource: (id) => api.delete(`/sales/sources/${id}/`).then(unwrap),
+
+  /* Lid manbalari: kanallar holati va sayt formalari */
+  integrations: () => api.get('/sales/integrations/standards/').then(unwrap),
+  webForms: () => api.get('/sales/website/forms/').then(unwrap),
+  createWebForm: (body) => api.post('/sales/website/forms/', body).then(unwrap),
+  updateWebForm: ({ id, ...body }) => api.patch(`/sales/website/forms/${id}/`, body).then(unwrap),
+  deleteWebForm: (id) => api.delete(`/sales/website/forms/${id}/`).then(unwrap),
+  webFormEvents: (id) => api.get(`/sales/website/forms/${id}/events/`).then(unwrap),
 };

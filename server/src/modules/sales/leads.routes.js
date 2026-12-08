@@ -134,6 +134,35 @@ leadsRouter.post('/sources/', async (req, res) => {
   res.status(201).json({ data: row, message: pick(req.lang, MSG.saved) });
 });
 
+leadsRouter.patch('/sources/:id/', async (req, res) => {
+  if (!isUuid(req.params.id)) throw notFound();
+  const body = taxonomySchema.partial().parse(req.body);
+  const row = await queryOne(
+    `UPDATE lead_sources SET name = coalesce($3, name), color = coalesce($4, color), is_active = coalesce($5, is_active)
+      WHERE id = $1 AND organization_id = $2 RETURNING id, name, color, is_active`,
+    [
+      req.params.id,
+      req.user.organizationId,
+      body.name ?? null,
+      body.color ?? null,
+      body.is_active ?? null,
+    ],
+  );
+  if (!row) throw notFound();
+  res.json({ data: row, message: pick(req.lang, MSG.saved) });
+});
+
+/** Manba o'chsa, lidlarda manba bo'sh qoladi (lidlar o'chmaydi) */
+leadsRouter.delete('/sources/:id/', async (req, res) => {
+  if (!isUuid(req.params.id)) throw notFound();
+  const row = await queryOne(
+    `DELETE FROM lead_sources WHERE id = $1 AND organization_id = $2 RETURNING id`,
+    [req.params.id, req.user.organizationId],
+  );
+  if (!row) throw notFound();
+  res.json({ message: pick(req.lang, MSG.deleted) });
+});
+
 /** GET /sales/tags/ — lid teglari */
 leadsRouter.get('/tags/', async (req, res) => {
   const rows = await query(

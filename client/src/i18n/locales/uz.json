@@ -446,5 +446,27 @@
       "region": "Viloyat"
     },
     "empty": "—"
+  },
+  "salesSources": {
+    "notAvailableTitle": "Integratsiya hali yoqilmagan",
+    "notAvailable": "Bu kanal uchun ulanish kalitlari platformada sozlanmagan. Sahab qo'llab-quvvatlash xizmatiga yozing — yoqilgach shu yerda sozlash paydo bo'ladi.",
+    "openConnect": "Ulash sahifasiga",
+    "formStage": "Ariza qaysi ustunga tushadi",
+    "target": "Lid maydoni",
+    "targetNone": "Izohga yoziladi",
+    "targets": {
+      "full_name": "Ism",
+      "phone_number": "Telefon",
+      "comment": "Izoh",
+      "city": "Shahar / tuman"
+    },
+    "fieldKey": "Kalit",
+    "removeField": "Maydonni olib tashlash",
+    "active": "Faol",
+    "inactive": "O'chiq",
+    "events": "Kelgan arizalar",
+    "eventError": "Xato: majburiy maydon to'ldirilmagan",
+    "openLead": "Lidni ochish",
+    "page": "Sahifa"
   }
 }

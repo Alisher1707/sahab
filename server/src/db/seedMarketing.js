@@ -98,12 +98,12 @@ const LAST = [
   'Qodirov',
 ];
 /** Lid tarixi, vazifa, izoh va teglar — doska va lid sahifasi bo'sh ko'rinmasin */
-async function seedLeadActivity(client, { leadId, lead, admin, day, i, tagRows }) {
+async function seedLeadActivity(client, { leadId, lead, admin, i, tagRows }) {
   await client.query(
     'INSERT INTO lead_events (lead_id, kind, data, user_id, created_at) VALUES ($1, $2, $3, $4, $5)',
     [leadId, 'created', JSON.stringify({ channel: lead.channel }), admin, lead.created_at],
   );
-  if (lead.status !== 'open') return;
+  if (lead.status && lead.status !== 'open') return;
   if (i % 3 === 0) {
     // Ertaga, bugun yoki o'tib ketgan vazifa
     const due = new Date();
@@ -133,7 +133,6 @@ async function seedLeadActivity(client, { leadId, lead, admin, day, i, tagRows }
       tagRows[i % tagRows.length].id,
     ]);
   }
-  void day;
 }
 
 const LOST_REASONS = [
@@ -372,8 +371,56 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       lead.stage_id = stageAt(4);
     }
     const leadId = await insert(client, 'leads', lead);
-    await seedLeadActivity(client, { leadId, lead, admin, day, i, tagRows });
+    await seedLeadActivity(client, { leadId, lead, admin, i, tagRows });
   }
+
+  // Lid manbalari: namuna sayt formasi (ariza "Yangi lid" ustuniga tushadi)
+  await client.query(
+    `INSERT INTO web_forms (organization_id, token, name, pipeline_id, stage_id, source_id, responsible_id, fields, appearance, created_by)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $7)`,
+    [
+      org,
+      'demo-form-itlive',
+      'Bosh sahifa — ariza',
+      mainPipeline,
+      stageAt(0),
+      sources.website ?? null,
+      admin,
+      JSON.stringify([
+        {
+          key: 'name',
+          label: 'Ismingiz',
+          type: 'text',
+          required: true,
+          options: [],
+          target: 'full_name',
+        },
+        {
+          key: 'phone',
+          label: 'Telefon',
+          type: 'phone',
+          required: true,
+          options: [],
+          target: 'phone_number',
+        },
+        {
+          key: 'course',
+          label: 'Qaysi kurs',
+          type: 'select',
+          required: false,
+          options: ['Frontend', 'Python', 'Kompyuter savodxonligi'],
+          target: null,
+        },
+      ]),
+      JSON.stringify({
+        title: 'Bepul sinov darsiga yoziling',
+        subtitle: "Ma'lumot qoldiring — 15 daqiqada qo'ng'iroq qilamiz",
+        button_text: 'Yozilish',
+        success_text: "Rahmat! Tez orada bog'lanamiz.",
+        color: '#0068ff',
+      }),
+    ],
+  );
 
   // Hisobotlar: valyuta kursi (reklama xarajati so'mga), oylik lid rejasi va tayyor qoidalar
   await client.query(

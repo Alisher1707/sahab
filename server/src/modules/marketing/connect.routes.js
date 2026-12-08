@@ -168,7 +168,16 @@ connectRouter.get('/connect/overview/', async (req, res) => {
           : null,
         health: { status: 'ok', last_event_at: null },
       },
-      website: { forms_count: 0, url: null },
+      website: {
+        forms_count: (
+          await queryOne(
+            `SELECT count(*)::int AS n FROM web_forms WHERE organization_id = $1 AND is_active AND stage_id IS NOT NULL`,
+            [org],
+          )
+        ).n,
+        url: null,
+        health: { status: 'ok' },
+      },
       youtube: {
         configured: youtubeConfigured(),
         health: { status: 'ok', last_event_at: null },

@@ -14,7 +14,7 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - Lokal kirish (seed admin): `992360631` / `992360631`
 - Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing,sales` (qolganlari mock)
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
-- Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
+- Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Sayt formalari ochiq: `/f/:token`, `/f/:token/embed.js`, `POST /api/v1/public/forms/:token/` (CORS `*`). Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
 
 ## Tuzilma
 ```
@@ -32,6 +32,8 @@ client/
       marketing/     Havola va QR (LinkFormModal, QrParts), BrandIcons, Kampaniyalar (CampaignTable, CampaignSections),
                      connect/ (Ulash kartalari, sozlamalar), posts/ (kalendar, post oynasi, shablonlar),
                      reports/ (kanallar, Facebook, postlar, organik, qoidalar va prognoz)
+      sales/         PipelineFormModal, board/ (doska ustunlari, lid kartochkasi, oynalar), lead/ (anketa, faoliyat),
+                     sources/ (sayt formalari paneli)
       groups/        GroupFormModal, GroupListModals, detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali
                      va sana amallari, chegirmalar, imtihonlar, izohlar, tarix)
     pages/           auth/, dashboard/ (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage

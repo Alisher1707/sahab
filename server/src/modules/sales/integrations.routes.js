@@ -25,10 +25,14 @@ async function providerStatus(org) {
       WHERE organization_id = $1 AND provider = 'meta'`,
     [org],
   );
+  const forms = await queryOne(
+    `SELECT count(*)::int AS n FROM web_forms WHERE organization_id = $1 AND is_active AND stage_id IS NOT NULL`,
+    [org],
+  );
   return {
     facebook: { connected: meta.n > 0, configured: meta.n },
     telegram: { connected: false, configured: 0 },
-    website: { connected: false, configured: 0 },
+    website: { connected: forms.n > 0, configured: forms.n },
     sheets: { connected: false, configured: 0 },
     telephony: { connected: false, configured: 0 },
     platform: { connected: false, configured: 0, listed: false },

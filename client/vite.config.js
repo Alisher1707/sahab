@@ -45,6 +45,11 @@ export default defineConfig(({ mode }) => {
           target: env.VITE_PROXY_TARGET || 'http://localhost:5000',
           changeOrigin: true,
         },
+        // Marketing post mediasi va brend logosi (backend ochiq beradi)
+        '/media': {
+          target: env.VITE_PROXY_TARGET || 'http://localhost:5000',
+          changeOrigin: true,
+        },
       },
     },
   };

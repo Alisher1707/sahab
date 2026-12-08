@@ -18,6 +18,7 @@ export function Select({
   size = 'l',
   emptyText = '',
   invalid,
+  disabled = false,
   className,
   ariaLabel,
 }) {
@@ -44,8 +45,8 @@ export function Select({
 
   return (
     <Popover
-      open={open}
-      onOpenChange={setOpen}
+      open={open && !disabled}
+      onOpenChange={(value) => !disabled && setOpen(value)}
       placement="bottom-start"
       matchWidth
       className="max-h-72 thin-scrollbar overflow-y-auto rounded-xl border border-line py-1"
@@ -56,12 +57,14 @@ export function Select({
           role="combobox"
           aria-expanded={open}
           aria-label={ariaLabel}
+          disabled={disabled}
           onClick={() => setOpen((v) => !v)}
           className={cn(
             'flex w-full items-center justify-between gap-2 border border-ctl-line bg-ctl ps-3 pe-2 text-start text-[13px] text-primary transition-colors hover:border-line-hover',
             size === 'l' ? 'h-8 rounded-xl' : 'h-7 rounded-[10px]',
             open && 'border-line-active',
             invalid && 'border-danger',
+            disabled && 'cursor-default opacity-60 hover:border-ctl-line',
           )}
         >
           <span className={cn('truncate', !labels.length && 'text-hint')}>

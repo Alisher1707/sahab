@@ -7,6 +7,7 @@ import {
   leadSourceStandardsService,
   linksService,
   marketingSettingsService,
+  postsService,
 } from '@/services/marketing.service';
 
 const KEY = 'marketing';
@@ -167,5 +168,105 @@ export const useUpdateLeadSourceStandards = () => {
   return useMutation({
     mutationFn: leadSourceStandardsService.update,
     onSuccess: (response) => queryClient.setQueryData(STANDARDS_KEY, response),
+  });
+};
+
+/* ---------- Postlar ---------- */
+
+const POSTS = [KEY, 'posts'];
+
+/** Joylanayotgan post bo'lsa — holat tez-tez yangilanadi */
+const pollWhilePublishing = (items) =>
+  items.some((post) => post.status === 'publishing')
+    ? 4000
+    : items.some((post) => post.status === 'processing')
+      ? 15000
+      : false;
+
+export const usePosts = (params) =>
+  useQuery({
+    queryKey: [...POSTS, 'list', params],
+    queryFn: () => postsService.list(params),
+    placeholderData: (previous) => previous,
+    refetchInterval: (query) => pollWhilePublishing(query.state.data?.data?.items ?? []),
+  });
+
+export const usePost = (id) =>
+  useQuery({
+    queryKey: [...POSTS, 'detail', id],
+    queryFn: () => postsService.detail(id),
+    enabled: Boolean(id),
+    refetchInterval: (query) =>
+      pollWhilePublishing(query.state.data ? [query.state.data.data] : []),
+  });
+
+export const usePostOptions = () =>
+  useQuery({
+    queryKey: [...POSTS, 'options'],
+    queryFn: postsService.options,
+    staleTime: 60 * 1000,
+  });
+export const usePostLimits = () =>
+  useQuery({ queryKey: [...POSTS, 'limits'], queryFn: postsService.limits, staleTime: 60 * 1000 });
+export const useBestTime = () =>
+  useQuery({
+    queryKey: [...POSTS, 'best-time'],
+    queryFn: postsService.bestTime,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const useCreatePost = () => useMarketingMutation(postsService.create, [POSTS]);
+export const useUpdatePost = () => useMarketingMutation(postsService.update, [POSTS]);
+export const useDeletePost = () => useMarketingMutation(postsService.remove, [POSTS]);
+export const useAddPostMedia = () => useMarketingMutation(postsService.addMedia, [POSTS]);
+export const useRemovePostMedia = () => useMarketingMutation(postsService.removeMedia, [POSTS]);
+export const useReorderPostMedia = () => useMarketingMutation(postsService.reorderMedia, [POSTS]);
+export const usePublishPost = () => useMarketingMutation(postsService.publish, [POSTS]);
+export const useRetryPost = () => useMarketingMutation(postsService.retry, [POSTS]);
+export const useAiText = () => useMutation({ mutationFn: postsService.aiText });
+
+export const usePublishedPosts = (enabled = true) =>
+  useQuery({ queryKey: [...POSTS, 'published'], queryFn: postsService.published, enabled });
+export const useSyncPublished = () =>
+  useMarketingMutation(postsService.syncPublished, [[...POSTS, 'published']]);
+
+export const useSuggestions = (month) =>
+  useQuery({
+    queryKey: [...POSTS, 'suggestions', month],
+    queryFn: () => postsService.suggestions(month),
+    placeholderData: (previous) => previous,
+  });
+export const useAcceptSuggestion = () =>
+  useMarketingMutation(postsService.acceptSuggestion, [POSTS]);
+export const useDismissSuggestion = () =>
+  useMarketingMutation(postsService.dismissSuggestion, [[...POSTS, 'suggestions']]);
+
+const TEMPLATES = [...POSTS, 'templates'];
+export const useTemplates = () =>
+  useQuery({ queryKey: TEMPLATES, queryFn: postsService.templates });
+const templateKeys = [TEMPLATES, [...POSTS, 'options'], [...POSTS, 'suggestions']];
+export const useCreateTemplate = () =>
+  useMarketingMutation(postsService.createTemplate, templateKeys);
+export const useUpdateTemplate = () =>
+  useMarketingMutation(postsService.updateTemplate, templateKeys);
+export const useDeleteTemplate = () =>
+  useMarketingMutation(postsService.removeTemplate, templateKeys);
+export const useStarterTemplates = () =>
+  useMarketingMutation(postsService.starterTemplates, templateKeys);
+export const useTemplatePreview = (body, enabled) =>
+  useQuery({
+    queryKey: [...TEMPLATES, 'preview', body],
+    queryFn: () => postsService.previewTemplate(body),
+    enabled,
+    placeholderData: (previous) => previous,
+  });
+
+export const useBrand = () =>
+  useQuery({ queryKey: [...POSTS, 'brand'], queryFn: postsService.brand });
+export const useSaveBrand = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: postsService.saveBrand,
+    onSuccess: (response) => queryClient.setQueryData([...POSTS, 'brand'], response),
   });
 };

@@ -18,6 +18,7 @@ import { groupsRouter } from '#src/modules/groups/groups.routes.js';
 import { campaignsRouter } from '#src/modules/marketing/campaigns.routes.js';
 import { metaCallbackRouter } from '#src/modules/marketing/metaOAuth.js';
 import { connectRouter } from '#src/modules/marketing/connect.routes.js';
+import { MEDIA_FOLDERS, postsRouter } from '#src/modules/marketing/posts.routes.js';
 import { linksRouter } from '#src/modules/marketing/links.routes.js';
 import { shortLinkRouter } from '#src/modules/marketing/shortLink.routes.js';
 import { integrationsRouter } from '#src/modules/sales/integrations.routes.js';
@@ -47,6 +48,10 @@ export function createApp() {
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use(shortLinkRouter);
+  // Post media va brend logosi — ochiq (tarmoqlar rasmni URL orqali yuklab oladi)
+  for (const { folder, dir } of MEDIA_FOLDERS) {
+    app.use(`/media/${folder}`, express.static(dir, { maxAge: '7d' }));
+  }
 
   const api = express.Router();
   api.use('/accounts', authRouter);
@@ -75,6 +80,7 @@ export function createApp() {
   api.use('/marketing', metaCallbackRouter);
   api.use('/marketing', campaignsRouter);
   api.use('/marketing', connectRouter);
+  api.use('/marketing', postsRouter);
   api.use('/oquv/students', studentLtvRouter);
   api.use(referenceRouter);
   app.use('/api/v1', api);

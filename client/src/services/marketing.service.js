@@ -72,3 +72,57 @@ export const leadSourceStandardsService = {
   get: () => api.get('/sales/integrations/standards/').then(unwrap),
   update: (body) => api.put('/sales/integrations/standards/', body).then(unwrap),
 };
+
+/** Multipart forma: massiv va obyektlar JSON bo'lib, fayllar `media` maydonida */
+function postForm(body) {
+  const form = new FormData();
+  Object.entries(body).forEach(([key, value]) => {
+    if (value === undefined) return;
+    if (key === 'media') value.forEach((file) => form.append('media', file));
+    else if (Array.isArray(value) || (value && typeof value === 'object'))
+      form.append(key, JSON.stringify(value));
+    else form.append(key, value === null ? '' : String(value));
+  });
+  return form;
+}
+
+const MULTIPART = { headers: { 'Content-Type': 'multipart/form-data' } };
+
+/** Postlar, takliflar, shablonlar va brend (prod `/marketing/posts/` ...) */
+export const postsService = {
+  list: (params) => api.get('/marketing/posts/', { params }).then(unwrap),
+  detail: (id) => api.get(`/marketing/posts/${id}/`).then(unwrap),
+  options: () => api.get('/marketing/posts/options/').then(unwrap),
+  limits: () => api.get('/marketing/posts/limits/').then(unwrap),
+  bestTime: () => api.get('/marketing/posts/best-time/').then(unwrap),
+  create: (body) => api.post('/marketing/posts/', postForm(body), MULTIPART).then(unwrap),
+  update: ({ id, ...body }) =>
+    api.patch(`/marketing/posts/${id}/`, postForm(body), MULTIPART).then(unwrap),
+  remove: (id) => api.delete(`/marketing/posts/${id}/`).then(unwrap),
+  addMedia: ({ id, files }) =>
+    api.post(`/marketing/posts/${id}/media/`, postForm({ media: files }), MULTIPART).then(unwrap),
+  removeMedia: ({ id, mediaId }) =>
+    api.delete(`/marketing/posts/${id}/media/${mediaId}/`).then(unwrap),
+  reorderMedia: ({ id, ids }) =>
+    api.post(`/marketing/posts/${id}/media/reorder/`, { ids }).then(unwrap),
+  validate: (id) => api.post(`/marketing/posts/${id}/validate/`).then(unwrap),
+  publish: ({ id, scheduled_at }) =>
+    api.post(`/marketing/posts/${id}/publish/`, scheduled_at ? { scheduled_at } : {}).then(unwrap),
+  retry: ({ id, network }) => api.post(`/marketing/posts/${id}/retry/${network}/`).then(unwrap),
+  aiText: (body) => api.post('/marketing/posts/ai/text/', body).then(unwrap),
+  published: () => api.get('/marketing/published/').then(unwrap),
+  syncPublished: () => api.post('/marketing/published/sync/').then(unwrap),
+  suggestions: (month) => api.get('/marketing/suggestions/', { params: { month } }).then(unwrap),
+  acceptSuggestion: ({ id, month }) =>
+    api.post(`/marketing/suggestions/${encodeURIComponent(id)}/accept/`, { month }).then(unwrap),
+  dismissSuggestion: (id) =>
+    api.post(`/marketing/suggestions/${encodeURIComponent(id)}/dismiss/`).then(unwrap),
+  templates: () => api.get('/marketing/templates/').then(unwrap),
+  createTemplate: (body) => api.post('/marketing/templates/', body).then(unwrap),
+  updateTemplate: ({ id, ...body }) => api.patch(`/marketing/templates/${id}/`, body).then(unwrap),
+  removeTemplate: (id) => api.delete(`/marketing/templates/${id}/`).then(unwrap),
+  starterTemplates: () => api.post('/marketing/templates/starter/').then(unwrap),
+  previewTemplate: (body) => api.post('/marketing/templates/preview/', body).then(unwrap),
+  brand: () => api.get('/marketing/brand/').then(unwrap),
+  saveBrand: (body) => api.put('/marketing/brand/', postForm(body), MULTIPART).then(unwrap),
+};

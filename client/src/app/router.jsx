@@ -79,6 +79,10 @@ export const router = createBrowserRouter([
             lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
           },
           {
+            path: 'settings-history',
+            lazy: lazyPage(() => import('@/pages/sales/SettingsHistoryPage')),
+          },
+          {
             path: 'lead-sources/:provider?',
             lazy: lazyPage(() => import('@/pages/sales/LeadSourcesPage')),
           },

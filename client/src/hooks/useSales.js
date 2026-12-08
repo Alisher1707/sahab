@@ -185,3 +185,12 @@ const FORM_KEYS = [FORMS, ['sales', 'integrations'], ['marketing', 'connect']];
 export const useCreateWebForm = () => useSalesMutation(salesService.createWebForm, FORM_KEYS);
 export const useUpdateWebForm = () => useSalesMutation(salesService.updateWebForm, FORM_KEYS);
 export const useDeleteWebForm = () => useSalesMutation(salesService.deleteWebForm, FORM_KEYS);
+
+/* --- O'zgarishlar tarixi --- */
+export const useSettingsHistory = (params) =>
+  useQuery({
+    queryKey: ['sales', 'settings-history', params],
+    queryFn: () => salesService.settingsHistory(params),
+    placeholderData: (previous) => previous,
+  });
+export const useRevertSettings = () => useSalesMutation(salesService.revertSettings);

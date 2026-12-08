@@ -10,9 +10,10 @@ import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
-import { isUuid } from '#src/utils/request.js';
+import { isUuid, onlySent } from '#src/utils/request.js';
 
 import { leadCards } from './leadCards.js';
+import { logSetting } from './settingsLog.js';
 
 export const leadsRouter = Router();
 leadsRouter.use(requireAuth);
@@ -131,12 +132,23 @@ leadsRouter.post('/sources/', async (req, res) => {
      RETURNING id, name, color, is_active`,
     [req.user.organizationId, body.name, body.color],
   );
+  await logSetting(req, {
+    entity: 'source',
+    id: row.id,
+    action: 'create',
+    label: row.name,
+    after: row,
+  });
   res.status(201).json({ data: row, message: pick(req.lang, MSG.saved) });
 });
 
 leadsRouter.patch('/sources/:id/', async (req, res) => {
   if (!isUuid(req.params.id)) throw notFound();
-  const body = taxonomySchema.partial().parse(req.body);
+  const before = await queryOne(
+    `SELECT * FROM lead_sources WHERE id = $1 AND organization_id = $2`,
+    [req.params.id, req.user.organizationId],
+  );
+  const body = onlySent(taxonomySchema.partial().parse(req.body), req.body);
   const row = await queryOne(
     `UPDATE lead_sources SET name = coalesce($3, name), color = coalesce($4, color), is_active = coalesce($5, is_active)
       WHERE id = $1 AND organization_id = $2 RETURNING id, name, color, is_active`,
@@ -149,6 +161,14 @@ leadsRouter.patch('/sources/:id/', async (req, res) => {
     ],
   );
   if (!row) throw notFound();
+  await logSetting(req, {
+    entity: 'source',
+    id: row.id,
+    action: 'update',
+    label: row.name,
+    before,
+    after: row,
+  });
   res.json({ data: row, message: pick(req.lang, MSG.saved) });
 });
 
@@ -156,10 +176,17 @@ leadsRouter.patch('/sources/:id/', async (req, res) => {
 leadsRouter.delete('/sources/:id/', async (req, res) => {
   if (!isUuid(req.params.id)) throw notFound();
   const row = await queryOne(
-    `DELETE FROM lead_sources WHERE id = $1 AND organization_id = $2 RETURNING id`,
+    `DELETE FROM lead_sources WHERE id = $1 AND organization_id = $2 RETURNING *`,
     [req.params.id, req.user.organizationId],
   );
   if (!row) throw notFound();
+  await logSetting(req, {
+    entity: 'source',
+    id: row.id,
+    action: 'delete',
+    label: row.name,
+    before: row,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 
@@ -180,12 +207,23 @@ leadsRouter.post('/tags/', async (req, res) => {
     `INSERT INTO sales_tags (organization_id, name, color) VALUES ($1, $2, $3) RETURNING id, name, color, is_active`,
     [req.user.organizationId, body.name, body.color],
   );
+  await logSetting(req, {
+    entity: 'tag',
+    id: row.id,
+    action: 'create',
+    label: row.name,
+    after: row,
+  });
   res.status(201).json({ data: row, message: pick(req.lang, MSG.saved) });
 });
 
 leadsRouter.patch('/tags/:id/', async (req, res) => {
   if (!isUuid(req.params.id)) throw notFound();
-  const body = taxonomySchema.partial().parse(req.body);
+  const before = await queryOne(`SELECT * FROM sales_tags WHERE id = $1 AND organization_id = $2`, [
+    req.params.id,
+    req.user.organizationId,
+  ]);
+  const body = onlySent(taxonomySchema.partial().parse(req.body), req.body);
   const row = await queryOne(
     `UPDATE sales_tags SET name = coalesce($3, name), color = coalesce($4, color), is_active = coalesce($5, is_active)
       WHERE id = $1 AND organization_id = $2 RETURNING id, name, color, is_active`,
@@ -198,16 +236,31 @@ leadsRouter.patch('/tags/:id/', async (req, res) => {
     ],
   );
   if (!row) throw notFound();
+  await logSetting(req, {
+    entity: 'tag',
+    id: row.id,
+    action: 'update',
+    label: row.name,
+    before,
+    after: row,
+  });
   res.json({ data: row, message: pick(req.lang, MSG.saved) });
 });
 
 leadsRouter.delete('/tags/:id/', async (req, res) => {
   if (!isUuid(req.params.id)) throw notFound();
   const row = await queryOne(
-    `DELETE FROM sales_tags WHERE id = $1 AND organization_id = $2 RETURNING id`,
+    `DELETE FROM sales_tags WHERE id = $1 AND organization_id = $2 RETURNING *`,
     [req.params.id, req.user.organizationId],
   );
   if (!row) throw notFound();
+  await logSetting(req, {
+    entity: 'tag',
+    id: row.id,
+    action: 'delete',
+    label: row.name,
+    before: row,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 

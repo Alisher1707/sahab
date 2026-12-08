@@ -10,9 +10,10 @@ import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
-import { isUuid } from '#src/utils/request.js';
+import { isUuid, onlySent } from '#src/utils/request.js';
 
 import { leadCards } from './leadCards.js';
+import { logSetting } from './settingsLog.js';
 
 export const pipelinesRouter = Router();
 pipelinesRouter.use(requireAuth);
@@ -197,15 +198,24 @@ pipelinesRouter.post('/pipelines/', async (req, res) => {
     }
     return pipeline.id;
   });
+  const created = await queryOne(`SELECT * FROM pipelines WHERE id = $1`, [id]);
+  await logSetting(req, {
+    entity: 'pipeline',
+    id,
+    action: 'create',
+    label: created.name,
+    after: created,
+    pipeline: id,
+  });
   res.status(201).json({ data: { id }, message: pick(req.lang, MSG.saved) });
 });
 
 pipelinesRouter.patch('/pipelines/:id/', async (req, res) => {
   const pipeline = await loadPipeline(req);
-  const body = pipelineSchema
-    .partial()
-    .extend({ is_archived: z.boolean().optional() })
-    .parse(req.body);
+  const body = onlySent(
+    pipelineSchema.partial().extend({ is_archived: z.boolean().optional() }).parse(req.body),
+    req.body,
+  );
   await query(
     `UPDATE pipelines SET name = coalesce($2, name), color = coalesce($3, color),
             description = coalesce($4, description), is_archived = coalesce($5, is_archived) WHERE id = $1`,
@@ -217,6 +227,16 @@ pipelinesRouter.patch('/pipelines/:id/', async (req, res) => {
       body.is_archived ?? null,
     ],
   );
+  const after = await queryOne(`SELECT * FROM pipelines WHERE id = $1`, [pipeline.id]);
+  await logSetting(req, {
+    entity: 'pipeline',
+    id: pipeline.id,
+    action: 'update',
+    label: after.name,
+    before: pipeline,
+    after,
+    pipeline: pipeline.id,
+  });
   res.json({ message: pick(req.lang, MSG.saved) });
 });
 
@@ -231,6 +251,13 @@ pipelinesRouter.delete('/pipelines/:id/', async (req, res) => {
   if (leads.n > 0)
     throw badRequest('pipeline_has_leads', { message: pick(req.lang, MSG.pipelineHasLeads) });
   await query(`DELETE FROM pipelines WHERE id = $1`, [pipeline.id]);
+  await logSetting(req, {
+    entity: 'pipeline',
+    id: pipeline.id,
+    action: 'delete',
+    label: pipeline.name,
+    before: pipeline,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 
@@ -384,12 +411,23 @@ pipelinesRouter.post('/stages/', async (req, res) => {
     // "Shu yerga bosqich qo'shish" — tanlangan ustundan keyin
     await reorder('lead_stages', 'pipeline_id', pipeline.id, row.id, { before_id: body.after_id });
   }
+  await logSetting(req, {
+    entity: 'stage',
+    id: row.id,
+    action: 'create',
+    label: row.name,
+    after: row,
+    pipeline: pipeline.id,
+  });
   res.status(201).json({ data: serializeStage(row), message: pick(req.lang, MSG.saved) });
 });
 
 pipelinesRouter.patch('/stages/:id/', async (req, res) => {
   const stage = await loadStage(req);
-  const body = stageSchema.omit({ pipeline: true, after_id: true }).partial().parse(req.body);
+  const body = onlySent(
+    stageSchema.omit({ pipeline: true, after_id: true }).partial().parse(req.body),
+    req.body,
+  );
   if (body.kind && body.kind !== 'open' && stage.kind === 'open') {
     const open = await queryOne(
       `SELECT count(*)::int AS n FROM lead_stages WHERE pipeline_id = $1 AND kind = 'open' AND id <> $2`,
@@ -408,6 +446,15 @@ pipelinesRouter.patch('/stages/:id/', async (req, res) => {
       body.kind,
     ]);
   }
+  await logSetting(req, {
+    entity: 'stage',
+    id: stage.id,
+    action: 'update',
+    label: row.name,
+    before: stage,
+    after: row,
+    pipeline: stage.pipeline_id,
+  });
   res.json({ data: serializeStage(row), message: pick(req.lang, MSG.saved) });
 });
 
@@ -427,6 +474,14 @@ pipelinesRouter.delete('/stages/:id/', async (req, res) => {
     if (!open.n) throw badRequest('last_open_stage', { message: pick(req.lang, MSG.lastStage) });
   }
   await query(`DELETE FROM lead_stages WHERE id = $1`, [stage.id]);
+  await logSetting(req, {
+    entity: 'stage',
+    id: stage.id,
+    action: 'delete',
+    label: stage.name,
+    before: stage,
+    pipeline: stage.pipeline_id,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 
@@ -457,6 +512,14 @@ pipelinesRouter.post('/sections/', async (req, res) => {
      VALUES ($1, $2, (SELECT coalesce(max(sort), -1) + 1 FROM stage_sections WHERE stage_id = $1)) RETURNING *`,
     [stage.id, body.name],
   );
+  await logSetting(req, {
+    entity: 'section',
+    id: row.id,
+    action: 'create',
+    label: row.name,
+    after: row,
+    pipeline: stage.pipeline_id,
+  });
   res.status(201).json({
     data: { id: row.id, name: row.name, sort: row.sort },
     message: pick(req.lang, MSG.saved),
@@ -467,6 +530,15 @@ pipelinesRouter.patch('/sections/:id/', async (req, res) => {
   const section = await loadSection(req);
   const { name } = sectionSchema.pick({ name: true }).parse(req.body);
   await query(`UPDATE stage_sections SET name = $2 WHERE id = $1`, [section.id, name]);
+  await logSetting(req, {
+    entity: 'section',
+    id: section.id,
+    action: 'update',
+    label: name,
+    before: section,
+    after: { ...section, name },
+    pipeline: section.pipeline_id,
+  });
   res.json({ message: pick(req.lang, MSG.saved) });
 });
 
@@ -474,6 +546,14 @@ pipelinesRouter.patch('/sections/:id/', async (req, res) => {
 pipelinesRouter.delete('/sections/:id/', async (req, res) => {
   const section = await loadSection(req);
   await query(`DELETE FROM stage_sections WHERE id = $1`, [section.id]);
+  await logSetting(req, {
+    entity: 'section',
+    id: section.id,
+    action: 'delete',
+    label: section.name,
+    before: section,
+    pipeline: section.pipeline_id,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 

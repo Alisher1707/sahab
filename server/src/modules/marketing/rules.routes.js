@@ -11,7 +11,7 @@ import { query, queryOne } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
-import { isUuid, todayIso } from '#src/utils/request.js';
+import { isUuid, onlySent, todayIso } from '#src/utils/request.js';
 
 import { PAID_CHANNELS } from './reports.routes.js';
 
@@ -228,7 +228,7 @@ rulesRouter.patch('/rules/:id/', async (req, res) => {
     [req.params.id, req.user.organizationId],
   );
   if (!current) throw notFound();
-  const body = ruleSchema.partial().omit({ kind: true }).parse(req.body);
+  const body = onlySent(ruleSchema.partial().omit({ kind: true }).parse(req.body), req.body);
   if (body.action && !KINDS[current.kind]?.actions.includes(body.action)) throw badRequest();
   const next = {
     name: body.name ?? current.name,

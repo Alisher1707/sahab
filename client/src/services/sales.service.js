@@ -63,4 +63,8 @@ export const salesService = {
   updateWebForm: ({ id, ...body }) => api.patch(`/sales/website/forms/${id}/`, body).then(unwrap),
   deleteWebForm: (id) => api.delete(`/sales/website/forms/${id}/`).then(unwrap),
   webFormEvents: (id) => api.get(`/sales/website/forms/${id}/events/`).then(unwrap),
+
+  /* O'zgarishlar tarixi */
+  settingsHistory: (params) => api.get('/sales/settings-history/', { params }).then(unwrap),
+  revertSettings: (body) => api.post('/sales/settings-history/revert/', body).then(unwrap),
 };

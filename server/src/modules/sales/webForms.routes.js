@@ -17,6 +17,8 @@ import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
 import { isUuid } from '#src/utils/request.js';
 
+import { logSetting } from './settingsLog.js';
+
 export const webFormsRouter = Router();
 webFormsRouter.use(requireAuth);
 
@@ -144,6 +146,14 @@ webFormsRouter.post('/website/forms/', async (req, res) => {
       req.user.id,
     ],
   );
+  await logSetting(req, {
+    entity: 'web_form',
+    id: row.id,
+    action: 'create',
+    label: row.name,
+    after: row,
+    pipeline: row.pipeline_id,
+  });
   res.status(201).json({ data: serialize(row), message: pick(req.lang, MSG.saved) });
 });
 
@@ -169,6 +179,15 @@ webFormsRouter.patch('/website/forms/:id/', async (req, res) => {
       body.is_active,
     ],
   );
+  await logSetting(req, {
+    entity: 'web_form',
+    id: form.id,
+    action: 'update',
+    label: row.name,
+    before: form,
+    after: row,
+    pipeline: row.pipeline_id,
+  });
   res.json({
     data: serialize({ ...row, leads_count: form.leads_count }),
     message: pick(req.lang, MSG.saved),
@@ -178,6 +197,14 @@ webFormsRouter.patch('/website/forms/:id/', async (req, res) => {
 webFormsRouter.delete('/website/forms/:id/', async (req, res) => {
   const form = await loadForm(req);
   await query(`DELETE FROM web_forms WHERE id = $1`, [form.id]);
+  await logSetting(req, {
+    entity: 'web_form',
+    id: form.id,
+    action: 'delete',
+    label: form.name,
+    before: form,
+    pipeline: form.pipeline_id,
+  });
   res.json({ message: pick(req.lang, MSG.deleted) });
 });
 

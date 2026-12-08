@@ -31,3 +31,10 @@ export function todayIso(date = new Date()) {
   const pad = (n) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
+
+/**
+ * PATCH uchun: zod `.partial()` sxemadagi `.default()` qiymatlarini yuborilmagan maydonlarga ham
+ * qo'yadi — natijadan faqat so'rovda haqiqatan kelgan maydonlar qoldiriladi.
+ */
+export const onlySent = (parsed, raw) =>
+  Object.fromEntries(Object.entries(parsed).filter(([key]) => raw && Object.hasOwn(raw, key)));

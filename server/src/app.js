@@ -27,6 +27,7 @@ import { integrationsRouter } from '#src/modules/sales/integrations.routes.js';
 import { leadsRouter } from '#src/modules/sales/leads.routes.js';
 import { pipelinesRouter } from '#src/modules/sales/pipelines.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
+import { settingsHistoryRouter } from '#src/modules/sales/settingsHistory.routes.js';
 import {
   publicFormsRouter,
   publicSubmitRouter,
@@ -90,6 +91,7 @@ export function createApp() {
   api.use('/sales', pipelinesRouter);
   api.use('/sales', leadsRouter);
   api.use('/sales', webFormsRouter);
+  api.use('/sales', settingsHistoryRouter);
   api.use('/marketing/links', linksRouter);
   // OAuth qaytishi avtorizatsiyasiz — boshqa marketing routerlaridan oldin
   api.use('/marketing', metaCallbackRouter);

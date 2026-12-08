@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { query, queryOne } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { HttpError, notFound } from '#src/utils/httpError.js';
-import { isUuid } from '#src/utils/request.js';
+import { isUuid, onlySent } from '#src/utils/request.js';
 
 import {
   instagramUrl,
@@ -220,10 +220,13 @@ linksRouter.post('/', async (req, res) => {
 /** PATCH /marketing/links/:id/ */
 linksRouter.patch('/:id/', async (req, res) => {
   const link = await findLink(req);
-  const body = linkSchema
-    .partial()
-    .extend({ name: z.string().trim().min(1).max(200).optional() })
-    .parse(req.body);
+  const body = onlySent(
+    linkSchema
+      .partial()
+      .extend({ name: z.string().trim().min(1).max(200).optional() })
+      .parse(req.body),
+    req.body,
+  );
   const merged = { ...link, ...body };
   if (merged.target_kind === 'url' && !merged.target_url) {
     throw new HttpError(400, 'validation_error', { details: { target_url: 'Required' } });

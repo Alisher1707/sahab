@@ -97,6 +97,12 @@ const LAST = [
   'Nazarov',
   'Qodirov',
 ];
+const LOST_REASONS = [
+  'Narx qimmat',
+  'Vaqti to‘g‘ri kelmadi',
+  'Boshqa markazni tanladi',
+  'Javob bermadi',
+];
 const DISTRICTS = ['Chilonzor', 'Yunusobod', 'Sergeli', 'Mirzo Ulugbek', 'Yakkasaroy', 'Olmazor'];
 
 /** [kanal, ulushi] — lidlar shu taqsimotda yaratiladi */
@@ -312,8 +318,32 @@ export async function seedMarketing(client, { org, admin, insert, courses, stude
       lead.stage_id = stageAt(3);
     } else if (roll > 0.9) {
       lead.status = 'lost';
-      lead.lost_reason = 'Narx qimmat';
+      lead.lost_reason = LOST_REASONS[i % LOST_REASONS.length];
     }
     await insert(client, 'leads', lead);
   }
+
+  // Hisobotlar: valyuta kursi (reklama xarajati so'mga), oylik lid rejasi va tayyor qoidalar
+  await client.query(
+    'INSERT INTO marketing_settings (organization_id, settings, updated_by) VALUES ($1, $2, $3)',
+    [org, JSON.stringify({ currency_rates: { USD: 12650 }, monthly_lead_plan: 80 }), admin],
+  );
+  await insert(client, 'marketing_rules', {
+    organization_id: org,
+    kind: 'weekly_summary',
+    name: 'Haftalik xulosa',
+    params: JSON.stringify({}),
+    cooldown_hours: 168,
+    is_active: false,
+    is_preset: true,
+    created_by: admin,
+  });
+  await insert(client, 'marketing_rules', {
+    organization_id: org,
+    kind: 'cpl_up',
+    name: 'Lid narxi oshdi',
+    params: JSON.stringify({ days: 7, percent: 30, threshold: 0, campaign: null }),
+    cooldown_hours: 24,
+    created_by: admin,
+  });
 }

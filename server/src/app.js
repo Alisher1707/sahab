@@ -19,6 +19,8 @@ import { campaignsRouter } from '#src/modules/marketing/campaigns.routes.js';
 import { metaCallbackRouter } from '#src/modules/marketing/metaOAuth.js';
 import { connectRouter } from '#src/modules/marketing/connect.routes.js';
 import { MEDIA_FOLDERS, postsRouter } from '#src/modules/marketing/posts.routes.js';
+import { reportsRouter } from '#src/modules/marketing/reports.routes.js';
+import { rulesRouter } from '#src/modules/marketing/rules.routes.js';
 import { linksRouter } from '#src/modules/marketing/links.routes.js';
 import { shortLinkRouter } from '#src/modules/marketing/shortLink.routes.js';
 import { integrationsRouter } from '#src/modules/sales/integrations.routes.js';
@@ -81,6 +83,8 @@ export function createApp() {
   api.use('/marketing', campaignsRouter);
   api.use('/marketing', connectRouter);
   api.use('/marketing', postsRouter);
+  api.use('/marketing', reportsRouter);
+  api.use('/marketing', rulesRouter);
   api.use('/oquv/students', studentLtvRouter);
   api.use(referenceRouter);
   app.use('/api/v1', api);

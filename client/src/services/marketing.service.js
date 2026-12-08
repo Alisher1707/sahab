@@ -126,3 +126,29 @@ export const postsService = {
   brand: () => api.get('/marketing/brand/').then(unwrap),
   saveBrand: (body) => api.put('/marketing/brand/', postForm(body), MULTIPART).then(unwrap),
 };
+
+/** Hisobotlar, qoidalar va prognoz (prod `/marketing/reports/`, `/marketing/rules/`) */
+export const reportsService = {
+  summary: (params) => api.get('/marketing/reports/summary/', { params }).then(unwrap),
+  channels: (params) => api.get('/marketing/reports/channels/', { params }).then(unwrap),
+  channelCampaigns: (key, params) =>
+    api.get(`/marketing/reports/channels/${key}/campaigns/`, { params }).then(unwrap),
+  campaignAds: (id, params) =>
+    api.get(`/marketing/reports/campaigns/${id}/ads/`, { params }).then(unwrap),
+  leads: (params) => api.get('/marketing/reports/leads/', { params }).then(unwrap),
+  facebook: (params) => api.get('/marketing/reports/facebook/', { params }).then(unwrap),
+  lostReasons: (id, params) =>
+    api.get(`/marketing/reports/facebook/ads/${id}/lost-reasons/`, { params }).then(unwrap),
+  posts: (params) => api.get('/marketing/reports/instagram/', { params }).then(unwrap),
+  organic: (params) => api.get('/marketing/reports/organic/', { params }).then(unwrap),
+  rules: () => api.get('/marketing/rules/').then(unwrap),
+  presets: () => api.get('/marketing/rules/presets/').then(unwrap),
+  ruleRuns: (id) => api.get(`/marketing/rules/${id}/runs/`).then(unwrap),
+  createRule: (body) => api.post('/marketing/rules/', body).then(unwrap),
+  updateRule: ({ id, ...body }) => api.patch(`/marketing/rules/${id}/`, body).then(unwrap),
+  deleteRule: (id) => api.delete(`/marketing/rules/${id}/`).then(unwrap),
+  ruleAi: (text) => api.post('/marketing/rules/ai/', { text }).then(unwrap),
+  forecast: () => api.get('/marketing/rules/forecast/').then(unwrap),
+  setPlan: (plan) =>
+    api.put('/marketing/rules/forecast/', { monthly_lead_plan: plan }).then(unwrap),
+};

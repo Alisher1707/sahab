@@ -8,6 +8,7 @@ import {
   linksService,
   marketingSettingsService,
   postsService,
+  reportsService,
 } from '@/services/marketing.service';
 
 const KEY = 'marketing';
@@ -270,3 +271,81 @@ export const useSaveBrand = () => {
     onSuccess: (response) => queryClient.setQueryData([...POSTS, 'brand'], response),
   });
 };
+
+/* ---------- Hisobotlar ---------- */
+
+const REPORTS = [KEY, 'reports'];
+const reportQuery = (name, fn, params, enabled = true) => ({
+  queryKey: [...REPORTS, name, params],
+  queryFn: () => fn(params),
+  enabled,
+  staleTime: 30 * 1000,
+  placeholderData: (previous) => previous,
+});
+
+export const useReportSummary = (params) =>
+  useQuery(reportQuery('summary', reportsService.summary, params));
+export const useReportChannels = (params) =>
+  useQuery(reportQuery('channels', reportsService.channels, params));
+export const useChannelCampaigns = (key, params) =>
+  useQuery({
+    queryKey: [...REPORTS, 'channel', key, params],
+    queryFn: () => reportsService.channelCampaigns(key, params),
+    enabled: Boolean(key),
+    staleTime: 30 * 1000,
+  });
+export const useCampaignAds = (id, params) =>
+  useQuery({
+    queryKey: [...REPORTS, 'campaign-ads', id, params],
+    queryFn: () => reportsService.campaignAds(id, params),
+    enabled: Boolean(id),
+    staleTime: 30 * 1000,
+  });
+export const useReportLeads = (params) =>
+  useInfiniteQuery({
+    queryKey: [...REPORTS, 'leads', params],
+    queryFn: ({ pageParam }) => reportsService.leads({ ...params, limit: 50, offset: pageParam }),
+    initialPageParam: 0,
+    getNextPageParam: (last) => {
+      const next = last.data.offset + last.data.limit;
+      return next < last.data.count ? next : undefined;
+    },
+    enabled: Boolean(params),
+  });
+export const useReportFacebook = (params, enabled) =>
+  useQuery(reportQuery('facebook', reportsService.facebook, params, enabled));
+export const useLostReasons = (id, params) =>
+  useQuery({
+    queryKey: [...REPORTS, 'lost', id, params],
+    queryFn: () => reportsService.lostReasons(id, params),
+    enabled: Boolean(id),
+  });
+export const useReportPosts = (params, enabled) =>
+  useQuery(reportQuery('posts', reportsService.posts, params, enabled));
+export const useReportOrganic = (params, enabled) =>
+  useQuery(reportQuery('organic', reportsService.organic, params, enabled));
+
+const RULES = [KEY, 'rules'];
+export const useRules = (enabled = true) =>
+  useQuery({ queryKey: [...RULES, 'list'], queryFn: reportsService.rules, enabled });
+export const useRulePresets = (enabled = true) =>
+  useQuery({
+    queryKey: [...RULES, 'presets'],
+    queryFn: reportsService.presets,
+    enabled,
+    staleTime: Infinity,
+  });
+export const useRuleRuns = (id) =>
+  useQuery({
+    queryKey: [...RULES, 'runs', id],
+    queryFn: () => reportsService.ruleRuns(id),
+    enabled: Boolean(id),
+  });
+export const useCreateRule = () => useMarketingMutation(reportsService.createRule, [RULES]);
+export const useUpdateRule = () => useMarketingMutation(reportsService.updateRule, [RULES]);
+export const useDeleteRule = () => useMarketingMutation(reportsService.deleteRule, [RULES]);
+export const useRuleAi = () => useMutation({ mutationFn: reportsService.ruleAi });
+export const useForecast = (enabled = true) =>
+  useQuery({ queryKey: [...RULES, 'forecast'], queryFn: reportsService.forecast, enabled });
+export const useSetPlan = () =>
+  useMarketingMutation(reportsService.setPlan, [[...RULES, 'forecast']]);

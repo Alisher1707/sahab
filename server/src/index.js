@@ -2,6 +2,7 @@ import { env } from '#src/config/env.js';
 import { pool } from '#src/db/pool.js';
 import { startBillingScheduler } from '#src/modules/billing/billing.js';
 import { startPostScheduler } from '#src/modules/marketing/publisher.js';
+import { startRulesScheduler } from '#src/modules/marketing/rules.routes.js';
 
 import { createApp } from './app.js';
 
@@ -13,10 +14,13 @@ const server = createApp().listen(env.port, () => {
 const billingTimer = startBillingScheduler();
 // Rejalashtirilgan marketing postlari (har daqiqada)
 const postsTimer = startPostScheduler();
+// Marketing qoidalari (har soatda)
+const rulesTimer = startRulesScheduler();
 
 const shutdown = () => {
   clearInterval(billingTimer);
   clearInterval(postsTimer);
+  clearInterval(rulesTimer);
   server.close(() => pool.end().then(() => process.exit(0)));
 };
 process.on('SIGINT', shutdown);

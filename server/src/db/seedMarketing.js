@@ -17,16 +17,25 @@ function random(seed) {
   };
 }
 
+/** [nom, kanal, rang] */
 const SOURCES = [
-  ['Instagram', 'instagram_organic'],
-  ['Telegram', 'telegram_organic'],
-  ['Facebook reklama', 'facebook_ads'],
-  ['Instagram reklama', 'instagram_ads'],
-  ['Sayt', 'website'],
-  ['Tavsiya', 'referral'],
-  ['Banner / QR', 'link'],
-  ["Qo'ng'iroq", 'call'],
-  ["O'zi kelgan", 'walk_in'],
+  ['Instagram', 'instagram_organic', '#d62976'],
+  ['Telegram', 'telegram_organic', '#229ed9'],
+  ['Facebook reklama', 'facebook_ads', '#1877f2'],
+  ['Instagram reklama', 'instagram_ads', '#962fbf'],
+  ['Sayt', 'website', '#0f766e'],
+  ['Tavsiya', 'referral', '#16a34a'],
+  ['Banner / QR', 'link', '#f59e0b'],
+  ["Qo'ng'iroq", 'call', '#0068ff'],
+  ["O'zi kelgan", 'walk_in', '#64748b'],
+];
+
+/** Manba nomlari: kanal → shu kanal lidi tushadigan manba */
+const STANDARDS = [
+  ['facebook', 'facebook_ads'],
+  ['telegram', 'telegram_organic'],
+  ['website', 'website'],
+  ['telephony', 'call'],
 ];
 
 /** [nom, maqsad, holat, kunlik byudjet ($), boshlanganiga necha kun, e'lonlar] */
@@ -114,13 +123,20 @@ const LINKS = [
 export async function seedMarketing(client, { org, admin, insert, courses, students }) {
   const rand = random(20261208);
   const sources = {};
-  for (const [i, [name, channel]] of SOURCES.entries()) {
+  for (const [i, [name, channel, color]] of SOURCES.entries()) {
     sources[channel] = await insert(client, 'lead_sources', {
       organization_id: org,
       name,
       channel,
+      color,
       sort: i + 1,
     });
+  }
+  for (const [provider, channel] of STANDARDS) {
+    await client.query(
+      'INSERT INTO lead_source_standards (organization_id, provider, source_id) VALUES ($1, $2, $3)',
+      [org, provider, sources[channel]],
+    );
   }
   // Voronka bosqichlari: 0 — yangi, 1 — bog'lanildi, 2 — sinov, 3 — to'lov
   const { rows: stageRows } = await client.query(

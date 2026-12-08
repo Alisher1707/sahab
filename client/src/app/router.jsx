@@ -62,6 +62,7 @@ export const router = createBrowserRouter([
         path: 'marketing',
         children: [
           { index: true, element: <Navigate to="connect" replace /> },
+          { path: 'connect', lazy: lazyPage(() => import('@/pages/marketing/ConnectPage')) },
           { path: 'campaigns', lazy: lazyPage(() => import('@/pages/marketing/CampaignsPage')) },
           { path: 'links', lazy: lazyPage(() => import('@/pages/marketing/LinksPage')) },
         ],

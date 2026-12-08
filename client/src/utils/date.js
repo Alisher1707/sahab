@@ -118,3 +118,12 @@ export const parseIsoDate = (value) => {
   const [y, m, d] = value.slice(0, 10).split('-').map(Number);
   return new Date(y, m - 1, d);
 };
+
+/** ISO vaqt belgisi → "07.12.2026" yoki `withTime` bilan "07.12.2026 14:05" (prod `M`) */
+export const formatStamp = (value, withTime = false) => {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const day = formatDateDot(date);
+  return withTime ? `${day} ${pad(date.getHours())}:${pad(date.getMinutes())}` : day;
+};

@@ -26,6 +26,14 @@
   --color-text-brand-heavy: var(--sh-text-brand-heavy);
   --color-text-info: var(--sh-text-info);
 
+  --color-facebook: var(--sh-facebook);
+  --color-facebook-hover: var(--sh-facebook-hover);
+  --color-telegram: var(--sh-telegram);
+  --color-youtube: var(--sh-youtube);
+  --color-youtube-hover: var(--sh-youtube-hover);
+  --color-website: var(--sh-website);
+  --color-sheets: var(--sh-sheets);
+
   --color-glass: var(--sh-glass);
   --color-glass-line: var(--sh-glass-line);
   --color-ctl: var(--sh-ctl);
@@ -874,4 +882,55 @@ a.sh-gc:hover,
 .sh-student-ended {
   border-radius: 24px;
   background: linear-gradient(180deg, var(--sh-tone-danger-bg) 0, transparent 360px);
+}
+
+/* ---------- Sozlama qatori (prod sh-setrow: ikonka, sarlavha + izoh, o'ngda boshqaruv) ---------- */
+.sh-setrow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--sh-line);
+}
+
+.sh-setrow:first-child {
+  border-top: 0;
+}
+
+.sh-setrow_noicon {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sh-setrow__title {
+  color: var(--sh-text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sh-setrow__desc {
+  margin-top: 2px;
+  color: var(--sh-text-secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.sh-setrow__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sh-card__body > .sh-setrow {
+  padding-inline: 0;
+}
+
+@media (max-width: 639px) {
+  .sh-setrow {
+    gap: 10px;
+    padding: 12px 14px;
+  }
 }

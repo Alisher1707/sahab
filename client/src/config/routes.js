@@ -26,6 +26,8 @@ export const BRANCH_PAGES = {
   marketingPosts: 'marketing/posts',
   marketingReports: 'marketing/reports',
   sales: 'sales',
+  /** Lid manbalari: `${BRANCH_PAGES.salesLeadSources}/:provider` */
+  salesLeadSources: 'sales/lead-sources',
   students: 'students',
   groups: 'groups',
   /** Kurs va ustoz sahifalari: `${BRANCH_PAGES.course}/:id` */

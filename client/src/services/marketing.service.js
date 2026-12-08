@@ -66,3 +66,9 @@ export const marketingSettingsService = {
   update: (body) => api.patch('/marketing/settings/', body).then(unwrap),
   testWeekly: () => api.post('/marketing/settings/weekly-summary/test/').then(unwrap),
 };
+
+/** Lid manbalari: kanallar holati va "manba nomlari" (prod `/sales/integrations/standards/`) */
+export const leadSourceStandardsService = {
+  get: () => api.get('/sales/integrations/standards/').then(unwrap),
+  update: (body) => api.put('/sales/integrations/standards/', body).then(unwrap),
+};

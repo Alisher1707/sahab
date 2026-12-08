@@ -4,6 +4,7 @@ import {
   campaignsService,
   connectService,
   fetchBlob,
+  leadSourceStandardsService,
   linksService,
   marketingSettingsService,
 } from '@/services/marketing.service';
@@ -149,3 +150,22 @@ export const useUpdateMarketingSettings = () => {
 
 export const useTestWeeklySummary = () =>
   useMutation({ mutationFn: marketingSettingsService.testWeekly });
+
+/* ---------- Lid manbalari (Sotuv bilan umumiy) ---------- */
+
+const STANDARDS_KEY = ['sales', 'integrations', 'standards'];
+
+export const useLeadSourceStandards = () =>
+  useQuery({
+    queryKey: STANDARDS_KEY,
+    queryFn: leadSourceStandardsService.get,
+    staleTime: 30 * 1000,
+  });
+
+export const useUpdateLeadSourceStandards = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: leadSourceStandardsService.update,
+    onSuccess: (response) => queryClient.setQueryData(STANDARDS_KEY, response),
+  });
+};

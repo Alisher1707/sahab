@@ -217,6 +217,16 @@
 }
 
 :root {
+  /* Tashqi brendlar ranglari (Ulash sahifasi, prod bilan bir xil) — tema bilan o'zgarmaydi */
+  --sh-facebook: #1877f2;
+  --sh-facebook-hover: #166fe0;
+  --sh-instagram-gradient: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
+  --sh-telegram: #229ed9;
+  --sh-youtube: #ff0000;
+  --sh-youtube-hover: #d90000;
+  --sh-website: #0f766e;
+  --sh-sheets: #0f9d58;
+
   --sh-r-card: 24px;
 
   /* O'quv: kohorta issiqlik shkalasi (prod RetentionPage) — ikkala mavzuda bir xil */

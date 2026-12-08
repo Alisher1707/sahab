@@ -16,6 +16,8 @@ import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
 import { isUuid } from '#src/utils/request.js';
 
+import { metaConfigured, metaDialogUrl, revokeMeta } from './metaOAuth.js';
+
 export const connectRouter = Router();
 connectRouter.use(requireAuth);
 
@@ -55,7 +57,6 @@ const OWNER_ONLY = {
   en: 'Only the employee who connected the Meta account can toggle ad accounts.',
 };
 
-const metaConfigured = () => Boolean(env.meta.appId && env.meta.appSecret);
 const youtubeConfigured = () => Boolean(env.google.clientId && env.google.clientSecret);
 
 /* ---------- Umumiy holat ---------- */
@@ -80,7 +81,8 @@ async function metaOverview(org, userId) {
     scopes_missing: [],
     scopes_declined: [],
     scopes_unavailable: [],
-    scopes_unknown: [],
+    // Ruxsatlar ro'yxati noma'lum bo'lsa (token tekshirilmagan) — Instagram imkoniyatlari ko'rsatilmaydi
+    scopes_unknown: false,
   };
   if (!connection) return base;
 
@@ -102,6 +104,7 @@ async function metaOverview(org, userId) {
     health: { status: 'ok', last_event_at: lastLead?.at ?? null },
     account: {
       name: data.user_name || connection.name,
+      picture_url: connection.picture_url,
       connected_at: connection.connected_at,
       token_expires_at: data.token_expires_at ?? null,
       needs_reconnect: false,
@@ -118,7 +121,7 @@ async function metaOverview(org, userId) {
         ? {
             username: page.instagram,
             followers: page.instagram_followers ?? null,
-            picture_url: null,
+            picture_url: page.instagram_picture ?? null,
           }
         : null,
     })),
@@ -168,10 +171,12 @@ connectRouter.get('/connect/overview/', async (req, res) => {
       website: { forms_count: 0, url: null },
       youtube: {
         configured: youtubeConfigured(),
+        health: { status: 'ok', last_event_at: null },
         channels: youtube.map((row) => ({
           id: row.id,
           title: row.name,
           handle: row.username,
+          url: `https://www.youtube.com/channel/${row.external_id}`,
           thumbnail_url: row.picture_url,
           subscribers: row.data?.subscribers ?? null,
           views: row.data?.views ?? 0,
@@ -197,15 +202,14 @@ connectRouter.post('/connect/meta/url/', async (req, res) => {
     .string()
     .url()
     .parse(req.body?.redirect ?? req.body?.return_url);
-  const params = new URLSearchParams({
-    client_id: env.meta.appId,
-    redirect_uri: `${env.publicUrl}/api/v1/marketing/connect/meta/callback/`,
-    state: Buffer.from(JSON.stringify({ org: req.user.organizationId, redirect })).toString(
-      'base64url',
-    ),
-    scope: 'pages_show_list,ads_read,leads_retrieval,instagram_basic,pages_messaging',
+  // Faqat o'z frontendimizga qaytariladi (ochiq yo'naltirish bo'lmasin)
+  if (new URL(redirect).origin !== new URL(env.clientOrigin).origin) throw badRequest();
+  const url = metaDialogUrl({
+    organizationId: req.user.organizationId,
+    userId: req.user.id,
+    redirect,
   });
-  res.json({ data: { url: `https://www.facebook.com/v21.0/dialog/oauth?${params}` } });
+  res.json({ data: { url } });
 });
 
 async function requireMeta(req) {
@@ -231,6 +235,7 @@ connectRouter.post('/connect/meta/sync/', async (req, res) => {
 /** POST /marketing/connect/meta/disconnect/ — ulanish uziladi, avval kelgan ma'lumot qoladi */
 connectRouter.post('/connect/meta/disconnect/', async (req, res) => {
   await requireMeta(req);
+  await revokeMeta(req.user.organizationId);
   await query(
     `DELETE FROM marketing_connections WHERE organization_id = $1 AND provider = 'meta'`,
     [req.user.organizationId],
@@ -304,6 +309,8 @@ connectRouter.post('/connect/youtube/:id/disconnect/', async (req, res) => {
 
 /** GET /marketing/lead-forms/ — Meta'da yaratilgan anketalar (sinxronlashdan keladi) */
 connectRouter.get('/lead-forms/', async (req, res) => {
+  // Anketalar Meta API orqali yaratiladi — ilova sozlanmagan bo'lsa bo'lim ko'rinmaydi (prod kabi)
+  if (!metaConfigured()) throw badRequest('meta_off', { message: pick(req.lang, META_OFF) });
   res.json({ data: [] });
 });
 

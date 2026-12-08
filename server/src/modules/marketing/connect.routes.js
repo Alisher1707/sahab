@@ -310,8 +310,7 @@ connectRouter.post('/connect/youtube/:id/disconnect/', async (req, res) => {
 /** GET /marketing/lead-forms/ — Meta'da yaratilgan anketalar (sinxronlashdan keladi) */
 connectRouter.get('/lead-forms/', async (req, res) => {
   // Anketalar Meta API orqali yaratiladi — ilova sozlanmagan bo'lsa bo'lim ko'rinmaydi (prod kabi)
-  if (!metaConfigured()) throw badRequest('meta_off', { message: pick(req.lang, META_OFF) });
-  res.json({ data: [] });
+  res.json({ data: [], available: metaConfigured() });
 });
 
 connectRouter.post('/lead-forms/', async (req) => {

@@ -105,7 +105,7 @@ const staffOptions = (settings) =>
 export function LeadFormsCard() {
   const { t } = useTranslation('marketing');
   const { data, isLoading, isError } = useLeadForms();
-  if (isError) return null;
+  if (isError || data?.available === false) return null;
   const forms = data?.data ?? [];
 
   let body;

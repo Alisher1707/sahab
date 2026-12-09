@@ -11,6 +11,7 @@ import { lessonDates } from '#src/modules/billing/billing.js';
 import { todayIso } from '#src/utils/request.js';
 
 import { pool, transaction } from './pool.js';
+import { seedDavomat } from './seedDavomat.js';
 import { seedMarketing } from './seedMarketing.js';
 
 const SAYXUN = 'c7d2e9a1-5b4f-4e6d-8a1c-3f9b2e7d4a60';
@@ -402,6 +403,7 @@ export async function seed() {
 
     await seedMarketing(client, { org, admin, insert, courses, students: studentIds });
   });
+  await seedDavomat();
   console.log("✓ seed: IT Live academy (2 filial, 5 guruh, 26 o'quvchi)");
 }
 

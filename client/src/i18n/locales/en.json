@@ -489,5 +489,19 @@
       "profit": "Net profit",
       "total": "Total"
     }
+  },
+  "davomatPage": {
+    "roles": {
+      "admin": "Administrator",
+      "administrator": "Administrator",
+      "sales": "Sales manager",
+      "manager": "Manager",
+      "operator": "Operator",
+      "director": "Director",
+      "teacher": "Teacher"
+    },
+    "shiftTitle": "Change work time for a day",
+    "shiftAdd": "Change work time",
+    "newStart": "New arrival time"
   }
 }

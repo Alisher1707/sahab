@@ -16,6 +16,7 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
 - Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Sayt formalari ochiq: `/f/:token`, `/f/:token/embed.js`, `POST /api/v1/public/forms/:token/` (CORS `*`). Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
 - Sotuv → Ijtimoiy tarmoqlar (`/sales/social`): tizim varonkasi (`pipelines.system_key = 'social'`, ro'yxatda ko'rinmaydi), API `/marketing/social/...`, `/marketing/comment-rules/`. AI kaliti — `AI_API_KEY`
+- HR → Davomat (`/hr/davomat/:tab`, API `/davomat/...`): ustozlar darslari bo'yicha, xodimlar markaz yoki o'z jadvali bo'yicha kutiladi (`server/src/modules/hr/davomat.engine.js`). Belgilar Telegram bot (token — sozlamalarda) yoki qo'lda. Namuna: `node --env-file=.env src/db/seedDavomat.js`
 - Eski URL filtrlari (`students?studentStatus=active`, `groups?status=active`) `utils/legacyFilters.js` orqali `f` ga o'giriladi
 
 ## Tuzilma
@@ -39,7 +40,7 @@ client/
                      sources/ (sayt formalari paneli), social/ (Ijtimoiy tarmoqlar: holat qatori, AI oynalari)
       groups/        GroupFormModal, GroupListModals, detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali
                      va sana amallari, chegirmalar, imtihonlar, izohlar, tarix)
-    pages/           auth/, dashboard/, reports/ (davomat hisoboti) (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
+    pages/           auth/, dashboard/, reports/ (davomat hisoboti), hr/ (xodimlar davomati) (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
     hooks/           useTheme, useAccount, useDashboard, useBranchId, useToday, useElementWidth, ...
     services/        api (axios), *.service.js, tokenStorage, mocks (vaqtinchalik)
     i18n/            prod/{uz,ru,en}/*.json (prod tarjimalari, namespace'lar), locales/ (bizniki), uzAlphabet

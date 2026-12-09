@@ -489,5 +489,19 @@
       "profit": "Sof foyda",
       "total": "Jami"
     }
+  },
+  "davomatPage": {
+    "roles": {
+      "admin": "Administrator",
+      "administrator": "Administrator",
+      "sales": "Sotuv menejeri",
+      "manager": "Menejer",
+      "operator": "Operator",
+      "director": "Direktor",
+      "teacher": "Ustoz"
+    },
+    "shiftTitle": "Bir kunga ish vaqtini o'zgartirish",
+    "shiftAdd": "Ish vaqtini o'zgartirish",
+    "newStart": "Yangi kelish vaqti"
   }
 }

@@ -50,6 +50,8 @@ export const BRANCH_PAGES = {
   qualityReport: 'reports/quality',
   salesReport: 'reports/sales',
   attendanceReport: 'reports/attendance',
+  /** HR → Davomat: `${BRANCH_PAGES.hrDavomat}/:tab` */
+  hrDavomat: 'hr/davomat',
   debtorsBoard: 'finance/debtors',
   scheduleSettings: 'settings/schedule',
   /** Profil menyusi */

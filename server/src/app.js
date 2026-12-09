@@ -30,6 +30,7 @@ import { salesReportRouter } from '#src/modules/sales/salesReport.routes.js';
 import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import { socialRouter } from '#src/modules/sales/social.routes.js';
 import { attendanceReportRouter } from '#src/modules/attendance/attendanceReport.routes.js';
+import { davomatRouter } from '#src/modules/hr/davomat.routes.js';
 import { settingsHistoryRouter } from '#src/modules/sales/settingsHistory.routes.js';
 import { withdrawnRouter } from '#src/modules/sales/withdrawn.routes.js';
 import {
@@ -83,6 +84,7 @@ export function createApp() {
   api.use('/management/attendance', lessonActionsRouter);
   api.use('/management/attendance', attendanceRouter);
   api.use('/management/reports', attendanceReportRouter);
+  api.use('/davomat', davomatRouter);
   api.use('/management/lesson-topics', lessonTopicsRouter);
   api.use('/management/substitutions', substitutionsRouter);
   api.use('/management/exams', examsRouter);

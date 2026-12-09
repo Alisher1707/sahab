@@ -102,7 +102,9 @@
       "errors": "Errors",
       "fixed": "Fixed",
       "unfixable": "Can't be fixed",
-      "queued": "Queued"
+      "queued": "Queued",
+      "mine": "Mine",
+      "mineHint": "yours: {{n}}"
     },
     "schedule": "Timetable",
     "scheduleShortcut": "Timetable · Ctrl + D",
@@ -503,5 +505,237 @@
     "shiftTitle": "Change work time for a day",
     "shiftAdd": "Change work time",
     "newStart": "New arrival time"
+  },
+  "qualityPage": {
+    "rules": {
+      "deduction_as_payment": {
+        "title": "Deduction instead of payment",
+        "desc": "“Deducted money” recorded — always an error: if the system charged wrongly, fix the cause (activation date, freeze, removal or recalculation on transfer, discount); cash is recorded as a “Payment”.",
+        "what": "A {{amount}} “Deduction” was recorded for {{student}} — the student attended lessons afterwards.",
+        "should": "Record the money as a payment or fix the reason for the charge.",
+        "params": {
+          "days": "Within how many days after a deduction does attending a lesson count as an error?"
+        }
+      },
+      "payment_deleted_fast": {
+        "title": "Entered and deleted payment",
+        "desc": "A payment was deleted within a day of entry — several times a week.",
+        "what": "Entered and deleted {{count}} payments within {{hours}} h over the last 7 days.",
+        "should": "Enter a payment once with the right amount; edit it if wrong.",
+        "params": {
+          "count": "How many quickly deleted payments by one employee in 7 days count as an error?",
+          "hours": "Deleting within how many hours of entry counts as quick?"
+        }
+      },
+      "payment_reduced": {
+        "title": "Payment amount reduced later",
+        "desc": "The amount of an entered payment was reduced later — the record may differ from the cash desk.",
+        "what": "Reduced the payment of {{student}} from {{old}} to {{amount}}.",
+        "should": "Check the amount when entering a payment.",
+        "params": {
+          "minutes": "Not an error if the employee fixes it within how many minutes"
+        }
+      },
+      "refund_no_reason": {
+        "title": "Refund without reason",
+        "desc": "“Refunded money” has no reason or the student is still studying.",
+        "what": "{{amount}} refunded to {{student}} — {{reasonText}}.",
+        "reasonNone": "no reason given",
+        "reasonStudying": "the student is still studying",
+        "should": "Give a refund reason; studying students are not refunded.",
+        "params": {
+          "days": "Check refunds from how many recent days?"
+        }
+      },
+      "payment_backdated": {
+        "title": "Backdated payment",
+        "desc": "The payment date is earlier than the entry day; crossing a month changes reports and payroll.",
+        "what": "Entered a {{amount}} payment from {{student}} — dated it {{date}}.",
+        "consequence": "Dated {{back}} days earlier.",
+        "should": "Enter a payment on the day the money is received.",
+        "params": {
+          "days": "How many days before the entry date counts as an error?"
+        }
+      },
+      "card_no_proof": {
+        "title": "Card payment without proof",
+        "desc": "Not cash, but no receipt or screenshot attached — only for centres using receipts; weekly per employee.",
+        "what": "A “{{method}}” payment of {{amount}} from {{student}} has no receipt attached.",
+        "should": "Attach a receipt (screenshot) to card or transfer payments.",
+        "params": {
+          "days": "Check receipts on card and transfer payments from how many recent days?"
+        }
+      },
+      "attendance_missing": {
+        "title": "No attendance",
+        "desc": "The lesson took place, was not cancelled, but attendance was not marked.",
+        "what": "On {{date}} the {{group}} lesson has {{missing}} of {{expected}} students unmarked.",
+        "should": "Mark full attendance on the lesson day.",
+        "params": {
+          "hours": "How many hours after the lesson start does missing attendance count as an error?"
+        }
+      },
+      "teacher_late": {
+        "title": "Teacher late for the lesson",
+        "desc": "The teacher pressed “Arrived” in the attendance bot later than the expected time.",
+        "what": "{{date}} — expected {{expected}}, “Arrived” pressed at {{arrived}}.",
+        "consequence": "{{late}} min late.",
+        "should": "Arrive on time and press “Arrived”.",
+        "params": {
+          "minutes": "Lateness over how many minutes counts as an error?",
+          "days": "Check attendance for how many recent days?"
+        }
+      },
+      "teacher_absent": {
+        "title": "Teacher did not come",
+        "desc": "The teacher had a lesson but “Arrived” was not pressed — attendance counted it as “Absent”.",
+        "what": "Had a lesson — did not press “Arrived” in the attendance bot.",
+        "consequence": "Attendance counted this day as “Absent”.",
+        "should": "Come to the lesson and press “Arrived” in the attendance bot.",
+        "params": {
+          "days": "Check attendance for how many recent days?"
+        }
+      },
+      "attendance_late": {
+        "title": "Attendance marked late",
+        "desc": "Attendance was marked after the lesson day — on several lessons in a week.",
+        "what": "Marked the {{date}} attendance of {{group}} later.",
+        "should": "Mark attendance on the lesson day.",
+        "params": {
+          "count": "How many late-marked lessons by one person in 7 days count as an error?"
+        }
+      },
+      "lead_unanswered": {
+        "title": "Lead not handled",
+        "desc": "No action on a new lead within the set working hours.",
+        "what": "The lead “{{lead}}” arrived more than {{hours}} h ago — no call, note or reminder.",
+        "should": "Contact a new lead quickly and record the result on the card.",
+        "params": {
+          "hours": "After how many working hours without action does a lead count as an error?"
+        }
+      },
+      "telegram_unanswered": {
+        "title": "Telegram message unanswered",
+        "desc": "A client wrote in Telegram and got no reply within the set minutes of working time.",
+        "what": "The client's Telegram message went unanswered.",
+        "should": "Reply to clients quickly during working hours.",
+        "params": {
+          "minutes": "After how many unanswered minutes in working time is it an error?"
+        }
+      },
+      "trial_expired": {
+        "title": "Trial period expired",
+        "desc": "Trial lessons are over; the student was neither activated nor removed.",
+        "what": "{{student}} took {{lessons}} trial lesson in {{group}}.",
+        "consequence": "Neither activated nor removed from the group.",
+        "should": "After the trial, activate the student or remove them from the group.",
+        "params": {
+          "days": "Days without a decision"
+        }
+      },
+      "phone_missing": {
+        "title": "No phone",
+        "desc": "An active student has an empty or invalid phone number.",
+        "what": "The phone of {{student}} is empty or invalid: “{{phone}}”.",
+        "should": "Enter the student's correct phone number.",
+        "params": {}
+      },
+      "lead_wrong_entry": {
+        "title": "Wrongly entered lead",
+        "desc": "The lead was closed as “Entered by mistake” — a manager deletes it or returns it as “Not an error”.",
+        "what": "The lead “{{lead}}” was closed as “Entered by mistake”.",
+        "should": "Enter the lead with correct data or delete it.",
+        "params": {}
+      },
+      "lost_but_studying": {
+        "title": "Lost but studying",
+        "desc": "The lead is in a lost stage, but the student studies in a group — the sales report shows it as lost.",
+        "what": "The lead “{{lead}}” is lost, but the student studies in a group.",
+        "should": "Move the lead to the won stage.",
+        "params": {}
+      },
+      "group_incomplete": {
+        "title": "Group without teacher",
+        "desc": "An active group has no teacher, room or lesson days.",
+        "what": "The group {{group}} has no {{missingText}}.",
+        "missing": {
+          "teacher": "teacher",
+          "room": "room",
+          "days": "lesson days"
+        },
+        "should": "Edit the group and set the teacher, room and days.",
+        "params": {}
+      },
+      "spelling": {
+        "title": "Spelling mistake",
+        "desc": "A text in Sahab (note, description, SMS template, offer) has a misspelt word — AI checks and suggests the correct spelling.",
+        "what": "The text has a misspelt word.",
+        "should": "Spell the word correctly.",
+        "params": {
+          "days": "Check texts written or changed in how many recent days?",
+          "limit": "At most how many new text fragments may AI check per day?"
+        }
+      },
+      "call_critical": {
+        "title": "Critical call mistake",
+        "desc": "A graded call failed a key criterion: wrong information, rudeness or an impossible promise.",
+        "what": "The call failed a key criterion.",
+        "should": "Follow the call script.",
+        "params": {
+          "days": "Check graded calls from how many recent days?"
+        }
+      },
+      "wrong_number_suspicious": {
+        "title": "Suspicious “Wrong number”",
+        "desc": "The lead was closed as “Wrong number”, but calls say otherwise: long ringing without answer or another reason was heard.",
+        "what": "The lead was closed as “Wrong number”, but calls say otherwise.",
+        "should": "Close the lead with the real reason.",
+        "params": {
+          "days": "Review leads checked in how many recent days?"
+        }
+      }
+    },
+    "noPayment": "none",
+    "subject": "Employee",
+    "entity": "Object",
+    "lastRun": "Last check: {{time}}",
+    "enabled": "Enabled",
+    "requireApproval": "New findings go to the approval queue first",
+    "requireApprovalHint": "When on, a finding is visible to the employee only after approval.",
+    "back": "Findings list",
+    "open": "Open",
+    "fixedMark": "Mark as fixed",
+    "reopen": "Reopen",
+    "dismiss": "Not an error",
+    "ack": "Got it",
+    "approve": "Approve",
+    "saved": "Saved",
+    "roles": {
+      "teacher": "Teacher",
+      "founder": "Founder",
+      "ceo": "CEO",
+      "admin": "Administrator",
+      "administrator": "Administrator",
+      "sales": "Sales manager"
+    },
+    "units": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "minutes",
+      "count": "pcs"
+    },
+    "needs": {
+      "ai": "Works once an AI key is connected",
+      "calls": "Works once telephony is connected",
+      "telegram": "Works once Telegram chats are connected"
+    },
+    "defaultSuffix": "(default)",
+    "noFeedback": "No feedback yet",
+    "rightWay": "Right way",
+    "modes": {
+      "manual": "Manual",
+      "semi": "Semi",
+      "auto": "Auto"
+    }
   }
 }

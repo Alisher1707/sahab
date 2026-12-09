@@ -3,6 +3,7 @@ import { pool } from '#src/db/pool.js';
 import { startBillingScheduler } from '#src/modules/billing/billing.js';
 import { startPostScheduler } from '#src/modules/marketing/publisher.js';
 import { startRulesScheduler } from '#src/modules/marketing/rules.routes.js';
+import { startQualityScheduler } from '#src/modules/quality/quality.engine.js';
 
 import { createApp } from './app.js';
 
@@ -16,11 +17,14 @@ const billingTimer = startBillingScheduler();
 const postsTimer = startPostScheduler();
 // Marketing qoidalari (har soatda)
 const rulesTimer = startRulesScheduler();
+// Sifat nazoratchi qoidalari (har soatda)
+const qualityTimer = startQualityScheduler();
 
 const shutdown = () => {
   clearInterval(billingTimer);
   clearInterval(postsTimer);
   clearInterval(rulesTimer);
+  clearInterval(qualityTimer);
   server.close(() => pool.end().then(() => process.exit(0)));
 };
 process.on('SIGINT', shutdown);

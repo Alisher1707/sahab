@@ -12,11 +12,12 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - DB: `docker compose up -d db`
 - Backend: `cd server && npm run db:migrate && npm run db:seed && npm run dev` (port 5000). Toza baza: `npm run db:reset`
 - Lokal kirish (seed admin): `992360631` / `992360631`
-- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing,sales,dashboard` (qolganlari mock; dashboard — faqat bosh sahifa kartalari, davomat va sifat qatori)
+- Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing,sales,dashboard` (qolganlari mock; dashboard — bosh sahifa kartalari, davomat va sifat qatori, o'sish, tushum/qarz va oylik grafik; xarajatlar moduli yo'q — xarajat 0)
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
 - Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Sayt formalari ochiq: `/f/:token`, `/f/:token/embed.js`, `POST /api/v1/public/forms/:token/` (CORS `*`). Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
 - Sotuv → Ijtimoiy tarmoqlar (`/sales/social`): tizim varonkasi (`pipelines.system_key = 'social'`, ro'yxatda ko'rinmaydi), API `/marketing/social/...`, `/marketing/comment-rules/`. AI kaliti — `AI_API_KEY`
 - HR → Davomat (`/hr/davomat/:tab`, API `/davomat/...`): ustozlar darslari bo'yicha, xodimlar markaz yoki o'z jadvali bo'yicha kutiladi (`server/src/modules/hr/davomat.engine.js`). Belgilar Telegram bot (token — sozlamalarda) yoki qo'lda. Namuna: `node --env-file=.env src/db/seedDavomat.js`
+- Sifat nazoratchi (`/reports/quality`, API `/quality/...`): qoidalar `server/src/modules/quality/quality.engine.js` da, server ichida har soatda yuradi ("Qayta hisoblash" — darhol). Dars jadvali — `/management/schedule/`
 - Eski URL filtrlari (`students?studentStatus=active`, `groups?status=active`) `utils/legacyFilters.js` orqali `f` ga o'giriladi
 
 ## Tuzilma

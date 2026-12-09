@@ -59,6 +59,14 @@ export const router = createBrowserRouter([
         ],
       },
       { path: 'reports/sales', lazy: lazyPage(() => import('@/pages/sales/SalesReportPage')) },
+      {
+        path: 'reports/quality',
+        lazy: lazyPage(() => import('@/pages/reports/QualityReportPage')),
+      },
+      {
+        path: 'reports/quality/settings',
+        lazy: lazyPage(() => import('@/pages/reports/QualitySettingsPage')),
+      },
       { path: 'hr/davomat/:tab?', lazy: lazyPage(() => import('@/pages/hr/DavomatPage')) },
       {
         path: 'reports/attendance',

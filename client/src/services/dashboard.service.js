@@ -19,7 +19,7 @@ export const dashboardService = {
   },
 
   async getActiveStudentsGrowth(branchId, range) {
-    if (env.useMocks) return mocks.getActiveStudentsGrowth(branchId, range);
+    if (env.isMock('dashboard')) return mocks.getActiveStudentsGrowth(branchId, range);
     const { data } = await api.get('/management/dashboard/growth/', {
       params: { ...branchParams(branchId), ...rangeParams(range) },
     });
@@ -27,7 +27,7 @@ export const dashboardService = {
   },
 
   async getIncomeDebt(branchId, range) {
-    if (env.useMocks) return mocks.getIncomeDebt(branchId, range);
+    if (env.isMock('dashboard')) return mocks.getIncomeDebt(branchId, range);
     const { data } = await api.get('/management/dashboard/income-debt/', {
       params: { ...branchParams(branchId), ...rangeParams(range) },
     });
@@ -36,7 +36,7 @@ export const dashboardService = {
 
   /** Tushum, xarajat va sof foyda — oxirgi `months` oy kesimida */
   async getFinanceMonthly(branchId, months) {
-    if (env.useMocks) return mocks.getFinanceMonthly(branchId, months);
+    if (env.isMock('dashboard')) return mocks.getFinanceMonthly(branchId, months);
     const { data } = await api.get('/finance/payments/monthly-chart/', {
       params: { ...branchParams(branchId), months },
     });

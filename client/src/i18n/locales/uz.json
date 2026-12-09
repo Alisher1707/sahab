@@ -102,7 +102,9 @@
       "errors": "Xatolar",
       "fixed": "Tuzatilgan",
       "unfixable": "Tuzatib bo'lmaydi",
-      "queued": "Navbatda"
+      "queued": "Navbatda",
+      "mine": "Meniki",
+      "mineHint": "sizda {{n}}"
     },
     "schedule": "Dars jadvali",
     "scheduleShortcut": "Dars jadvali · Ctrl + D",
@@ -503,5 +505,237 @@
     "shiftTitle": "Bir kunga ish vaqtini o'zgartirish",
     "shiftAdd": "Ish vaqtini o'zgartirish",
     "newStart": "Yangi kelish vaqti"
+  },
+  "qualityPage": {
+    "rules": {
+      "deduction_as_payment": {
+        "title": "Ayirib berish — to'lov o'rnida",
+        "desc": "«Ayirib berilgan pullar» yozilgan — bu har doim xato: tizim yechgan pul noto'g'ri bo'lsa, sababi to'g'rilanadi (faollashtirish sanasi, muzlatish, guruhdan chiqarish yoki o'tkazishda qayta hisoblash, chegirma), naqd pul esa «To'lov» bilan yoziladi.",
+        "what": "{{student}}dan {{amount}} so'm «Ayirib berish» yozildi — undan keyin o'quvchi darsga kelgan.",
+        "should": "Pulni «To'lov» bilan yozish yoki yechuv sababini to'g'rilash.",
+        "params": {
+          "days": "Ayirib berishdan keyin o'quvchi necha kun ichida darsga kelsa, xato chiqsin?"
+        }
+      },
+      "payment_deleted_fast": {
+        "title": "Kiritib o'chirilgan to'lov",
+        "desc": "To'lov yozilib bir kun ichida o'chirilgan — haftada bir necha marta.",
+        "what": "Oxirgi 7 kunda {{count}} ta to'lovni kiritib, {{hours}} soat ichida o'chirdi.",
+        "should": "To'lovni to'g'ri summada bir marta kiritish; xato bo'lsa tahrirlash.",
+        "params": {
+          "count": "Bir xodim kiritgan to'lovlardan oxirgi 7 kunda nechtasi tez o'chirilsa, xato chiqsin?",
+          "hours": "To'lov kiritilgandan keyin necha soat ichida o'chirilsa, tez o'chirilgan sanalsin?"
+        }
+      },
+      "payment_reduced": {
+        "title": "To'lov summasi keyin kamaytirilgan",
+        "desc": "Kiritilgan to'lovning summasi keyinroq tahrirda kamaytirilgan — kassadagi pul bilan yozuv farq qilishi mumkin.",
+        "what": "{{student}}ning to'lovini {{old}} so'mdan {{amount}} so'mga kamaytirdi.",
+        "should": "To'lovni kiritishda summani tekshirish.",
+        "params": {
+          "minutes": "Kiritgan xodim necha daqiqa ichida tuzatsa, xato emas"
+        }
+      },
+      "refund_no_reason": {
+        "title": "Sababsiz qaytarim",
+        "desc": "«Qaytarilgan pullar» sababsiz yoki o'quvchi hali o'qiyapti.",
+        "what": "{{student}}ga {{amount}} so'm qaytarildi — {{reasonText}}.",
+        "reasonNone": "sabab ko'rsatilmagan",
+        "reasonStudying": "o'quvchi hali o'qiyapti",
+        "should": "Qaytarim sababini ko'rsatish; o'qiyotgan o'quvchiga pul qaytarilmaydi.",
+        "params": {
+          "days": "Oxirgi necha kundagi qaytarimlar tekshirilsin?"
+        }
+      },
+      "payment_backdated": {
+        "title": "Eski sanaga to'lov",
+        "desc": "To'lov sanasi kiritilgan kundan oldin; oy chegarasidan o'tsa hisobot va ish haqqi o'zgaradi.",
+        "what": "{{student}}dan {{amount}} so'm to'lov kiritdi — sanasini {{date}} qilib qo'ydi.",
+        "consequence": "{{back}} kun oldingi sana.",
+        "should": "To'lovni pul olingan kuni kiritish.",
+        "params": {
+          "days": "To'lov sanasi kiritilgan kundan necha kun oldin bo'lsa, xato chiqsin?"
+        }
+      },
+      "card_no_proof": {
+        "title": "Isbotsiz karta to'lovi",
+        "desc": "Naqd emas, lekin chek yoki skrinshot biriktirilmagan — faqat chek ishlatadigan markazda; xodim bo'yicha haftalik.",
+        "what": "{{student}}dan {{amount}} so'm «{{method}}» to'lovi kiritildi — chek biriktirilmagan.",
+        "should": "Karta yoki o'tkazma to'loviga chek (skrinshot) biriktirish.",
+        "params": {
+          "days": "Oxirgi necha kundagi karta va o'tkazma to'lovlarida chek bor-yo'qligi tekshirilsin?"
+        }
+      },
+      "attendance_missing": {
+        "title": "Davomat yo'q",
+        "desc": "Dars bo'lgan, bekor qilinmagan, lekin davomat belgilanmagan.",
+        "what": "{{group}} guruhining {{date}} kungi darsida {{missing}} / {{expected}} o'quvchi davomati belgilanmagan.",
+        "should": "Dars kuni davomatni to'liq belgilash.",
+        "params": {
+          "hours": "Dars boshlanganidan necha soat o'tib ham davomat belgilanmasa, xato chiqsin?"
+        }
+      },
+      "teacher_late": {
+        "title": "Ustoz darsga kechikdi",
+        "desc": "Ustoz Davomat botida «Keldim» ni darsga kutilgan kelish vaqtidan kech bosgan.",
+        "what": "{{date}} — kutilgan vaqt {{expected}}, «Keldim» {{arrived}} da bosildi.",
+        "consequence": "{{late}} daqiqa kechikish.",
+        "should": "Darsga kutilgan vaqtda kelib, «Keldim» ni bosish.",
+        "params": {
+          "minutes": "Ustoz necha daqiqadan ko'p kechiksa, xato chiqsin?",
+          "days": "Oxirgi necha kunning davomati tekshirilsin?"
+        }
+      },
+      "teacher_absent": {
+        "title": "Ustoz darsga kelmadi",
+        "desc": "Ustozning darsi bo'lgan, lekin Davomat botida «Keldim» bosilmagan — Davomat «Kelmadi» deb hisoblagan.",
+        "what": "Darsi bor edi — Davomat botida «Keldim» ni bosmadi.",
+        "consequence": "Davomat bu kunni «Kelmadi» deb hisobladi.",
+        "should": "Darsga kelib, Davomat botida «Keldim» ni bosish kerak edi.",
+        "params": {
+          "days": "Oxirgi necha kunning davomati tekshirilsin?"
+        }
+      },
+      "attendance_late": {
+        "title": "Davomat kech",
+        "desc": "Davomat dars kunidan keyin belgilangan — bir haftada bir necha darsda.",
+        "what": "{{group}} guruhining {{date}} kungi darsiga davomatni keyin belgiladi.",
+        "should": "Davomatni dars kuni belgilash.",
+        "params": {
+          "count": "Bir kishi oxirgi 7 kunda nechta darsning davomatini dars kunidan keyin belgilasa, xato chiqsin?"
+        }
+      },
+      "lead_unanswered": {
+        "title": "Lid javobsiz",
+        "desc": "Yangi lidga ish vaqtida belgilangan soat ichida hech qanday amal yo'q.",
+        "what": "«{{lead}}» lidi tushganiga {{hours}} soatdan oshdi — qo'ng'iroq, izoh yoki eslatma yo'q.",
+        "should": "Yangi lidga tez bog'lanib, natijani lid kartasiga yozish.",
+        "params": {
+          "hours": "Lid tushganidan keyin ish vaqtida necha soat hech qanday amal bo'lmasa, xato chiqsin?"
+        }
+      },
+      "telegram_unanswered": {
+        "title": "Telegram xabari javobsiz",
+        "desc": "Mijoz Telegram'da yozgan, ish vaqtida belgilangan daqiqa ichida javob yo'q.",
+        "what": "Mijozning Telegram xabari javobsiz qoldi.",
+        "should": "Mijozga ish vaqtida tez javob berish.",
+        "params": {
+          "minutes": "Mijozning Telegram xabari ish vaqtida necha daqiqa javobsiz qolsa, xato chiqsin?"
+        }
+      },
+      "trial_expired": {
+        "title": "Sinov muddati o'tgan",
+        "desc": "Sinov darslari tugagan, o'quvchi na faollashtirilgan, na chiqarilgan.",
+        "what": "{{student}} {{group}} guruhida {{lessons}} ta sinov darsini o'tdi.",
+        "consequence": "Faollashtirilmadi ham, guruhdan chiqarilmadi ham.",
+        "should": "Sinov tugagach o'quvchini faollashtirish yoki guruhdan chiqarish.",
+        "params": {
+          "days": "Necha kundan beri qarorsiz"
+        }
+      },
+      "phone_missing": {
+        "title": "Telefon yo'q",
+        "desc": "Faol o'quvchida telefon raqami bo'sh yoki noto'g'ri formatda.",
+        "what": "{{student}}ning telefon raqami bo'sh yoki noto'g'ri: «{{phone}}».",
+        "should": "O'quvchining to'g'ri telefon raqamini kiritish.",
+        "params": {}
+      },
+      "lead_wrong_entry": {
+        "title": "Noto'g'ri kiritilgan lid",
+        "desc": "Lid «Noto'g'ri kiritilgan» sababi bilan yopilgan — rahbar uni o'chiradi yoki «Xato emas» deb qaytaradi.",
+        "what": "«{{lead}}» lidi «Noto'g'ri kiritilgan» deb yopildi.",
+        "should": "Lidni to'g'ri ma'lumot bilan kiritish yoki o'chirish.",
+        "params": {}
+      },
+      "lost_but_studying": {
+        "title": "Yo'qotildi, lekin o'qiyapti",
+        "desc": "Lid yo'qotilgan ustunda, lekin o'quvchi guruhda o'qiyapti — sotuv hisobotida yo'qotilgan bo'lib ko'rinadi.",
+        "what": "«{{lead}}» lidi yo'qotilgan, lekin o'quvchi guruhda o'qiyapti.",
+        "should": "Lidni muvaffaqiyatli ustunga o'tkazish.",
+        "params": {}
+      },
+      "group_incomplete": {
+        "title": "Guruh ustozsiz",
+        "desc": "Faol guruhda ustoz, xona yoki dars kunlari yo'q.",
+        "what": "{{group}} guruhida {{missingText}} ko'rsatilmagan.",
+        "missing": {
+          "teacher": "ustoz",
+          "room": "xona",
+          "days": "dars kunlari"
+        },
+        "should": "Guruhni tahrirlab, ustoz, xona va dars kunlarini kiritish.",
+        "params": {}
+      },
+      "spelling": {
+        "title": "Imlo xatosi",
+        "desc": "Sahabga yozilgan matnda (izoh, tavsif, SMS shablon, oferta) noto'g'ri yozilgan so'z bor — AI tekshiradi, to'g'ri yozilishini taklif qiladi.",
+        "what": "Matnda noto'g'ri yozilgan so'z bor.",
+        "should": "So'zni to'g'ri yozish.",
+        "params": {
+          "days": "Oxirgi necha kunda yozilgan yoki o'zgartirilgan matnlar tekshirilsin?",
+          "limit": "AI kuniga ko'pi bilan nechta yangi matn bo'lagini tekshirsin?"
+        }
+      },
+      "call_critical": {
+        "title": "Qo'ng'iroqda muhim xato",
+        "desc": "Baholangan qo'ng'iroqda muhim mezon o'tmagan: noto'g'ri ma'lumot, qo'pollik yoki bajarib bo'lmaydigan va'da.",
+        "what": "Qo'ng'iroqda muhim mezon o'tmagan.",
+        "should": "Qo'ng'iroq skriptiga amal qilish.",
+        "params": {
+          "days": "Oxirgi necha kundagi baholangan qo'ng'iroqlar tekshirilsin?"
+        }
+      },
+      "wrong_number_suspicious": {
+        "title": "«Raqam noto'g'ri» shubhali",
+        "desc": "Lid «Raqam noto'g'ri» bilan yopilgan, qo'ng'iroqlar esa boshqacha: uzoq jiringlagan-u javob bo'lmagan yoki suhbatda boshqa sabab eshitilgan.",
+        "what": "Lid «Raqam noto'g'ri» deb yopilgan, qo'ng'iroqlar esa boshqacha.",
+        "should": "Lidni haqiqiy sabab bilan yopish.",
+        "params": {
+          "days": "Oxirgi necha kunda tekshirilgan lidlar ko'rilsin?"
+        }
+      }
+    },
+    "noPayment": "yo'q",
+    "subject": "Xodim",
+    "entity": "Obyekt",
+    "lastRun": "Oxirgi tekshiruv: {{time}}",
+    "enabled": "Yoqilgan",
+    "requireApproval": "Yangi xatolar avval tasdiq navbatiga tushsin",
+    "requireApprovalHint": "Yoqilsa, topilgan xato xodimga tasdiqlangandan keyin ko'rinadi.",
+    "back": "Xatolar ro'yxati",
+    "open": "Ochish",
+    "fixedMark": "Tuzatildi deb belgilash",
+    "reopen": "Qayta ochish",
+    "dismiss": "Xato emas",
+    "ack": "Tushundim",
+    "approve": "Tasdiqlash",
+    "saved": "Saqlandi",
+    "roles": {
+      "teacher": "Ustoz",
+      "founder": "Asoschi",
+      "ceo": "CEO",
+      "admin": "Administrator",
+      "administrator": "Administrator",
+      "sales": "Sotuv menejeri"
+    },
+    "units": {
+      "days": "kun",
+      "hours": "soat",
+      "minutes": "daqiqa",
+      "count": "ta"
+    },
+    "needs": {
+      "ai": "AI kaliti ulangach ishlaydi",
+      "calls": "Telefoniya ulangach ishlaydi",
+      "telegram": "Telegram yozishmalari ulangach ishlaydi"
+    },
+    "defaultSuffix": "(standart)",
+    "noFeedback": "Hali fikr yo'q",
+    "rightWay": "To'g'ri yo'l",
+    "modes": {
+      "manual": "Qo'lda",
+      "semi": "Yarim",
+      "auto": "Avto"
+    }
   }
 }

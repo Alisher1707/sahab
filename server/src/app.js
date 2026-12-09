@@ -12,7 +12,7 @@ import {
   substitutionsRouter,
 } from '#src/modules/attendance/lessonActions.routes.js';
 import { authRouter } from '#src/modules/auth/auth.routes.js';
-import { dashboardRouter } from '#src/modules/dashboard/dashboard.routes.js';
+import { dashboardRouter, financeChartRouter } from '#src/modules/dashboard/dashboard.routes.js';
 import { filtersRouter } from '#src/modules/filters/filters.routes.js';
 import { groupsRouter } from '#src/modules/groups/groups.routes.js';
 import { campaignsRouter } from '#src/modules/marketing/campaigns.routes.js';
@@ -31,6 +31,8 @@ import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import { socialRouter } from '#src/modules/sales/social.routes.js';
 import { attendanceReportRouter } from '#src/modules/attendance/attendanceReport.routes.js';
 import { davomatRouter } from '#src/modules/hr/davomat.routes.js';
+import { qualityRouter } from '#src/modules/quality/quality.routes.js';
+import { scheduleRouter } from '#src/modules/groups/schedule.routes.js';
 import { settingsHistoryRouter } from '#src/modules/sales/settingsHistory.routes.js';
 import { withdrawnRouter } from '#src/modules/sales/withdrawn.routes.js';
 import {
@@ -85,6 +87,9 @@ export function createApp() {
   api.use('/management/attendance', attendanceRouter);
   api.use('/management/reports', attendanceReportRouter);
   api.use('/davomat', davomatRouter);
+  api.use('/quality', qualityRouter);
+  api.use('/finance/payments', financeChartRouter);
+  api.use('/management', scheduleRouter);
   api.use('/management/lesson-topics', lessonTopicsRouter);
   api.use('/management/substitutions', substitutionsRouter);
   api.use('/management/exams', examsRouter);

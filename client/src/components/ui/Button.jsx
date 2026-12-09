@@ -27,6 +27,8 @@ const VARIANTS = {
 };
 
 const SIZES = {
+  /** Gravity size=xs: 20px */
+  xs: 'h-5 gap-1 rounded-md px-1.5 text-[12px]',
   s: 'h-6 gap-1.5 rounded-lg px-2 text-[13px]',
   m: 'h-7 gap-2 rounded-[10px] px-3 text-[13px]',
   l: 'h-8 gap-2 rounded-xl px-4 text-[13px]',
@@ -36,6 +38,7 @@ const SIZES = {
 };
 
 const ICON_SIZES = {
+  xs: 'w-5 px-0',
   s: 'w-6 px-0',
   m: 'w-7 px-0',
   l: 'w-8 px-0',

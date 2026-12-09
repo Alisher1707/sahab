@@ -10,6 +10,8 @@ import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
 import { pick } from '#src/utils/i18n.js';
+import { leadAccessors, loadPipelineLeads } from '#src/modules/filters/leadsSchema.js';
+import { applyTree, isRuleEmpty, parseTree } from '#src/utils/filterTree.js';
 import { isUuid, onlySent } from '#src/utils/request.js';
 
 import { leadCards } from './leadCards.js';
@@ -37,6 +39,11 @@ const MSG = {
     uz: 'Varonkada kamida bitta ochiq bosqich qolishi kerak',
     ru: 'В воронке должен остаться хотя бы один открытый этап',
     en: 'A pipeline needs at least one open stage',
+  },
+  stageLocked: {
+    uz: "Tizim ustunini o'chirib bo'lmaydi",
+    ru: 'Системный этап нельзя удалить',
+    en: 'A system stage cannot be deleted',
   },
   locked: {
     uz: "Tizim varonkasini o'chirib bo'lmaydi",
@@ -107,6 +114,8 @@ const serializeStage = (row) => ({
   color: row.color,
   kind: row.kind,
   sort: row.sort,
+  system_key: row.system_key ?? null,
+  is_locked: Boolean(row.is_locked),
 });
 
 /* ---------- Varonkalar ---------- */
@@ -115,7 +124,8 @@ pipelinesRouter.get('/pipelines/', async (req, res) => {
   const archived = req.query.is_archived === 'true';
   const rows = await query(
     `SELECT p.*, (SELECT count(*) FROM leads l WHERE l.pipeline_id = p.id AND l.deleted_at IS NULL)::int AS lead_count
-       FROM pipelines p WHERE p.organization_id = $1 AND p.is_archived = $2 ORDER BY p.sort, p.created_at`,
+       FROM pipelines p WHERE p.organization_id = $1 AND p.is_archived = $2 AND p.system_key IS NULL
+      ORDER BY p.sort, p.created_at`,
     [req.user.organizationId, archived],
   );
   res.json({
@@ -275,12 +285,40 @@ pipelinesRouter.post('/pipelines/:id/reorder/', async (req, res) => {
 
 /* ---------- Doska ---------- */
 
-const boardFilter = (req) => ({
-  search: String(req.query.search ?? '').trim(),
-  mine: req.query.only_mine === 'true' || req.query.only_mine === '1',
-  tag: isUuid(req.query.tag) ? req.query.tag : null,
-  userId: req.user.id,
-});
+const TASK_BUCKETS = ['overdue', 'today', 'tomorrow', 'future', 'none'];
+
+/**
+ * Lidning eng yaqin ochiq eslatmasi bo'yicha guruh (prod `task_due`):
+ * overdue | today | tomorrow | future | none (ochiq eslatma yo'q yoki muddatsiz)
+ */
+const taskBucketExpr = `(SELECT CASE
+    WHEN t.due_at IS NULL THEN 'none'
+    WHEN t.due_at < now() THEN 'overdue'
+    WHEN t.due_at::date = current_date THEN 'today'
+    WHEN t.due_at::date = current_date + 1 THEN 'tomorrow'
+    ELSE 'future' END
+  FROM (SELECT min(lt.due_at) AS due_at FROM lead_tasks lt
+         WHERE lt.lead_id = l.id AND lt.done_at IS NULL) t)`;
+
+/** Doska filtri; `f` (universal filtr daraxti) bo'lsa — mos lidlar id'lari oldindan hisoblanadi */
+async function boardFilter(req, pipelineId) {
+  const tree = parseTree(req.query.f);
+  const rules = tree.rules.filter((rule) => !isRuleEmpty(rule));
+  let ids = null;
+  if (rules.length && pipelineId) {
+    const rows = await loadPipelineLeads(req.user.organizationId, { pipeline: pipelineId });
+    ids = applyTree(rows, tree, leadAccessors).map((row) => row.id);
+  }
+  return {
+    ids,
+    taskDue: TASK_BUCKETS.includes(req.query.task_due) ? req.query.task_due : null,
+    search: String(req.query.search ?? '').trim(),
+    mine: req.query.only_mine === 'true' || req.query.only_mine === '1',
+    tag: isUuid(req.query.tag) ? req.query.tag : null,
+    chatState: req.query.chat_state === 'unread' ? 'unread' : null,
+    userId: req.user.id,
+  };
+}
 
 /** Ustun (yoki bo'lim) lidlari: oxirgi ko'chirilgan yuqorida, `cursor` — siljish */
 async function columnLeads(stageId, sectionId, filter, cursor = 0) {
@@ -293,7 +331,22 @@ async function columnLeads(stageId, sectionId, filter, cursor = 0) {
   }
   if (filter.search) {
     params.push(`%${filter.search}%`);
-    where.push(`(l.full_name ILIKE $${params.length} OR l.phone_number ILIKE $${params.length})`);
+    where.push(
+      `(l.full_name ILIKE $${params.length} OR l.phone_number ILIKE $${params.length}
+        OR l.comment ILIKE $${params.length}
+        OR EXISTS (SELECT 1 FROM lead_tag_links tl JOIN sales_tags st ON st.id = tl.tag_id
+                    WHERE tl.lead_id = l.id AND st.name ILIKE $${params.length})
+        OR EXISTS (SELECT 1 FROM lead_notes n WHERE n.lead_id = l.id AND n.text ILIKE $${params.length}))`,
+    );
+  }
+  if (filter.ids) {
+    params.push(filter.ids);
+    where.push(`l.id = ANY($${params.length}::uuid[])`);
+  }
+  if (filter.chatState === 'unread') where.push(`l.chat_unread > 0`);
+  if (filter.taskDue) {
+    params.push(filter.taskDue);
+    where.push(`${taskBucketExpr} = $${params.length}`);
   }
   if (filter.mine) {
     params.push(filter.userId);
@@ -329,7 +382,7 @@ async function columnLeads(stageId, sectionId, filter, cursor = 0) {
 /** GET /sales/pipelines/:id/board/?search&only_mine&tag */
 pipelinesRouter.get('/pipelines/:id/board/', async (req, res) => {
   const pipeline = await loadPipeline(req);
-  const filter = boardFilter(req);
+  const filter = await boardFilter(req, pipeline.id);
   const [stages, sections] = await Promise.all([
     query(`SELECT * FROM lead_stages WHERE pipeline_id = $1 ORDER BY sort`, [pipeline.id]),
     query(
@@ -364,6 +417,18 @@ pipelinesRouter.get('/pipelines/:id/board/', async (req, res) => {
     }),
   );
   const open = columns.filter((column) => column.stage.kind === 'open');
+  // Eslatma chiplari: faol (ochiq ustundagi) lidlar soni — eslatma muddati bo'yicha
+  const bucketRows = await query(
+    `SELECT ${taskBucketExpr} AS bucket, count(*)::int AS n FROM leads l
+       JOIN lead_stages s ON s.id = l.stage_id
+      WHERE l.pipeline_id = $1 AND l.deleted_at IS NULL AND s.kind = 'open'
+      GROUP BY 1`,
+    [pipeline.id],
+  );
+  const taskBuckets = Object.fromEntries(TASK_BUCKETS.map((key) => [key, 0]));
+  bucketRows.forEach((row) => {
+    taskBuckets[row.bucket] = row.n;
+  });
   res.json({
     data: {
       pipeline: {
@@ -376,6 +441,7 @@ pipelinesRouter.get('/pipelines/:id/board/', async (req, res) => {
       total: columns.reduce((sum, column) => sum + column.lead_count, 0),
       total_open: open.reduce((sum, column) => sum + column.lead_count, 0),
       total_budget: open.reduce((sum, column) => sum + column.total_budget, 0),
+      task_buckets: taskBuckets,
     },
   });
 });
@@ -385,7 +451,14 @@ pipelinesRouter.get('/stages/:id/leads/', async (req, res) => {
   const stage = await loadStage(req);
   const section =
     req.query.section === 'none' ? null : isUuid(req.query.section) ? req.query.section : undefined;
-  res.json({ data: await columnLeads(stage.id, section, boardFilter(req), req.query.cursor) });
+  res.json({
+    data: await columnLeads(
+      stage.id,
+      section,
+      await boardFilter(req, stage.pipeline_id),
+      req.query.cursor,
+    ),
+  });
 });
 
 /* ---------- Bosqichlar ---------- */
@@ -460,6 +533,8 @@ pipelinesRouter.patch('/stages/:id/', async (req, res) => {
 
 pipelinesRouter.delete('/stages/:id/', async (req, res) => {
   const stage = await loadStage(req);
+  if (stage.is_locked)
+    throw badRequest('stage_locked', { message: pick(req.lang, MSG.stageLocked) });
   const leads = await queryOne(
     `SELECT count(*)::int AS n FROM leads WHERE stage_id = $1 AND deleted_at IS NULL`,
     [stage.id],

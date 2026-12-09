@@ -15,6 +15,8 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - Qaysi modullar haqiqiy API'da: `client/.env` → `VITE_API_LIVE=auth,account,students,groups,search,marketing,sales` (qolganlari mock)
 - Yuklangan fayllar (to'lov cheklari): `server/uploads/` (`UPLOAD_DIR`, git'ga kirmaydi). Kunlik billing (rejalashtirilgan chiqishlar, kechiktirilgan yechuvlar) server ichida har soatda ishlaydi
 - Marketing: post mediasi va brend logosi `/media/...` orqali ochiq (Vite proxy). Rejalashtirilgan postlar har daqiqada, marketing qoidalari har soatda server ichida ishlaydi. Sayt formalari ochiq: `/f/:token`, `/f/:token/embed.js`, `POST /api/v1/public/forms/:token/` (CORS `*`). Meta/YouTube ulanishi uchun `META_APP_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET` (bo'lmasa — "platformada sozlanmagan")
+- Sotuv → Ijtimoiy tarmoqlar (`/sales/social`): tizim varonkasi (`pipelines.system_key = 'social'`, ro'yxatda ko'rinmaydi), API `/marketing/social/...`, `/marketing/comment-rules/`. AI kaliti — `AI_API_KEY`
+- Eski URL filtrlari (`students?studentStatus=active`, `groups?status=active`) `utils/legacyFilters.js` orqali `f` ga o'giriladi
 
 ## Tuzilma
 ```
@@ -32,11 +34,12 @@ client/
       marketing/     Havola va QR (LinkFormModal, QrParts), BrandIcons, Kampaniyalar (CampaignTable, CampaignSections),
                      connect/ (Ulash kartalari, sozlamalar), posts/ (kalendar, post oynasi, shablonlar),
                      reports/ (kanallar, Facebook, postlar, organik, qoidalar va prognoz)
-      sales/         PipelineFormModal, board/ (doska ustunlari, lid kartochkasi, oynalar), lead/ (anketa, faoliyat),
-                     sources/ (sayt formalari paneli)
+      sales/         PipelineFormModal, board/ (SalesBoard — prod doskasi: sarlavha, filtr, eslatma chiplari, chevron
+                     ustunlar, lid kartochkasi, ro'yxat ko'rinishi, oynalar), lead/ (anketa, faoliyat),
+                     sources/ (sayt formalari paneli), social/ (Ijtimoiy tarmoqlar: holat qatori, AI oynalari)
       groups/        GroupFormModal, GroupListModals, detail/ (guruh sahifasi: sarlavha, o'quvchilar, davomat jurnali
                      va sana amallari, chegirmalar, imtihonlar, izohlar, tarix)
-    pages/           auth/, dashboard/ (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
+    pages/           auth/, dashboard/, reports/ (davomat hisoboti) (DashboardPage, cards.js, components/), ComingSoonPage, NotFoundPage
     hooks/           useTheme, useAccount, useDashboard, useBranchId, useToday, useElementWidth, ...
     services/        api (axios), *.service.js, tokenStorage, mocks (vaqtinchalik)
     i18n/            prod/{uz,ru,en}/*.json (prod tarjimalari, namespace'lar), locales/ (bizniki), uzAlphabet

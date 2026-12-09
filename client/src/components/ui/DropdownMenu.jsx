@@ -106,6 +106,7 @@ export function DropdownMenu({ renderTrigger, items, align = 'end', className })
                 className={cn(
                   'flex h-7 w-full items-center gap-2 px-3 text-start text-[13px] text-primary',
                   'outline-none hover:bg-hover focus-visible:bg-hover',
+                  item.danger && 'text-text-danger',
                 )}
               >
                 {item.icon}

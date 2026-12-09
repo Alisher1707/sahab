@@ -1,155 +1,255 @@
 import { useDraggable } from '@dnd-kit/core';
-import { AlarmClock, Check, MessageSquareText } from 'lucide-react';
+import {
+  AlarmClock,
+  CircleCheck,
+  Megaphone,
+  MessageSquareText,
+  Phone,
+  Tag,
+  TriangleAlert,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/ui/Avatar';
+import { Checkbox } from '@/components/ui/Checkbox';
 import { cn } from '@/utils/cn';
 import { formatPhone } from '@/utils/phone';
 
-import { dueState, money } from '../salesUtils';
+import { dueState } from '../salesUtils';
+import { alpha, cardClass } from './stageStyle';
 
+/** Prod `Hu`: eslatma belgisining rangi muddat bo'yicha */
 const DUE_TONE = {
   overdue: 'bg-tone-danger-bg text-text-danger',
-  today: 'bg-tone-warning-bg text-text-warning',
-  tomorrow: 'bg-tone-info-bg text-text-info',
-  future: 'bg-generic text-secondary',
+  today: 'bg-tone-success-bg text-text-positive',
+  tomorrow: 'bg-tone-warning-bg text-text-warning',
+  future: 'bg-tone-warning-bg text-text-warning',
+  none: 'bg-generic text-hint',
 };
 
-/** Kartochka mazmuni (sudrash paytidagi nusxada ham ishlatiladi) */
-export function LeadCardBody({ lead, now }) {
+const pad = (n) => String(n).padStart(2, '0');
+const hhmm = (date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+/** Kartochka yuqorisidagi eslatma belgisi (prod `Dq variant="badge"`) */
+function TaskBadge({ lead, now }) {
   const { t } = useTranslation('sales');
-  const due = dueState(lead.next_task?.due_at, now);
-  const dueLabel = {
-    overdue: t('card.overdue'),
-    today: t('card.dueToday'),
-    tomorrow: t('card.dueTomorrow'),
-  }[due];
+  const task = lead.next_task;
+  if (!task) {
+    return (
+      <span
+        title={t('card.noTask')}
+        className={cn(
+          'flex size-[22px] shrink-0 items-center justify-center rounded-lg',
+          DUE_TONE.none,
+        )}
+      >
+        <CircleCheck size={13} />
+      </span>
+    );
+  }
+  const state = task.due_at ? dueState(task.due_at, now) : 'future';
+  const due = task.due_at ? new Date(task.due_at) : null;
+  const when = !due
+    ? ''
+    : state === 'overdue'
+      ? t('card.overdue')
+      : state === 'today'
+        ? `${t('card.dueToday')} ${hhmm(due)}`
+        : state === 'tomorrow'
+          ? `${t('card.dueTomorrow')} ${hhmm(due)}`
+          : `${pad(due.getDate())}.${pad(due.getMonth() + 1)} ${hhmm(due)}`;
+  const more = Math.max(0, (lead.tasks_count ?? 1) - 1);
+  const title = [when, task.text, more > 0 ? t('card.tasksCount', { n: lead.tasks_count }) : '']
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <span
+      title={title}
+      className={cn(
+        'relative flex size-[22px] shrink-0 items-center justify-center rounded-lg',
+        DUE_TONE[state] ?? DUE_TONE.future,
+      )}
+    >
+      {state === 'overdue' ? <TriangleAlert size={13} /> : <AlarmClock size={13} />}
+      {more > 0 && (
+        <span className="absolute -end-1 -top-1 flex h-[13px] min-w-[13px] items-center justify-center rounded-full bg-[var(--sh-base-bg)] px-0.5 text-[9px] leading-none font-semibold text-primary shadow-[0_0_0_1px_var(--sh-line)]">
+          +{more}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Manba / teg chipi (prod `Xq`, `Yq`) */
+function Chip({ color, text, title, icon: Icon }) {
+  return (
+    <span
+      title={title ?? text}
+      className="flex h-[18px] max-w-full min-w-0 items-center gap-1 rounded-[4px] border border-line px-1"
+      style={{ borderColor: alpha(color, '99') }}
+    >
+      <Icon size={11} className="shrink-0" style={{ color: color ?? undefined }} />
+      <span className="truncate text-[12px] leading-4">{text}</span>
+    </span>
+  );
+}
+
+/** Kartochka mazmuni (sudrash paytidagi nusxada ham ishlatiladi) */
+export function LeadCardBody({ lead, now, onOpen, selection }) {
+  const { t } = useTranslation('sales');
+  const tags = lead.tags ?? [];
+  const shownTags = tags.slice(0, 2);
+  const hiddenTags = tags.length - shownTags.length;
+  const selected = selection?.ids.has(lead.id) ?? false;
+  const anySelected = (selection?.ids.size ?? 0) > 0;
+  const stop = (event) => event.stopPropagation();
 
   return (
     <>
-      <div className="flex items-start gap-2">
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-semibold text-primary">
-            {lead.full_name}
-          </span>
-          {lead.phone_number && (
-            <span className="block text-[12px] text-secondary tabular-nums">
-              {formatPhone(lead.phone_number)}
-            </span>
-          )}
-        </span>
-        {lead.responsible && (
-          <span title={t('card.responsible', { name: lead.responsible.name })}>
-            <Avatar name={lead.responsible.name} size="s" />
-          </span>
-        )}
-      </div>
-      {(lead.tags.length > 0 || lead.source || lead.course) && (
-        <div className="flex flex-wrap items-center gap-1">
-          {lead.source && (
-            <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-generic px-1.5 py-0.5 text-[11px] text-secondary">
+      <div className="flex gap-2">
+        <div className="flex min-w-0 grow flex-col gap-1.5">
+          <div className="flex items-start">
+            {selection && (
               <span
-                className="size-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: lead.source.color ?? undefined }}
-              />
-              <span className="truncate">{lead.source.name}</span>
+                className={cn(
+                  'flex shrink-0 items-center overflow-hidden transition-[max-width,opacity,margin] duration-150',
+                  selected || anySelected
+                    ? 'me-1.5 max-w-6 opacity-100'
+                    : 'max-w-0 opacity-0 group-hover:me-1.5 group-hover:max-w-6 group-hover:opacity-100',
+                )}
+                onPointerDown={stop}
+                onClick={stop}
+              >
+                <Checkbox
+                  checked={selected}
+                  aria-label={t('bulk.selectLead')}
+                  onChange={() => selection.toggle(lead)}
+                />
+              </span>
+            )}
+            <div className="flex min-w-0 flex-col items-start gap-0.5">
+              <button
+                type="button"
+                title={lead.full_name}
+                onPointerDown={stop}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onOpen?.(lead);
+                }}
+                className={cn(
+                  'max-w-full min-w-0 border-0 bg-transparent p-0 text-start',
+                  onOpen ? 'cursor-pointer hover:underline' : 'cursor-default',
+                )}
+              >
+                <span className="line-clamp-2 text-[13px] leading-[1.25] font-semibold text-primary">
+                  {lead.full_name}
+                </span>
+              </button>
+              {lead.phone_number && (
+                <a
+                  href={`tel:${lead.phone_number}`}
+                  onPointerDown={stop}
+                  onClick={stop}
+                  className="-mx-1 flex shrink-0 items-center gap-1 rounded-md px-1 py-px text-primary transition-colors hover:bg-generic"
+                >
+                  <Phone size={11} className="shrink-0 text-hint" />
+                  <span className="text-[12px] leading-4 whitespace-nowrap tabular-nums">
+                    {formatPhone(lead.phone_number)}
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+          {(lead.source || shownTags.length > 0) && (
+            <div className="flex flex-wrap items-center gap-1 overflow-hidden">
+              {lead.source && (
+                <Chip
+                  icon={Megaphone}
+                  color={lead.source.color}
+                  text={lead.source.name}
+                  title={`${t('leadForm.source')}: ${lead.source.name}`}
+                />
+              )}
+              {shownTags.map((tag) => (
+                <Chip
+                  key={tag.id}
+                  icon={Tag}
+                  color={tag.color}
+                  text={tag.name}
+                  title={`${t('leadForm.tags')}: ${tag.name}`}
+                />
+              ))}
+              {hiddenTags > 0 && (
+                <span
+                  title={tags.map((tag) => tag.name).join(', ')}
+                  className="flex h-[18px] shrink-0 items-center rounded-full bg-generic px-1.5 text-[12px] text-secondary"
+                >
+                  +{hiddenTags}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flex shrink-0 flex-col items-center gap-1.5">
+          <TaskBadge lead={lead} now={now} />
+        </div>
+      </div>
+      {(lead.responsible || lead.notes_count > 0) && (
+        <div className="mt-px flex min-w-0 items-center gap-2 border-t border-line pt-1.5 text-primary">
+          {lead.responsible && (
+            <span
+              className="flex min-w-0 items-center gap-1.5"
+              title={t('card.responsible', { name: lead.responsible.name })}
+            >
+              <Avatar name={lead.responsible.name.charAt(0)} size="xs" />
+              <span className="min-w-0 truncate text-[12px]">{lead.responsible.name}</span>
             </span>
           )}
-          {lead.tags.map((tag) => (
+          {lead.notes_count > 0 && (
             <span
-              key={tag.id}
-              className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-white"
-              style={{ backgroundColor: tag.color }}
+              className="ms-auto flex shrink-0 items-center gap-1"
+              title={t('card.notesCount', { n: lead.notes_count })}
             >
-              {tag.name}
+              <MessageSquareText size={11} className="text-hint" />
+              <span className="text-[12px]">{lead.notes_count}</span>
             </span>
-          ))}
-          {lead.course && (
-            <span className="truncate text-[11px] text-hint">{lead.course.name}</span>
           )}
         </div>
       )}
-      <div className="flex items-center gap-2 text-[11px] text-hint">
-        {lead.next_task ? (
-          <span
-            title={lead.next_task.text}
-            className={cn(
-              'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium',
-              DUE_TONE[due] ?? DUE_TONE.future,
-            )}
-          >
-            <AlarmClock size={11} />
-            {dueLabel ?? new Date(lead.next_task.due_at ?? lead.created_at).toLocaleDateString()}
-          </span>
-        ) : (
-          <span className="inline-flex items-center gap-1" title={t('card.noTask')}>
-            <AlarmClock size={11} />—
-          </span>
-        )}
-        {lead.notes_count > 0 && (
-          <span
-            className="inline-flex items-center gap-0.5"
-            title={t('card.notesCount', { n: lead.notes_count })}
-          >
-            <MessageSquareText size={11} />
-            {lead.notes_count}
-          </span>
-        )}
-        {lead.budget > 0 && (
-          <span className="ms-auto font-medium text-secondary tabular-nums">
-            {money(lead.budget)}
-          </span>
-        )}
-      </div>
     </>
   );
 }
 
-/** Doskadagi lid kartochkasi: bosilsa lid sahifasi, sudralsa boshqa ustunga */
-export function LeadCard({ lead, now, onOpen, selected = false, selecting = false, onSelect }) {
-  const { t } = useTranslation('sales');
+/** Kartochkaning chap tomonidagi ustun rangi chizig'i */
+export function CardAccent({ color }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-y-0 start-0 w-[3px]"
+      style={{ backgroundColor: color || undefined }}
+    />
+  );
+}
+
+/** Doskadagi lid kartochkasi: ism bosilsa lid sahifasi, sudralsa boshqa ustunga */
+export function LeadCard({ lead, now, accent, onOpen, selection }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: lead.id,
     data: { lead },
   });
+  const selected = selection?.ids.has(lead.id) ?? false;
   return (
     <div
       ref={setNodeRef}
       {...attributes}
       {...listeners}
-      role="button"
-      tabIndex={0}
-      onClick={() => (selecting ? onSelect?.(lead) : onOpen(lead))}
+      data-lead-id={lead.id}
+      onClick={() => ((selection?.ids.size ?? 0) > 0 ? selection.toggle(lead) : onOpen(lead))}
       onKeyDown={(event) => event.key === 'Enter' && onOpen(lead)}
-      className={cn(
-        'group relative flex cursor-pointer flex-col gap-1.5 rounded-xl bg-[var(--sh-float)] p-2.5 shadow-[0_0_0_1px_var(--sh-line)] transition-shadow select-none hover:shadow-[0_0_0_1px_var(--sh-line-hover)]',
-        selected && 'shadow-[0_0_0_2px_var(--sh-brand)] hover:shadow-[0_0_0_2px_var(--sh-brand)]',
-        isDragging && 'opacity-40',
-      )}
+      className={cardClass({ selected, dragging: isDragging })}
     >
-      {onSelect && (
-        <button
-          type="button"
-          aria-pressed={selected}
-          aria-label={t('bulk.selectLead')}
-          title={t('bulk.selectLead')}
-          onPointerDown={(event) => event.stopPropagation()}
-          onClick={(event) => {
-            event.stopPropagation();
-            onSelect(lead);
-          }}
-          className={cn(
-            'absolute -start-1.5 -top-1.5 z-10 flex size-5 items-center justify-center rounded-md border transition-opacity',
-            selected
-              ? 'border-brand bg-brand text-white'
-              : 'border-line-hover bg-[var(--sh-float)] text-transparent',
-            selected || selecting ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-          )}
-        >
-          <Check size={12} />
-        </button>
-      )}
-      <LeadCardBody lead={lead} now={now} />
+      <CardAccent color={accent} />
+      <LeadCardBody lead={lead} now={now} onOpen={onOpen} selection={selection} />
     </div>
   );
 }

@@ -11,6 +11,7 @@ import { branchParam } from '#src/utils/request.js';
 import { loadGroups } from '#src/modules/groups/groups.repo.js';
 
 import { groupAccessors, groupsSchema, matchesGroupSearch } from './groupsSchema.js';
+import { leadAccessors, leadsSchema, loadPipelineLeads } from './leadsSchema.js';
 import { studentsSchema } from './studentsSchema.js';
 
 /** Modul → sxema, qatorlar va maydon qiymatlari. Keyingi bo'limlar shu yerga qo'shiladi. */
@@ -31,7 +32,15 @@ const MODULES = {
         rows.filter((g) => matchesGroupSearch(g, search)),
       ),
   },
+  leads: {
+    schema: leadsSchema,
+    accessors: leadAccessors,
+    rows: (orgId, { pipeline, search }) => loadPipelineLeads(orgId, { pipeline, search }),
+  },
 };
+
+const uuidOrNull = (value) =>
+  /^[0-9a-f-]{36}$/i.test(String(value ?? '')) ? String(value) : undefined;
 
 const moduleOf = (name) => {
   const config = MODULES[name];
@@ -45,13 +54,23 @@ filtersRouter.use(requireAuth);
 /** GET /management/filters/schema/?module=students */
 filtersRouter.get('/schema/', async (req, res) => {
   const config = moduleOf(req.query.module);
-  res.json({ data: await config.schema(req.user.organizationId, req.lang) });
+  res.json({
+    data: await config.schema(req.user.organizationId, req.lang, {
+      pipeline: uuidOrNull(req.query.pipeline),
+    }),
+  });
 });
 
 const facetsBody = z.object({
   module: z.string(),
   raw: z.string().optional().default(''),
-  params: z.object({ branch: z.string().optional(), search: z.string().optional() }).default({}),
+  params: z
+    .object({
+      branch: z.string().optional(),
+      search: z.string().optional(),
+      pipeline: z.string().optional(),
+    })
+    .default({}),
 });
 
 /** POST /management/filters/facets/ — tanlov maydonlari bo'yicha sonlar + "Nega shuncha?" */
@@ -62,8 +81,11 @@ filtersRouter.post('/facets/', async (req, res) => {
   const rows = await config.rows(req.user.organizationId, {
     branch: branchParam(body.params.branch),
     search: body.params.search,
+    pipeline: uuidOrNull(body.params.pipeline),
   });
-  const schema = await config.schema(req.user.organizationId, req.lang);
+  const schema = await config.schema(req.user.organizationId, req.lang, {
+    pipeline: uuidOrNull(body.params.pipeline),
+  });
   const keys = schema.sections
     .flatMap((section) => section.fields)
     .filter((field) => field.type === 'choice' || field.type === 'relation')

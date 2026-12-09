@@ -11,6 +11,7 @@ export const salesKeys = {
   board: (id) => ['sales', 'board', id],
   lead: (id) => ['sales', 'lead', id],
   activity: (id) => ['sales', 'activity', id],
+  social: ['sales', 'social'],
 };
 
 export const usePipelines = (enabled = true) =>
@@ -233,3 +234,44 @@ export const useUpdateWithdrawn = () =>
 
 export const useChats = (params) =>
   useQuery({ queryKey: ['sales', 'chats', params], queryFn: () => salesService.chats(params) });
+
+/* ---------- Ijtimoiy tarmoqlar ---------- */
+
+/** Doska holati (kanallar, AI, o'qilmagan va tasdiq kutayotganlar) — har 30 soniyada yangilanadi */
+export const useSocialSummary = () =>
+  useQuery({
+    queryKey: [...salesKeys.social, 'summary'],
+    queryFn: salesService.socialSummary,
+    refetchInterval: 30_000,
+  });
+export const useSocialSettings = () =>
+  useQuery({ queryKey: [...salesKeys.social, 'settings'], queryFn: salesService.socialSettings });
+export const useUpdateSocialSettings = () =>
+  useSalesMutation(salesService.updateSocialSettings, [salesKeys.social]);
+export const useSocialReplies = (params, enabled = true) =>
+  useQuery({
+    queryKey: [...salesKeys.social, 'replies', params],
+    queryFn: () => salesService.socialReplies(params),
+    enabled,
+    placeholderData: (previous) => previous,
+  });
+export const useApproveReply = () =>
+  useSalesMutation(salesService.approveReply, [salesKeys.social]);
+export const useRejectReply = () => useSalesMutation(salesService.rejectReply, [salesKeys.social]);
+export const useReplyVerdict = () =>
+  useSalesMutation(salesService.replyVerdict, [salesKeys.social]);
+export const useSocialBackfill = () =>
+  useQuery({ queryKey: [...salesKeys.social, 'backfill'], queryFn: salesService.socialBackfill });
+export const useStartSocialBackfill = () =>
+  useSalesMutation(salesService.startSocialBackfill, [salesKeys.social]);
+export const useCommentRules = () =>
+  useQuery({
+    queryKey: [...salesKeys.social, 'comment-rules'],
+    queryFn: salesService.commentRules,
+  });
+export const useCreateCommentRule = () =>
+  useSalesMutation(salesService.createCommentRule, [salesKeys.social]);
+export const useUpdateCommentRule = () =>
+  useSalesMutation(salesService.updateCommentRule, [salesKeys.social]);
+export const useDeleteCommentRule = () =>
+  useSalesMutation(salesService.deleteCommentRule, [salesKeys.social]);

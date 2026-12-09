@@ -70,6 +70,29 @@ export const salesService = {
   deleteWebForm: (id) => api.delete(`/sales/website/forms/${id}/`).then(unwrap),
   webFormEvents: (id) => api.get(`/sales/website/forms/${id}/events/`).then(unwrap),
 
+  /* Ijtimoiy tarmoqlar (prod `/marketing/social/...`) */
+  socialSummary: () => api.get('/marketing/social/summary/').then(unwrap),
+  socialSettings: () => api.get('/marketing/social/settings/').then(unwrap),
+  updateSocialSettings: (body) => api.put('/marketing/social/settings/', body).then(unwrap),
+  socialReplies: (params) => api.get('/marketing/social/replies/', { params }).then(unwrap),
+  approveReply: ({ id, text }) =>
+    api
+      .post(`/marketing/social/replies/${id}/approve/`, text !== undefined ? { text } : {})
+      .then(unwrap),
+  rejectReply: (id) => api.post(`/marketing/social/replies/${id}/reject/`).then(unwrap),
+  replyVerdict: ({ id, correct, reason }) =>
+    api
+      .post(`/marketing/social/replies/${id}/verdict/`, { correct, reason: reason ?? '' })
+      .then(unwrap),
+  socialBackfill: () => api.get('/marketing/social/backfill/').then(unwrap),
+  startSocialBackfill: () => api.post('/marketing/social/backfill/').then(unwrap),
+  commentRules: () => api.get('/marketing/comment-rules/').then(unwrap),
+  createCommentRule: (body) => api.post('/marketing/comment-rules/', body).then(unwrap),
+  updateCommentRule: ({ id, ...body }) =>
+    api.patch(`/marketing/comment-rules/${id}/`, body).then(unwrap),
+  deleteCommentRule: (id) => api.delete(`/marketing/comment-rules/${id}/`).then(unwrap),
+  commentEvents: (params) => api.get('/marketing/comment-events/', { params }).then(unwrap),
+
   /* Yozishmalar */
   chats: (params) => api.get('/sales/chats/', { params }).then(unwrap),
 

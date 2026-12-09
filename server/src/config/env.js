@@ -31,6 +31,8 @@ export const env = {
     clientId: process.env.GOOGLE_CLIENT_ID || '',
     clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
   },
+  // AI suhbatdosh (Ijtimoiy tarmoqlar doskasi): kalit bo'lmasa — "AI javob bermayapti" (no_key)
+  aiApiKey: process.env.AI_API_KEY || '',
   seedAdmin: {
     phone: process.env.SEED_ADMIN_PHONE || '',
     password: process.env.SEED_ADMIN_PASSWORD || '',

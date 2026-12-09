@@ -1,6 +1,7 @@
 import { cn } from '@/utils/cn';
 
 const SIZES = {
+  xs: 'size-5 text-[10px]',
   s: 'size-6 text-[11px]',
   m: 'size-8 text-[13px]',
   l: 'size-10 text-[15px]',

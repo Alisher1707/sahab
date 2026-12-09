@@ -36,9 +36,11 @@ export function SegmentedControl({
             type="button"
             role="radio"
             aria-checked={checked}
+            title={option.title}
+            aria-label={option.title}
             onClick={() => !checked && onChange(option.value)}
             className={cn(
-              'text-[13px] text-primary transition-colors',
+              'flex items-center justify-center text-[13px] text-primary transition-colors',
               sizing.option,
               checked ? 'bg-[var(--sh-seg-on)] font-semibold' : 'hover:bg-[var(--sh-seg-track)]',
             )}

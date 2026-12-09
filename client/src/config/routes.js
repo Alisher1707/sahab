@@ -30,6 +30,8 @@ export const BRANCH_PAGES = {
   salesPipelines: 'sales/pipelines',
   /** Lid manbalari: `${BRANCH_PAGES.salesLeadSources}/:provider` */
   salesLeadSources: 'sales/lead-sources',
+  /** Ijtimoiy tarmoqlar doskasi va lidi: `${BRANCH_PAGES.salesSocial}/leads/:leadId` */
+  salesSocial: 'sales/social',
   students: 'students',
   groups: 'groups',
   /** Kurs va ustoz sahifalari: `${BRANCH_PAGES.course}/:id` */

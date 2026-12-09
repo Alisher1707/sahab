@@ -179,7 +179,7 @@ export function Sidebar() {
             helpKey="students"
             icon={<GraduationCap {...ICON} />}
             title={t('nav.students')}
-            to={link(BRANCH_PAGES.students)}
+            to={link(BRANCH_PAGES.students, 'studentStatus=active')}
           />
           <SidebarItem
             {...helpProps}

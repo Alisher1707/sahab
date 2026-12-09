@@ -126,7 +126,7 @@ export default function StudentsPage() {
   const [exporting, setExporting] = useState(false);
   const searchRef = useRef(null);
 
-  const filter = useFilterState();
+  const filter = useFilterState('f', 'students');
   const panel = useFilterPanel();
   const { data: schema } = useFilterSchema('students');
   const params = useMemo(

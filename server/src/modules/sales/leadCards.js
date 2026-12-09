@@ -11,7 +11,7 @@ export async function leadCards(ids) {
   const [rows, tags, tasks] = await Promise.all([
     query(
       `SELECT l.id, l.full_name, l.phone_number, l.pipeline_id, l.stage_id, l.section_id, l.status, l.budget,
-              l.created_at, l.moved_at, l.channel,
+              l.created_at, l.moved_at, l.channel, l.chat_channel, l.chat_unread, l.chat_awaiting_since,
               l.responsible_id, ${USER_NAME} AS responsible_name,
               src.id AS source_id, src.name AS source_name, src.color AS source_color,
               c.id AS course_id, c.name AS course_name,
@@ -65,6 +65,9 @@ export async function leadCards(ids) {
         next_task: open[0] ? { id: open[0].id, text: open[0].text, due_at: open[0].due_at } : null,
         tasks_count: open.length,
         notes_count: row.notes_count,
+        chat_channel: row.chat_channel ?? null,
+        chat_unread: row.chat_unread ?? 0,
+        chat_awaiting_since: row.chat_awaiting_since ?? null,
       };
     });
 }

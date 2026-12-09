@@ -105,7 +105,7 @@ export default function GroupsPage() {
   const [exporting, setExporting] = useState(false);
   const searchRef = useRef(null);
 
-  const filter = useFilterState();
+  const filter = useFilterState('f', 'groups');
   const panel = useFilterPanel();
   const { data: schema } = useFilterSchema('groups');
   const params = useMemo(

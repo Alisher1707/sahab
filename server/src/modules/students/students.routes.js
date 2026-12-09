@@ -31,14 +31,17 @@ studentsRouter.get('/', async (req, res) => {
       archived: req.query.is_archived === 'true',
     })
   ).filter((s) => matchesSearch(s, req.query.search));
-  const filtered = applyTree(rows, parseTree(req.query.f), studentAccessors);
+  const tree = parseTree(req.query.f);
+  const filtered = applyTree(rows, tree, studentAccessors);
+  // Prod: jami qarz faqat qarzdorlar filtri tanlanganda hisoblanadi
+  const debtorFilter = JSON.stringify(tree).includes('"debtor"');
   const sum = (pickAmount) => filtered.reduce((total, s) => total + pickAmount(s), 0);
 
   res.json({
     count: filtered.length,
     page,
     page_size: size,
-    total_debt: sum((s) => (s.balance < 0 ? -s.balance : 0)),
+    total_debt: debtorFilter ? sum((s) => (s.balance < 0 ? -s.balance : 0)) : 0,
     total_old_debt: sum((s) => s.old_debt ?? 0),
     results: { data: filtered.slice(offset, offset + size).map(serializeStudent) },
   });

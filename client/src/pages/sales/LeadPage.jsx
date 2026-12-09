@@ -1,7 +1,7 @@
 import { ArrowLeft, Copy, Phone, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
+import { useMatch, useNavigate, useParams } from 'react-router';
 
 import { LostReasonModal } from '@/components/sales/board/BoardModals';
 import { LeadActivity } from '@/components/sales/lead/LeadActivity';
@@ -184,9 +184,16 @@ export default function LeadPage() {
   const [deleting, setDeleting] = useState(false);
   const [duplicating, setDuplicating] = useState(false);
   const lead = data?.data;
+  // Ijtimoiy tarmoqlar lidi (`/sales/social/leads/:leadId`) — orqaga shu doskaga qaytadi
+  const social = Boolean(useMatch('/:branchId/sales/social/leads/:leadId'));
   const back = () =>
     navigate(
-      branchPath(branchId, `${BRANCH_PAGES.salesPipelines}/${lead?.pipeline?.id ?? pipelineId}`),
+      branchPath(
+        branchId,
+        social
+          ? BRANCH_PAGES.salesSocial
+          : `${BRANCH_PAGES.salesPipelines}/${lead?.pipeline?.id ?? pipelineId}`,
+      ),
     );
 
   if (isLoading) return <span className="block h-96 animate-pulse rounded-2xl bg-generic" />;

@@ -60,6 +60,10 @@ export const router = createBrowserRouter([
       },
       { path: 'reports/sales', lazy: lazyPage(() => import('@/pages/sales/SalesReportPage')) },
       {
+        path: 'reports/attendance',
+        lazy: lazyPage(() => import('@/pages/reports/AttendanceReportPage')),
+      },
+      {
         path: 'sales',
         children: [
           { index: true, lazy: lazyPage(() => import('@/pages/sales/SalesIndexPage')) },
@@ -77,6 +81,11 @@ export const router = createBrowserRouter([
           },
           {
             path: 'pipelines/:pipelineId/leads/:leadId',
+            lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
+          },
+          { path: 'social', lazy: lazyPage(() => import('@/pages/sales/SocialBoardPage')) },
+          {
+            path: 'social/leads/:leadId',
             lazy: lazyPage(() => import('@/pages/sales/LeadPage')),
           },
           { path: 'chats', lazy: lazyPage(() => import('@/pages/sales/ChatsPage')) },
@@ -101,6 +110,11 @@ export const router = createBrowserRouter([
           { path: 'posts', lazy: lazyPage(() => import('@/pages/marketing/PostsPage')) },
           { path: 'reports/:tab?', lazy: lazyPage(() => import('@/pages/marketing/ReportsPage')) },
           { path: 'links', lazy: lazyPage(() => import('@/pages/marketing/LinksPage')) },
+          // Prod: eski manzil — Ijtimoiy tarmoqlar doskasi Sotuv bo'limiga ko'chgan
+          {
+            path: 'social/leads?/:leadId?',
+            lazy: lazyPage(() => import('@/pages/sales/SocialRedirect')),
+          },
         ],
       },
       // Hali qurilmagan bo'limlar — menyu ishlashda davom etadi

@@ -1,11 +1,11 @@
-import { Funnel, Search } from 'lucide-react';
+import { Funnel, Search, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utils/cn';
 
 /**
  * Prod `sh-searchbar`: qidiruv maydoni va o'ng tomonda filtr tugmasi (faol shartlar soni bilan).
- * `barRef` — filtr paneli shu blok ostida ochiladi.
+ * `barRef` — filtr paneli shu blok ostida ochiladi. `ai` — prod doskadagi "so'z bilan filtr" belgisi.
  */
 export function SearchBar({
   value,
@@ -15,6 +15,7 @@ export function SearchBar({
   filterOpen = false,
   onFilterClick,
   barRef,
+  ai = false,
   className,
 }) {
   const { t } = useTranslation('filters');
@@ -22,6 +23,9 @@ export function SearchBar({
     <div ref={barRef} className={cn('sh-searchbar w-full md:w-[360px]', className)}>
       <label className="flex h-[34px] min-w-0 flex-1 items-center">
         <Search size={15} className="ms-2.5 me-0.5 shrink-0 text-secondary" aria-hidden="true" />
+        {ai && (
+          <Sparkles size={13} className="ms-0.5 shrink-0 text-text-utility" aria-hidden="true" />
+        )}
         <input
           type="search"
           data-search-input="true"

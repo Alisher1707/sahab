@@ -19,6 +19,7 @@ import { campaignsRouter } from '#src/modules/marketing/campaigns.routes.js';
 import { metaCallbackRouter } from '#src/modules/marketing/metaOAuth.js';
 import { connectRouter } from '#src/modules/marketing/connect.routes.js';
 import { MEDIA_FOLDERS, postsRouter } from '#src/modules/marketing/posts.routes.js';
+import { IMAGES_DIR, mediaRouter } from '#src/modules/media/media.routes.js';
 import { reportsRouter } from '#src/modules/marketing/reports.routes.js';
 import { rulesRouter } from '#src/modules/marketing/rules.routes.js';
 import { linksRouter } from '#src/modules/marketing/links.routes.js';
@@ -31,6 +32,7 @@ import { salesRouter } from '#src/modules/sales/sales.routes.js';
 import { socialRouter } from '#src/modules/sales/social.routes.js';
 import { attendanceReportRouter } from '#src/modules/attendance/attendanceReport.routes.js';
 import { davomatRouter } from '#src/modules/hr/davomat.routes.js';
+import { peopleRouter } from '#src/modules/hr/people.routes.js';
 import { qualityRouter } from '#src/modules/quality/quality.routes.js';
 import { scheduleRouter } from '#src/modules/groups/schedule.routes.js';
 import { settingsHistoryRouter } from '#src/modules/sales/settingsHistory.routes.js';
@@ -72,8 +74,11 @@ export function createApp() {
   for (const { folder, dir } of MEDIA_FOLDERS) {
     app.use(`/media/${folder}`, express.static(dir, { maxAge: '7d' }));
   }
+  // Yuklangan rasmlar (talaba rasmi) — ochiq
+  app.use('/media/images', express.static(IMAGES_DIR, { maxAge: '7d' }));
 
   const api = express.Router();
+  api.use('/media', mediaRouter);
   api.use('/accounts', authRouter);
   api.use('/accounts', accountRouter);
   api.use('/management/students/tasks', studentTasksRouter);
@@ -87,6 +92,7 @@ export function createApp() {
   api.use('/management/attendance', attendanceRouter);
   api.use('/management/reports', attendanceReportRouter);
   api.use('/davomat', davomatRouter);
+  api.use('/management', peopleRouter);
   api.use('/quality', qualityRouter);
   api.use('/finance/payments', financeChartRouter);
   api.use('/management', scheduleRouter);

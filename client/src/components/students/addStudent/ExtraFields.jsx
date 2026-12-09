@@ -124,13 +124,27 @@ export function ExtraFieldsCard({ visible, onRemove, control, register, errors }
       </Field>
     ),
     telegram: (
-      <Field label={t('modify.optionalFields.telegram')} {...removeProps('telegram')}>
-        <TextInput size="l" startIcon={<Send size={16} />} {...register('extras.telegram')} />
+      <Field
+        label={t('modify.optionalFields.telegram')}
+        htmlFor="student-telegram"
+        {...removeProps('telegram')}
+      >
+        <TextInput
+          id="student-telegram"
+          size="l"
+          startIcon={<Send size={16} />}
+          {...register('extras.telegram')}
+        />
       </Field>
     ),
     address: (
-      <Field label={t('modify.optionalFields.address')} {...removeProps('address')}>
+      <Field
+        label={t('modify.optionalFields.address')}
+        htmlFor="student-address"
+        {...removeProps('address')}
+      >
         <textarea
+          id="student-address"
           rows={2}
           {...register('extras.address')}
           className="block min-h-[52px] w-full resize-y rounded-xl border border-ctl-line bg-ctl px-3 py-[7px] text-[13px] leading-[18px] text-primary transition-colors outline-none hover:border-line-hover focus:border-line-active"
@@ -140,9 +154,11 @@ export function ExtraFieldsCard({ visible, onRemove, control, register, errors }
     educationalInstitution: (
       <Field
         label={t('modify.optionalFields.educationalInstitution')}
+        htmlFor="student-education"
         {...removeProps('educationalInstitution')}
       >
         <TextInput
+          id="student-education"
           size="l"
           startIcon={<GraduationCap size={16} />}
           {...register('extras.education')}
@@ -150,8 +166,17 @@ export function ExtraFieldsCard({ visible, onRemove, control, register, errors }
       </Field>
     ),
     passportSeries: (
-      <Field label={t('modify.optionalFields.passportSeries')} {...removeProps('passportSeries')}>
-        <TextInput size="l" startIcon={<CreditCard size={16} />} {...register('extras.passport')} />
+      <Field
+        label={t('modify.optionalFields.passportSeries')}
+        htmlFor="student-passport"
+        {...removeProps('passportSeries')}
+      >
+        <TextInput
+          id="student-passport"
+          size="l"
+          startIcon={<CreditCard size={16} />}
+          {...register('extras.passport')}
+        />
       </Field>
     ),
     mapPoint: (

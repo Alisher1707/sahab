@@ -7,6 +7,9 @@ const GAP = 6;
 const VIEWPORT_PAD = 8;
 const ARROW_GAP = 12;
 
+/** Ochiq popoverlar tartibi: Escape faqat eng ustkisini (oxirgi ochilganini) yopadi */
+const openStack = [];
+
 /**
  * Trigger'ga bog'langan ochiluvchi oyna. Portal + fixed joylashuv — modal yoki
  * aylantiriladigan blok ichida ham qirqilmaydi; pastda joy bo'lmasa yuqoriga ochiladi.
@@ -30,6 +33,10 @@ export function Popover({
   const rootRef = useRef(null);
   const panelRef = useRef(null);
   const [position, setPosition] = useState(null);
+  const onOpenChangeRef = useRef(onOpenChange);
+  useLayoutEffect(() => {
+    onOpenChangeRef.current = onOpenChange;
+  });
 
   const updatePosition = useCallback(() => {
     const anchor = rootRef.current?.getBoundingClientRect();
@@ -79,6 +86,8 @@ export function Popover({
 
   useEffect(() => {
     if (!open) return undefined;
+    const token = {};
+    openStack.push(token);
 
     const handlePointerDown = (event) => {
       // Ichma-ich ochilgan popover (masalan, popover ichidagi Select) ham 'ichki' hisoblanadi
@@ -89,13 +98,13 @@ export function Popover({
       ) {
         return;
       }
-      onOpenChange(false);
+      onOpenChangeRef.current(false);
     };
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
-        onOpenChange(false);
-      }
+      if (event.key !== 'Escape') return;
+      // Modal Escape'ni olmaydi; ichma-ich bo'lsa faqat eng ustki popover yopiladi
+      event.stopPropagation();
+      if (openStack.at(-1) === token) onOpenChangeRef.current(false);
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
@@ -103,8 +112,9 @@ export function Popover({
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown, true);
+      openStack.splice(openStack.indexOf(token), 1);
     };
-  }, [open, onOpenChange]);
+  }, [open]);
 
   return (
     <div ref={rootRef} className={cn('relative', wrapperClassName)}>

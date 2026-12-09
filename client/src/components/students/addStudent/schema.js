@@ -10,7 +10,7 @@ const optionalPhone = z
   .refine((v) => !v || isPhoneEmpty(v) || isPhoneComplete(v), 'common:phoneValidation.incomplete');
 
 export const addStudentSchema = z.object({
-  photo: z.any().nullable(),
+  photo: z.string().nullable(),
   fullName: z.string().trim().min(1, 'common:required'),
   phone: z
     .string()
@@ -100,6 +100,7 @@ export function toPayload(values) {
       custom_days: g.customDays,
     })),
     password: values.password || null,
+    photo: values.photo || null,
   };
 }
 

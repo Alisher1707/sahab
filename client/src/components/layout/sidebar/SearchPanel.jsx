@@ -3,21 +3,20 @@ import {
   DoorOpen,
   Folders,
   GraduationCap,
-  LibraryBig,
   Search,
   User,
   UserRound,
   Users,
-  UserSearch,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { Spinner } from '@/components/ui/Spinner';
-import { branchPath } from '@/config/routes';
+import { BRANCH_PAGES, branchPath } from '@/config/routes';
 import { useBranchId } from '@/hooks/useBranchId';
 import { MIN_SEARCH_LENGTH, useGlobalSearch } from '@/hooks/useGlobalSearch';
+import { formatPhone } from '@/utils/phone';
 
 /**
  * Qidiruv toifalari (prod tartibi). `detail` — bitta yozuv sahifasi,
@@ -27,28 +26,20 @@ const CATEGORIES = [
   {
     key: 'students',
     icon: GraduationCap,
-    detail: (id) => `students/${id}`,
-    list: 'students',
+    detail: (id) => `${BRANCH_PAGES.students}/${id}`,
+    list: BRANCH_PAGES.students,
     searchable: true,
   },
   {
     key: 'groups',
     icon: Folders,
-    detail: (id) => `groups/${id}`,
-    list: 'groups',
+    detail: (id) => `${BRANCH_PAGES.groups}/${id}`,
+    list: BRANCH_PAGES.groups,
     searchable: true,
   },
-  {
-    key: 'teachers',
-    icon: UserRound,
-    detail: (id) => `teacher/${id}`,
-    list: 'teachers',
-    searchable: true,
-  },
-  { key: 'staff', icon: Users, detail: (id) => `staff/${id}`, list: 'staff', searchable: true },
-  { key: 'courses', icon: LibraryBig, list: 'settings/courses' },
-  { key: 'rooms', icon: DoorOpen, list: 'settings/rooms' },
-  { key: 'leads', icon: UserSearch },
+  { key: 'teachers', icon: UserRound, detail: (id) => `${BRANCH_PAGES.teacher}/${id}` },
+  { key: 'staff', icon: Users, detail: (id) => `${BRANCH_PAGES.staff}/${id}` },
+  { key: 'rooms', icon: DoorOpen, detail: () => BRANCH_PAGES.rooms },
 ];
 
 const initialsOf = (title) =>
@@ -73,7 +64,7 @@ function Message({ icon: Icon, title, children, className }) {
   );
 }
 
-/** "Qidirish" paneli: talaba, guruh, ustoz, xodim, kurs, xona va lidlar bo'yicha tezkor qidiruv. */
+/** "Qidirish" paneli: talaba, guruh, ustoz, xodim va xonalar bo'yicha tezkor qidiruv (prod). */
 export function SearchPanel({ onClose }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -183,7 +174,9 @@ export function SearchPanel({ onClose }) {
                       </span>
                       {item.subtitle && (
                         <span className="block truncate text-[9px] leading-3 text-secondary">
-                          {item.subtitle}
+                          {/^\+?\d{9,}$/.test(item.subtitle)
+                            ? formatPhone(item.subtitle)
+                            : item.subtitle}
                         </span>
                       )}
                     </span>

@@ -37,6 +37,9 @@ export const BRANCH_PAGES = {
   /** Kurs va ustoz sahifalari: `${BRANCH_PAGES.course}/:id` */
   course: 'course',
   teacher: 'teacher',
+  /** Xodim sahifasi: `${BRANCH_PAGES.staff}/:id` */
+  staff: 'staff',
+  rooms: 'settings/rooms',
   oquv: 'oquv',
   oquvLtv: 'oquv/ltv',
   oquvRetention: 'oquv/qolish',

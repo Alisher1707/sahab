@@ -1,10 +1,14 @@
 import { Download, Trash2 } from 'lucide-react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { useMediaUpload } from '@/hooks/useMediaUpload';
 
 import { FormCard } from './FormCard';
+
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+const MAX_BYTES = 5 * 1024 * 1024;
 
 /** Rasm bo'lmaganda ko'rsatiladigan kulrang siluet (prod'dagi user-avatar kabi). */
 function AvatarPlaceholder() {
@@ -17,19 +21,53 @@ function AvatarPlaceholder() {
   );
 }
 
-/** "Talaba rasmi": yuklash, ko'rish va o'chirish. `value` — File | null. */
+/**
+ * "Talaba rasmi" (prod): fayl tanlanishi bilan tekshiriladi (JPG/PNG/GIF/WEBP, 5 MB gacha),
+ * darhol `/media/upload/` ga yuklanadi va forma qiymati — rasm URL'i. `value` — URL | null.
+ */
 export function PhotoCard({ value, onChange }) {
-  const { t } = useTranslation('student');
+  const { t } = useTranslation(['student', 'translation']);
   const inputRef = useRef(null);
-  const previewUrl = useMemo(() => (value ? URL.createObjectURL(value) : null), [value]);
+  const upload = useMediaUpload();
+  const [preview, setPreview] = useState(null);
+  const [error, setError] = useState('');
 
-  useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl]);
+  const pickFile = (file) => {
+    if (!file) return;
+    setError('');
+    if (!IMAGE_TYPES.includes(file.type)) {
+      setError(t('translation:photoUpload.invalidType'));
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setError(t('translation:photoUpload.tooLarge'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => setPreview(reader.result);
+    reader.readAsDataURL(file);
+    upload.mutate(file, {
+      onSuccess: (url) => onChange(url),
+      onError: () => {
+        setPreview(null);
+        setError(t('translation:photoUpload.uploadFailed'));
+      },
+    });
+  };
+
+  const remove = () => {
+    setPreview(null);
+    setError('');
+    onChange(null);
+  };
+
+  const src = preview ?? value;
 
   return (
     <FormCard>
       <div className="flex items-center gap-4">
-        {previewUrl ? (
-          <img src={previewUrl} alt="" className="size-20 rounded-full object-cover" />
+        {src ? (
+          <img src={src} alt="" className="size-20 rounded-full object-cover" />
         ) : (
           <AvatarPlaceholder />
         )}
@@ -42,22 +80,23 @@ export function PhotoCard({ value, onChange }) {
               accept="image/*"
               className="hidden"
               onChange={(event) => {
-                onChange(event.target.files?.[0] ?? null);
+                pickFile(event.target.files?.[0]);
                 event.target.value = '';
               }}
             />
             <Button
               size="m"
               startIcon={<Download size={16} aria-hidden="true" />}
+              loading={upload.isPending}
               onClick={() => inputRef.current?.click()}
             >
               {t('modify.form.upload')}
             </Button>
-            {value && (
+            {src && (
               <Button
                 size="m"
                 startIcon={<Trash2 size={16} aria-hidden="true" />}
-                onClick={() => onChange(null)}
+                onClick={remove}
                 className="text-danger"
               >
                 {t('modify.form.delete')}
@@ -66,6 +105,11 @@ export function PhotoCard({ value, onChange }) {
           </div>
         </div>
       </div>
+      {error && (
+        <span role="alert" className="text-[12px] leading-4 text-danger">
+          {error}
+        </span>
+      )}
     </FormCard>
   );
 }

@@ -737,5 +737,18 @@
       "semi": "Semi",
       "auto": "Auto"
     }
+  },
+  "peopleProfile": {
+    "notFound": "Not found",
+    "noGroups": "No groups",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "secondTeacher": "Second teacher",
+    "notSet": "Not set"
+  },
+  "photoUpload": {
+    "invalidType": "Please select an image (JPG, PNG, GIF or WEBP)",
+    "tooLarge": "Image size should be less than 5MB",
+    "uploadFailed": "Failed to upload image"
   }
 }

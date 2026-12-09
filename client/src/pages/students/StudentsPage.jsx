@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import { ruleChipText } from '@/components/filters/describe';
 import { FilterBar } from '@/components/filters/FilterBar';
@@ -111,7 +111,9 @@ export default function StudentsPage() {
   const branchLabel = useBranchLabel();
   const isAll = branchId === ALL_BRANCHES;
 
-  const [search, setSearch] = useState('');
+  // Qidiruv panelidagi «Yana N ta ro'yxat» havolasi ?search= bilan ochadi
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get('search') ?? '');
   const query = useDebouncedValue(search.trim());
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);

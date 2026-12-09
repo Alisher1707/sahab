@@ -1,6 +1,7 @@
 /**
- * Global qidiruv (prod `GET /management/global-search/?q&branch`): o'quvchilar, guruhlar,
- * ustozlar, xodimlar, kurslar, xonalar. Har bo'limda { count, results: [{ id, title, subtitle }] }.
+ * Global qidiruv (prod `GET /management/global-search/?q&branch`): o'quvchilar, guruhlar
+ * (nomi, ustozi, xonasi yoki kursi bo'yicha; ostida — ustoz), ustozlar, xodimlar, xonalar.
+ * Har bo'limda { count, results: [{ id, title, subtitle }] }.
  */
 import { Router } from 'express';
 
@@ -28,10 +29,7 @@ searchRouter.get('/', async (req, res) => {
   if (needle.length < 2) {
     res.json({
       data: Object.fromEntries(
-        ['students', 'groups', 'teachers', 'staff', 'courses', 'rooms', 'leads'].map((k) => [
-          k,
-          empty,
-        ]),
+        ['students', 'groups', 'teachers', 'staff', 'rooms'].map((k) => [k, empty]),
       ),
     });
     return;
@@ -41,7 +39,7 @@ searchRouter.get('/', async (req, res) => {
   const params = [orgId, branch, needle];
   const like = (column) => `${NORMALIZE(column)} LIKE '%' || $3 || '%'`;
 
-  const [students, groups, teachers, staff, courses, rooms] = await Promise.all([
+  const [students, groups, teachers, staff, rooms] = await Promise.all([
     section(
       `SELECT id, full_name AS title, phone_number AS subtitle FROM students
         WHERE organization_id = $1 AND NOT is_archived AND ($2::uuid IS NULL OR branch_id = $2)
@@ -50,11 +48,15 @@ searchRouter.get('/', async (req, res) => {
       params,
     ),
     section(
-      `SELECT g.id, g.name AS title,
-              concat_ws(' · ', c.name, to_char(g.start_time, 'HH24:MI')) AS subtitle
-         FROM groups g LEFT JOIN courses c ON c.id = g.course_id
+      `SELECT g.id, g.name AS title, t.full_name AS subtitle
+         FROM groups g
+         LEFT JOIN courses c ON c.id = g.course_id
+         LEFT JOIN teachers t ON t.id = g.teacher_id
+         LEFT JOIN rooms r ON r.id = g.room_id
         WHERE g.organization_id = $1 AND g.status <> 'archived'
-          AND ($2::uuid IS NULL OR g.branch_id = $2) AND (${like('g.name')} OR ${like('c.name')})
+          AND ($2::uuid IS NULL OR g.branch_id = $2)
+          AND (${like('g.name')} OR ${like("COALESCE(t.full_name, '')")}
+               OR ${like("COALESCE(r.name, '')")} OR ${like("COALESCE(c.name, '')")})
         ORDER BY g.name LIMIT 200`,
       params,
     ),
@@ -74,17 +76,11 @@ searchRouter.get('/', async (req, res) => {
       params,
     ),
     section(
-      `SELECT id, name AS title, NULL::text AS subtitle FROM courses
-        WHERE organization_id = $1 AND ($2::uuid IS NULL OR TRUE) AND ${like('name')}
-        ORDER BY name LIMIT 200`,
-      params,
-    ),
-    section(
-      `SELECT r.id, r.name AS title, b.name AS subtitle FROM rooms r JOIN branches b ON b.id = r.branch_id
+      `SELECT r.id, r.name AS title, NULL::text AS subtitle FROM rooms r JOIN branches b ON b.id = r.branch_id
         WHERE b.organization_id = $1 AND ($2::uuid IS NULL OR r.branch_id = $2) AND ${like('r.name')}
         ORDER BY r.name LIMIT 200`,
       params,
     ),
   ]);
-  res.json({ data: { students, groups, teachers, staff, courses, rooms, leads: empty } });
+  res.json({ data: { students, groups, teachers, staff, rooms } });
 });

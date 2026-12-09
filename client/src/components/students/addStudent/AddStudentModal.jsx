@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { CloseGuardDialog } from '@/components/ui/CloseGuardDialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { Modal } from '@/components/ui/Modal';
@@ -16,6 +17,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import { Spinner } from '@/components/ui/Spinner';
 import { toast } from '@/components/ui/toast';
 import { useBranchId } from '@/hooks/useBranchId';
+import { useCloseGuard } from '@/hooks/useCloseGuard';
 import { useEditStudent, useRestoreStudent } from '@/hooks/useStudentDetail';
 import { useCreateStudent, useTags } from '@/hooks/useStudents';
 import { useToday } from '@/hooks/useToday';
@@ -32,7 +34,7 @@ import { fmtDate } from '../detail/helpers';
 const NAMESPACES = ['student', 'common', 'sales', 'group'];
 
 /** Oyna ichki qismi — prod tarjimalari yuklangandan keyin chiziladi. */
-function AddStudentForm({ onClose, student }) {
+function AddStudentForm({ onClose, onRequestClose, student }) {
   const { t } = useTranslation(NAMESPACES);
   const branchId = useBranchId();
   const today = useToday();
@@ -110,7 +112,7 @@ function AddStudentForm({ onClose, student }) {
         </div>
         <button
           type="button"
-          onClick={onClose}
+          onClick={onRequestClose}
           aria-label={t('common:close')}
           className="flex size-7 shrink-0 items-center justify-center rounded-[10px] bg-ctl-hover text-primary transition-colors hover:bg-[var(--sh-line-hover)]"
         >
@@ -344,10 +346,15 @@ function AddStudentForm({ onClose, student }) {
 
 /** "Talaba qo'shish" oynasi (menyudagi tugmadan ochiladi). */
 export function AddStudentModal({ open, onClose, student }) {
+  return open ? <AddStudentDialog onClose={onClose} student={student} /> : null;
+}
+
+function AddStudentDialog({ onClose, student }) {
+  const guard = useCloseGuard(onClose);
   return (
     <Modal
-      open={open}
-      onClose={onClose}
+      open
+      onClose={guard.requestClose}
       labelledBy="add-student-title"
       className="flex max-h-[calc(100dvh-56px)] w-[480px] max-w-[calc(100vw-32px)] flex-col overflow-hidden bg-[var(--sh-modal-body)] shadow-[0_24px_60px_-18px_rgba(15,23,42,0.35)]"
     >
@@ -359,8 +366,11 @@ export function AddStudentModal({ open, onClose, student }) {
           </div>
         }
       >
-        <AddStudentForm onClose={onClose} student={student} />
+        <div className="contents" {...guard.trackProps}>
+          <AddStudentForm onClose={onClose} onRequestClose={guard.requestClose} student={student} />
+        </div>
       </Suspense>
+      <CloseGuardDialog {...guard.dialogProps} />
     </Modal>
   );
 }

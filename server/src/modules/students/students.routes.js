@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
+import { isImageUrl } from '#src/modules/media/media.routes.js';
+import { attachStudentLead, branchPipelineStages } from '#src/modules/sales/studentLead.js';
 import { applyTree, parseTree } from '#src/utils/filterTree.js';
 import { badRequest, conflict } from '#src/utils/httpError.js';
 import { message } from '#src/utils/i18n.js';
@@ -79,6 +81,7 @@ const createSchema = z.object({
     .default([]),
   password: optionalText,
   branch: z.string().nullish(),
+  photo: z.string().trim().max(500).refine(isImageUrl).nullish(),
 });
 
 /** Aloqa turlari: forma maydoni → contact_type (prod nomlari) */
@@ -168,8 +171,8 @@ studentsRouter.post('/', async (req, res) => {
       rows: [student],
     } = await client.query(
       `INSERT INTO students (organization_id, branch_id, full_name, phone_number, gender,
-                             birth_date, joined_date, location, password_hash, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+                             birth_date, joined_date, location, password_hash, created_by, photo)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
       [
         orgId,
         branchId,
@@ -181,6 +184,7 @@ studentsRouter.post('/', async (req, res) => {
         body.location ?? null,
         passwordHash,
         req.user.id,
+        body.photo ?? null,
       ],
     );
     await saveContacts(client, student.id, body);
@@ -199,6 +203,20 @@ studentsRouter.post('/', async (req, res) => {
         [g.group, student.id, g.enrolled_date, g.custom_days.length ? g.custom_days : null],
       );
     }
+    // Sotuv: "Lidlar bo'limi" sozlamasi bo'yicha lid kartasi (yoki guruhga qo'shilganda — sinov ustunida)
+    const org = await client.query('SELECT settings FROM organizations WHERE id = $1', [orgId]);
+    await attachStudentLead(client, {
+      orgId,
+      userId: req.user.id,
+      settingStage: org.rows[0]?.settings?.student_lead_stage ?? null,
+      student: {
+        id: student.id,
+        full_name: body.full_name,
+        phone: body.phone,
+        branch_id: branchId,
+      },
+      hasGroups: body.groups.length > 0,
+    });
     const log = { organizationId: orgId, studentId: student.id, actorId: req.user.id };
     await logActivity(client, { ...log, action: 'created' });
     for (const g of body.groups) {
@@ -260,11 +278,9 @@ studentsRouter.get('/lead-entry/', async (req, res) => {
 studentsRouter.put('/lead-entry/', async (req, res) => {
   const { stage } = z.object({ stage: z.string().uuid().nullable() }).parse(req.body);
   if (stage) {
-    const exists = await queryOne(
-      'SELECT 1 FROM lead_stages WHERE id = $1 AND organization_id = $2',
-      [stage, req.user.organizationId],
-    );
-    if (!exists) throw badRequest();
+    // Faqat "Filial varonkasi"ning oddiy ustunlari
+    const allowed = await branchPipelineStages(req.user.organizationId);
+    if (!allowed.some((row) => row.id === stage)) throw badRequest();
   }
   await query(
     `UPDATE organizations SET settings = jsonb_set(settings, '{student_lead_stage}', $2::jsonb)

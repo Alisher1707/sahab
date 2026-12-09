@@ -190,7 +190,7 @@ davomatRouter.get('/today/', async (req, res) => {
 
 /* ---------- Jurnal ---------- */
 
-async function journal(req) {
+async function journal(req, onlyKey = null) {
   const org = req.user.organizationId;
   const month = /^\d{4}-\d{2}$/.test(req.query.month ?? '')
     ? req.query.month
@@ -198,7 +198,8 @@ async function journal(req) {
   const [y, m] = month.split('-').map(Number);
   const from = `${month}-01`;
   const to = isoDate(new Date(y, m, 0));
-  const { people } = await loadPeople(org, filterOf(req));
+  const { people: all } = await loadPeople(org, onlyKey ? {} : filterOf(req));
+  const people = onlyKey ? all.filter((p) => p.user_id === onlyKey) : all;
   const ctx = await loadContext(org, people, from, to);
   const dates = datesBetween(from, to);
   const rows = people.map((person) => {
@@ -257,6 +258,13 @@ davomatRouter.get('/journal/', async (req, res) => {
   res.setHeader('Content-Disposition', `attachment; filename="davomat-jurnal-${data.month}.xlsx"`);
   await book.xlsx.write(res);
   return res.end();
+});
+
+/** GET /davomat/people/:id/month/?month — bitta odamning oylik davomati (ustoz / xodim profili) */
+davomatRouter.get('/people/:id/month/', async (req, res) => {
+  const data = await journal(req, String(req.params.id));
+  if (!data.rows.length) throw notFound();
+  res.json({ data: { month: data.month, dates: data.dates, ...data.rows[0] } });
 });
 
 /* ---------- Hisobot ---------- */

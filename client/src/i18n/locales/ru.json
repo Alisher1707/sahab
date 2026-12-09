@@ -737,5 +737,18 @@
       "semi": "Полуавто",
       "auto": "Авто"
     }
+  },
+  "peopleProfile": {
+    "notFound": "Не найдено",
+    "noGroups": "Групп нет",
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "secondTeacher": "Второй преподаватель",
+    "notSet": "Не указано"
+  },
+  "photoUpload": {
+    "invalidType": "Выберите изображение (JPG, PNG, GIF или WEBP)",
+    "tooLarge": "Размер изображения не должен превышать 5 МБ",
+    "uploadFailed": "Не удалось загрузить изображение"
   }
 }

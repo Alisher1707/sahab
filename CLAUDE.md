@@ -18,6 +18,8 @@ Ta'lim markazlari uchun CRM (o'quvchilar, guruhlar, davomat, sotuv, moliya, HR).
 - Sotuv → Ijtimoiy tarmoqlar (`/sales/social`): tizim varonkasi (`pipelines.system_key = 'social'`, ro'yxatda ko'rinmaydi), API `/marketing/social/...`, `/marketing/comment-rules/`. AI kaliti — `AI_API_KEY`
 - HR → Davomat (`/hr/davomat/:tab`, API `/davomat/...`): ustozlar darslari bo'yicha, xodimlar markaz yoki o'z jadvali bo'yicha kutiladi (`server/src/modules/hr/davomat.engine.js`). Belgilar Telegram bot (token — sozlamalarda) yoki qo'lda. Namuna: `node --env-file=.env src/db/seedDavomat.js`
 - Sifat nazoratchi (`/reports/quality`, API `/quality/...`): qoidalar `server/src/modules/quality/quality.engine.js` da, server ichida har soatda yuradi ("Qayta hisoblash" — darhol). Dars jadvali — `/management/schedule/`
+- Talaba qo'shish: «Lidlar bo'limi» sozlamasi (`organizations.settings.student_lead_stage`) bo'yicha Sotuvda lid kartasi ochiladi; tanlanmasa — faqat guruhga qo'shilganda, filial varonkasining sinov ustunida (`server/src/modules/sales/studentLead.js`). Talaba rasmi `POST /api/v1/media/upload/` (JPG/PNG/GIF/WEBP, 5 MB) orqali `uploads/images/` ga yuklanadi va `/media/images/...` URL bilan saqlanadi. Forma oynalari yozilgan ma'lumot bilan yopilishdan oldin tasdiq so'raydi (`useCloseGuard`)
+- Qidiruv paneli (API `/management/global-search/`): o'quvchilar, guruhlar (nomi/ustozi/xonasi/kursi bo'yicha), ustozlar, xodimlar, xonalar — natijalar `/teacher/:id`, `/staff/:id`, `/settings/rooms` sahifalariga olib boradi (API `server/src/modules/hr/people.routes.js`; profildagi davomat — `/davomat/people/:key/month/`)
 - Eski URL filtrlari (`students?studentStatus=active`, `groups?status=active`) `utils/legacyFilters.js` orqali `f` ga o'giriladi
 
 ## Tuzilma

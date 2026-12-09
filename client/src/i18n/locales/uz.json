@@ -737,5 +737,18 @@
       "semi": "Yarim",
       "auto": "Avto"
     }
+  },
+  "peopleProfile": {
+    "notFound": "Topilmadi",
+    "noGroups": "Guruhlar yo'q",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "secondTeacher": "Ikkinchi ustoz",
+    "notSet": "Ko'rsatilmagan"
+  },
+  "photoUpload": {
+    "invalidType": "Rasm faylini tanlang (JPG, PNG, GIF yoki WEBP)",
+    "tooLarge": "Rasm hajmi 5 MB dan oshmasligi kerak",
+    "uploadFailed": "Rasmni yuklab bo'lmadi"
   }
 }

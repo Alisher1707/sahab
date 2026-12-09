@@ -5,6 +5,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 
+import { isImageUrl } from '#src/modules/media/media.routes.js';
 import { query, queryOne, transaction } from '#src/db/pool.js';
 import { requireAuth } from '#src/middleware/auth.js';
 import { badRequest, notFound } from '#src/utils/httpError.js';
@@ -687,6 +688,7 @@ const editSchema = z.object({
   location: z.object({ lat: z.number(), lng: z.number() }).nullish(),
   tags: z.array(uuid).optional(),
   has_contract: z.boolean().optional(),
+  photo: z.string().trim().max(500).refine(isImageUrl).nullable().optional(),
   student_groups_update: z
     .array(
       z.object({
@@ -711,6 +713,7 @@ studentDetailRouter.patch('/:id/', async (req, res) => {
     joined_date: body.joined_date,
     location: body.location,
     has_contract: body.has_contract,
+    photo: body.photo,
   };
   const sets = Object.entries(columns).filter(([, value]) => value !== undefined);
 

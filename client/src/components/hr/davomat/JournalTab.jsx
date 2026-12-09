@@ -38,7 +38,7 @@ function cellView(cell, t) {
   };
 }
 
-function Cell({ cell, date }) {
+export function JournalCell({ cell, date }) {
   const { t } = useTranslation('davomat');
   const view = cellView(cell, t);
   const tip =
@@ -154,7 +154,7 @@ export function JournalTab({ filter, month, onMonth }) {
                   </td>
                   {journal.dates.map((date) => (
                     <td key={date}>
-                      <Cell cell={row.days[date]} date={date} />
+                      <JournalCell cell={row.days[date]} date={date} />
                     </td>
                   ))}
                   <td className="px-2 text-end text-[13px] font-semibold tabular-nums">

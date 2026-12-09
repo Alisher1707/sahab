@@ -180,7 +180,7 @@ const withRates = (row) => {
   };
 };
 
-async function buildReport(req) {
+export async function buildReport(req) {
   const data = await collect(req);
   const { cells, groups, members, lessons } = data;
   const total = emptyCounts();

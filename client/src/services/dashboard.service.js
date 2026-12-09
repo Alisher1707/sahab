@@ -11,7 +11,7 @@ const branchParams = (branchId) => (branchId === 'all' ? {} : { branch: branchId
 export const dashboardService = {
   /** Kartalar raqamlari, sifat nazorati va davomat — tanlangan oy bo'yicha */
   async getSummary(branchId, { year, month }) {
-    if (env.useMocks) return mocks.getDashboard(branchId, { year, month });
+    if (env.isMock('dashboard')) return mocks.getDashboard(branchId, { year, month });
     const { data } = await api.get('/management/dashboard/', {
       params: { ...branchParams(branchId), year, month: month + 1 },
     });
